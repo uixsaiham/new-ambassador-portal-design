@@ -138,7 +138,7 @@ export default function Footer() {
           <p className="[word-break:break-word]  font-medium leading-[21px] min-w-full relative shrink-0 text-[14px] text-[rgba(255,255,255,0.62)] w-[min-content]" data-node-id="303:955">
             Our ambassador team is a message away.
           </p>
-          <a href="mailto:ask@bheuni.io" className="bg-[#f26925] content-stretch flex gap-[8px] items-center justify-center py-[12px] relative rounded-[8px] shrink-0 w-full" data-node-id="303:956" data-name="Button · Chat on WhatsApp">
+          <a href="mailto:ask@bheuni.io" className="bg-[#f26925] content-stretch flex gap-[8px] items-center justify-center py-[12px] relative rounded-[8px] shrink-0 w-full" data-node-id="303:956" data-name="Button · Chat on WhatsApp" data-button-motion="cta">
             <p className="[word-break:break-word]  font-bold leading-[20px] relative shrink-0 text-[14px] text-white whitespace-nowrap" data-node-id="303:957">
               Contact our team
             </p>

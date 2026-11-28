@@ -1,3 +1,6 @@
+"use client";
+
+import { useId, useState } from "react";
 import styles from "@/app/home.module.css";
 
 const questions = [
@@ -10,8 +13,17 @@ const questions = [
 ];
 
 export default function LandingFaq() {
+  const id = useId();
+  const [openItems, setOpenItems] = useState<number[]>([0]);
+  const toggle = (index: number) => setOpenItems(items => items.includes(index) ? items.filter(item => item !== index) : [...items, index]);
   return <div className={styles.faq}>
     <div className={styles.faqIntro}><h2>Questions,<br />answered.</h2><p>Can’t find what you need? Our team is happy to help.</p><a href="mailto:ask@bheuni.io">Contact our ambassador team →</a></div>
-    <div className={styles.faqList}>{questions.map(([question, answer], index) => <details key={question} open={index === 0}><summary><span>{question}</span></summary><p>{answer}</p></details>)}</div>
+    <div className={styles.faqList}>{questions.map(([question, answer], index) => {
+      const open = openItems.includes(index);
+      return <div key={question} className={styles.faqItem} data-open={open}>
+        <h3 className={styles.faqQuestion}><button type="button" id={`${id}-question-${index}`} aria-expanded={open} aria-controls={`${id}-answer-${index}`} onClick={() => toggle(index)}><span>{question}</span><span className={styles.faqToggle} aria-hidden="true" /></button></h3>
+        <div id={`${id}-answer-${index}`} className={styles.faqAnswer} role="region" aria-labelledby={`${id}-question-${index}`} aria-hidden={!open} inert={!open}><div className={styles.faqAnswerInner}><p>{answer}</p></div></div>
+      </div>;
+    })}</div>
   </div>;
 }

@@ -28,12 +28,12 @@ export default function Nav() {
         </a>
       </div>
       <div className="content-stretch flex gap-[12px] items-center relative shrink-0" data-node-id="293:3938" data-name="Frame">
-        <a href="/login" className="border border-[rgba(255,255,255,0.35)] border-solid content-stretch flex items-center px-[20px] py-[12px] relative rounded-[8px] shrink-0" data-node-id="293:3939" data-name="Button · Sign in">
+        <a href="/login" className="border border-[rgba(255,255,255,0.35)] border-solid content-stretch flex items-center px-[20px] py-[12px] relative rounded-[8px] shrink-0" data-node-id="293:3939" data-name="Button · Sign in" data-button-motion="outline">
           <p className="[word-break:break-word]  font-bold leading-[20px] relative shrink-0 text-[14px] text-white whitespace-nowrap" data-node-id="293:3940">
             Sign in
           </p>
         </a>
-        <a href="/signup" className="bg-[#f26925] content-stretch flex gap-[8px] items-center px-[20px] py-[12px] relative rounded-[8px] shrink-0" data-node-id="293:3941" data-name="Button · Become an ambassador">
+        <a href="/signup" className="bg-[#f26925] content-stretch flex gap-[8px] items-center px-[20px] py-[12px] relative rounded-[8px] shrink-0" data-node-id="293:3941" data-name="Button · Become an ambassador" data-button-motion="cta">
           <p className="[word-break:break-word]  font-bold leading-[20px] relative shrink-0 text-[14px] text-white whitespace-nowrap" data-node-id="293:3942">
             Become an ambassador
           </p>

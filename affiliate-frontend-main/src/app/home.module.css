@@ -247,3 +247,174 @@
 }
 @media(max-width:760px) { .home section { scroll-margin-top: 160px; } }
 @media(prefers-reduced-motion:reduce) { .stickyHeader { transition: none; } }
+
+/* Animate FAQ height in both directions without measuring or fixed height limits. */
+.faqItem {
+  width: 100%;
+  min-width: 0;
+  padding: 21px 25px;
+  background: #fff;
+  border: 1px solid #e8e5e0;
+  border-radius: 10px;
+  transition: border-color 240ms ease, box-shadow 240ms ease;
+}
+.faqItem[data-open="true"] { border-color: #8e94c5; box-shadow: 0 4px 16px #29317105; }
+.faqQuestion { margin: 0; font: inherit; }
+.faqQuestion button {
+  display: grid;
+  grid-template-columns: minmax(0,1fr) 28px;
+  gap: 16px;
+  align-items: center;
+  width: 100%;
+  min-height: 28px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: #292c43;
+  font: inherit;
+  font-size: 16px;
+  line-height: 22px;
+  font-weight: 700;
+  text-align: left;
+  cursor: pointer;
+}
+.faqQuestion button>span:first-child { min-width: 0; overflow-wrap: anywhere; }
+.faqQuestion button:focus-visible { outline: 3px solid #f26925; outline-offset: 6px; border-radius: 4px; }
+.faqToggle {
+  position: relative;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: #efecf3;
+  justify-self: end;
+  transition: background 240ms ease;
+}
+.faqToggle::before,.faqToggle::after {
+  content: "";
+  position: absolute;
+  left: 8px;
+  top: 13px;
+  width: 12px;
+  height: 2px;
+  border-radius: 1px;
+  background: #293171;
+  transition: transform 300ms cubic-bezier(.22,1,.36,1), background 240ms ease;
+}
+.faqToggle::after { transform: rotate(90deg); }
+.faqItem[data-open="true"] .faqToggle { background: #293171; }
+.faqItem[data-open="true"] .faqToggle::before,.faqItem[data-open="true"] .faqToggle::after { background: #fff; }
+.faqItem[data-open="true"] .faqToggle::after { transform: rotate(0deg); }
+.faqAnswer {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  transition: grid-template-rows 340ms cubic-bezier(.22,1,.36,1), opacity 220ms ease;
+}
+.faqItem[data-open="true"] .faqAnswer { grid-template-rows: 1fr; opacity: 1; }
+.faqAnswerInner { min-height: 0; overflow: hidden; }
+.faqAnswerInner p { margin: 0; padding-top: 10px; color: #5e5a6b; font-size: 15px; line-height: 23px; overflow-wrap: anywhere; }
+@media(hover:hover) and (pointer:fine) { .faqItem:hover { border-color: #b5b4cb; } }
+@media(max-width:760px) {
+  .faqItem { padding: 18px; }
+  .faqQuestion button { font-size: 14px; }
+}
+@media(prefers-reduced-motion:reduce) {
+  .faqItem,.faqToggle,.faqToggle::before,.faqToggle::after,.faqAnswer { transition: none; }
+}
+
+/* Shared motion for live landing-page controls. Brand artwork stays untouched. */
+.home button,
+.home [data-button-motion] {
+  transition: transform 220ms cubic-bezier(.22,1,.36,1),
+    box-shadow 220ms ease, background-color 220ms ease,
+    border-color 220ms ease, color 180ms ease, filter 220ms ease;
+  -webkit-tap-highlight-color: transparent;
+}
+.home [data-button-motion="cta"] {
+  background-image: linear-gradient(110deg, transparent 32%, #ffffff29 46%, transparent 60%);
+  background-size: 260% 100%;
+  background-position: 100% 0;
+  transition: transform 220ms cubic-bezier(.22,1,.36,1),
+    box-shadow 220ms ease, background-position 550ms ease,
+    background-color 220ms ease, color 180ms ease, filter 220ms ease;
+}
+.home [data-button-motion] .app-icon,
+.home [data-button-motion] [data-name="Icon/arrow-right"],
+.home button>.app-icon {
+  transition: transform 240ms cubic-bezier(.22,1,.36,1);
+}
+.home [data-button-motion]:focus-visible,
+.home button:focus-visible {
+  outline: 3px solid #f26925;
+  outline-offset: 4px;
+}
+@media(hover:hover) and (pointer:fine) {
+  .home button:not(:disabled):hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 15px -8px #29317138;
+  }
+  .home [data-button-motion="cta"]:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 22px -10px #29317145;
+    background-position: 0% 0;
+    filter: brightness(1.03);
+  }
+  .home [data-button-motion="badge"]:hover {
+    transform: translateY(-3px);
+    filter: brightness(1.07);
+  }
+  .home [data-button-motion="cta"]:hover .app-icon,
+  .home [data-button-motion="cta"]:hover [data-name="Icon/arrow-right"],
+  .home button:not(:disabled):hover>.app-icon { transform: translateX(3px); }
+  .home .faqQuestion button:hover {
+    transform: none;
+    box-shadow: none;
+    color: #4d4b8b;
+  }
+}
+.home button:not(:disabled):active,
+.home [data-button-motion]:active {
+  transform: translateY(0) scale(.98);
+  box-shadow: none;
+}
+.home .faqQuestion button:active { transform: none; }
+@media(prefers-reduced-motion:reduce) {
+  .home button,.home [data-button-motion],
+  .home [data-button-motion] .app-icon,
+  .home [data-button-motion] [data-name="Icon/arrow-right"],
+  .home button>.app-icon { transition: none; }
+  .home button:not(:disabled):hover,.home button:not(:disabled):active,
+  .home [data-button-motion]:hover,.home [data-button-motion]:active,
+  .home [data-button-motion="cta"]:hover .app-icon,
+  .home [data-button-motion="cta"]:hover [data-name="Icon/arrow-right"],
+  .home button:not(:disabled):hover>.app-icon { transform: none; }
+}
+
+/* Outlined controls fill from left to right, without lift or glossy motion. */
+.home [data-button-motion="outline"] {
+  background-image: linear-gradient(#293171, #293171);
+  background-repeat: no-repeat;
+  background-position: left center;
+  background-size: 0% 100%;
+  transition: background-size 320ms cubic-bezier(.22,1,.36,1), border-color 220ms ease;
+}
+.home [data-button-motion="outline"] p { transition: color 200ms ease; }
+@media(hover:hover) and (pointer:fine) {
+  .home [data-button-motion="outline"]:hover {
+    background-size: 100% 100%;
+    border-color: #293171;
+    transform: none;
+    box-shadow: none;
+    filter: none;
+  }
+  .hero [data-button-motion="outline"]:hover p { color: #fff; }
+}
+.home [data-button-motion="outline"]:focus-visible {
+  background-size: 100% 100%;
+  border-color: #293171;
+}
+.hero [data-button-motion="outline"]:focus-visible p { color: #fff; }
+.home [data-button-motion="outline"]:active { transform: none; }
+@media(prefers-reduced-motion:reduce) {
+  .home [data-button-motion="outline"],.home [data-button-motion="outline"] p { transition: none; }
+}

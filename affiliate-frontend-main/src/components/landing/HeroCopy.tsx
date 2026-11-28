@@ -31,7 +31,7 @@ export default function HeroCopy() {
         Share your link, track every referral from lead to enrolment, and withdraw your rewards to bKash or your bank, all from one simple portal.
       </p>
       <div className="content-stretch flex gap-[12px] items-start pt-[8px] relative shrink-0" data-node-id="293:3952" data-name="Frame">
-        <a href="/signup" className="bg-white content-stretch flex gap-[8px] items-center px-[22px] py-[15px] relative rounded-[8px] shrink-0" data-node-id="293:3953" data-name="Button · Continue with Google">
+        <a href="/signup" className="bg-white content-stretch flex gap-[8px] items-center px-[22px] py-[15px] relative rounded-[8px] shrink-0" data-node-id="293:3953" data-name="Button · Continue with Google" data-button-motion="cta">
           <div className="content-stretch flex items-center justify-center relative rounded-[9px] shrink-0 size-[18px]" data-node-id="293:3954" data-name="Frame">
             <Image src="/landing/google-g.png" alt="" width={18} height={18} unoptimized style={{ flexShrink: 0 }} />
           </div>
@@ -39,7 +39,7 @@ export default function HeroCopy() {
             Continue with Google
           </p>
         </a>
-        <a href="/signup" className="border border-[rgba(255,255,255,0.35)] border-solid content-stretch flex gap-[8px] items-center px-[22px] py-[15px] relative rounded-[8px] shrink-0" data-node-id="293:3957" data-name="Button · Sign up with email">
+        <a href="/signup" className="border border-[rgba(255,255,255,0.35)] border-solid content-stretch flex gap-[8px] items-center px-[22px] py-[15px] relative rounded-[8px] shrink-0" data-node-id="293:3957" data-name="Button · Sign up with email" data-button-motion="cta">
           <p className="[word-break:break-word]  font-bold leading-[21px] relative shrink-0 text-[15px] text-white whitespace-nowrap" data-node-id="293:3958">
             Sign up with email
           </p>

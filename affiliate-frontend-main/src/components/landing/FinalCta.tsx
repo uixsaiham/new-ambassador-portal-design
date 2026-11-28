@@ -16,13 +16,13 @@ export default function FinalCta() {
           </p>
         </div>
         <div className="content-stretch flex gap-[12px] items-start relative shrink-0" data-node-id="296:720" data-name="Frame">
-          <a href="/signup" className="[word-break:break-word] bg-white content-stretch flex gap-[8px] items-center leading-[21px] px-[22px] py-[15px] relative rounded-[8px] shrink-0 text-[15px] whitespace-nowrap" data-node-id="296:721" data-name="Button · Continue with Google">
+          <a href="/signup" className="[word-break:break-word] bg-white content-stretch flex gap-[8px] items-center leading-[21px] px-[22px] py-[15px] relative rounded-[8px] shrink-0 text-[15px] whitespace-nowrap" data-node-id="296:721" data-name="Button · Continue with Google" data-button-motion="cta">
             <Image src="/landing/google-g.png" alt="" width={18} height={18} unoptimized style={{ flexShrink: 0 }} />
             <p className=" font-bold relative shrink-0 text-[#292c43]" data-node-id="296:723">
               Continue with Google
             </p>
           </a>
-          <a href="/signup" className="bg-[#f26925] content-stretch flex gap-[8px] items-center px-[22px] py-[15px] relative rounded-[8px] shrink-0" data-node-id="296:724" data-name="Button · Sign up with email">
+          <a href="/signup" className="bg-[#f26925] content-stretch flex gap-[8px] items-center px-[22px] py-[15px] relative rounded-[8px] shrink-0" data-node-id="296:724" data-name="Button · Sign up with email" data-button-motion="cta">
             <p className="[word-break:break-word]  font-bold leading-[21px] relative shrink-0 text-[15px] text-white whitespace-nowrap" data-node-id="296:725">
               Sign up with email
             </p>

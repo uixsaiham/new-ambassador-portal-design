@@ -20,3 +20,29 @@
 @media(max-width:380px) { .students { width: 300px; height: 270px; } }
 
 .students { transform: translateX(-50%) scale(1.12); transform-origin: center bottom; }
+
+/* Small captions sit beside the orbit controls without adding another step list. */
+.nodeLabel {
+  position: absolute;
+  white-space: nowrap;
+  color: #7b718d;
+  font-family: var(--font-jakarta), sans-serif;
+  font-size: 10px;
+  line-height: 1.4;
+  font-weight: 650;
+  letter-spacing: -.1px;
+  pointer-events: none;
+  transition: color 180ms ease;
+}
+.shareNode .nodeLabel { left: -4px; bottom: calc(100% + 12px); }
+.verifyNode .nodeLabel { left: calc(100% + 12px); top: 50%; transform: translateY(-50%); }
+.studyNode .nodeLabel { right: -4px; top: calc(100% + 12px); }
+.selectedNode .nodeLabel { color: #293171; }
+@media(max-width:380px) { .nodeLabel { font-size: 9px; } }
+@media(prefers-reduced-motion:reduce) { .nodeLabel { transition: none; } }
+
+.verifyNode .nodeLabel {
+  left: 50%;
+  top: calc(100% + 10px);
+  transform: translateX(-50%);
+}
