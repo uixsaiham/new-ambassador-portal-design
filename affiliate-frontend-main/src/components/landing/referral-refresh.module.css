@@ -321,3 +321,10 @@
 .heroLayout { padding-top: 76px; }
 @media(max-width:1100px) { .heroLayout { padding-top: 64px; } }
 @media(max-width:760px) { .heroLayout { padding-top: 48px; } }
+
+.heroWords .bangladeshEyebrow{font-size:10px;letter-spacing:1.6px;font-weight:750;color:#006a4e;margin:0 0 14px;line-height:1.6;max-width:none}
+
+/* Keep the hero headline to its two intentional lines. */
+.heroWords h1{font-size:clamp(28px,3.3vw,46px);letter-spacing:-1.8px;line-height:1.18}
+@media(max-width:1100px) and (min-width:761px){.heroWords h1{font-size:clamp(23px,3.05vw,34px);letter-spacing:-1.2px}}
+@media(max-width:760px){.heroWords h1{font-size:clamp(23px,5.5vw,40px);letter-spacing:-1.2px}}

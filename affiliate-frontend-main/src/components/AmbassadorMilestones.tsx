@@ -71,12 +71,12 @@ const TIERS: VisualTier[] = [
   },
 ];
 
-export default function AmbassadorMilestones() {
-  const [stats, setStats] = useState<MilestoneStats | null>(null);
+export default function AmbassadorMilestones({ previewStats }: { previewStats?: MilestoneStats } = {}) {
+  const [stats, setStats] = useState<MilestoneStats | null>(previewStats ?? null);
 
   useEffect(() => {
-    api.get<MilestoneStats>("/ambassador/stats").then(setStats).catch(() => {});
-  }, []);
+    if (!previewStats) api.get<MilestoneStats>("/ambassador/stats").then(setStats).catch(() => {});
+  }, [previewStats]);
 
   if (!stats) {
     return (

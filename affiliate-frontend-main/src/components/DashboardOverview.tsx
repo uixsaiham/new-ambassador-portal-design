@@ -22,12 +22,12 @@ type Stats = {
 };
 type Payout = { amount: number; status: string };
 
-export default function DashboardOverview({ stats, referrals, name, referralLink, copied, onCopy, onAdd }: {
-  stats: Stats; referrals: Referral[]; name: string; referralLink: string; copied: boolean; onCopy: () => Promise<void>; onAdd: () => void;
+export default function DashboardOverview({ stats, referrals, name, referralLink, copied, onCopy, onAdd, preview = false }: {
+  preview?: boolean; stats: Stats; referrals: Referral[]; name: string; referralLink: string; copied: boolean; onCopy: () => Promise<void>; onAdd: () => void;
 }) {
   const { language } = usePortalLanguage();
   const bn = language === "bn";
-  const [payouts, setPayouts] = useState<Payout[] | null>(null);
+  const [payouts, setPayouts] = useState<Payout[] | null>(preview ? [{ amount: 2600, status: "pending" }, { amount: 1000, status: "paid" }] : null);
   const [payoutError, setPayoutError] = useState(false);
   const qrDialog = useRef<HTMLDialogElement>(null);
   const [qrImage, setQrImage] = useState("");
@@ -38,12 +38,12 @@ export default function DashboardOverview({ stats, referrals, name, referralLink
     } catch { setSharingError("Couldn’t create a QR code. Try copying your link."); }
   };
   const [sharingError, setSharingError] = useState("");
-  const [now] = useState(() => new Date());
+  const [now] = useState(() => preview ? new Date("2026-11-29T08:00:00Z") : new Date());
   const loadPayouts = () => {
     setPayoutError(false);
     api.get<Payout[]>("/ambassador/payouts").then(setPayouts).catch(() => setPayoutError(true));
   };
-  useEffect(() => { loadPayouts(); }, []);
+  useEffect(() => { if (!preview) loadPayouts(); }, [preview]);
   const money = (amount: number) => formatMoney(amount, language);
   const number = (amount: number) => new Intl.NumberFormat(bn ? "bn-BD" : "en-US").format(amount);
   const hour = Number(new Intl.DateTimeFormat("en-GB", { hour: "numeric", hourCycle: "h23", timeZone: "Asia/Dhaka" }).format(now));

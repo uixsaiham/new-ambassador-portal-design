@@ -46,3 +46,16 @@
   top: calc(100% + 10px);
   transform: translateX(-50%);
 }
+.bangladeshGlow{position:absolute;inset:20px 30px 0;border-radius:50%;background:radial-gradient(ellipse at center,#dcefe580,transparent 70%);z-index:-2}
+.selectedNode{background:#006a4e;color:#fff;box-shadow:0 0 0 6px #00875c0d,0 6px 20px #006a4e20}.selectedNode .nodeLabel{color:#006a4e}.completedNode{background:#e4f3eb;color:#00875c}
+.stepNumber{position:absolute;right:-5px;bottom:-4px;display:grid;place-items:center;width:18px;height:18px;border-radius:50%;background:#fff;color:#006a4e;border:1px solid #d6e9dd;font-size:9px;font-weight:800}
+.progressRing{position:absolute;inset:-7px;width:calc(100% + 14px);height:calc(100% + 14px);overflow:visible;transform:rotate(-90deg);pointer-events:none}.progressRing circle{fill:none;stroke:#00875c;stroke-width:2;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1;animation:stageProgress 3.6s linear forwards}
+.routeWaiting,.routeComplete{stroke:#00875c;stroke-width:2;stroke-linecap:round;stroke-dasharray:1;transition:stroke-dashoffset .65s ease}.routeWaiting{stroke-dashoffset:1}.routeComplete{stroke-dashoffset:0}
+.rewardEnter{animation:rewardEnter .4s ease both}
+@keyframes stageProgress{to{stroke-dashoffset:0}}
+@keyframes rewardEnter{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
+.celebration{position:absolute;right:0;bottom:45px;width:230px;height:165px;z-index:3;pointer-events:none;overflow:visible}
+.celebration>span{position:absolute;bottom:20px;width:5px;height:10px;border-radius:2px;background:#f26925;opacity:0;animation:confettiRise 1.7s cubic-bezier(.2,.7,.4,1) both}
+.celebration>span:nth-child(3n){background:#00875c;width:7px;height:7px;border-radius:50%}.celebration>span:nth-child(3n + 1){background:#e9bc59}.celebration>span:nth-child(even){--drift:24px;--spin:190deg}.celebration>span:nth-child(odd){--drift:-28px;--spin:-150deg}
+@keyframes confettiRise{0%{opacity:0;transform:translate(0,0) rotate(0)}18%{opacity:1}65%{opacity:1}100%{opacity:0;transform:translate(var(--drift),-145px) rotate(var(--spin))}}
+@media(prefers-reduced-motion:reduce){.progressRing circle,.rewardEnter{animation:none}.routeWaiting,.routeComplete{transition:none}.celebration{display:none}}
