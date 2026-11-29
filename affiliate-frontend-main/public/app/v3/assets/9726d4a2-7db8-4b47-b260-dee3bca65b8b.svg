@@ -1,0 +1,30 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="32.5" height="32.5" viewBox="0 0 32.5 32.5" fill="none" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="Mark" filter="url(#filter0_d_0_135)">
+<g clip-path="url(#clip0_0_135)">
+<g id="Vector">
+<use xlink:href="#stroke0_0_135" fill="white"/>
+<mask id="stroke1_0_135" fill="white">
+<use xlink:href="#stroke0_0_135"/>
+</mask>
+<path d="M10.2917 2.16667H22.2083C26.0973 2.16667 29.25 5.31933 29.25 9.20833V21.125C29.25 25.014 26.0973 28.1667 22.2083 28.1667H10.2917C6.40266 28.1667 3.25 25.014 3.25 21.125V9.20833C3.25 5.31933 6.40266 2.16667 10.2917 2.16667Z" stroke-width="1.08333" stroke="#E5E2EB" mask="url(#stroke1_0_135)"/>
+</g>
+<path id="Vector_2" d="M10.5625 10.5625L16.25 20.8542L21.6667 11.1042" stroke-width="2.81667" stroke-linecap="round" stroke-linejoin="round" stroke="#323D86"/>
+<path id="Vector_3" d="M23.2917 11.7542C24.8473 11.7542 26.1083 10.4931 26.1083 8.9375C26.1083 7.3819 24.8473 6.12083 23.2917 6.12083C21.7361 6.12083 20.475 7.3819 20.475 8.9375C20.475 10.4931 21.7361 11.7542 23.2917 11.7542Z" fill="#EA6D28"/>
+</g>
+</g>
+<defs>
+<filter id="filter0_d_0_135" x="0" y="-1.19209e-07" width="32.5" height="32.5" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha"/>
+<feOffset dy="1.08333"/>
+<feGaussianBlur stdDeviation="1.625"/>
+<feColorMatrix type="matrix" values="0 0 0 0 0.157 0 0 0 0 0.196 0 0 0 0 0.439 0 0 0 0.14 0"/>
+<feBlend mode="normal" in2="BackgroundImageFix" result="effect1_dropShadow_0_135"/>
+<feBlend mode="normal" in="SourceGraphic" in2="effect1_dropShadow_0_135" result="shape"/>
+</filter>
+<clipPath id="clip0_0_135">
+<rect width="26" height="26" fill="white" transform="translate(3.25 2.16667)"/>
+</clipPath>
+<path id="stroke0_0_135" d="M22.2083 2.16667H10.2917C6.40266 2.16667 3.25 5.31933 3.25 9.20833V21.125C3.25 25.014 6.40266 28.1667 10.2917 28.1667H22.2083C26.0973 28.1667 29.25 25.014 29.25 21.125V9.20833C29.25 5.31933 26.0973 2.16667 22.2083 2.16667Z"/>
+</defs>
+</svg>

@@ -1,0 +1,16 @@
+/* Progressive enhancement: content stays visible without JavaScript. */
+[data-landing-page] [data-reveal-line]{display:inline-block}
+[data-landing-page] [data-scroll-fade]{opacity:var(--scroll-opacity,1)}
+[data-landing-page] [data-reveal-effect]{transition:opacity .7s cubic-bezier(.22,1,.36,1) var(--reveal-delay,0ms),translate .8s cubic-bezier(.22,1,.36,1) var(--reveal-delay,0ms),scale .8s cubic-bezier(.22,1,.36,1) var(--reveal-delay,0ms),filter .65s ease var(--reveal-delay,0ms)}
+[data-landing-page] [data-reveal-state=pending]:not([data-reveal-effect=words]){opacity:0}
+[data-landing-page] [data-reveal-state=pending][data-reveal-effect=up],
+[data-landing-page] [data-reveal-state=pending][data-reveal-effect=line]{translate:0 16px}
+[data-landing-page] [data-reveal-state=pending][data-reveal-effect=blur]{filter:blur(3px);translate:0 6px}
+[data-landing-page] [data-reveal-state=pending][data-reveal-effect=scale]{scale:.97}
+[data-landing-page] [data-reveal-word]{display:inline-block;transition:opacity .65s ease,translate .75s cubic-bezier(.22,1,.36,1),filter .6s ease}
+[data-landing-page] [data-reveal-state=pending] [data-reveal-word]{opacity:0;translate:0 8px;filter:blur(2px)}
+[data-landing-page] [data-reveal-state=visible] [data-reveal-word]{opacity:1;translate:0 0;filter:blur(0)}
+[data-landing-page] [data-reveal-instant],
+[data-landing-page] [data-reveal-instant] [data-reveal-word]{transition:none!important;opacity:1!important;translate:none!important;filter:none!important;scale:1!important}
+@media(max-width:760px){[data-landing-page] [data-reveal-state=pending][data-reveal-effect=up],[data-landing-page] [data-reveal-state=pending][data-reveal-effect=line]{translate:0 10px}}
+@media(prefers-reduced-motion:reduce){[data-landing-page] [data-scroll-fade],[data-landing-page] [data-reveal-effect],[data-landing-page] [data-reveal-word]{opacity:1!important;translate:none!important;scale:1!important;filter:none!important;transition:none!important}}

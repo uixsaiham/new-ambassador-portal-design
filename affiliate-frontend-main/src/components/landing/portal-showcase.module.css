@@ -32,3 +32,6 @@
 .frame{pointer-events:auto}
 .tourControl{display:flex;align-items:center;justify-content:center;gap:16px;margin:12px 0;font-size:11px;color:#6c6780}.tourControl button{font:inherit;border:1px solid #dcd9e8;background:#fff;border-radius:20px;color:#293171;padding:8px 14px;cursor:pointer}.tourControl button:focus-visible{outline:2px solid #f26925;outline-offset:3px}
 @media(max-width:480px){.tourControl{font-size:9px;gap:8px}.tourControl button{padding:6px 10px}}
+
+.scrollReveal{transform-origin:50% 35%;will-change:transform}
+@media(prefers-reduced-motion:reduce){.scrollReveal{transform:none!important;will-change:auto}}

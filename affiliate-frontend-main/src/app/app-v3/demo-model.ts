@@ -1,0 +1,47 @@
+export type DemoData = Record<string,string>;
+export type ReferralRecord = {id:string;name:string;mobile:string;course:string;stage:string;needs:string;createdAt:string};
+export const seedReferrals:ReferralRecord[]=[
+ {id:"rafiul",name:"Rafiul Islam",mobile:"",course:"MSc Data Science · Northbridge",stage:"Applied",needs:"IELTS certificate",createdAt:"2026-11-22"},
+ {id:"tasnia",name:"Tasnia Rahman",mobile:"",course:"MSc Finance · Northbridge",stage:"Offer",needs:"",createdAt:"2026-11-22"},
+ {id:"mehedi",name:"Mehedi Hasan",mobile:"",course:"BSc Computer Science · Mapleton",stage:"Applied",needs:"",createdAt:"2026-11-22"},
+ {id:"sadia",name:"Sadia Akter",mobile:"",course:"January MBA · Westmoor",stage:"Potential",needs:"",createdAt:"2026-11-22"},
+ {id:"farhan",name:"Farhan Kabir",mobile:"",course:"MA Economics · Northbridge",stage:"Potential",needs:"",createdAt:"2026-11-22"},
+ {id:"arif",name:"Arif Hossain",mobile:"1819224466",course:"Engineering 2027 · Riverside Tech",stage:"Enquired",needs:"Academic documents",createdAt:"2026-11-22"},
+ {id:"nabila",name:"Nabila Chowdhury",mobile:"",course:"MSc Finance · Northbridge",stage:"Enrolled",needs:"Verifying enrolment",createdAt:"2026-09-01"},
+];
+export function parseRecords(data:DemoData):ReferralRecord[]{try{const value=JSON.parse(data.newReferrals??"[]");return Array.isArray(value)?value.filter(record=>record&&typeof record.id==="string"&&typeof record.name==="string"&&typeof record.stage==="string"):[];}catch{return [];}}
+export function allReferrals(data:DemoData){return [...parseRecords(data),...seedReferrals];}
+export function selectReferral(data:DemoData,nameOrId:string):DemoData {const record=allReferrals(data).find(record=>record.id===nameOrId||record.name===nameOrId)??seedReferrals[0];return {...data,selectedReferral:record.id,selectedName:record.name,selectedCourse:record.course,selectedStage:record.stage,selectedNeeds:record.needs};}
+export function addReferral(data:DemoData,now=new Date()):DemoData {const records=parseRecords(data);const id=`local-${now.getTime()}-${records.length}`;const record:ReferralRecord={id,name:data.friendName.trim(),mobile:data.friendMobile,course:data.campaign||"Engineering 2027 · Riverside Tech",stage:"Enquired",needs:"Advisor verification",createdAt:now.toISOString()};return selectReferral({...data,newReferrals:JSON.stringify([...records,record]),lastSubmittedReferral:id},id);}
+export const balances=(data:DemoData)=>({available:Number(data.available??2100),pending:Number(data.pending??25600),paid:Number(data.paid??1500)});
+export function validateAmount(data:DemoData){const amount=Number(data.amount);if(!Number.isFinite(amount)||!Number.isInteger(amount)||amount<1000)return "Enter a payout amount of at least ৳1,000.";if(amount>balances(data).available)return "The amount exceeds your available balance.";if(["review","approved"].includes(data.payoutStatus))return "Your existing request is still being reviewed. Open that request or cancel it first.";return "";}
+export type LedgerAction="request"|"approve"|"paid"|"decline"|"cancel"|"verify"|"reject-lead";
+export function updateLedger(data:DemoData,action:LedgerAction):DemoData {
+ const values=balances(data);const held=Number(data.heldAmount||0);let next={...data};
+ if(action==="request") {const error=validateAmount(data);if(error)throw new Error(error);const amount=Number(data.amount);next={...next,available:String(values.available-amount),pending:String(values.pending+amount),requestAmount:String(amount),heldAmount:String(amount),payoutStatus:"review",requestSequence:String(Number(data.requestSequence||10581)+1),payoutId:`REQ-${Number(data.requestSequence||10581)+1}`,requestMethod:data.method||"bKash",requestCreatedAt:new Date().toISOString(),receiptMode:"current"};}
+ if(action==="approve"&&["review","approved"].includes(data.payoutStatus))next.payoutStatus="approved";
+ if(action==="paid"&&held>0&&["review","approved"].includes(data.payoutStatus))next={...next,pending:String(values.pending-held),paid:String(values.paid+held),heldAmount:"0",payoutStatus:"paid",paidAt:new Date().toISOString()};
+ if((action==="decline"||action==="cancel")&&held>0&&["review","approved"].includes(data.payoutStatus))next={...next,available:String(values.available+held),pending:String(values.pending-held),heldAmount:"0",payoutStatus:action==="cancel"?"cancelled":"declined"};
+ if(action==="verify"){
+  const key=data.selectedReferral||"arif";let credited:string[]=[];try{credited=JSON.parse(data.creditedReferrals||"[]");}catch{}
+  if(!credited.includes(key)){next.available=String(values.available+300);next.earnings=String(Number(data.earnings||3600)+300);next.creditedReferrals=JSON.stringify([...credited,key]);}
+  next.verificationStatus="verified";next.selectedStage="Potential";next.selectedNeeds="";next.leadVerified="yes";
+  next.newReferrals=JSON.stringify(parseRecords(data).map(record=>record.id===key?{...record,stage:"Potential",needs:""}:record));
+ }
+ if(action==="reject-lead"){next.verificationStatus="corrections";next.selectedNeeds=next.verificationReason||"Correct the documents and resubmit.";}
+ return next;
+}
+export function validMobile(value:string){return /^(?:0?1)[3-9]\d{8}$/.test(value.replace(/\D/g,""));}
+export function validateAccount(data:DemoData){if(!data.account_holder_name?.trim())return "Enter the account holder’s name.";const digits=(data.account_number||"").replace(/\D/g,"");if(data.accountType==="bKash")return validMobile(digits)?"":"Enter a valid bKash mobile number.";if(digits.length<6||digits.length>24)return "Enter a valid bank account number.";if(!data.bank||!data.branch)return "Choose your bank and branch.";if(!/^\d{9}$/.test((data.routing_number||"").replace(/\D/g,"")))return "Enter the 9-digit routing number.";return "";}
+export function safeStoredData(raw:string|null):DemoData {if(!raw)return {};try{const parsed=JSON.parse(raw);if(!parsed||typeof parsed!=="object"||Array.isArray(parsed))return {};const result:DemoData={};for(const [key,value]of Object.entries(parsed))if(typeof value==="string"&&!["password","otp","credentialsPassword","resetPassword","resetConfirm","unlockDestination","authIntent","otpResendAt"].includes(key))result[key]=value;return result;}catch{return {};}}
+export function snapshot(data:DemoData){const copy={...data};delete copy.password;delete copy.otp;delete copy.credentialsPassword;delete copy.resetPassword;delete copy.resetConfirm;delete copy.unlockDestination;delete copy.authIntent;delete copy.otpResendAt;return JSON.stringify(copy);}
+export function walletCsv(data:DemoData){const rows=[["Type","Amount (BDT)","Status","Reference"],["Available",data.available||"2100","Available",""],["In review",data.pending||"25600","In review",""],["Paid out",data.paid||"1500","Paid",""],["Latest request",data.requestAmount||data.amount||"2000",data.payoutStatus||"Sample",data.payoutId||"REQ-10582"]];return rows.map(row=>row.map(value=>'"'+String(value).replaceAll('"','""')+'"').join(',')).join('\r\n');}
+/** Read time only from event handlers and effects, never from render. */
+export const currentTime=()=>Date.now();
+export async function passwordRecord(password:string,saltValue?:string){
+ const salt=saltValue?Uint8Array.from(saltValue.match(/.{1,2}/g)??[],pair=>parseInt(pair,16)):crypto.getRandomValues(new Uint8Array(16));
+ const key=await crypto.subtle.importKey("raw",new TextEncoder().encode(password),"PBKDF2",false,["deriveBits"]);
+ const result=await crypto.subtle.deriveBits({name:"PBKDF2",salt,iterations:100000,hash:"SHA-256"},key,256);
+ return {passwordSalt:Array.from(salt,value=>value.toString(16).padStart(2,"0")).join(""),passwordHash:Array.from(new Uint8Array(result),value=>value.toString(16).padStart(2,"0")).join("")};
+}
+export async function passwordMatches(data:DemoData,password:string){return data.passwordHash&&data.passwordSalt?(await passwordRecord(password,data.passwordSalt)).passwordHash===data.passwordHash:password===data.credentialsPassword;}

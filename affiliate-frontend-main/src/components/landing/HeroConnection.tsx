@@ -33,7 +33,7 @@ export default function HeroConnection() {
   const stage = stages[active];
   const animated = playing && !reducedMotion;
 
-  return <div className={s.canvas}>
+  return <div className={s.canvas} data-motion-hero-visual>
     <div className={s.art}>
       <div className={s.bangladeshGlow} aria-hidden="true" />
       <svg className={s.path} viewBox="0 0 510 355" fill="none" preserveAspectRatio="none" aria-hidden="true">

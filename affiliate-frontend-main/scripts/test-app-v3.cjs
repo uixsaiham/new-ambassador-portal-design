@@ -1,0 +1,63 @@
+/* CommonJS is required here to load and render TypeScript screen modules in Node. */
+/* eslint-disable @typescript-eslint/no-require-imports */
+const test=require('node:test');
+const assert=require('node:assert/strict');
+const fs=require('node:fs');
+const path=require('node:path');
+const Module=require('node:module');
+const ts=require('typescript');
+const root=path.resolve(__dirname,'..');
+const originalResolve=Module._resolveFilename;
+Module._resolveFilename=function(request,parent,...args){return originalResolve.call(this,request.startsWith('@/')?path.join(root,'src',request.slice(2)):request,parent,...args);};
+for(const ext of ['.ts','.tsx'])require.extensions[ext]=(module,filename)=>module._compile(ts.transpileModule(fs.readFileSync(filename,'utf8'),{compilerOptions:{module:ts.ModuleKind.CommonJS,jsx:ts.JsxEmit.ReactJSX,esModuleInterop:true,target:ts.ScriptTarget.ES2022}}).outputText,filename);
+const React=require('react');
+const {renderToStaticMarkup}=require('react-dom/server');
+const catalog=require('../src/app/app-v3/catalog.json');
+const {buttonRoutes,extraEdges,groups}=require('../src/app/app-v3/flow.ts');
+const {FlowProvider,initialData}=require('../src/app/app-v3/flow-runtime.tsx');
+const renders={};
+for(const screen of catalog){const file=screen.existing?path.join(root,'src/components/landing/mobile-preview',screen.existing+'.tsx'):path.join(root,'src/app/app-v3/screens',screen.component+'.tsx');const Component=require(file).default;renders[screen.component]=renderToStaticMarkup(React.createElement(FlowProvider,{data:initialData,setValue:()=>{}},React.createElement(Component)));}
+if(process.env.APP_V3_AUDIT)fs.writeFileSync(process.env.APP_V3_AUDIT,JSON.stringify(renders));
+test('all 35 screens render actual markup and reference non-empty local assets',()=>{
+ assert.equal(catalog.length,35);
+ for(const screen of catalog){const html=renders[screen.component];assert.ok(html.includes('data-node-id="'+screen.id+'"'),screen.component+' has its Figma root');assert.ok(html.length>1500,screen.component+' is not blank');assert.ok(!html.includes('https://www.figma.com/api/mcp/asset/'),screen.component+' has no temporary asset URLs');for(const [,src]of html.matchAll(/src="([^\"]+)"/g)){if(src.startsWith('/landing/')||src.startsWith('/app/'))assert.ok(fs.statSync(path.join(root,'public',src)).size>0,src);}}
+});
+test('each configured button transition corresponds to a real rendered Figma button',()=>{
+ for(const [screen,routes]of Object.entries(buttonRoutes))for(const [label,next]of Object.entries(routes)){assert.ok(renders[screen].includes('data-name="Button · '+label.replaceAll('&','&amp;')+'"'),screen+': '+label);assert.ok(renders[next],next+' is implemented');}
+});
+test('every imported screen is reachable from Splash, including review outcomes and admin handoffs',()=>{
+ const visited=new Set();const queue=['Splash'];while(queue.length){const current=queue.shift();if(visited.has(current))continue;visited.add(current);queue.push(...Object.values(buttonRoutes[current]??{}),...(extraEdges[current]??[]));}
+ for(const screen of catalog)assert.ok(visited.has(screen.component),screen.component+' is reachable');
+ assert.deepEqual(new Set(groups.flatMap(group=>group.screens)),new Set(catalog.map(screen=>screen.component)));
+});
+test('signup and payout inputs are editable and OTP is split into six accessible fields',()=>{
+ for(const [screen,label]of [['JoinMobile','Mobile number'],['JoinProfile','Full name'],['AddReferral','Friend’s full name'],['PayoutAccount','Account number'],['RequestPayout','Payout amount']])assert.ok(renders[screen].includes('aria-label="'+label+'"'),screen+' exposes '+label);
+ assert.equal([...renders.JoinCode.matchAll(/aria-label="Verification digit/g)].length,6);
+ assert.ok(renders.VerificationChecklist.includes('aria-label="Yearly budget"'));
+});
+test('shared mobile screens preserve Figma defaults and accept live local profile and balance values',()=>{
+ const Home=require('../src/components/landing/mobile-preview/Home.tsx').default;
+ const Wallet=require('../src/components/landing/mobile-preview/Wallet.tsx').default;
+ const home=renderToStaticMarkup(React.createElement(Home,{name:'Sadia Akter',available:100,pending:27600,paid:3500}));
+ assert.ok(home.includes('Sadia'));assert.ok(home.includes('27,600'));assert.ok(home.includes('3,500'));
+ const wallet=renderToStaticMarkup(React.createElement(Wallet,{available:100,pending:27600,paid:3500}));
+ assert.ok(wallet.includes('27,600'));assert.ok(wallet.includes('3,500'));
+});
+test('every configured control points at a real Figma node and uses a supported action',()=>{
+ const bindings=require('../src/app/app-v3/control-bindings.json');const kinds=new Set(['button','back','tab','referral','campaign','admin-nav','filter','upload-source','test','preview-file','notification','share','method','upload','search','go','copy','qr','consent','edit-profile','logout','advisor','unlock','language','message-language','setting','remove-file','export','reset-password','change-mobile','resend-code','read-notifications','activity','edit-message','account-type','amount','keypad','admin-row','admin-filter','evidence','account-list','support','replace','reminder','select']);
+ for(const[screen,map]of Object.entries(bindings))for(const[id,action]of Object.entries(map)){assert.ok(renders[screen].includes('data-node-id="'+id+'"'),screen+' contains '+id);assert.ok(kinds.has(action.split(':')[0]),action+' has an implementation');}
+});
+test('every visible anchor has a bound action, a bound parent, or an independently working child',async()=>{
+ const {Window}=await import('happy-dom');const window=new Window();const bindings=require('../src/app/app-v3/control-bindings.json');const missing=[];
+ for(const [screen,html]of Object.entries(renders)){const parent=window.document.createElement('div');parent.innerHTML=html;
+ for(const link of parent.querySelectorAll('a:not([href])')){let node=link,found=false;while(node&&node!==parent){if(bindings[screen]?.[node.getAttribute('data-node-id')]){found=true;break;}node=node.parentElement;}if(!found)found=[...link.querySelectorAll('[data-node-id]')].some(child=>bindings[screen]?.[child.getAttribute('data-node-id')]);if(!found)missing.push(screen+': '+link.getAttribute('data-node-id')+' '+link.getAttribute('data-name'));}}
+ assert.deepEqual(missing,[]);await window.happyDOM.cancelAsync();
+});
+test('payout ledger transitions are validated, idempotent, and return held funds on cancellation',()=>{
+ const{updateLedger,balances,validateAmount}=require('../src/app/app-v3/demo-model.ts');let data={...initialData,amount:'2000'};data=updateLedger(data,'request');assert.deepEqual(balances(data),{available:100,pending:27600,paid:1500});assert.ok(validateAmount(data));data=updateLedger(data,'approve');data=updateLedger(data,'paid');assert.deepEqual(balances(data),{available:100,pending:25600,paid:3500});assert.deepEqual(updateLedger(data,'paid'),data);
+ let cancelled=updateLedger({...initialData,amount:'1000'},'request');cancelled=updateLedger(cancelled,'cancel');assert.deepEqual(balances(cancelled),{available:2100,pending:25600,paid:1500});assert.deepEqual(updateLedger(cancelled,'cancel'),cancelled);
+ assert.throws(()=>updateLedger({...initialData,amount:'3000'},'request'),/exceeds/);
+});
+test('lead credit cannot be claimed twice and transient secrets are never persisted',()=>{
+ const{updateLedger,snapshot,safeStoredData}=require('../src/app/app-v3/demo-model.ts');const first=updateLedger({...initialData,selectedReferral:'test-student'},'verify');const second=updateLedger(first,'verify');assert.equal(second.available,'2400');const persisted=safeStoredData(snapshot({...second,resetPassword:'secret',resetConfirm:'secret',otp:'482712',credentialsPassword:'secret'}));assert.equal(persisted.resetPassword,undefined);assert.equal(persisted.credentialsPassword,undefined);assert.equal(persisted.otp,undefined);assert.equal(persisted.available,'2400');
+});

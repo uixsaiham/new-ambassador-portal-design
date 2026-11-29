@@ -20,7 +20,7 @@ export default function LandingFaq() {
     <div className={styles.faqIntro}><h2>Questions,<br />answered.</h2><p>Can’t find what you need? Our team is happy to help.</p><a href="mailto:ask@bheuni.io">Contact our ambassador team →</a></div>
     <div className={styles.faqList}>{questions.map(([question, answer], index) => {
       const open = openItems.includes(index);
-      return <div key={question} className={styles.faqItem} data-open={open}>
+      return <div key={question} className={styles.faqItem} data-motion-faq data-open={open}>
         <h3 className={styles.faqQuestion}><button type="button" id={`${id}-question-${index}`} aria-expanded={open} aria-controls={`${id}-answer-${index}`} onClick={() => toggle(index)}><span>{question}</span><span className={styles.faqToggle} aria-hidden="true" /></button></h3>
         <div id={`${id}-answer-${index}`} className={styles.faqAnswer} role="region" aria-labelledby={`${id}-question-${index}`} aria-hidden={!open} inert={!open}><div className={styles.faqAnswerInner}><p>{answer}</p></div></div>
       </div>;

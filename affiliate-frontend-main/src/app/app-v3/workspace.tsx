@@ -1,0 +1,308 @@
+"use client";
+import { useCallback, useEffect, useLayoutEffect, useRef, useState, type MouseEvent } from "react";
+import Link from "next/link";
+import QRCode from "qrcode";
+import Image from "next/image";
+import catalog from "./catalog.json";
+import controlBindings from "./control-bindings.json";
+import { screenComponents } from "./screen-components";
+import { buttonRoutes, defaultBack, groups, tabs } from "./flow";
+import { FlowProvider, initialData, defaultShareMessage } from "./flow-runtime";
+import { addReferral, allReferrals, balances, parseRecords, selectReferral, safeStoredData, snapshot, updateLedger, validMobile, validateAccount, validateAmount, walletCsv, currentTime, passwordRecord, passwordMatches, type DemoData, type LedgerAction } from "./demo-model";
+import { campaignFields } from "./campaign-data";
+import { DemoDialogPanel, type DemoDialog } from "./demo-dialog";
+import s from "./workspace.module.css";
+import "./runtime.css";
+
+const storageKey="varsity-app-v3-local-demo";
+const bindings=controlBindings as Record<string,Record<string,string>>;
+const iconPaths=["/landing/mobile/889da443-dd77-4f4e-98f8-1080f9026345.svg","/landing/mobile/274771a3-95e9-4a99-a455-4861563017ec.svg","/landing/mobile/cb7dc68e-0e6f-4493-87d3-e9392e31bdd0.svg","/landing/mobile/3edcd4fe-dfc8-41bb-9cd7-ad9549cc4d8c.svg","/landing/mobile/b324d050-5fa5-493f-bef0-8e68ad5389db.svg"];
+const tabScreens=new Set(["Home","Campaigns","Referrals","Wallet","Profile"]);
+const fileScreens=new Set(["ReferralDocuments","ReferralTestType","ReferralNoTest","VerificationUpload","VerificationChecklist"]);
+const activeNames:Record<string,string>={Home:"Home",Campaigns:"Home",Referrals:"Referrals",Wallet:"Wallet",Profile:"Profile"};
+const fileNames:Record<string,string>={ssc:"SSC_Certificate_Arif.pdf",hsc:"HSC_Certificate_Arif.pdf",academic:"HSC_Transcript_Arif.pdf",passport:"Passport_Arif.jpg",englishReport:"IELTS_TRF_6.5.pdf",receipt:"bkash_receipt_REQ-10582.png"};
+const freshData=():DemoData=>({...initialData,accountType:"Bank account",activeScreen:"Splash",paymentAmount:"2000"});
+const normalized=(value:string)=>value.replace(/\s+/g," ").trim();
+const jsonMap=(value:string|undefined):Record<string,string>=>{try{return JSON.parse(value||"{}");}catch{return {};}};
+const adminLeadRecords=[{name:"Arif Hossain",ambassador:"Nusrat Jahan",course:"Engineering 2027 · Riverside Tech"},{name:"Sumaiya Islam",ambassador:"Rakib Hasan",course:"MSc · Northbridge"},{name:"Tanjim Ahmed",ambassador:"Nusrat Jahan",course:"MBA · Westmoor"},{name:"Mim Akter",ambassador:"Sabbir Rahman",course:"BSc CS · Mapleton"},{name:"Rifat Karim",ambassador:"Anika Tabassum",course:"Nursing · Harbourview"},{name:"Shafin Chowdhury",ambassador:"Rakib Hasan",course:"MSc · Northbridge"}];
+const adminPayoutRecords=[{name:"Nusrat Jahan",id:"REQ-10582",amount:"2000",method:"bKash",check:"Passed"},{name:"Rakib Hasan",id:"REQ-10579",amount:"3300",method:"Bank",check:"Passed"},{name:"Anika Tabassum",id:"REQ-10577",amount:"1200",method:"Bank",check:"Name mismatch"},{name:"Sabbir Rahman",id:"REQ-10574",amount:"4500",method:"bKash",check:"Passed"},{name:"Mahin Chowdhury",id:"REQ-10571",amount:"1800",method:"bKash",check:"Passed"}];
+
+export default function AppV3Workspace(){
+ const [active,setActive]=useState("Splash");
+ const [data,setData]=useState<DemoData>(freshData);
+ const dataRef=useRef(data);
+ const [storageReady,setStorageReady]=useState(false);
+ const [notice,setNotice]=useState("");const [error,setError]=useState("");
+ const [dialog,setDialog]=useState<DemoDialog|null>(null);
+ const [filter,setFilter]=useState("All");const [search,setSearch]=useState("");
+ const [noResults,setNoResults]=useState(false);const [scale,setScale]=useState(1);const [resetNonce,setResetNonce]=useState(0);
+ const [uploadFor,setUploadFor]=useState("hsc");
+ const viewport=useRef<HTMLDivElement>(null);const device=useRef<HTMLDivElement>(null);const canvas=useRef<HTMLDivElement>(null);const fileInput=useRef<HTMLInputElement>(null);
+ const history=useRef<string[]>([]);const currentScreen=useRef("Splash");const lastInput=useRef<HTMLInputElement|null>(null);
+ const fileStore=useRef(new Map<string,{file:File;url:string}>());
+ const entry=catalog.find(screen=>screen.component===active)??catalog[0];const ScreenComponent=screenComponents[active];const admin=entry.width>390;
+ const commit=useCallback((update:DemoData|((current:DemoData)=>DemoData))=>{const next=typeof update==="function"?update(dataRef.current):update;dataRef.current=next;setData(next);return next;},[]);
+ const closeDialog=useCallback(()=>setDialog(null),[]);
+ const openDialog=(value:DemoDialog)=>{setError("");setDialog(value);};
+ const go=useCallback((next:string)=>{
+  if(!Object.hasOwn(screenComponents,next))return;
+  if(currentScreen.current!==next){history.current.push(currentScreen.current);window.history.pushState({appV3:true,screen:next},"",`/app-v3?screen=${next}`);}
+  currentScreen.current=next;lastInput.current=null;commit(current=>({...current,activeScreen:next,search:""}));setActive(next);
+  setError("");setNotice("");setDialog(null);setFilter("All");setSearch("");setNoResults(false);viewport.current?.scrollTo({top:0,behavior:"instant"});
+ },[commit]);
+ const back=()=>{if(history.current.length){window.history.back();return;}go(defaultBack[active]??"Home");};
+ const setValue=useCallback((key:string,value:string)=>{commit(current=>({...current,[key]:value}));setError("");if(key==="search")setSearch(value);if(key==="english"&&currentScreen.current.startsWith("Referral"))go(value==="No"?"ReferralNoTest":"ReferralDocuments");},[commit,go]);
+ useEffect(()=>{
+  const name=new URLSearchParams(window.location.search).get("screen");const next=name&&Object.hasOwn(screenComponents,name)?name:"Splash";
+  let stored:DemoData={};try{stored=safeStoredData(localStorage.getItem(storageKey));}catch{}
+  commit({...freshData(),...stored,activeScreen:next});currentScreen.current=next;setActive(next);window.history.replaceState({appV3:true,screen:next},"",next==="Splash"?"/app-v3":`/app-v3?screen=${next}`);setStorageReady(true);
+  const pop=(event:PopStateEvent)=>{const next=event.state?.screen??new URLSearchParams(window.location.search).get("screen");if(next&&Object.hasOwn(screenComponents,next)){history.current.pop();currentScreen.current=next;commit(current=>({...current,activeScreen:next}));setActive(next);setError("");setDialog(null);setFilter("All");setSearch("");viewport.current?.scrollTo({top:0});}};
+  window.addEventListener("popstate",pop);return()=>window.removeEventListener("popstate",pop);
+ },[commit]);
+ useEffect(()=>{if(storageReady)try{localStorage.setItem(storageKey,snapshot(data));}catch{}},[data,storageReady]);
+ useEffect(()=>()=>{for(const item of fileStore.current.values())URL.revokeObjectURL(item.url);},[]);
+ useEffect(()=>{
+  if(active==="Splash"){const complete=()=>{const current=dataRef.current;go(current.authenticated==="yes"?(current.faceId==="no"?"Home":"FaceUnlock"):"OnboardingLink");};window.addEventListener("app-v3:splash-complete",complete);return()=>window.removeEventListener("app-v3:splash-complete",complete);}
+  if(active!=="FaceUnlock")return;
+  const timer=window.setTimeout(()=>{const target=dataRef.current.unlockDestination||"Home";commit(current=>({...current,authenticated:"yes",unlockDestination:""}));go(target);},data.faceId==="no"&&!data.unlockDestination?0:2400);
+  return()=>window.clearTimeout(timer);
+ },[active,go,commit,data.faceId,data.unlockDestination]);
+ useEffect(()=>{if(!notice)return;const timer=window.setTimeout(()=>setNotice(""),4000);return()=>window.clearTimeout(timer);},[notice]);
+ useLayoutEffect(()=>{if(!device.current)return;const measure=()=>{if(device.current)setScale(Math.min(1,device.current.clientWidth/entry.width,admin?1:device.current.clientHeight/844));};measure();const observer=new ResizeObserver(measure);observer.observe(device.current);return()=>observer.disconnect();},[entry.width,admin]);
+ useEffect(()=>{
+  const root=canvas.current;if(!root)return;
+  const bind=()=>{
+   root.querySelectorAll<HTMLElement>('[data-node-id]').forEach(node=>{const action=bindings[active]?.[node.dataset.nodeId||""];if(!action)return;node.dataset.flowAction=action;
+    if(!["INPUT","SELECT","TEXTAREA","BUTTON"].includes(node.tagName)){node.tabIndex=0;node.setAttribute("role",action.startsWith("setting:")?"switch":action.startsWith("evidence:")||action.startsWith("consent:")?"checkbox":"button");}
+    if(!node.getAttribute("aria-label"))node.setAttribute("aria-label",normalized(node.textContent||node.dataset.name||action));
+    const [kind,...rest]=action.split(":");const value=rest.join(":");
+    if(["setting","evidence","consent"].includes(kind)){const key=kind==="evidence"?`evidence_${value}`:kind==="consent"?(value==="friend"?"consent":"terms"):value;const checked=data[key]!=="no";node.setAttribute("aria-checked",String(checked));node.dataset.checked=String(checked);}
+    if(["filter","admin-filter","method","amount","account-type","message-language","language"].includes(kind)&&value!=="choose"){
+     const selected=kind==="filter"||kind==="admin-filter"?filter===value:kind==="method"?data.method===value:kind==="amount"?(value==="all"?data.amountPreset==="all":data.amount===value):kind==="account-type"?data.accountType===value:kind==="message-language"?(data.messageLanguage||"bn")===value:data.language===value;
+     node.dataset.selected=String(selected);node.setAttribute("aria-pressed",String(selected));
+     if(kind==="filter"||kind==="amount"){node.style.background=selected?"#1a1832":"transparent";node.querySelectorAll<HTMLElement>('p').forEach(text=>text.style.color=selected?"white":"#6b6882");}
+     if(["account-type","message-language","language"].includes(kind)){node.style.background=selected?"#283270":"transparent";node.querySelectorAll<HTMLElement>("p").forEach(text=>text.style.color=selected?"white":"#6b6882");}
+     if(kind==="method"){node.style.borderColor=selected?"#283270":"#e5e2eb";const radio=node.lastElementChild as HTMLElement|null;if(radio){radio.style.borderColor=selected?"#283270":"#c9c6d4";radio.style.borderWidth=selected?"6px":"1px";}}
+    }
+    if(kind==="preview-file"){node.dataset.flowFile=value;node.dataset.fileAvailable=String(Boolean(data[value]));}
+   });
+   if(active==="ReferralDetail"){
+    const stage=Math.max(0,["Enquired","Potential","Applied","Offer","Enrolled"].indexOf(data.selectedStage||"Applied"));
+    ["182:905","182:913","182:921","182:927","182:933"].forEach((id,index)=>{const dot=root.querySelector<HTMLElement>(`[data-node-id="${id}"]`);if(!dot)return;dot.style.background=index<stage?"#283270":index===stage?"#ea6d28":"#faf8f6";dot.style.border=index>stage?"1.5px solid #c9c6d4":"0";dot.style.boxShadow=index===stage?"0 0 0 5px #ea6d2840":"none";dot.querySelectorAll<HTMLElement>("img").forEach(img=>img.style.visibility=index<stage?"visible":"hidden");});
+    ["182:909","182:917","182:923","182:929","182:934"].forEach((id,index)=>{const label=root.querySelector<HTMLElement>(`[data-node-id="${id}"]`);if(label){label.style.color=index===stage?"#c4531a":index<stage?"#1a1832":"#9895aa";label.style.fontWeight=index===stage?"700":"400";}});
+    ["182:908","182:912","182:916","182:920","182:922","182:926","182:928","182:932"].forEach((id,index)=>{const line=root.querySelector<HTMLElement>(`[data-node-id="${id}"]`);if(line)line.style.background=stage>Math.floor(index/2)?"#283270":"#e5e2eb";});
+    const waiting=root.querySelector<HTMLElement>('[data-name="Waiting on Rafiul"]');if(waiting)waiting.hidden=!data.selectedNeeds;
+   }
+   root.querySelectorAll<HTMLElement>('[data-name^="Notif · "]').forEach(node=>{const action=bindings[active]?.[node.dataset.nodeId||""]||"";node.dataset.read=data.notificationsRead==="yes"||data[`read_${action.slice(13)}`]==="yes"?"yes":"no";});
+  };
+  bind();const observer=new MutationObserver(bind);observer.observe(root,{childList:true,subtree:true});return()=>observer.disconnect();
+ },[active,data,filter]);
+ useEffect(()=>{
+  const root=canvas.current;if(!root)return;const selector=active==="Campaigns"?'[data-name^="Campaign /"]':active==="Notifications"?'[data-name^="Notif · "]':active.startsWith("Admin")?'[data-name^="Row · "]':active==="Referrals"||active==="Home"?'[data-name^="Row /"],[data-referral-row]':"";
+  if(!selector){setNoResults(false);return;}
+  const apply=()=>{const rows=root.querySelectorAll<HTMLElement>(selector);let count=0;rows.forEach(row=>{
+   const text=(row.textContent??"").toLowerCase();const group=filter.toLowerCase();let visible=!search||text.includes(search.toLowerCase());
+   if(group!=="all"){
+    if(["uk","canada","australia"].includes(group))visible&&=(row.dataset.name??"").toLowerCase().includes(group);
+    else if(group==="enrolled")visible&&=row.dataset.stage==="Enrolled"||/enrol|nabila/.test(text);
+    else if(group==="needs you")visible&&=Boolean(row.dataset.needs)||/rafiul|documents|ielts/.test(text);
+    else if(group==="in progress")visible&&=row.dataset.stage?row.dataset.stage!=="Enrolled":!/nabila|rafiul/.test(text);
+    else if(group==="money")visible&&=/৳|bkash/.test(text);
+    else if(group==="referrals")visible&&=/rafiul|tasnia|arif/.test(text);
+    else if(group==="campaigns")visible&&=/westmoor/.test(text);
+    else if(group==="closing soon")visible&&=/westmoor|kingsbridge|mapleton/i.test(row.dataset.name??"");
+    else if(active.startsWith("Admin")){const index=(row.dataset.name??"").split("·")[1]?.trim()??"0";const statuses=jsonMap(dataRef.current[active==="AdminVerification"?"adminLeadStatuses":"adminPayoutStatuses"]);const status=statuses[index]||(index==="0"?(active==="AdminVerification"?dataRef.current.verificationStatus:dataRef.current.payoutStatus):"")||(active==="AdminVerification"?"pending":"review");const wanted=/approv/.test(group)?"approved":/paid/.test(group)?"paid":/declin/.test(group)?"declined":/resubmission/.test(group)?"corrections":/verified/.test(group)?"verified":/eligible/.test(group)?"ineligible":active==="AdminVerification"?"pending":"review";visible&&=status===wanted;}
+   }
+   row.hidden=!visible;if(visible)count++;
+  });setNoResults(rows.length>0&&count===0);};
+  apply();const observer=new MutationObserver(apply);observer.observe(root,{childList:true,subtree:true});return()=>observer.disconnect();
+ },[active,filter,search,data.newReferrals,data.adminLeadStatuses,data.adminPayoutStatuses,data.payoutStatus,data.verificationStatus]);
+ const campaignUrl=()=>`https://va.link/nusrat24/${data.campaignSlug||"nb"}`;
+ const currentMessage=()=>data.messageLanguage==="en"?(data.message_en??defaultShareMessage(data,"en")):(data.message_bn??defaultShareMessage(data,"bn"));
+ const copy=async(text:string,label="Copied")=>{try{await navigator.clipboard.writeText(text);setNotice(label);}catch{openDialog({kind:"info",title:"Select and copy",body:text});}};
+ const showQr=async(campaign=false)=>{const url=campaign?campaignUrl():"https://va.link/nusrat24";try{openDialog({kind:"info",title:"Share your referral link",body:url,qr:await QRCode.toDataURL(url,{width:260,margin:2,color:{dark:"#283270",light:"#ffffff"}})});}catch{setError("Could not create the QR code. Try copying the link.");}};
+ const pickFile=(kind:string,source?:string)=>{const field=kind==="current"?uploadFor:kind;setUploadFor(field);if(fileInput.current){fileInput.current.accept=source?.includes("PDF")?"application/pdf":source?.includes("photo")||source?.includes("gallery")?"image/jpeg,image/png":"application/pdf,image/jpeg,image/png";if(source?.includes("photo"))fileInput.current.setAttribute("capture","environment");else fileInput.current.removeAttribute("capture");fileInput.current.click();}};
+ const previewFile=(field:string)=>{const stored=fileStore.current.get(field);openDialog({kind:"file",title:field==="receipt"?"Payout receipt":"Document preview",filename:stored?.file.name||data[field]||fileNames[field]||"Sample document",url:stored?.url,mime:stored?.file.type,target:field});};
+ const useSampleFile=()=>{const field=active==="VerificationUpload"?uploadFor:!data.ssc?"ssc":"hsc";setValue(field,fileNames[field]||"Sample_document.pdf");if(active==="VerificationUpload")back();else if(field==="hsc")go(data.english==="No"?"ReferralNoTest":"ReferralTestType");setNotice("Sample document added locally");};
+ const applyLedger=(action:LedgerAction)=>{try{commit(current=>updateLedger(current,action));return true;}catch(error){setError(error instanceof Error?error.message:"Could not update this record.");return false;}};
+ const reminder=(name=data.selectedName||"Rafiul Islam")=>{commit(current=>({...current,composeMessage:`Hi ${name.split(" ")[0]}, just checking in on your university application. Please share the outstanding documents with your Varsity advisor so your next step can move forward.`}));openDialog({kind:"reminder",title:`Remind ${name.split(" ")[0]}`,body:"Edit and save a reminder locally, or open WhatsApp to send it yourself.",target:name});};
+ const startReferral=()=>{commit(current=>({...current,draftId:String(currentTime()),lastSubmittedDraft:"",profileEditing:"no"}));go("AddReferral");};
+ const ensureRequest=()=>{const current=dataRef.current;if(["review","approved"].includes(current.payoutStatus))return true;if(current.payoutStatus==="paid"){setError("This request has already been paid. Create a new request from Wallet.");return false;}return applyLedger("request");};
+ const submit=async(button:string,next:string)=>{
+  const current=dataRef.current;
+  if(button==="Get started — it’s free")commit(data=>({...data,authIntent:"register",profileEditing:"no"}));
+  if(button==="I already have an account"||button==="Use password instead")commit(data=>({...data,authIntent:"signin"}));
+  if(button==="Use a one-time code instead"){if(!validMobile(current.mobile)){setError("Enter a valid mobile number first.");return;}commit(value=>({...value,authIntent:"signin",otp:"",otpResendAt:String(currentTime()+24000)}));go("JoinCode");return;}
+  if(active==="JoinMobile"){if(!validMobile(current.mobile)){setError("Enter a valid Bangladeshi mobile number.");return;}commit(value=>({...value,otp:"",otpResendAt:String(currentTime()+24000)}));go("JoinCode");setNotice("Local demo verification code: 482712");return;}
+  if(active==="JoinCode"){
+   if(current.otp!=="482712"){setError("Enter demo code 482712 to continue.");return;}
+   if(current.authIntent==="reset"){openDialog({kind:"reset-password",title:"Set a new demo password",body:"This changes only the local prototype login."});return;}
+   if(current.authIntent==="signin"){commit(value=>({...value,authenticated:"yes",authIntent:""}));go(current.faceId==="no"?"Home":"FaceUnlock");return;}
+  }
+  if(active==="JoinProfile"){
+   if(!current.profileName.trim()||(current.profileEditing!=="yes"&&current.terms!=="yes")){setError("Enter your name and accept the demo terms to continue.");return;}
+   if(current.email&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(current.email)){setError("Enter a valid email, or leave it empty.");return;}
+   if(current.profileEditing==="yes"){commit(value=>({...value,profileEditing:"no"}));go("Profile");setNotice("Profile saved");return;}
+   commit(value=>({...value,credentialsMobile:value.mobile.replace(/\D/g,"").replace(/^0/,""),authenticated:"yes",onboardingComplete:"yes"}));
+  }
+  if(active==="SignIn"){
+   const mobile=current.mobile.replace(/\D/g,"").replace(/^0/,"");if(mobile!==current.credentialsMobile||!await passwordMatches(current,current.password)){setError("The mobile number or demo password is incorrect. Use the sample account or reset the local password.");return;}
+   commit(value=>({...value,authenticated:"yes",unlockDestination:""}));go(current.unlockDestination||(current.faceId==="no"?"Home":"FaceUnlock"));return;
+  }
+  if(active==="AddReferral"&&(!current.friendName.trim()||!validMobile(current.friendMobile)||current.consent!=="yes")){setError("Enter your friend’s name and valid mobile number, and confirm their consent.");return;}
+  if(["ReferralDocuments","ReferralNoTest","ReferralTestType"].includes(active)){
+   if(!current.ssc||!current.hsc){setError("Both SSC and HSC certificates are required. Add a file or use a sample document.");return;}
+   if(current.lastSubmittedDraft!==current.draftId||!current.lastSubmittedReferral){commit(value=>({...addReferral(value),lastSubmittedDraft:value.draftId||"sample"}));}
+  }
+  if(active==="VerificationChecklist"){if(!current.academic||!current.passport||!current.budget){setError("Add the academic document, passport and yearly budget before submitting.");return;}commit(value=>({...value,verificationStatus:"review"}));}
+  if(active==="RequestPayout"){const issue=validateAmount(current);if(issue){setError(issue);return;}}
+  if(active==="PayoutAccount"){
+   const issue=validateAccount(current);if(issue){setError(issue);return;}
+   commit(value=>({...value,method:value.accountType==="bKash"?"bKash":"Bank",[value.accountType==="bKash"?"bkashNumber":"bankAccountNumber"]:value.account_number,accountSaved:"yes"}));go("RequestPayout");setNotice("Payout account saved");return;
+  }
+  if(active==="ReviewPayout"){
+   if(!applyLedger("request"))return;
+   if(current.payoutFaceId!=="no"){commit(value=>({...value,unlockDestination:"PayoutReview"}));go("FaceUnlock");return;}
+  }
+  if(button==="Cancel request"){openDialog({kind:"confirm-cancel",title:"Cancel this request?",body:"The held amount will return to your available local demo balance."});return;}
+  if(button==="Update bank account"){commit(value=>({...value,accountType:"Bank account",account_number:value.bankAccountNumber||value.account_number}));go("PayoutAccount");return;}
+  if(button==="Send to bKash instead"){commit(value=>({...value,method:"bKash"}));go("RequestPayout");return;}
+  if(button==="Not eligible"){setValue("decisionReason","Passport photo is blurry. Please replace it and resubmit.");openDialog({kind:"reject-lead",title:"Request document corrections"});return;}
+  if(button==="Verify as potential · ৳300"){
+   if(Array.from({length:5},(_,index)=>current[`evidence_${index}`]).some(value=>value==="no")){setError("Confirm all five evidence checks before verifying the lead.");return;}
+   commit(value=>({...value,selectedReferral:value.selectedReferral==="rafiul"?"arif":value.selectedReferral}));applyLedger("verify");go("VerificationApproved");return;
+  }
+  if(button==="Decline"){setValue("decisionReason","The account holder name does not match the profile. Please update it.");openDialog({kind:"decline",title:"Decline the payout request"});return;}
+  if(button==="Approve ৳2,000"){if(!ensureRequest())return;applyLedger("approve");commit(value=>({...value,paymentAmount:value.requestAmount||value.amount}));go("AdminPayment");return;}
+  if(button==="Confirm payment sent"){
+   if(!ensureRequest())return;
+   if(!current.paymentReference?.trim()||!current.receipt){setError("Add the transaction reference and receipt before confirming.");return;}
+   if(Number(current.paymentAmount.replace(/\D/g,""))!==Number(current.requestAmount||current.amount)){setError("The recorded amount must match the payout request.");return;}
+   if(!applyLedger("paid"))return;go("PayoutPaid");return;
+  }
+  if(button==="Refer another friend"){startReferral();return;}
+  go(next);
+ };
+ const download=(content:string,name:string,type="text/csv;charset=utf-8")=>{const url=URL.createObjectURL(new Blob([content],{type}));const link=document.createElement("a");link.href=url;link.download=name;document.body.append(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);};
+ const execute=(action:string,node?:HTMLElement)=>{
+  const [kind,...rest]=action.split(":");const value=rest.join(":");const current=dataRef.current;
+  if(kind==="button"){
+   if(["Remind","Remind on WhatsApp"].includes(value)){reminder();return;}
+   if(value==="Copy"){void copy(campaignUrl(),"Campaign link copied");return;}
+   if(value==="Ask the advisor"){execute("advisor");return;}
+   if(value==="Report a problem"){openDialog({kind:"problem",title:"Report a payout problem"});return;}
+   const next=buttonRoutes[active]?.[value];if(next)submit(value,next);else setNotice("This control is ready. Choose the next step in the flow.");return;
+  }
+  if(kind==="go"){if(value==="AddReferral")startReferral();else go(value);return;}
+  if(kind==="back"){back();return;}
+  if(kind==="tab"){if(value==="Refer")startReferral();else go(tabs[value]??"Home");return;}
+  if(kind==="unlock"){const destination=current.unlockDestination||"Home";commit(data=>({...data,authenticated:"yes",unlockDestination:""}));go(destination);return;}
+  if(kind==="edit-profile"){commit(data=>({...data,profileEditing:"yes"}));go("JoinProfile");return;}
+  if(kind==="logout"){openDialog({kind:"confirm-logout",title:"Log out?",body:"Your profile, local referrals and preferences will stay on this device."});return;}
+  if(kind==="reset-password"){commit(data=>({...data,authIntent:"reset"}));go("JoinMobile");return;}
+  if(kind==="change-mobile"){go("JoinMobile");return;}
+  if(kind==="resend-code"){const remaining=Math.ceil((Number(current.otpResendAt||0)-currentTime())/1000);if(remaining>0){setNotice(`You can resend in ${remaining} seconds.`);return;}commit(data=>({...data,otp:"",otpResendAt:String(currentTime()+24000)}));setNotice("Demo verification code: 482712");return;}
+  if(kind==="keypad"){
+   const key=active==="JoinCode"?"otp":lastInput.current?.dataset.flowInput||"mobile";const raw=current[key]||"";const input=lastInput.current;
+   if(key==="otp"){const label=input?.getAttribute("aria-label")||"";const index=label.match(/digit (\d)/)?.[1];const position=index?Number(index)-1:Math.min(raw.trim().length,5);const digits=Array.from({length:6},(_,i)=>raw[i]||" ");if(value==="delete")digits[position]=" ";else digits[position]=value;setValue(key,digits.join("").trimEnd());requestAnimationFrame(()=>{const next=canvas.current?.querySelectorAll<HTMLInputElement>(".flow-otp input")[Math.max(0,Math.min(5,position+(value==="delete"?-1:1)))];next?.focus();});return;}
+   const start=input?.selectionStart??raw.length;const end=input?.selectionEnd??start;const next=value==="delete"?(start===end?raw.slice(0,Math.max(0,start-1))+raw.slice(end):raw.slice(0,start)+raw.slice(end)):raw.slice(0,start)+value+raw.slice(end);setValue(key,next);return;
+  }
+  if(kind==="consent"){const key=value==="friend"?"consent":"terms";setValue(key,current[key]==="yes"?"no":"yes");return;}
+  if(kind==="setting"){setValue(value,current[value]==="no"?"yes":"no");return;}
+  if(kind==="language"){if(value==="choose"){openDialog({kind:"language",title:"Language"});return;}setValue("language",value);closeDialog();return;}
+  if(kind==="message-language"){setValue("messageLanguage",value);return;}
+  if(kind==="edit-message"){canvas.current?.querySelector("textarea")?.focus();return;}
+  if(kind==="copy"){void copy(value==="transaction"?current.paymentReference||"9KX4A2B7QH":value==="campaign"?campaignUrl():value==="message"?`${active==="CampaignDetail"?defaultShareMessage(current,current.language==="bn"?"bn":"en"):currentMessage()}\n${campaignUrl()}`:"https://va.link/nusrat24",value==="transaction"?"Transaction reference copied":"Copied");return;}
+  if(kind==="qr"){void showQr(value==="campaign");return;}
+  if(kind==="share"){
+   if(value==="QR code"){void showQr(true);return;}
+   const message=value==="reminder-whatsapp"?current.composeMessage:`${currentMessage()}\n${campaignUrl()}`;
+   if(value==="WhatsApp"||value==="reminder-whatsapp"){window.open(`https://wa.me/?text=${encodeURIComponent(message)}`,"_blank","noopener,noreferrer");setNotice("WhatsApp composer opened. You choose the recipient and send.");return;}
+   if(navigator.share){void navigator.share({title:current.campaignTitle||"Varsity Ambassadors",text:message}).catch(error=>{if(!(error instanceof Error&&error.name==="AbortError"))void copy(message,"Sharing unavailable; message copied");});}else void copy(message,"Message copied; paste it into your chosen app");return;
+  }
+  if(kind==="filter"||kind==="admin-filter"){setFilter(value);return;}
+  if(kind==="search"){openDialog({kind:"search",title:"Search"});return;}
+  if(kind==="campaign"){commit(data=>{const next:DemoData={...data,...campaignFields(value)};delete next.message_en;delete next.message_bn;return next;});go("CampaignDetail");return;}
+  if(kind==="referral"){const next=selectReferral(current,value);commit(next);go(next.selectedReferral==="arif"&&next.selectedStage==="Enquired"?"VerificationChecklist":"ReferralDetail");return;}
+  if(kind==="reminder"){reminder(value||current.selectedName);return;}
+  if(kind==="notification"){commit(data=>({...data,[`read_${value}`]:"yes"}));if(value.includes("1,500")){commit(data=>({...data,receiptMode:"historical"}));go("PayoutPaid");}else if(value.includes("Westmoor")){commit(data=>({...data,...campaignFields("WESTMOOR BUSINESS SCHOOL · UK")}));go("CampaignDetail");}else if(value.includes("Arif")){commit(data=>selectReferral(data,"arif"));go("VerificationChecklist");}else {commit(data=>selectReferral(data,value.includes("Tasnia")?"tasnia":"rafiul"));go("ReferralDetail");}return;}
+  if(kind==="read-notifications"){setValue("notificationsRead","yes");setNotice("All notifications marked as read");return;}
+  if(kind==="amount"){setValue("amount",value==="all"?String(balances(current).available):value);setValue("amountPreset",value);return;}
+  if(kind==="method"){setValue("method",value);return;}
+  if(kind==="account-type"){commit(data=>({...data,accountType:value,account_number:value==="bKash"?(data.bkashNumber||`0${data.mobile.replace(/\D/g,"").replace(/^0/,"")}`):(data.bankAccountNumber||"107 151 0004821")}));return;}
+  if(kind==="account-list"){openDialog({kind:"accounts",title:"Payout methods"});return;}
+  if(kind==="edit-account"){commit(data=>({...data,accountType:value,account_number:value==="bKash"?(data.bkashNumber||"01712345678"):(data.bankAccountNumber||"107 151 0004821")}));go("PayoutAccount");return;}
+  if(kind==="upload"){pickFile(value);return;}
+  if(kind==="upload-source"){pickFile("current",value);return;}
+  if(kind==="replace"){setUploadFor(value);go("VerificationUpload");return;}
+  if(kind==="remove-file"){const field=value==="auto"?node?.closest<HTMLElement>('[data-flow-file]')?.dataset.flowFile:value;if(field){const file=fileStore.current.get(field);if(file)URL.revokeObjectURL(file.url);fileStore.current.delete(field);setValue(field,"");setNotice("Document removed. Click the empty slot to add another.");}return;}
+  if(kind==="preview-file"){if(!current[value])pickFile(value);else previewFile(value);return;}
+  if(kind==="select"){const select=node?.querySelector<HTMLSelectElement>(`select[data-flow-input="${value}"]`);if(select){select.focus();try{select.showPicker?.();}catch{}}return;}
+  if(kind==="test"){setValue("test",value);go("ReferralDocuments");return;}
+  if(kind==="evidence"){setValue(`evidence_${value}`,current[`evidence_${value}`]==="no"?"yes":"no");return;}
+  if(kind==="advisor"){setValue("composeMessage","");openDialog({kind:"advisor",title:"Tanvir Ahmed · Advisor",body:"Local conversation history. No message is transmitted to an advisor.",target:current.selectedName||current.friendName});return;}
+  if(kind==="support"){openDialog({kind:value==="terms"?"terms":value==="problem"?"problem":"help",title:value==="terms"?"Terms & privacy":value==="problem"?"Report a problem":"Help centre"});return;}
+  if(kind==="activity"){openDialog({kind:"activity",title:"Wallet activity"});return;}
+  if(kind==="export"){download(walletCsv(current),"varsity-wallet.csv");setNotice("Wallet CSV downloaded");return;}
+  if(kind==="admin-nav"){if(value==="Lead verification")go("AdminVerification");else if(value==="Payout requests")go("AdminPayouts");else if(value==="Campaigns")go("Campaigns");else openDialog({kind:value==="Settings"?"settings":value==="Ambassadors"?"ambassadors":"admin-overview",title:value});return;}
+  if(kind==="admin-row"){
+   const index=Number(value);if(index===0){setNotice("Selected the current ambassador’s sample record");return;}
+   const lead=active==="AdminVerification";const record=lead?adminLeadRecords[index]:adminPayoutRecords[index];openDialog({kind:"admin-record",title:lead?"Lead review":"Payout review",body:"Review this local sample record. This does not change another person’s real account.",record:{...record,kind:lead?"lead":"payout",index:String(index)}});return;
+  }
+  if(kind==="ambassador"){openDialog({kind:"info",title:value,body:value===current.profileName?`Your local wallet: ৳${balances(current).available.toLocaleString("en-US")} available.`:"Sample ambassador from the Figma admin queue. Select a lead or payout to review their record."});return;}
+  if(kind==="admin-record"&&dialog?.record){const lead=dialog.record.kind==="lead",index=dialog.record.index;const key=lead?"adminLeadStatuses":"adminPayoutStatuses";const status=value==="approve"?(lead?"verified":"approved"):(lead?"ineligible":"declined");if(value==="approve"&&dialog.record.check==="Name mismatch"){setError("Resolve the account-name mismatch before approval.");return;}commit(data=>({...data,[key]:JSON.stringify({...jsonMap(data[key]),[index]:status})}));closeDialog();setNotice(`${dialog.record.name}: ${status}`);return;}
+ };
+ const handleClick=(event:MouseEvent<HTMLDivElement>)=>{const target=event.target as HTMLElement;if(target.closest("input,select,textarea"))return;const node=target.closest<HTMLElement>('[data-flow-action]');if(node&&event.currentTarget.contains(node)){event.preventDefault();execute(node.dataset.flowAction!,node);}};
+ const submitDialog=async()=>{
+  if(!dialog)return;const current=dataRef.current;
+  if(dialog.kind==="confirm-cancel"){if(applyLedger("cancel")){go("Wallet");setNotice("Request cancelled. The held amount is available again.");}return;}
+  if(dialog.kind==="confirm-logout"){commit(data=>({...data,authenticated:"no",password:"",authIntent:"signin"}));go("SignIn");return;}
+  if(dialog.kind==="reset-password"){if((current.resetPassword||"").length<8||current.resetPassword!==current.resetConfirm){setError("Use at least 8 characters and enter the same password twice.");return;}let record;try{record=await passwordRecord(current.resetPassword);}catch{setError("Password reset requires a browser with Web Crypto on localhost or HTTPS.");return;}commit(data=>({...data,...record,credentialsPassword:data.resetPassword,password:data.resetPassword,resetPassword:"",resetConfirm:"",authIntent:"signin"}));go("SignIn");setNotice("Local demo password updated");return;}
+  if(dialog.kind==="reminder"||dialog.kind==="advisor"){
+   if(!current.composeMessage?.trim()){setError("Write a message first.");return;}
+   let messages:{text:string;at:string;target:string}[]=[];try{messages=JSON.parse(current.messages||"[]");}catch{}
+   messages.push({text:current.composeMessage,at:new Date().toISOString(),target:dialog.target||current.selectedName});commit(data=>({...data,messages:JSON.stringify(messages),composeMessage:"",lastReminderAt:dialog.kind==="reminder"?new Date().toISOString():data.lastReminderAt||""}));
+   if(dialog.kind==="reminder")closeDialog();setNotice("Message saved locally");return;
+  }
+  if(dialog.kind==="help"||dialog.kind==="problem"){
+   if(!current.helpSubject?.trim()||!current.helpMessage?.trim()){setError("Add a subject and message.");return;}const id=`LOCAL-${currentTime().toString().slice(-6)}`;let requests:unknown[]=[];try{requests=JSON.parse(current.supportRequests||"[]");}catch{}requests.push({id,subject:current.helpSubject,message:current.helpMessage});commit(data=>({...data,supportRequests:JSON.stringify(requests),helpSubject:"",helpMessage:""}));openDialog({kind:"info",title:`Request ${id} saved`,body:"Your support request is saved in the local prototype. It has not been sent to a real support team."});return;
+  }
+  if(dialog.kind==="decline"){if(!current.decisionReason?.trim()){setError("Enter a reason for the decision.");return;}commit(data=>({...data,payoutReason:data.decisionReason}));applyLedger("decline");go("PayoutDeclined");return;}
+  if(dialog.kind==="reject-lead"){if(!current.decisionReason?.trim()){setError("Enter the corrections needed.");return;}commit(data=>({...data,verificationReason:data.decisionReason}));applyLedger("reject-lead");go("VerificationRejected");return;}
+ };
+ const onFileSelected=(file:File)=>{
+  if(file.size>10*1024*1024){setError("Choose a PDF, JPG, or PNG up to 10 MB.");return;}
+  if(!["application/pdf","image/jpeg","image/png"].includes(file.type)){setError("Choose a PDF, JPG, or PNG file.");return;}
+  const previous=fileStore.current.get(uploadFor);if(previous)URL.revokeObjectURL(previous.url);fileStore.current.set(uploadFor,{file,url:URL.createObjectURL(file)});setValue(uploadFor,file.name);
+  if(active==="VerificationUpload")back();else if(uploadFor==="hsc")go(data.english==="No"?"ReferralNoTest":"ReferralTestType");else if(dialog?.kind==="file")closeDialog();setNotice(`${file.name} added locally`);
+ };
+ const restart=()=>{history.current=[];for(const item of fileStore.current.values())URL.revokeObjectURL(item.url);fileStore.current.clear();commit(freshData());currentScreen.current="Splash";setActive("Splash");setResetNonce(value=>value+1);setError("");setDialog(null);window.history.replaceState({appV3:true,screen:"Splash"},"","/app-v3");};
+ return <FlowProvider data={data} setValue={setValue}><main className={s.workspace}>
+  <aside className={s.tools}>
+   <Link className={s.back} href="/">← Landing page</Link><p className={s.eyebrow}>VARSITY AMBASSADORS</p><h1>App v3 <span>· 2027</span></h1><p className={s.intro}>Complete local prototype · 35 screens</p>
+   <div className={s.workspaceActions}><button onClick={back}>← Back</button><button onClick={restart}>Restart from Splash</button></div>
+   <nav className={s.screenList} aria-label="Browse every Figma screen">{groups.map(group=><details key={group.label} open={group.screens.includes(active)}><summary>{group.label}<span>{group.screens.length}</span></summary>{group.screens.map(name=><button key={name} onClick={()=>go(name)} aria-current={active===name?"page":undefined}>{catalog.find(screen=>screen.component===name)?.name}<span aria-hidden="true">↗</span></button>)}</details>)}</nav>
+   <div className={s.notes}><strong>{admin?"Desktop admin":"390 px · Mobile"} · Local demo</strong><p>Sample data from Figma. OTP: <b>482712</b>. Face ID is simulated. Files stay local; no payments or messages are sent.</p>{fileScreens.has(active)&&<button className={s.sampleButton} onClick={useSampleFile}>Use sample document</button>}
+   {active==="VerificationReview"&&<div className={s.scenarios}><strong>Advisor outcome</strong><button onClick={()=>go("AdminVerification")}>Review as admin</button><button onClick={()=>{applyLedger("verify");go("VerificationApproved");}}>Verified</button><button onClick={()=>{applyLedger("reject-lead");go("VerificationRejected");}}>Needs corrections</button></div>}
+   {active==="PayoutReview"&&<div className={s.scenarios}><strong>Finance outcome</strong><button onClick={()=>go("AdminPayouts")}>Review as finance</button><button onClick={()=>{if(ensureRequest()&&applyLedger("paid"))go("PayoutPaid");}}>Paid</button><button onClick={()=>{applyLedger("decline");go("PayoutDeclined");}}>Declined</button></div>}
+   <a href={`https://www.figma.com/design/UXEDWVcg0IipuScodm25lK?node-id=${entry.id.replace(":","-")}`} target="_blank" rel="noreferrer">Open this screen in Figma ↗</a></div>
+  </aside>
+  <section className={s.stage} aria-label={`${entry.name} design preview`}>
+   <div className={s.screenLabel}><strong>{entry.name}</strong><span>{entry.width} × {entry.height}</span></div>
+   <div ref={device} className={`${s.device} ${admin?s.desktop:""}`}>
+    <div ref={viewport} className={s.viewport} tabIndex={0} aria-label={`Scroll the ${entry.name} screen`}>
+     <div key={`${active}-${resetNonce}`} ref={canvas} className={s.canvas} data-flow-screen={active} data-has-tabs={tabScreens.has(active)} data-otp-ready={data.otp.replace(/\s/g,"").length===6} data-ready={Boolean(data.hsc)} data-budget={Boolean(data.budget)} data-consent={data.consent} data-terms={data.terms} data-method={data.method} data-language={data.language} data-account-type={data.accountType} data-notifications-read={data.notificationsRead} style={{width:entry.width,height:Math.max(844,entry.height),zoom:scale,marginInline:"auto"}} onClick={handleClick} onFocusCapture={event=>{const target=event.target as HTMLInputElement;if(target.tagName==="INPUT")lastInput.current=target;}} onKeyDown={event=>{if(["Enter"," "].includes(event.key)&&["button","switch","checkbox"].includes((event.target as HTMLElement).getAttribute("role")||"")){event.preventDefault();(event.target as HTMLElement).click();}}}><ScreenComponent/></div>
+     {noResults&&<p className={s.emptyResults} role="status">No results match this search or filter.</p>}
+    </div>
+    {tabScreens.has(active)&&<nav className={s.mobileTabs} aria-label="App navigation">{Object.entries(tabs).map(([label,target],index)=><button key={label} onClick={()=>execute(`tab:${label}`)} aria-current={activeNames[active]===label?"page":undefined} className={label==="Refer"?s.referTab:undefined}><span><Image src={iconPaths[index]} alt="" width={label==="Refer"?28:24} height={label==="Refer"?28:24} unoptimized/></span>{label}</button>)}</nav>}
+    {(error||notice)&&<div className={`${s.toast} ${error?s.error:""}`} role={error?"alert":"status"}>{error||notice}<button onClick={()=>{setError("");setNotice("");}} aria-label="Dismiss notification">×</button></div>}
+    {dialog&&<DemoDialogPanel dialog={dialog} data={data} onClose={closeDialog} onSubmit={submitDialog} onAction={execute} onChange={setValue}/>}
+   </div>
+   {fileScreens.has(active)&&<button className={s.sampleButton} onClick={useSampleFile}>Use sample document</button>}
+   {active==="VerificationReview"&&<div className={s.stateActions}><button onClick={()=>go("AdminVerification")}>Review as advisor</button><button onClick={()=>{applyLedger("verify");go("VerificationApproved");}}>Preview verified</button><button onClick={()=>{applyLedger("reject-lead");go("VerificationRejected");}}>Preview corrections</button></div>}
+   {active==="PayoutReview"&&<div className={s.stateActions}><button onClick={()=>go("AdminPayouts")}>Review as finance</button><button onClick={()=>{if(ensureRequest()&&applyLedger("paid"))go("PayoutPaid");}}>Preview paid</button><button onClick={()=>{applyLedger("decline");go("PayoutDeclined");}}>Preview declined</button></div>}
+   <p className={s.localHint}>Editable React screens · Click through the app or choose any screen on the left.</p>
+  </section>
+  <input ref={fileInput} className={s.hiddenInput} type="file" accept="application/pdf,image/jpeg,image/png" onChange={event=>{const file=event.target.files?.[0];if(file)onFileSelected(file);event.target.value="";}}/>
+ </main></FlowProvider>;
+}
