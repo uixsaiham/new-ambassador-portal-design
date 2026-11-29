@@ -418,3 +418,9 @@
 @media(prefers-reduced-motion:reduce) {
   .home [data-button-motion="outline"],.home [data-button-motion="outline"] p { transition: none; }
 }
+
+/* Give the features headline enough room for a single desktop line. */
+@media(min-width:761px){
+  .home [data-node-id="295:874"]{width:100%;max-width:1100px}
+  .home [data-node-id="295:876"]{width:100%;font-size:clamp(26px,3.2vw,44px);line-height:1.2;white-space:nowrap;letter-spacing:-1.1px}
+}
