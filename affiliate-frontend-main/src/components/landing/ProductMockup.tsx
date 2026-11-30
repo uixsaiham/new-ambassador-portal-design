@@ -105,7 +105,7 @@ export default function ProductMockup() {
       <div className={s.lid}>
         <div className={s.cameraBar} aria-hidden="true"><span /></div>
         <div ref={container} className={s.screen}>
-          <iframe src="/portal-preview" title="Complete ambassador portal overview with sample data" loading="eager" className={s.frame} ref={frameRef} onLoad={() => {
+          <iframe src="/portal-preview" tabIndex={-1} title="Automated ambassador portal demonstration with sample data" loading="eager" className={s.frame} ref={frameRef} onLoad={() => {
             const playing = inView.current && !userPaused.current && !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
             frameRef.current?.contentWindow?.postMessage({ type: "portal-tour", playing }, window.location.origin);
           }} style={{ width: PORTAL_WIDTH, height: portalHeight, left: 0, top: 0, transform: `scale(${scale})` }} />

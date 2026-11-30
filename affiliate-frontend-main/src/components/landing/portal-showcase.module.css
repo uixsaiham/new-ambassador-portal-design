@@ -29,7 +29,7 @@
 .caption>span{display:block;margin-top:5px;font-size:9px;font-weight:400;color:#9a93a7}
 @media(max-width:760px){.phone{padding:3px;border-width:1px;bottom:15px}.devices{padding-top:4px}.caption>span{font-size:8px}}
 @media(max-width:480px){.devices{padding-bottom:18px}.phone{bottom:30px;width:21%}.devices .laptop{width:86%;margin-left:14%}.phoneTabs small{font-size:2.8cqw}}
-.frame{pointer-events:auto}
+.frame{pointer-events:none}
 .tourControl{display:flex;align-items:center;justify-content:center;gap:16px;margin:12px 0;font-size:11px;color:#6c6780}.tourControl button{font:inherit;border:1px solid #dcd9e8;background:#fff;border-radius:20px;color:#293171;padding:8px 14px;cursor:pointer}.tourControl button:focus-visible{outline:2px solid #f26925;outline-offset:3px}
 @media(max-width:480px){.tourControl{font-size:9px;gap:8px}.tourControl button{padding:6px 10px}}
 

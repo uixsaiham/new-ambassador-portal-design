@@ -38,3 +38,10 @@
 
 .story[data-stage="0"] .result{container-type:inline-size}
 .story[data-stage="0"] .result>strong{font-size:clamp(10px,4.2cqw,22px);white-space:nowrap;overflow-wrap:normal;letter-spacing:-.4px}
+
+/* Bring the story closer to the hero without changing its scroll sequence. */
+.story .content{padding-top:56px}
+.story[data-journey-story=true] .content{justify-content:flex-start;padding-top:96px}
+@media(max-width:760px){.story .content{padding-top:40px}}
+
+.story .content,.story[data-journey-story=true] .content{padding-top:var(--section-start,96px);padding-bottom:var(--section-end,24px)}

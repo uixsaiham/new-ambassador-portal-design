@@ -48,11 +48,11 @@ export default function ReferralJourney() {
   };
   const observer=new IntersectionObserver(entries=>{
    if(entries.some(entry=>entry.isIntersecting))reveal();
-  },{threshold:.18});
+  },{threshold:0,rootMargin:"0px 0px 120px 0px"});
   const setup=()=>{
    if(preference.matches||root.getBoundingClientRect().top<0||entered){
     root.dataset.journeyEntrance="complete";entered=true;observer.disconnect();
-   }else{root.dataset.journeyEntrance="pending";observer.observe(content);}
+   }else{root.dataset.journeyEntrance="pending";observer.observe(root);}
   };
   setup();preference.addEventListener("change",setup);
   root.addEventListener("focusin",reveal);

@@ -455,3 +455,7 @@
 .heroEnrolmentCard:after{animation-delay:-2s}
 @keyframes heroRewardStroke{to{--hero-reward-stroke-angle:360deg}}
 @media(prefers-reduced-motion:reduce){.heroRewardCard:after{animation:none;background:linear-gradient(135deg,var(--hero-stroke-soft),var(--hero-stroke-color),transparent)}}
+
+.heroLayout{padding-bottom:24px}
+
+.dashboardStage{padding-top:var(--section-start,96px);padding-bottom:var(--section-end,24px)}

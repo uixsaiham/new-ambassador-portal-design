@@ -426,3 +426,10 @@
 }
 
 .hero{scroll-margin-top:100px}
+
+/* Shared spacing rhythm between landing-page sections. */
+.home{--section-start:96px;--section-end:24px}
+.home [data-name="Rewards"],.home [data-name="Payouts"],.home .faq{padding-top:var(--section-start);padding-bottom:var(--section-end)}
+.home>[data-name="Final CTA"]{padding-top:var(--section-end);padding-bottom:var(--section-start)}
+@media(max-width:1100px){.home{--section-start:64px;--section-end:24px}}
+@media(max-width:760px){.home{--section-start:48px;--section-end:16px}}
