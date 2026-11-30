@@ -11,7 +11,7 @@ type StatusBarProps = {
 function StatusBar({ className, theme = "Light" }: StatusBarProps) {
     return (<div className={className || "content-stretch flex h-[54px] items-center pt-[2px] px-[16px] relative w-[402px]"} data-node-id="109:577">
       <div className="content-stretch flex flex-[1_0_0] items-center justify-center min-w-px overflow-clip relative" data-node-id="109:578" data-name="Left">
-        <p className="[word-break:break-word] font-semibold leading-[normal] not-italic relative shrink-0 text-[#0a0a0f] text-[17px] tracking-[-0.17px] whitespace-nowrap" data-node-id="109:579">
+        <p className="[word-break:break-word] font-semibold leading-[normal] not-italic relative shrink-0 text-[#0a0a0f] text-[17px] tracking-[-0.17px] whitespace-nowrap" data-node-id="109:579" data-ui-type="h3">
           9:41
         </p>
       </div>
@@ -38,28 +38,28 @@ function StatusBar({ className, theme = "Light" }: StatusBarProps) {
 export default function VerifyLeadInReview() {
     return (<div className="bg-[var(--color-bg-page,#faf8f6)] content-stretch flex flex-col items-start relative size-full" data-node-id="207:1099" data-name="Verify lead · In review">
       <StatusBar className="content-stretch flex h-[54px] items-center pt-[2px] px-[16px] relative shrink-0 w-full"/>
-      <div className="content-stretch flex gap-[10px] items-center overflow-clip px-[24px] py-[8px] relative shrink-0 w-full" data-node-id="207:1118" data-name="Header">
+      <div className="content-stretch flex gap-[10px] items-center overflow-clip px-[20px] py-[8px] relative shrink-0 w-full" data-node-id="207:1118" data-name="Header">
         <a className="border border-[var(--color-border-default,#e5e2eb)] border-solid content-stretch cursor-pointer flex items-center justify-center overflow-clip relative rounded-[20px] shrink-0 size-[40px]" data-node-id="207:1119" data-name="Close">
           <div className="relative shrink-0 size-[20px]" data-node-id="207:1120" data-name="Icon/x">
             <img alt="" className="absolute block inset-0 max-w-none size-full" src={imgIconX}/>
           </div>
         </a>
         <div className="content-stretch flex flex-[1_0_0] items-start justify-center min-w-px overflow-clip relative" data-node-id="207:1122" data-name="Frame">
-          <p className="[word-break:break-word] font-semibold leading-[21px] relative shrink-0 text-[14px] text-[color:var(--color-text-primary,#1a1832)] whitespace-nowrap" data-node-id="207:1123"><FlowText text="&#xA;            Lead verification&#xA;          "/></p>
+          <p className="[word-break:break-word] font-semibold leading-[21px] relative shrink-0 text-[14px] text-[color:var(--color-text-primary,#1a1832)] whitespace-nowrap" data-node-id="207:1123" data-ui-type="body-strong"><FlowText text="&#xA;            Lead verification&#xA;          "/></p>
         </div>
         <div className="relative shrink-0 size-[40px]" data-node-id="207:1124" data-name="Frame"/>
       </div>
-      <a className="content-stretch cursor-pointer flex flex-col gap-[10px] items-center overflow-clip pb-[26px] pt-[28px] px-[24px] relative shrink-0 w-full" data-node-id="207:1125" data-name="Status">
+      <a className="content-stretch cursor-pointer flex flex-col gap-[10px] items-center overflow-clip pb-[26px] pt-[28px] px-[20px] relative shrink-0 w-full" data-node-id="207:1125" data-name="Status">
         <div className="bg-[var(--color-bg-accent-soft,#fef2ea)] content-stretch flex items-center justify-center overflow-clip relative rounded-[36px] shadow-[0px_0px_0px_12px_rgba(234,109,40,0.14)] shrink-0 size-[72px]" data-node-id="207:1126" data-name="Frame">
           <div className="relative shrink-0 size-[32px]" data-node-id="207:1127" data-name="Icon/clock">
             <img alt="" className="absolute block inset-0 max-w-none size-full" src={imgIconClock}/>
           </div>
         </div>
         <div className="h-[6px] relative shrink-0 w-[10px]" data-node-id="207:1130" data-name="Gap"/>
-        <p className="[word-break:break-word] font-extrabold leading-[29px] min-w-full relative shrink-0 text-[24px] text-[color:var(--color-text-primary,#1a1832)] text-center tracking-[-0.6px] w-[min-content]" data-node-id="207:1131"><FlowText text="&#xA;          Arif’s documents are with an advisor&#xA;        "/></p>
-        <p className="[word-break:break-word] font-normal leading-[21px] min-w-full relative shrink-0 text-[14px] text-[color:var(--color-text-secondary,#6b6882)] text-center w-[min-content]" data-node-id="207:1132"><FlowText text="&#xA;          Most leads are checked within 48 hours. We’ll notify you either way.&#xA;        "/></p>
+        <p className="[word-break:break-word] font-extrabold leading-[29px] min-w-full relative shrink-0 text-[24px] text-[color:var(--color-text-primary,#1a1832)] text-center tracking-[-0.6px] w-[min-content]" data-node-id="207:1131" data-ui-type="h1"><FlowText text="&#xA;          Arif’s documents are with an advisor&#xA;        "/></p>
+        <p className="[word-break:break-word] font-normal leading-[21px] min-w-full relative shrink-0 text-[14px] text-[color:var(--color-text-secondary,#6b6882)] text-center w-[min-content]" data-node-id="207:1132" data-ui-type="body"><FlowText text="&#xA;          Most leads are checked within 48 hours. We’ll notify you either way.&#xA;        "/></p>
       </a>
-      <a className="content-stretch cursor-pointer flex flex-col items-start overflow-clip px-[24px] relative shrink-0 w-full" data-node-id="207:1133" data-name="Tracker">
+      <a className="content-stretch cursor-pointer flex flex-col items-start overflow-clip px-[20px] relative shrink-0 w-full" data-node-id="207:1133" data-name="Tracker">
         <div className="bg-[var(--color-border-default,#e5e2eb)] h-px relative shrink-0 w-full" data-node-id="207:1134" data-name="Hairline"/>
         <div className="h-[18px] relative shrink-0 w-[10px]" data-node-id="207:1135" data-name="Gap"/>
         <div className="content-stretch flex gap-[14px] items-start overflow-clip relative shrink-0 w-full" data-node-id="207:1136" data-name="Frame">
@@ -73,10 +73,10 @@ export default function VerifyLeadInReview() {
           </div>
           <div className="[word-break:break-word] content-stretch flex flex-[1_0_0] flex-col gap-[2px] items-start min-w-px overflow-clip pb-[24px] relative text-left" data-node-id="207:1142" data-name="Frame">
             <div className="content-stretch flex items-start overflow-clip relative shrink-0 w-full" data-node-id="207:1143" data-name="Frame">
-              <p className="flex-[1_0_0] font-semibold leading-[21px] min-w-px relative text-[14px] text-[color:var(--color-text-primary,#1a1832)]" data-node-id="207:1144"><FlowText text="&#xA;                Submitted&#xA;              "/></p>
-              <p className="font-normal leading-[17px] relative shrink-0 text-[12px] text-[color:var(--color-text-tertiary,#9895aa)] whitespace-nowrap" data-node-id="207:1145"><FlowText text="&#xA;                10 Dec, 9:30 AM&#xA;              "/></p>
+              <p className="flex-[1_0_0] font-semibold leading-[21px] min-w-px relative text-[14px] text-[color:var(--color-text-primary,#1a1832)]" data-node-id="207:1144" data-ui-type="body-strong"><FlowText text="&#xA;                Submitted&#xA;              "/></p>
+              <p className="font-normal leading-[17px] relative shrink-0 text-[12px] text-[color:var(--color-text-tertiary,#9895aa)] whitespace-nowrap" data-node-id="207:1145" data-ui-type="caption"><FlowText text="&#xA;                10 Dec, 9:30 AM&#xA;              "/></p>
             </div>
-            <p className="font-normal leading-[17px] relative shrink-0 text-[12px] text-[color:var(--color-text-secondary,#6b6882)] w-full" data-node-id="207:1146"><FlowText text="&#xA;              5 items: transcript, passport, IELTS, SMS, study plan&#xA;            "/></p>
+            <p className="font-normal leading-[17px] relative shrink-0 text-[12px] text-[color:var(--color-text-secondary,#6b6882)] w-full" data-node-id="207:1146" data-ui-type="caption"><FlowText text="&#xA;              5 items: transcript, passport, IELTS, SMS, study plan&#xA;            "/></p>
           </div>
         </div>
         <div className="content-stretch flex gap-[14px] items-start overflow-clip relative shrink-0 w-full" data-node-id="207:1147" data-name="Frame">
@@ -86,10 +86,10 @@ export default function VerifyLeadInReview() {
           </div>
           <div className="[word-break:break-word] content-stretch flex flex-[1_0_0] flex-col gap-[2px] items-start min-w-px overflow-clip pb-[24px] relative text-left" data-node-id="207:1151" data-name="Frame">
             <div className="content-stretch flex items-start overflow-clip relative shrink-0 w-full" data-node-id="207:1152" data-name="Frame">
-              <p className="flex-[1_0_0] font-semibold leading-[21px] min-w-px relative text-[14px] text-[color:var(--color-text-primary,#1a1832)]" data-node-id="207:1153"><FlowText text="&#xA;                Advisor review&#xA;              "/></p>
-              <p className="font-bold leading-[17px] relative shrink-0 text-[12px] text-[color:var(--color-text-accent,#c4531a)] whitespace-nowrap" data-node-id="207:1154"><FlowText text="&#xA;                In progress&#xA;              "/></p>
+              <p className="flex-[1_0_0] font-semibold leading-[21px] min-w-px relative text-[14px] text-[color:var(--color-text-primary,#1a1832)]" data-node-id="207:1153" data-ui-type="body-strong"><FlowText text="&#xA;                Advisor review&#xA;              "/></p>
+              <p className="font-bold leading-[17px] relative shrink-0 text-[12px] text-[color:var(--color-text-accent,#c4531a)] whitespace-nowrap" data-node-id="207:1154" data-ui-type="caption"><FlowText text="&#xA;                In progress&#xA;              "/></p>
             </div>
-            <p className="font-normal leading-[17px] relative shrink-0 text-[12px] text-[color:var(--color-text-secondary,#6b6882)] w-full" data-node-id="207:1155"><FlowText text="&#xA;              Advisor: Tanvir Ahmed&#xA;            "/></p>
+            <p className="font-normal leading-[17px] relative shrink-0 text-[12px] text-[color:var(--color-text-secondary,#6b6882)] w-full" data-node-id="207:1155" data-ui-type="caption"><FlowText text="&#xA;              Advisor: Tanvir Ahmed&#xA;            "/></p>
           </div>
         </div>
         <div className="content-stretch flex gap-[14px] items-start overflow-clip relative shrink-0 w-full" data-node-id="207:1156" data-name="Frame">
@@ -98,12 +98,12 @@ export default function VerifyLeadInReview() {
           </div>
           <div className="[word-break:break-word] content-stretch flex flex-[1_0_0] flex-col gap-[2px] items-start min-w-px overflow-clip relative text-left" data-node-id="207:1159" data-name="Frame">
             <div className="content-stretch flex items-start overflow-clip relative shrink-0 text-[color:var(--color-text-tertiary,#9895aa)] w-full" data-node-id="207:1160" data-name="Frame">
-              <p className="flex-[1_0_0] font-semibold leading-[21px] min-w-px relative text-[14px]" data-node-id="207:1161"><FlowText text="&#xA;                Verified as potential&#xA;              "/></p>
-              <p className="font-normal leading-[17px] relative shrink-0 text-[12px] whitespace-nowrap" data-node-id="207:1162"><FlowText text="&#xA;                Expected by 12 Dec&#xA;              "/></p>
+              <p className="flex-[1_0_0] font-semibold leading-[21px] min-w-px relative text-[14px]" data-node-id="207:1161" data-ui-type="body-strong"><FlowText text="&#xA;                Verified as potential&#xA;              "/></p>
+              <p className="font-normal leading-[17px] relative shrink-0 text-[12px] whitespace-nowrap" data-node-id="207:1162" data-ui-type="caption"><FlowText text="&#xA;                Expected by 12 Dec&#xA;              "/></p>
             </div>
-            <p className="font-normal leading-[0] relative shrink-0 text-[0px] text-[color:var(--color-text-secondary,#6b6882)] w-full" data-node-id="207:1163">
+            <p className="font-normal leading-[0] relative shrink-0 text-[0px] text-[color:var(--color-text-secondary,#6b6882)] w-full" data-node-id="207:1163" data-ui-type="amount">
               <span className="leading-[17px] text-[12px]">+</span>
-              <span className="leading-[17px] text-[12px]" style={{ fontVariationSettings: '"wdth" 100' }}>
+              <span className="leading-[17px] text-[12px]" style={{ fontVariationSettings: '"wdth" 100' }} data-ui-currency>
                 ৳
               </span>
               <span className="leading-[17px] text-[12px]"><FlowText text="300 to your wallet"/></span>
@@ -112,9 +112,9 @@ export default function VerifyLeadInReview() {
         </div>
       </a>
       <div className="flex-[1_0_0] min-h-px relative w-[10px]" data-node-id="207:1164" data-name="Spacer"/>
-      <div className="content-stretch flex flex-col items-start overflow-clip pb-[40px] px-[24px] relative shrink-0 w-full" data-node-id="207:1165" data-name="CTA">
-        <a className="border border-[var(--color-border-strong,#c9c6d4)] border-solid content-stretch cursor-pointer flex items-center justify-center overflow-clip px-[22px] py-[17px] relative rounded-[999px] shrink-0 w-full" data-node-id="207:1166" data-name="Button · Back to referrals">
-          <p className="[word-break:break-word] font-bold leading-[20px] relative shrink-0 text-[15px] text-[color:var(--color-text-primary,#1a1832)] text-left whitespace-nowrap" data-node-id="207:1167"><FlowText text="&#xA;            Back to referrals&#xA;          "/></p>
+      <div className="content-stretch flex flex-col items-start overflow-clip pb-[40px] px-[20px] relative shrink-0 w-full" data-node-id="207:1165" data-name="CTA">
+        <a className="border border-[var(--color-border-strong,#c9c6d4)] border-solid content-stretch cursor-pointer flex items-center justify-center overflow-clip px-[22px] py-[17px] relative rounded-[999px] shrink-0 w-full" data-node-id="207:1166" data-name="Button · Back to referrals" data-ui-button="secondary">
+          <p className="[word-break:break-word] font-bold leading-[20px] relative shrink-0 text-[15px] text-[color:var(--color-text-primary,#1a1832)] text-left whitespace-nowrap" data-node-id="207:1167" data-ui-type="body-strong"><FlowText text="&#xA;            Back to referrals&#xA;          "/></p>
         </a>
       </div>
       <div className="-translate-x-1/2 absolute bg-[var(--color-text-primary,#1a1832)] bottom-[8px] h-[5px] left-1/2 rounded-[3px] w-[134px]" data-node-id="207:1168" data-name="Home Indicator"/>

@@ -24,7 +24,7 @@ type StatusBarProps = {
 function StatusBar({ className, theme = "Light" }: StatusBarProps) {
     return (<div className={className || "content-stretch flex h-[54px] items-center pt-[2px] px-[16px] relative w-[402px]"} data-node-id="109:577">
       <div className="content-stretch flex flex-[1_0_0] items-center justify-center min-w-px overflow-clip relative" data-node-id="109:578" data-name="Left">
-        <p className="[word-break:break-word] font-['Inter:Semi_Bold'] font-semibold leading-[normal] not-italic relative shrink-0 text-[#0a0a0f] text-[17px] tracking-[-0.17px] whitespace-nowrap" data-node-id="109:579">
+        <p className="[word-break:break-word] font-['Inter:Semi_Bold'] font-semibold leading-[normal] not-italic relative shrink-0 text-[#0a0a0f] text-[17px] tracking-[-0.17px] whitespace-nowrap" data-node-id="109:579" data-ui-type="h3">
           9:41
         </p>
       </div>
@@ -54,9 +54,9 @@ export default function Referrals({ t = (text: string) => text, additionalReferr
 } = {}) {
     return (<div className="bg-[var(--color-bg-page,#faf8f6)] content-stretch flex flex-col items-start pb-[120px] relative size-full" data-node-id="182:492" data-name="Referrals">
       <StatusBar className="content-stretch flex h-[54px] items-center pt-[2px] px-[16px] relative shrink-0 w-full"/>
-      <div className="content-stretch flex gap-[10px] items-center overflow-clip px-[24px] py-[8px] relative shrink-0 w-full" data-node-id="182:511" data-name="Header">
+      <div className="content-stretch flex gap-[10px] items-center overflow-clip px-[20px] py-[8px] relative shrink-0 w-full" data-node-id="182:511" data-name="Header">
         <div className="content-stretch flex flex-[1_0_0] items-start min-w-px overflow-clip relative" data-node-id="182:512" data-name="Frame">
-          <p className="[word-break:break-word] flex-[1_0_0]  font-extrabold leading-[36px] min-w-px relative text-[30px] text-[color:var(--color-text-primary,#1a1832)] tracking-[-0.75px]" data-node-id="182:513">{t("\n            Referrals\n          ")}</p>
+          <p className="[word-break:break-word] flex-[1_0_0]  font-extrabold leading-[36px] min-w-px relative text-[30px] text-[color:var(--color-text-primary,#1a1832)] tracking-[-0.75px]" data-node-id="182:513" data-ui-type="display">{t("\n            Referrals\n          ")}</p>
         </div>
         <div className="border border-[var(--color-border-default,#e5e2eb)] border-solid content-stretch flex items-center justify-center overflow-clip relative rounded-[20px] shrink-0 size-[40px]" data-node-id="182:514" data-name="Search">
           <div className="relative shrink-0 size-[20px]" data-node-id="182:515" data-name="Icon/search">
@@ -69,18 +69,18 @@ export default function Referrals({ t = (text: string) => text, additionalReferr
           </div>
         </a>
       </div>
-      <div className="content-stretch flex flex-col items-start overflow-clip pb-[20px] px-[24px] relative shrink-0 w-full" data-node-id="182:521" data-name="Sub">
+      <div className="content-stretch flex flex-col items-start overflow-clip pb-[20px] px-[20px] relative shrink-0 w-full" data-node-id="182:521" data-name="Sub">
         <div className="[word-break:break-word] content-stretch flex gap-[6px] items-start overflow-clip relative shrink-0 text-[14px] whitespace-nowrap" data-node-id="182:522" data-name="Frame">
           <p className=" font-normal leading-[21px] relative shrink-0 text-[color:var(--color-text-secondary,#6b6882)]" data-node-id="182:523">{t("\n            9 friends \u00B7\n          ")}</p>
           <p className=" font-bold leading-[0] relative shrink-0 text-[color:var(--color-text-primary,#1a1832)]" data-node-id="182:524">
-            <span className="font-[family-name:var(--font-bengali)] leading-[21px]" style={{ fontVariationSettings: '"wdth" 100' }}>
+            <span className="font-[family-name:var(--font-bengali)] leading-[21px]" style={{ fontVariationSettings: '"wdth" 100' }} data-ui-currency>
               ৳
             </span>
             <span className="leading-[21px]">{t("25,600 in review")}</span>
           </p>
         </div>
       </div>
-      <div className="content-stretch flex flex-col gap-[12px] items-start overflow-clip pb-[22px] px-[24px] relative shrink-0 w-full" data-node-id="182:525" data-name="Pipeline">
+      <div className="content-stretch flex flex-col gap-[12px] items-start overflow-clip pb-[22px] px-[20px] relative shrink-0 w-full" data-node-id="182:525" data-name="Pipeline">
         <div className="content-stretch flex gap-[2px] items-start overflow-clip relative shrink-0 w-full" data-node-id="182:526" data-name="Stage bar">
           <div className="bg-[var(--color-bg-brand,rgba(40,50,112,0.22))] flex-[3_0_0] h-[10px] min-w-px relative rounded-[2px]" data-node-id="182:528" data-name="Rectangle"/>
           <div className="bg-[var(--color-bg-brand,rgba(40,50,112,0.42))] flex-[2_0_0] h-[10px] min-w-px relative rounded-[2px]" data-node-id="182:534" data-name="Rectangle"/>
@@ -92,51 +92,51 @@ export default function Referrals({ t = (text: string) => text, additionalReferr
           <div className="content-stretch flex flex-col items-start overflow-clip relative shrink-0" data-node-id="182:529" data-name="Frame">
             <div className="content-stretch flex gap-[5px] items-center overflow-clip relative shrink-0" data-node-id="182:530" data-name="Frame">
               <div className="bg-[var(--color-bg-brand,rgba(40,50,112,0.22))] relative rounded-[2px] shrink-0 size-[7px]" data-node-id="182:531" data-name="Rectangle"/>
-              <p className="[word-break:break-word]  font-extrabold leading-[21px] relative shrink-0 text-[14px] text-[color:var(--color-text-primary,#1a1832)] whitespace-nowrap" data-node-id="182:532">
+              <p className="[word-break:break-word]  font-extrabold leading-[21px] relative shrink-0 text-[14px] text-[color:var(--color-text-primary,#1a1832)] whitespace-nowrap" data-node-id="182:532" data-ui-type="body-strong">
                 3
               </p>
             </div>
-            <p className="[word-break:break-word]  font-normal leading-[17px] relative shrink-0 text-[12px] text-[color:var(--color-text-tertiary,#9895aa)] whitespace-nowrap" data-node-id="182:533">{t("\n              Enquired\n            ")}</p>
+            <p className="[word-break:break-word]  font-normal leading-[17px] relative shrink-0 text-[12px] text-[color:var(--color-text-tertiary,#9895aa)] whitespace-nowrap" data-node-id="182:533" data-ui-type="caption">{t("\n              Enquired\n            ")}</p>
           </div>
           <div className="content-stretch flex flex-col items-center overflow-clip relative shrink-0" data-node-id="182:535" data-name="Frame">
             <div className="content-stretch flex gap-[5px] items-center overflow-clip relative shrink-0" data-node-id="182:536" data-name="Frame">
               <div className="bg-[var(--color-bg-brand,rgba(40,50,112,0.42))] relative rounded-[2px] shrink-0 size-[7px]" data-node-id="182:537" data-name="Rectangle"/>
-              <p className="[word-break:break-word]  font-extrabold leading-[21px] relative shrink-0 text-[14px] text-[color:var(--color-text-primary,#1a1832)] whitespace-nowrap" data-node-id="182:538">
+              <p className="[word-break:break-word]  font-extrabold leading-[21px] relative shrink-0 text-[14px] text-[color:var(--color-text-primary,#1a1832)] whitespace-nowrap" data-node-id="182:538" data-ui-type="body-strong">
                 2
               </p>
             </div>
-            <p className="[word-break:break-word]  font-normal leading-[17px] relative shrink-0 text-[12px] text-[color:var(--color-text-tertiary,#9895aa)] whitespace-nowrap" data-node-id="182:539">{t("\n              Potential\n            ")}</p>
+            <p className="[word-break:break-word]  font-normal leading-[17px] relative shrink-0 text-[12px] text-[color:var(--color-text-tertiary,#9895aa)] whitespace-nowrap" data-node-id="182:539" data-ui-type="caption">{t("\n              Potential\n            ")}</p>
           </div>
           <div className="content-stretch flex flex-col items-center overflow-clip relative shrink-0" data-node-id="182:541" data-name="Frame">
             <div className="content-stretch flex gap-[5px] items-center overflow-clip relative shrink-0" data-node-id="182:542" data-name="Frame">
               <div className="bg-[var(--color-bg-brand,rgba(40,50,112,0.68))] relative rounded-[2px] shrink-0 size-[7px]" data-node-id="182:543" data-name="Rectangle"/>
-              <p className="[word-break:break-word]  font-extrabold leading-[21px] relative shrink-0 text-[14px] text-[color:var(--color-text-primary,#1a1832)] whitespace-nowrap" data-node-id="182:544">
+              <p className="[word-break:break-word]  font-extrabold leading-[21px] relative shrink-0 text-[14px] text-[color:var(--color-text-primary,#1a1832)] whitespace-nowrap" data-node-id="182:544" data-ui-type="body-strong">
                 2
               </p>
             </div>
-            <p className="[word-break:break-word]  font-normal leading-[17px] relative shrink-0 text-[12px] text-[color:var(--color-text-tertiary,#9895aa)] whitespace-nowrap" data-node-id="182:545">{t("\n              Applied\n            ")}</p>
+            <p className="[word-break:break-word]  font-normal leading-[17px] relative shrink-0 text-[12px] text-[color:var(--color-text-tertiary,#9895aa)] whitespace-nowrap" data-node-id="182:545" data-ui-type="caption">{t("\n              Applied\n            ")}</p>
           </div>
           <div className="content-stretch flex flex-col items-center overflow-clip relative shrink-0" data-node-id="182:547" data-name="Frame">
             <div className="content-stretch flex gap-[5px] items-center overflow-clip relative shrink-0" data-node-id="182:548" data-name="Frame">
               <div className="bg-[var(--color-bg-brand,#283270)] relative rounded-[2px] shrink-0 size-[7px]" data-node-id="182:549" data-name="Rectangle"/>
-              <p className="[word-break:break-word]  font-extrabold leading-[21px] relative shrink-0 text-[14px] text-[color:var(--color-text-primary,#1a1832)] whitespace-nowrap" data-node-id="182:550">
+              <p className="[word-break:break-word]  font-extrabold leading-[21px] relative shrink-0 text-[14px] text-[color:var(--color-text-primary,#1a1832)] whitespace-nowrap" data-node-id="182:550" data-ui-type="body-strong">
                 1
               </p>
             </div>
-            <p className="[word-break:break-word]  font-normal leading-[17px] relative shrink-0 text-[12px] text-[color:var(--color-text-tertiary,#9895aa)] whitespace-nowrap" data-node-id="182:551">{t("\n              Offer\n            ")}</p>
+            <p className="[word-break:break-word]  font-normal leading-[17px] relative shrink-0 text-[12px] text-[color:var(--color-text-tertiary,#9895aa)] whitespace-nowrap" data-node-id="182:551" data-ui-type="caption">{t("\n              Offer\n            ")}</p>
           </div>
           <div className="content-stretch flex flex-col items-end overflow-clip relative shrink-0" data-node-id="182:553" data-name="Frame">
             <div className="content-stretch flex gap-[5px] items-center overflow-clip relative shrink-0" data-node-id="182:554" data-name="Frame">
               <div className="bg-[var(--color-bg-accent,#ea6d28)] relative rounded-[2px] shrink-0 size-[7px]" data-node-id="182:555" data-name="Rectangle"/>
-              <p className="[word-break:break-word]  font-extrabold leading-[21px] relative shrink-0 text-[14px] text-[color:var(--color-text-primary,#1a1832)] whitespace-nowrap" data-node-id="182:556">
+              <p className="[word-break:break-word]  font-extrabold leading-[21px] relative shrink-0 text-[14px] text-[color:var(--color-text-primary,#1a1832)] whitespace-nowrap" data-node-id="182:556" data-ui-type="body-strong">
                 1
               </p>
             </div>
-            <p className="[word-break:break-word]  font-normal leading-[17px] relative shrink-0 text-[12px] text-[color:var(--color-text-tertiary,#9895aa)] whitespace-nowrap" data-node-id="182:557">{t("\n              Enrolled\n            ")}</p>
+            <p className="[word-break:break-word]  font-normal leading-[17px] relative shrink-0 text-[12px] text-[color:var(--color-text-tertiary,#9895aa)] whitespace-nowrap" data-node-id="182:557" data-ui-type="caption">{t("\n              Enrolled\n            ")}</p>
           </div>
         </div>
       </div>
-      <div className="[word-break:break-word] content-stretch flex gap-[8px] items-start leading-[18px] overflow-clip pb-[8px] px-[24px] relative shrink-0 text-[13px] w-full whitespace-nowrap" data-node-id="182:558" data-name="Filters">
+      <div className="[word-break:break-word] content-stretch flex gap-[8px] items-start leading-[18px] overflow-clip pb-[8px] px-[20px] relative shrink-0 text-[13px] w-full whitespace-nowrap" data-node-id="182:558" data-name="Filters">
         <div className="bg-[var(--color-text-primary,#1a1832)] content-stretch flex gap-[6px] items-start overflow-clip px-[14px] py-[9px] relative rounded-[999px] shrink-0" data-node-id="182:559" data-name="Frame">
           <p className=" font-semibold relative shrink-0 text-[color:var(--color-text-inverse,white)]" data-node-id="182:560">{t("\n            All\n          ")}</p>
           <p className=" font-medium relative shrink-0 text-[color:var(--color-text-inverse,rgba(255,255,255,0.6))]" data-node-id="182:561">
@@ -162,11 +162,11 @@ export default function Referrals({ t = (text: string) => text, additionalReferr
           </p>
         </div>
       </div>
-      <div className="content-stretch flex flex-col items-start overflow-clip pt-[18px] px-[24px] relative shrink-0 w-full" data-node-id="182:571" data-name="Needs you">
+      <div className="content-stretch flex flex-col items-start overflow-clip pt-[18px] px-[20px] relative shrink-0 w-full" data-node-id="182:571" data-name="Needs you">
         <div className="content-stretch flex gap-[8px] items-center overflow-clip relative shrink-0" data-node-id="182:572" data-name="Frame">
           <div className="bg-[var(--color-bg-accent,#ea6d28)] h-[12px] relative shrink-0 w-[3px]" data-node-id="182:573" data-name="Rectangle"/>
-          <p className="[word-break:break-word]  font-semibold leading-[14px] relative shrink-0 text-[11px] text-[color:var(--color-text-accent,#c4531a)] tracking-[0.6px] uppercase whitespace-nowrap" data-node-id="182:574">{t("\n            NEEDS YOU\n          ")}</p>
-          <p className="[word-break:break-word]  font-semibold leading-[14px] relative shrink-0 text-[11px] text-[color:var(--color-text-tertiary,#9895aa)] tracking-[0.6px] uppercase whitespace-nowrap" data-node-id="182:575">
+          <p className="[word-break:break-word]  font-semibold leading-[14px] relative shrink-0 text-[11px] text-[color:var(--color-text-accent,#c4531a)] tracking-[0.6px] uppercase whitespace-nowrap" data-node-id="182:574" data-ui-type="overline">{t("\n            NEEDS YOU\n          ")}</p>
+          <p className="[word-break:break-word]  font-semibold leading-[14px] relative shrink-0 text-[11px] text-[color:var(--color-text-tertiary,#9895aa)] tracking-[0.6px] uppercase whitespace-nowrap" data-node-id="182:575" data-ui-type="overline">
             1
           </p>
         </div>
@@ -174,11 +174,11 @@ export default function Referrals({ t = (text: string) => text, additionalReferr
         <div className="bg-[var(--color-border-default,#e5e2eb)] h-px relative shrink-0 w-full" data-node-id="182:577" data-name="Hairline"/>
         <a className="content-stretch cursor-pointer flex gap-[14px] items-center overflow-clip py-[14px] relative shrink-0 w-full" data-node-id="182:578" data-name="Row / Rafiul Islam">
           <div className="bg-[var(--color-bg-accent-soft,#fef2ea)] content-stretch flex items-center justify-center overflow-clip relative rounded-[20px] shrink-0 size-[40px]" data-node-id="182:579" data-name="Frame">
-            <p className="[word-break:break-word]  font-bold leading-[18px] relative shrink-0 text-[13px] text-[color:var(--color-text-accent,#c4531a)] text-left whitespace-nowrap" data-node-id="182:580">{t("\n              RI\n            ")}</p>
+            <p className="[word-break:break-word]  font-bold leading-[18px] relative shrink-0 text-[13px] text-[color:var(--color-text-accent,#c4531a)] text-left whitespace-nowrap" data-node-id="182:580" data-ui-type="label">{t("\n              RI\n            ")}</p>
           </div>
           <div className="content-stretch flex flex-[1_0_0] flex-col gap-[3px] items-start min-w-px overflow-clip relative" data-node-id="182:581" data-name="Frame">
-            <p className="[word-break:break-word]  font-semibold leading-[21px] relative shrink-0 text-[14px] text-[color:var(--color-text-primary,#1a1832)] text-left whitespace-nowrap" data-node-id="182:582">{t("\n              Rafiul Islam\n            ")}</p>
-            <p className="[word-break:break-word]  font-normal leading-[17px] min-w-full overflow-hidden relative shrink-0 text-[12px] text-[color:var(--color-text-tertiary,#9895aa)] text-ellipsis text-left w-[min-content] whitespace-nowrap" data-node-id="182:583">{t("\n              MSc Data Science \u00B7 Northbridge\n            ")}</p>
+            <p className="[word-break:break-word]  font-semibold leading-[21px] relative shrink-0 text-[14px] text-[color:var(--color-text-primary,#1a1832)] text-left whitespace-nowrap" data-node-id="182:582" data-ui-type="body-strong">{t("\n              Rafiul Islam\n            ")}</p>
+            <p className="[word-break:break-word]  font-normal leading-[17px] min-w-full overflow-hidden relative shrink-0 text-[12px] text-[color:var(--color-text-tertiary,#9895aa)] text-ellipsis text-left w-[min-content] whitespace-nowrap" data-node-id="182:583" data-ui-type="caption">{t("\n              MSc Data Science \u00B7 Northbridge\n            ")}</p>
             <div className="content-stretch flex gap-[8px] items-center overflow-clip pt-[4px] relative shrink-0" data-node-id="182:584" data-name="Frame">
               <div className="content-stretch flex gap-[3px] items-start overflow-clip relative shrink-0" data-node-id="182:585" data-name="Stage">
                 <div className="bg-[var(--color-bg-brand,#283270)] h-[3px] relative rounded-[2px] shrink-0 w-[16px]" data-node-id="182:586" data-name="Rectangle"/>
@@ -187,24 +187,24 @@ export default function Referrals({ t = (text: string) => text, additionalReferr
                 <div className="bg-[var(--color-bg-muted,#e8e5e2)] h-[3px] relative rounded-[2px] shrink-0 w-[16px]" data-node-id="182:589" data-name="Rectangle"/>
                 <div className="bg-[var(--color-bg-muted,#e8e5e2)] h-[3px] relative rounded-[2px] shrink-0 w-[16px]" data-node-id="182:590" data-name="Rectangle"/>
               </div>
-              <p className="[word-break:break-word]  font-semibold leading-[17px] relative shrink-0 text-[12px] text-[color:var(--color-text-accent,#c4531a)] text-left whitespace-nowrap" data-node-id="182:591">{t("\n                IELTS certificate needed\n              ")}</p>
+              <p className="[word-break:break-word]  font-semibold leading-[17px] relative shrink-0 text-[12px] text-[color:var(--color-text-accent,#c4531a)] text-left whitespace-nowrap" data-node-id="182:591" data-ui-type="caption">{t("\n                IELTS certificate needed\n              ")}</p>
             </div>
           </div>
-          <div className="border border-[var(--color-border-strong,#c9c6d4)] border-solid content-stretch flex gap-[8px] items-center justify-center overflow-clip pl-[14px] pr-[16px] py-[9px] relative rounded-[999px] shrink-0" data-node-id="182:592" data-name="Button · Remind">
+          <div className="border border-[var(--color-border-strong,#c9c6d4)] border-solid content-stretch flex gap-[8px] items-center justify-center overflow-clip pl-[14px] pr-[16px] py-[9px] relative rounded-[999px] shrink-0" data-node-id="182:592" data-name="Button · Remind" data-ui-button="text">
             <div className="relative shrink-0 size-[15px]" data-node-id="182:593" data-name="Icon/whatsapp">
               <img alt="" className="absolute block inset-0 max-w-none size-full" src={imgIconWhatsapp}/>
             </div>
-            <p className="[word-break:break-word]  font-bold leading-[18px] relative shrink-0 text-[13px] text-[color:var(--color-text-primary,#1a1832)] text-left whitespace-nowrap" data-node-id="182:596">{t("\n              Remind\n            ")}</p>
+            <p className="[word-break:break-word]  font-bold leading-[18px] relative shrink-0 text-[13px] text-[color:var(--color-text-primary,#1a1832)] text-left whitespace-nowrap" data-node-id="182:596" data-ui-type="label">{t("\n              Remind\n            ")}</p>
           </div>
         </a>
         <div className="bg-[var(--color-border-default,#e5e2eb)] h-px relative shrink-0 w-full" data-node-id="182:597" data-name="Hairline"/>
       </div>
       {additionalReferrals}
-      <div className="content-stretch flex flex-col items-start overflow-clip pt-[26px] px-[24px] relative shrink-0 w-full" data-node-id="182:598" data-name="In progress">
+      <div className="content-stretch flex flex-col items-start overflow-clip pt-[26px] px-[20px] relative shrink-0 w-full" data-node-id="182:598" data-name="In progress">
         <div className="content-stretch flex gap-[8px] items-center overflow-clip relative shrink-0" data-node-id="182:599" data-name="Frame">
           <div className="bg-[var(--color-bg-accent,#ea6d28)] h-[12px] relative shrink-0 w-[3px]" data-node-id="182:600" data-name="Rectangle"/>
-          <p className="[word-break:break-word]  font-semibold leading-[14px] relative shrink-0 text-[11px] text-[color:var(--color-text-accent,#c4531a)] tracking-[0.6px] uppercase whitespace-nowrap" data-node-id="182:601">{t("\n            IN PROGRESS\n          ")}</p>
-          <p className="[word-break:break-word]  font-semibold leading-[14px] relative shrink-0 text-[11px] text-[color:var(--color-text-tertiary,#9895aa)] tracking-[0.6px] uppercase whitespace-nowrap" data-node-id="182:602">
+          <p className="[word-break:break-word]  font-semibold leading-[14px] relative shrink-0 text-[11px] text-[color:var(--color-text-accent,#c4531a)] tracking-[0.6px] uppercase whitespace-nowrap" data-node-id="182:601" data-ui-type="overline">{t("\n            IN PROGRESS\n          ")}</p>
+          <p className="[word-break:break-word]  font-semibold leading-[14px] relative shrink-0 text-[11px] text-[color:var(--color-text-tertiary,#9895aa)] tracking-[0.6px] uppercase whitespace-nowrap" data-node-id="182:602" data-ui-type="overline">
             6
           </p>
         </div>
@@ -212,11 +212,11 @@ export default function Referrals({ t = (text: string) => text, additionalReferr
         <div className="bg-[var(--color-border-default,#e5e2eb)] h-px relative shrink-0 w-full" data-node-id="182:604" data-name="Hairline"/>
         <div className="content-stretch flex gap-[14px] items-center overflow-clip py-[14px] relative shrink-0 w-full" data-node-id="182:605" data-name="Row / Tasnia Rahman">
           <div className="bg-[var(--color-bg-brand-tint,#e6e8f4)] content-stretch flex items-center justify-center overflow-clip relative rounded-[20px] shrink-0 size-[40px]" data-node-id="182:606" data-name="Frame">
-            <p className="[word-break:break-word]  font-bold leading-[18px] relative shrink-0 text-[13px] text-[color:var(--color-text-brand,#323d86)] whitespace-nowrap" data-node-id="182:607">{t("\n              TR\n            ")}</p>
+            <p className="[word-break:break-word]  font-bold leading-[18px] relative shrink-0 text-[13px] text-[color:var(--color-text-brand,#323d86)] whitespace-nowrap" data-node-id="182:607" data-ui-type="label">{t("\n              TR\n            ")}</p>
           </div>
           <div className="content-stretch flex flex-[1_0_0] flex-col gap-[3px] items-start min-w-px overflow-clip relative" data-node-id="182:608" data-name="Frame">
-            <p className="[word-break:break-word]  font-semibold leading-[21px] relative shrink-0 text-[14px] text-[color:var(--color-text-primary,#1a1832)] whitespace-nowrap" data-node-id="182:609">{t("\n              Tasnia Rahman\n            ")}</p>
-            <p className="[word-break:break-word]  font-normal leading-[17px] min-w-full overflow-hidden relative shrink-0 text-[12px] text-[color:var(--color-text-tertiary,#9895aa)] text-ellipsis w-[min-content] whitespace-nowrap" data-node-id="182:610">{t("\n              MSc Finance \u00B7 Northbridge\n            ")}</p>
+            <p className="[word-break:break-word]  font-semibold leading-[21px] relative shrink-0 text-[14px] text-[color:var(--color-text-primary,#1a1832)] whitespace-nowrap" data-node-id="182:609" data-ui-type="body-strong">{t("\n              Tasnia Rahman\n            ")}</p>
+            <p className="[word-break:break-word]  font-normal leading-[17px] min-w-full overflow-hidden relative shrink-0 text-[12px] text-[color:var(--color-text-tertiary,#9895aa)] text-ellipsis w-[min-content] whitespace-nowrap" data-node-id="182:610" data-ui-type="caption">{t("\n              MSc Finance \u00B7 Northbridge\n            ")}</p>
             <div className="content-stretch flex gap-[8px] items-center overflow-clip pt-[4px] relative shrink-0" data-node-id="182:611" data-name="Frame">
               <div className="content-stretch flex gap-[3px] items-start overflow-clip relative shrink-0" data-node-id="182:612" data-name="Stage">
                 <div className="bg-[var(--color-bg-brand,#283270)] h-[3px] relative rounded-[2px] shrink-0 w-[16px]" data-node-id="182:613" data-name="Rectangle"/>
@@ -225,22 +225,22 @@ export default function Referrals({ t = (text: string) => text, additionalReferr
                 <div className="bg-[var(--color-bg-brand,#283270)] h-[3px] relative rounded-[2px] shrink-0 w-[16px]" data-node-id="182:616" data-name="Rectangle"/>
                 <div className="bg-[var(--color-bg-muted,#e8e5e2)] h-[3px] relative rounded-[2px] shrink-0 w-[16px]" data-node-id="182:617" data-name="Rectangle"/>
               </div>
-              <p className="[word-break:break-word]  font-semibold leading-[17px] relative shrink-0 text-[12px] text-[color:var(--color-text-primary,#1a1832)] whitespace-nowrap" data-node-id="182:618">{t("\n                Offer received\n              ")}</p>
+              <p className="[word-break:break-word]  font-semibold leading-[17px] relative shrink-0 text-[12px] text-[color:var(--color-text-primary,#1a1832)] whitespace-nowrap" data-node-id="182:618" data-ui-type="caption">{t("\n                Offer received\n              ")}</p>
             </div>
           </div>
           <div className="content-stretch flex flex-col items-end overflow-clip relative shrink-0" data-node-id="182:619" data-name="Frame">
-            <p className="[word-break:break-word]  font-normal leading-[17px] relative shrink-0 text-[12px] text-[color:var(--color-text-tertiary,#9895aa)] whitespace-nowrap" data-node-id="182:620">{t("\n              Yesterday\n            ")}</p>
+            <p className="[word-break:break-word]  font-normal leading-[17px] relative shrink-0 text-[12px] text-[color:var(--color-text-tertiary,#9895aa)] whitespace-nowrap" data-node-id="182:620" data-ui-type="caption">{t("\n              Yesterday\n            ")}</p>
             <IconChevronRight className="relative shrink-0 size-[16px]"/>
           </div>
         </div>
         <div className="bg-[var(--color-border-default,#e5e2eb)] h-px relative shrink-0 w-full" data-node-id="182:623" data-name="Hairline"/>
         <div className="content-stretch flex gap-[14px] items-center overflow-clip py-[14px] relative shrink-0 w-full" data-node-id="182:624" data-name="Row / Mehedi Hasan">
           <div className="bg-[var(--color-bg-muted,#e8e5e2)] content-stretch flex items-center justify-center overflow-clip relative rounded-[20px] shrink-0 size-[40px]" data-node-id="182:625" data-name="Frame">
-            <p className="[word-break:break-word]  font-bold leading-[18px] relative shrink-0 text-[13px] text-[color:var(--color-text-secondary,#6b6882)] whitespace-nowrap" data-node-id="182:626">{t("\n              MH\n            ")}</p>
+            <p className="[word-break:break-word]  font-bold leading-[18px] relative shrink-0 text-[13px] text-[color:var(--color-text-secondary,#6b6882)] whitespace-nowrap" data-node-id="182:626" data-ui-type="label">{t("\n              MH\n            ")}</p>
           </div>
           <div className="content-stretch flex flex-[1_0_0] flex-col gap-[3px] items-start min-w-px overflow-clip relative" data-node-id="182:627" data-name="Frame">
-            <p className="[word-break:break-word]  font-semibold leading-[21px] relative shrink-0 text-[14px] text-[color:var(--color-text-primary,#1a1832)] whitespace-nowrap" data-node-id="182:628">{t("\n              Mehedi Hasan\n            ")}</p>
-            <p className="[word-break:break-word]  font-normal leading-[17px] min-w-full overflow-hidden relative shrink-0 text-[12px] text-[color:var(--color-text-tertiary,#9895aa)] text-ellipsis w-[min-content] whitespace-nowrap" data-node-id="182:629">{t("\n              BSc Computer Science \u00B7 Mapleton\n            ")}</p>
+            <p className="[word-break:break-word]  font-semibold leading-[21px] relative shrink-0 text-[14px] text-[color:var(--color-text-primary,#1a1832)] whitespace-nowrap" data-node-id="182:628" data-ui-type="body-strong">{t("\n              Mehedi Hasan\n            ")}</p>
+            <p className="[word-break:break-word]  font-normal leading-[17px] min-w-full overflow-hidden relative shrink-0 text-[12px] text-[color:var(--color-text-tertiary,#9895aa)] text-ellipsis w-[min-content] whitespace-nowrap" data-node-id="182:629" data-ui-type="caption">{t("\n              BSc Computer Science \u00B7 Mapleton\n            ")}</p>
             <div className="content-stretch flex gap-[8px] items-center overflow-clip pt-[4px] relative shrink-0" data-node-id="182:630" data-name="Frame">
               <div className="content-stretch flex gap-[3px] items-start overflow-clip relative shrink-0" data-node-id="182:631" data-name="Stage">
                 <div className="bg-[var(--color-bg-brand,#283270)] h-[3px] relative rounded-[2px] shrink-0 w-[16px]" data-node-id="182:632" data-name="Rectangle"/>
@@ -249,22 +249,22 @@ export default function Referrals({ t = (text: string) => text, additionalReferr
                 <div className="bg-[var(--color-bg-muted,#e8e5e2)] h-[3px] relative rounded-[2px] shrink-0 w-[16px]" data-node-id="182:635" data-name="Rectangle"/>
                 <div className="bg-[var(--color-bg-muted,#e8e5e2)] h-[3px] relative rounded-[2px] shrink-0 w-[16px]" data-node-id="182:636" data-name="Rectangle"/>
               </div>
-              <p className="[word-break:break-word]  font-semibold leading-[17px] relative shrink-0 text-[12px] text-[color:var(--color-text-primary,#1a1832)] whitespace-nowrap" data-node-id="182:637">{t("\n                Applied\n              ")}</p>
+              <p className="[word-break:break-word]  font-semibold leading-[17px] relative shrink-0 text-[12px] text-[color:var(--color-text-primary,#1a1832)] whitespace-nowrap" data-node-id="182:637" data-ui-type="caption">{t("\n                Applied\n              ")}</p>
             </div>
           </div>
           <div className="content-stretch flex flex-col items-end overflow-clip relative shrink-0" data-node-id="182:638" data-name="Frame">
-            <p className="[word-break:break-word]  font-normal leading-[17px] relative shrink-0 text-[12px] text-[color:var(--color-text-tertiary,#9895aa)] whitespace-nowrap" data-node-id="182:639">{t("\n              1 Dec\n            ")}</p>
+            <p className="[word-break:break-word]  font-normal leading-[17px] relative shrink-0 text-[12px] text-[color:var(--color-text-tertiary,#9895aa)] whitespace-nowrap" data-node-id="182:639" data-ui-type="caption">{t("\n              1 Dec\n            ")}</p>
             <IconChevronRight className="relative shrink-0 size-[16px]"/>
           </div>
         </div>
         <div className="bg-[var(--color-border-default,#e5e2eb)] h-px relative shrink-0 w-full" data-node-id="182:642" data-name="Hairline"/>
         <div className="content-stretch flex gap-[14px] items-center overflow-clip py-[14px] relative shrink-0 w-full" data-node-id="182:643" data-name="Row / Sadia Akter">
           <div className="bg-[var(--color-bg-brand-tint,#e6e8f4)] content-stretch flex items-center justify-center overflow-clip relative rounded-[20px] shrink-0 size-[40px]" data-node-id="182:644" data-name="Frame">
-            <p className="[word-break:break-word]  font-bold leading-[18px] relative shrink-0 text-[13px] text-[color:var(--color-text-brand,#323d86)] whitespace-nowrap" data-node-id="182:645">{t("\n              SA\n            ")}</p>
+            <p className="[word-break:break-word]  font-bold leading-[18px] relative shrink-0 text-[13px] text-[color:var(--color-text-brand,#323d86)] whitespace-nowrap" data-node-id="182:645" data-ui-type="label">{t("\n              SA\n            ")}</p>
           </div>
           <div className="content-stretch flex flex-[1_0_0] flex-col gap-[3px] items-start min-w-px overflow-clip relative" data-node-id="182:646" data-name="Frame">
-            <p className="[word-break:break-word]  font-semibold leading-[21px] relative shrink-0 text-[14px] text-[color:var(--color-text-primary,#1a1832)] whitespace-nowrap" data-node-id="182:647">{t("\n              Sadia Akter\n            ")}</p>
-            <p className="[word-break:break-word]  font-normal leading-[17px] min-w-full overflow-hidden relative shrink-0 text-[12px] text-[color:var(--color-text-tertiary,#9895aa)] text-ellipsis w-[min-content] whitespace-nowrap" data-node-id="182:648">{t("\n              January MBA \u00B7 Westmoor\n            ")}</p>
+            <p className="[word-break:break-word]  font-semibold leading-[21px] relative shrink-0 text-[14px] text-[color:var(--color-text-primary,#1a1832)] whitespace-nowrap" data-node-id="182:647" data-ui-type="body-strong">{t("\n              Sadia Akter\n            ")}</p>
+            <p className="[word-break:break-word]  font-normal leading-[17px] min-w-full overflow-hidden relative shrink-0 text-[12px] text-[color:var(--color-text-tertiary,#9895aa)] text-ellipsis w-[min-content] whitespace-nowrap" data-node-id="182:648" data-ui-type="caption">{t("\n              January MBA \u00B7 Westmoor\n            ")}</p>
             <div className="content-stretch flex gap-[8px] items-center overflow-clip pt-[4px] relative shrink-0" data-node-id="182:649" data-name="Frame">
               <div className="content-stretch flex gap-[3px] items-start overflow-clip relative shrink-0" data-node-id="182:650" data-name="Stage">
                 <div className="bg-[var(--color-bg-brand,#283270)] h-[3px] relative rounded-[2px] shrink-0 w-[16px]" data-node-id="182:651" data-name="Rectangle"/>
@@ -273,22 +273,22 @@ export default function Referrals({ t = (text: string) => text, additionalReferr
                 <div className="bg-[var(--color-bg-muted,#e8e5e2)] h-[3px] relative rounded-[2px] shrink-0 w-[16px]" data-node-id="182:654" data-name="Rectangle"/>
                 <div className="bg-[var(--color-bg-muted,#e8e5e2)] h-[3px] relative rounded-[2px] shrink-0 w-[16px]" data-node-id="182:655" data-name="Rectangle"/>
               </div>
-              <p className="[word-break:break-word]  font-semibold leading-[17px] relative shrink-0 text-[12px] text-[color:var(--color-text-primary,#1a1832)] whitespace-nowrap" data-node-id="182:656">{t("\n                Potential\n              ")}</p>
+              <p className="[word-break:break-word]  font-semibold leading-[17px] relative shrink-0 text-[12px] text-[color:var(--color-text-primary,#1a1832)] whitespace-nowrap" data-node-id="182:656" data-ui-type="caption">{t("\n                Potential\n              ")}</p>
             </div>
           </div>
           <div className="content-stretch flex flex-col items-end overflow-clip relative shrink-0" data-node-id="182:657" data-name="Frame">
-            <p className="[word-break:break-word]  font-normal leading-[17px] relative shrink-0 text-[12px] text-[color:var(--color-text-tertiary,#9895aa)] whitespace-nowrap" data-node-id="182:658">{t("\n              29 Nov\n            ")}</p>
+            <p className="[word-break:break-word]  font-normal leading-[17px] relative shrink-0 text-[12px] text-[color:var(--color-text-tertiary,#9895aa)] whitespace-nowrap" data-node-id="182:658" data-ui-type="caption">{t("\n              29 Nov\n            ")}</p>
             <IconChevronRight className="relative shrink-0 size-[16px]"/>
           </div>
         </div>
         <div className="bg-[var(--color-border-default,#e5e2eb)] h-px relative shrink-0 w-full" data-node-id="182:661" data-name="Hairline"/>
         <div className="content-stretch flex gap-[14px] items-center overflow-clip py-[14px] relative shrink-0 w-full" data-node-id="182:662" data-name="Row / Farhan Kabir">
           <div className="bg-[var(--color-bg-muted,#e8e5e2)] content-stretch flex items-center justify-center overflow-clip relative rounded-[20px] shrink-0 size-[40px]" data-node-id="182:663" data-name="Frame">
-            <p className="[word-break:break-word]  font-bold leading-[18px] relative shrink-0 text-[13px] text-[color:var(--color-text-secondary,#6b6882)] whitespace-nowrap" data-node-id="182:664">{t("\n              FK\n            ")}</p>
+            <p className="[word-break:break-word]  font-bold leading-[18px] relative shrink-0 text-[13px] text-[color:var(--color-text-secondary,#6b6882)] whitespace-nowrap" data-node-id="182:664" data-ui-type="label">{t("\n              FK\n            ")}</p>
           </div>
           <div className="content-stretch flex flex-[1_0_0] flex-col gap-[3px] items-start min-w-px overflow-clip relative" data-node-id="182:665" data-name="Frame">
-            <p className="[word-break:break-word]  font-semibold leading-[21px] relative shrink-0 text-[14px] text-[color:var(--color-text-primary,#1a1832)] whitespace-nowrap" data-node-id="182:666">{t("\n              Farhan Kabir\n            ")}</p>
-            <p className="[word-break:break-word]  font-normal leading-[17px] min-w-full overflow-hidden relative shrink-0 text-[12px] text-[color:var(--color-text-tertiary,#9895aa)] text-ellipsis w-[min-content] whitespace-nowrap" data-node-id="182:667">{t("\n              MA Economics \u00B7 Northbridge\n            ")}</p>
+            <p className="[word-break:break-word]  font-semibold leading-[21px] relative shrink-0 text-[14px] text-[color:var(--color-text-primary,#1a1832)] whitespace-nowrap" data-node-id="182:666" data-ui-type="body-strong">{t("\n              Farhan Kabir\n            ")}</p>
+            <p className="[word-break:break-word]  font-normal leading-[17px] min-w-full overflow-hidden relative shrink-0 text-[12px] text-[color:var(--color-text-tertiary,#9895aa)] text-ellipsis w-[min-content] whitespace-nowrap" data-node-id="182:667" data-ui-type="caption">{t("\n              MA Economics \u00B7 Northbridge\n            ")}</p>
             <div className="content-stretch flex gap-[8px] items-center overflow-clip pt-[4px] relative shrink-0" data-node-id="182:668" data-name="Frame">
               <div className="content-stretch flex gap-[3px] items-start overflow-clip relative shrink-0" data-node-id="182:669" data-name="Stage">
                 <div className="bg-[var(--color-bg-brand,#283270)] h-[3px] relative rounded-[2px] shrink-0 w-[16px]" data-node-id="182:670" data-name="Rectangle"/>
@@ -297,22 +297,22 @@ export default function Referrals({ t = (text: string) => text, additionalReferr
                 <div className="bg-[var(--color-bg-muted,#e8e5e2)] h-[3px] relative rounded-[2px] shrink-0 w-[16px]" data-node-id="182:673" data-name="Rectangle"/>
                 <div className="bg-[var(--color-bg-muted,#e8e5e2)] h-[3px] relative rounded-[2px] shrink-0 w-[16px]" data-node-id="182:674" data-name="Rectangle"/>
               </div>
-              <p className="[word-break:break-word]  font-semibold leading-[17px] relative shrink-0 text-[12px] text-[color:var(--color-text-primary,#1a1832)] whitespace-nowrap" data-node-id="182:675">{t("\n                Potential\n              ")}</p>
+              <p className="[word-break:break-word]  font-semibold leading-[17px] relative shrink-0 text-[12px] text-[color:var(--color-text-primary,#1a1832)] whitespace-nowrap" data-node-id="182:675" data-ui-type="caption">{t("\n                Potential\n              ")}</p>
             </div>
           </div>
           <div className="content-stretch flex flex-col items-end overflow-clip relative shrink-0" data-node-id="182:676" data-name="Frame">
-            <p className="[word-break:break-word]  font-normal leading-[17px] relative shrink-0 text-[12px] text-[color:var(--color-text-tertiary,#9895aa)] whitespace-nowrap" data-node-id="182:677">{t("\n              3 Dec\n            ")}</p>
+            <p className="[word-break:break-word]  font-normal leading-[17px] relative shrink-0 text-[12px] text-[color:var(--color-text-tertiary,#9895aa)] whitespace-nowrap" data-node-id="182:677" data-ui-type="caption">{t("\n              3 Dec\n            ")}</p>
             <IconChevronRight className="relative shrink-0 size-[16px]"/>
           </div>
         </div>
         <div className="bg-[var(--color-border-default,#e5e2eb)] h-px relative shrink-0 w-full" data-node-id="182:680" data-name="Hairline"/>
         <a className="content-stretch cursor-pointer flex gap-[14px] items-center overflow-clip py-[14px] relative shrink-0 w-full" data-node-id="182:681" data-name="Row / Arif Hossain">
           <div className="bg-[var(--color-bg-muted,#e8e5e2)] content-stretch flex items-center justify-center overflow-clip relative rounded-[20px] shrink-0 size-[40px]" data-node-id="182:682" data-name="Frame">
-            <p className="[word-break:break-word]  font-bold leading-[18px] relative shrink-0 text-[13px] text-[color:var(--color-text-secondary,#6b6882)] text-left whitespace-nowrap" data-node-id="182:683">{t("\n              AH\n            ")}</p>
+            <p className="[word-break:break-word]  font-bold leading-[18px] relative shrink-0 text-[13px] text-[color:var(--color-text-secondary,#6b6882)] text-left whitespace-nowrap" data-node-id="182:683" data-ui-type="label">{t("\n              AH\n            ")}</p>
           </div>
           <div className="content-stretch flex flex-[1_0_0] flex-col gap-[3px] items-start min-w-px overflow-clip relative" data-node-id="182:684" data-name="Frame">
-            <p className="[word-break:break-word]  font-semibold leading-[21px] relative shrink-0 text-[14px] text-[color:var(--color-text-primary,#1a1832)] text-left whitespace-nowrap" data-node-id="182:685">{t("\n              Arif Hossain\n            ")}</p>
-            <p className="[word-break:break-word]  font-normal leading-[17px] min-w-full overflow-hidden relative shrink-0 text-[12px] text-[color:var(--color-text-tertiary,#9895aa)] text-ellipsis text-left w-[min-content] whitespace-nowrap" data-node-id="182:686">{t("\n              Engineering 2027 \u00B7 Riverside Tech\n            ")}</p>
+            <p className="[word-break:break-word]  font-semibold leading-[21px] relative shrink-0 text-[14px] text-[color:var(--color-text-primary,#1a1832)] text-left whitespace-nowrap" data-node-id="182:685" data-ui-type="body-strong">{t("\n              Arif Hossain\n            ")}</p>
+            <p className="[word-break:break-word]  font-normal leading-[17px] min-w-full overflow-hidden relative shrink-0 text-[12px] text-[color:var(--color-text-tertiary,#9895aa)] text-ellipsis text-left w-[min-content] whitespace-nowrap" data-node-id="182:686" data-ui-type="caption">{t("\n              Engineering 2027 \u00B7 Riverside Tech\n            ")}</p>
             <div className="content-stretch flex gap-[8px] items-center overflow-clip pt-[4px] relative shrink-0" data-node-id="182:687" data-name="Frame">
               <div className="content-stretch flex gap-[3px] items-start overflow-clip relative shrink-0" data-node-id="182:688" data-name="Stage">
                 <div className="bg-[var(--color-bg-brand,#283270)] h-[3px] relative rounded-[2px] shrink-0 w-[16px]" data-node-id="182:689" data-name="Rectangle"/>
@@ -321,9 +321,9 @@ export default function Referrals({ t = (text: string) => text, additionalReferr
                 <div className="bg-[var(--color-bg-muted,#e8e5e2)] h-[3px] relative rounded-[2px] shrink-0 w-[16px]" data-node-id="182:692" data-name="Rectangle"/>
                 <div className="bg-[var(--color-bg-muted,#e8e5e2)] h-[3px] relative rounded-[2px] shrink-0 w-[16px]" data-node-id="182:693" data-name="Rectangle"/>
               </div>
-              <p className="[word-break:break-word]  font-semibold leading-[0] relative shrink-0 text-[#ea6d28] text-[12px] text-left whitespace-nowrap" data-node-id="182:694">
+              <p className="[word-break:break-word]  font-semibold leading-[0] relative shrink-0 text-[#ea6d28] text-[12px] text-left whitespace-nowrap" data-node-id="182:694" data-ui-type="caption">
                 <span className="leading-[17px]">{t("Add documents \u00B7 earn ")}</span>
-                <span className="font-[family-name:var(--font-bengali)] font-bold leading-[17px]" style={{ fontVariationSettings: '"wdth" 100' }}>
+                <span className="font-[family-name:var(--font-bengali)] font-bold leading-[17px]" style={{ fontVariationSettings: '"wdth" 100' }} data-ui-currency>
                   ৳
                 </span>
                 <span className="leading-[17px]">300</span>
@@ -331,17 +331,17 @@ export default function Referrals({ t = (text: string) => text, additionalReferr
             </div>
           </div>
           <div className="content-stretch flex flex-col items-end overflow-clip relative shrink-0" data-node-id="182:695" data-name="Frame">
-            <p className="[word-break:break-word]  font-normal leading-[17px] relative shrink-0 text-[12px] text-[color:var(--color-text-tertiary,#9895aa)] text-left whitespace-nowrap" data-node-id="182:696">{t("\n              Today\n            ")}</p>
+            <p className="[word-break:break-word]  font-normal leading-[17px] relative shrink-0 text-[12px] text-[color:var(--color-text-tertiary,#9895aa)] text-left whitespace-nowrap" data-node-id="182:696" data-ui-type="caption">{t("\n              Today\n            ")}</p>
             <IconChevronRight className="relative shrink-0 size-[16px]"/>
           </div>
         </a>
         <div className="bg-[var(--color-border-default,#e5e2eb)] h-px relative shrink-0 w-full" data-node-id="182:699" data-name="Hairline"/>
       </div>
-      <div className="content-stretch flex flex-col items-start overflow-clip pt-[26px] px-[24px] relative shrink-0 w-full" data-node-id="182:700" data-name="Enrolled">
+      <div className="content-stretch flex flex-col items-start overflow-clip pt-[26px] px-[20px] relative shrink-0 w-full" data-node-id="182:700" data-name="Enrolled">
         <div className="content-stretch flex gap-[8px] items-center overflow-clip relative shrink-0" data-node-id="182:701" data-name="Frame">
           <div className="bg-[var(--color-bg-accent,#ea6d28)] h-[12px] relative shrink-0 w-[3px]" data-node-id="182:702" data-name="Rectangle"/>
-          <p className="[word-break:break-word]  font-semibold leading-[14px] relative shrink-0 text-[11px] text-[color:var(--color-text-accent,#c4531a)] tracking-[0.6px] uppercase whitespace-nowrap" data-node-id="182:703">{t("\n            ENROLLED\n          ")}</p>
-          <p className="[word-break:break-word]  font-semibold leading-[14px] relative shrink-0 text-[11px] text-[color:var(--color-text-tertiary,#9895aa)] tracking-[0.6px] uppercase whitespace-nowrap" data-node-id="182:704">
+          <p className="[word-break:break-word]  font-semibold leading-[14px] relative shrink-0 text-[11px] text-[color:var(--color-text-accent,#c4531a)] tracking-[0.6px] uppercase whitespace-nowrap" data-node-id="182:703" data-ui-type="overline">{t("\n            ENROLLED\n          ")}</p>
+          <p className="[word-break:break-word]  font-semibold leading-[14px] relative shrink-0 text-[11px] text-[color:var(--color-text-tertiary,#9895aa)] tracking-[0.6px] uppercase whitespace-nowrap" data-node-id="182:704" data-ui-type="overline">
             1
           </p>
         </div>
@@ -349,11 +349,11 @@ export default function Referrals({ t = (text: string) => text, additionalReferr
         <div className="bg-[var(--color-border-default,#e5e2eb)] h-px relative shrink-0 w-full" data-node-id="182:706" data-name="Hairline"/>
         <div className="content-stretch flex gap-[14px] items-center overflow-clip py-[14px] relative shrink-0 w-full" data-node-id="182:707" data-name="Row / Nabila Chowdhury">
           <div className="bg-[var(--color-bg-success,#e8f6ee)] content-stretch flex items-center justify-center overflow-clip relative rounded-[20px] shrink-0 size-[40px]" data-node-id="182:708" data-name="Frame">
-            <p className="[word-break:break-word]  font-bold leading-[18px] relative shrink-0 text-[13px] text-[color:var(--color-text-success,#15803d)] whitespace-nowrap" data-node-id="182:709">{t("\n              NC\n            ")}</p>
+            <p className="[word-break:break-word]  font-bold leading-[18px] relative shrink-0 text-[13px] text-[color:var(--color-text-success,#15803d)] whitespace-nowrap" data-node-id="182:709" data-ui-type="label">{t("\n              NC\n            ")}</p>
           </div>
           <div className="content-stretch flex flex-[1_0_0] flex-col gap-[3px] items-start min-w-px overflow-clip relative" data-node-id="182:710" data-name="Frame">
-            <p className="[word-break:break-word]  font-semibold leading-[21px] relative shrink-0 text-[14px] text-[color:var(--color-text-primary,#1a1832)] whitespace-nowrap" data-node-id="182:711">{t("\n              Nabila Chowdhury\n            ")}</p>
-            <p className="[word-break:break-word]  font-normal leading-[17px] min-w-full overflow-hidden relative shrink-0 text-[12px] text-[color:var(--color-text-tertiary,#9895aa)] text-ellipsis w-[min-content] whitespace-nowrap" data-node-id="182:712">{t("\n              MSc Finance \u00B7 Northbridge\n            ")}</p>
+            <p className="[word-break:break-word]  font-semibold leading-[21px] relative shrink-0 text-[14px] text-[color:var(--color-text-primary,#1a1832)] whitespace-nowrap" data-node-id="182:711" data-ui-type="body-strong">{t("\n              Nabila Chowdhury\n            ")}</p>
+            <p className="[word-break:break-word]  font-normal leading-[17px] min-w-full overflow-hidden relative shrink-0 text-[12px] text-[color:var(--color-text-tertiary,#9895aa)] text-ellipsis w-[min-content] whitespace-nowrap" data-node-id="182:712" data-ui-type="caption">{t("\n              MSc Finance \u00B7 Northbridge\n            ")}</p>
             <div className="content-stretch flex gap-[8px] items-center overflow-clip pt-[4px] relative shrink-0" data-node-id="182:713" data-name="Frame">
               <div className="content-stretch flex gap-[3px] items-start overflow-clip relative shrink-0" data-node-id="182:714" data-name="Stage">
                 <div className="bg-[var(--color-icon-success,#15803d)] h-[3px] relative rounded-[2px] shrink-0 w-[16px]" data-node-id="182:715" data-name="Rectangle"/>
@@ -362,11 +362,11 @@ export default function Referrals({ t = (text: string) => text, additionalReferr
                 <div className="bg-[var(--color-icon-success,#15803d)] h-[3px] relative rounded-[2px] shrink-0 w-[16px]" data-node-id="182:718" data-name="Rectangle"/>
                 <div className="bg-[var(--color-icon-success,#15803d)] h-[3px] relative rounded-[2px] shrink-0 w-[16px]" data-node-id="182:719" data-name="Rectangle"/>
               </div>
-              <p className="[word-break:break-word]  font-semibold leading-[17px] relative shrink-0 text-[12px] text-[color:var(--color-text-success,#15803d)] whitespace-nowrap" data-node-id="182:720">{t("\n                Verifying enrolment\n              ")}</p>
+              <p className="[word-break:break-word]  font-semibold leading-[17px] relative shrink-0 text-[12px] text-[color:var(--color-text-success,#15803d)] whitespace-nowrap" data-node-id="182:720" data-ui-type="caption">{t("\n                Verifying enrolment\n              ")}</p>
             </div>
           </div>
           <div className="content-stretch flex flex-col items-end overflow-clip relative shrink-0" data-node-id="182:721" data-name="Frame">
-            <p className="[word-break:break-word]  font-normal leading-[17px] relative shrink-0 text-[12px] text-[color:var(--color-text-tertiary,#9895aa)] whitespace-nowrap" data-node-id="182:722">{t("\n              Sep 2026\n            ")}</p>
+            <p className="[word-break:break-word]  font-normal leading-[17px] relative shrink-0 text-[12px] text-[color:var(--color-text-tertiary,#9895aa)] whitespace-nowrap" data-node-id="182:722" data-ui-type="caption">{t("\n              Sep 2026\n            ")}</p>
             <IconChevronRight className="relative shrink-0 size-[16px]"/>
           </div>
         </div>
@@ -378,13 +378,13 @@ export default function Referrals({ t = (text: string) => text, additionalReferr
             <div className="relative shrink-0 size-[24px]" data-node-id="I200:7643;198:611" data-name="Icon/home">
               <img alt="" className="absolute block inset-0 max-w-none size-full" src={imgIconHome}/>
             </div>
-            <p className="[word-break:break-word]  font-medium leading-[12px] relative shrink-0 text-[#4a4d66] text-[11px] text-left whitespace-nowrap" data-node-id="I200:7643;194:8097">{t("\n              Home\n            ")}</p>
+            <p className="[word-break:break-word]  font-medium leading-[12px] relative shrink-0 text-[#4a4d66] text-[11px] text-left whitespace-nowrap" data-node-id="I200:7643;194:8097" data-ui-type="caption">{t("\n              Home\n            ")}</p>
           </a>
           <div className="bg-[#dbdded] content-stretch flex flex-col gap-[3px] h-[56px] items-center justify-center overflow-clip relative rounded-[28px] shrink-0 w-[69.6px]" data-node-id="I200:7643;194:8098" data-name="Tab/Referrals">
             <div className="relative shrink-0 size-[24px]" data-node-id="I200:7643;198:613" data-name="Icon/referrals">
               <img alt="" className="absolute block inset-0 max-w-none size-full" src={imgIconReferrals}/>
             </div>
-            <p className="[word-break:break-word]  font-bold leading-[12px] relative shrink-0 text-[#283270] text-[11px] tracking-[0.1px] whitespace-nowrap" data-node-id="I200:7643;194:8100">{t("\n              Referrals\n            ")}</p>
+            <p className="[word-break:break-word]  font-bold leading-[12px] relative shrink-0 text-[#283270] text-[11px] tracking-[0.1px] whitespace-nowrap" data-node-id="I200:7643;194:8100" data-ui-type="caption">{t("\n              Referrals\n            ")}</p>
           </div>
           <div className="content-stretch flex flex-col gap-[8px] h-[56px] items-center justify-center relative shrink-0 w-[69.6px]" data-node-id="I200:7643;198:625" data-name="Tab/Refer">
             <a className="-translate-x-1/2 absolute border-4 border-solid border-white content-stretch cursor-pointer flex items-center justify-center left-1/2 overflow-clip rounded-[30px] shadow-[0px_8px_18px_0px_rgba(235,110,41,0.4)] size-[60px] top-[-34px]" data-node-id="I200:7643;198:626" style={{ backgroundImage: "linear-gradient(135deg, rgb(250, 148, 77) 0%, rgb(227, 92, 26) 71.429%)" }} data-name="Refer button">
@@ -393,19 +393,19 @@ export default function Referrals({ t = (text: string) => text, additionalReferr
               </div>
             </a>
             <div className="relative shrink-0 size-[24px]" data-node-id="I200:7643;203:647" data-name="Icon slot"/>
-            <p className="[word-break:break-word]  font-bold leading-[12px] relative shrink-0 text-[#ea6d28] text-[11px] whitespace-nowrap" data-node-id="I200:7643;203:648">{t("\n              Refer\n            ")}</p>
+            <p className="[word-break:break-word]  font-bold leading-[12px] relative shrink-0 text-[#ea6d28] text-[11px] whitespace-nowrap" data-node-id="I200:7643;203:648" data-ui-type="caption">{t("\n              Refer\n            ")}</p>
           </div>
           <a className="content-stretch cursor-pointer flex flex-col gap-[3px] h-[56px] items-center justify-center overflow-clip relative rounded-[28px] shrink-0 w-[69.6px]" data-node-id="I200:7643;194:8101" data-name="Tab/Wallet">
             <div className="relative shrink-0 size-[24px]" data-node-id="I200:7643;198:618" data-name="Icon/wallet">
               <img alt="" className="absolute block inset-0 max-w-none size-full" src={imgIconWallet}/>
             </div>
-            <p className="[word-break:break-word]  font-medium leading-[12px] relative shrink-0 text-[#4a4d66] text-[11px] text-left whitespace-nowrap" data-node-id="I200:7643;194:8103">{t("\n              Wallet\n            ")}</p>
+            <p className="[word-break:break-word]  font-medium leading-[12px] relative shrink-0 text-[#4a4d66] text-[11px] text-left whitespace-nowrap" data-node-id="I200:7643;194:8103" data-ui-type="caption">{t("\n              Wallet\n            ")}</p>
           </a>
           <a className="content-stretch cursor-pointer flex flex-col gap-[3px] h-[56px] items-center justify-center overflow-clip relative rounded-[28px] shrink-0 w-[69.6px]" data-node-id="I200:7643;194:8104" data-name="Tab/Profile">
             <div className="relative shrink-0 size-[24px]" data-node-id="I200:7643;198:622" data-name="Icon/profile">
               <img alt="" className="absolute block inset-0 max-w-none size-full" src={imgIconProfile}/>
             </div>
-            <p className="[word-break:break-word]  font-medium leading-[12px] relative shrink-0 text-[#4a4d66] text-[11px] text-left whitespace-nowrap" data-node-id="I200:7643;194:8106">{t("\n              Profile\n            ")}</p>
+            <p className="[word-break:break-word]  font-medium leading-[12px] relative shrink-0 text-[#4a4d66] text-[11px] text-left whitespace-nowrap" data-node-id="I200:7643;194:8106" data-ui-type="caption">{t("\n              Profile\n            ")}</p>
           </a>
         </div>
       </div>

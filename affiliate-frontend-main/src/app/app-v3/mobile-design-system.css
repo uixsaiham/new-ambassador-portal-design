@@ -1,0 +1,97 @@
+@import "./mobile-tokens.css";
+
+/* Shared mobile presentation only. No route, validation, or state changes. */
+.mobile-ui{
+  --color-bg-page:var(--ui-page);--color-bg-surface:var(--ui-surface);--color-bg-subtle:var(--ui-subtle);--color-bg-muted:#E8E5E2;
+  --color-bg-brand:var(--ui-brand);--color-bg-accent:var(--ui-accent);
+  --color-text-primary:var(--ui-text);--color-text-secondary:var(--ui-secondary);--color-text-tertiary:var(--ui-muted);--color-text-inverse:#fff;
+  --color-border-default:var(--ui-border);--color-border-strong:#C9C6D4;--color-border-brand:#3E4A9C;
+  font-family:var(--ui-font);color:var(--ui-text);font-size:var(--ui-body-size);line-height:var(--ui-body-line);
+}
+.mobile-ui [data-mobile-canvas]{font-family:var(--ui-font)}
+.mobile-ui :is([data-ui-type="display"],[data-ui-type="h1"],[data-ui-type="h2"],[data-ui-type="h3"],[data-ui-type="body-lg"],[data-ui-type="body"],[data-ui-type="body-strong"]){white-space:normal;overflow-wrap:break-word}
+.mobile-ui [data-ui-type="amount"]{white-space:nowrap;font-variant-numeric:tabular-nums}
+.mobile-ui [data-ui-type="amount"]>span{font-size:inherit;line-height:inherit;font-weight:inherit;letter-spacing:inherit}
+.mobile-ui [data-ui-currency]{font-family:var(--font-bengali),"Noto Sans Bengali",sans-serif!important}
+.mobile-ui [data-ui-type="overline"]{text-transform:uppercase}
+.mobile-ui :lang(bn) [data-ui-type]{letter-spacing:0}
+
+/* Consistent action hierarchy, with accessible targets and a single primary tone. */
+.mobile-ui [data-ui-button]{min-height:48px;box-sizing:border-box;border-radius:var(--ui-radius-control);padding:12px 20px;font-family:var(--ui-font);font-size:var(--ui-button-size);line-height:var(--ui-button-line);font-weight:var(--ui-button-weight);letter-spacing:0;white-space:normal;text-align:center;cursor:pointer}
+.mobile-ui [data-ui-button] p{font:inherit;line-height:inherit;letter-spacing:inherit;color:inherit}
+.mobile-ui [data-ui-button="primary"]{background:var(--ui-accent)!important;background-image:none!important;color:#fff;border-color:var(--ui-accent);box-shadow:0 6px 18px -10px #EA6D2860}
+.mobile-ui [data-ui-button="primary"]:disabled{background:#C9C6D4!important;border-color:#C9C6D4;color:#fff;box-shadow:none;cursor:not-allowed}
+.mobile-ui [data-ui-button="secondary"]{background:#E6E8F4;color:var(--ui-brand);border-color:#C9CDE6;box-shadow:none}
+.mobile-ui [data-ui-button="text"]{min-height:44px;background:transparent;color:var(--ui-brand);border:0;box-shadow:none}
+.mobile-ui [data-ui-button] [data-name^="Icon/"]{width:20px;height:20px;flex-shrink:0}
+.mobile-ui [data-name="Back"],.mobile-ui [data-name="Close"]{width:44px;height:44px;min-width:44px;min-height:44px;border-radius:50%}
+.mobile-ui [data-ui-button]:focus-visible,.mobile-ui button:focus-visible,.mobile-ui a:focus-visible{outline:2px solid var(--ui-accent);outline-offset:3px}
+
+/* Labels and controls keep the Figma field contract regardless of screen. */
+.mobile-ui [data-name^="Field · "]{gap:8px}
+.mobile-ui [data-name^="Field · "]>div:has([data-flow-input]){min-height:48px;height:48px;border-radius:12px;padding-inline:16px;overflow:visible}
+.mobile-ui [data-flow-input]{font-family:var(--ui-font)!important;font-size:var(--ui-body-size)!important;line-height:var(--ui-body-line)!important;font-weight:400!important;letter-spacing:0!important;min-width:0}
+.mobile-ui input[type="checkbox"]{width:20px;height:20px;flex-shrink:0;accent-color:var(--ui-accent)}
+.mobile-ui .flow-otp input{height:56px;border-radius:12px;font-family:var(--ui-font);font-size:24px;line-height:30px;font-weight:600}
+.mobile-ui [data-name="Consent"]{border-radius:16px;padding:16px;overflow:visible}
+.mobile-ui [data-name^="File · "],.mobile-ui [data-name^="Method · "],.mobile-ui [data-name="Receipt"],.mobile-ui [data-name="Statement"],.mobile-ui [data-name="Next unlock"]{border-radius:20px;padding:20px}
+.mobile-ui [data-name="Dropdown menu"]{border-radius:16px}
+.mobile-ui [data-name="Message"]{border-radius:16px;padding:16px}
+.mobile-ui :is(.flow-new-referrals,.flow-live-timeline){padding-inline:20px;font-family:var(--ui-font)}
+.mobile-ui .flow-new-referrals h2,.mobile-ui .flow-live-timeline h3{font-size:var(--ui-overline-size);line-height:var(--ui-overline-line);font-weight:600;letter-spacing:var(--ui-overline-tracking)}
+.mobile-ui .flow-referral-row{padding-block:16px;min-height:72px;font-size:14px;line-height:var(--ui-body-line)}
+.mobile-ui .flow-referral-row strong{font-size:14px;line-height:var(--ui-body-line);font-weight:600}
+.mobile-ui .flow-referral-row small{font-size:12px;line-height:var(--ui-caption-line);white-space:normal}
+.mobile-ui .flow-row-stage{font-size:12px;line-height:var(--ui-caption-line)}
+.mobile-ui .flow-live-timeline p{font-size:14px;line-height:var(--ui-body-line)}
+.mobile-ui .flow-live-timeline span{font-size:12px;line-height:var(--ui-caption-line)}
+
+/* Portal-aligned authentication uses the same mobile type and field sizes. */
+.mobile-ui [data-auth-mode]{padding-inline:20px;font-family:var(--ui-font)}
+.mobile-ui [data-auth-mode] h1{font-size:var(--ui-display-size);line-height:var(--ui-display-line);font-weight:var(--ui-display-weight);letter-spacing:var(--ui-display-tracking)}
+.mobile-ui [data-auth-mode] form>label,.mobile-ui [data-auth-mode] form>label>span:first-child{font-size:var(--ui-label-size);line-height:var(--ui-label-line);font-weight:500}
+.mobile-ui [data-auth-mode] form>label{margin-top:24px}
+.mobile-ui [data-auth-mode] form>label>input,.mobile-ui [data-auth-mode] form>label>select{min-height:48px;border-radius:12px;font-family:var(--ui-font);font-size:14px;line-height:var(--ui-body-line);padding:12px 16px;color:var(--ui-text)}
+.mobile-ui [data-auth-mode] form>label>span:has(>input){min-height:48px;border-radius:12px;box-sizing:border-box}
+.mobile-ui [data-auth-mode] form>label>span>input{font-size:14px;line-height:var(--ui-body-line);padding-block:12px}
+.mobile-ui [data-auth-mode] form>label svg{width:20px;height:20px}
+.mobile-ui [data-auth-mode] header>button{width:44px;height:44px}
+.mobile-ui [data-auth-mode] aside{padding:16px;border-radius:12px;font-size:var(--ui-caption-size);line-height:var(--ui-caption-line)}
+.mobile-ui [data-auth-mode]>button{min-height:48px;border-radius:12px;font-family:var(--ui-font);font-size:15px;line-height:var(--ui-button-line);font-weight:600}
+.mobile-ui [data-auth-mode] ol{margin-bottom:24px;font-size:13px;line-height:var(--ui-label-line)}
+.mobile-ui [data-auth-mode] ol li{font-size:13px;line-height:var(--ui-label-line)}
+.mobile-ui [data-auth-mode] ol b{width:24px;height:24px}
+.mobile-ui [data-auth-mode] form+p{font-size:14px;line-height:var(--ui-body-line);margin-top:24px}
+.mobile-ui [data-auth-mode]>div:last-child:has(a){font-size:12px;line-height:var(--ui-caption-line);flex-wrap:wrap}
+.mobile-ui [data-auth-mode] form>p{font-size:12px;line-height:var(--ui-caption-line)}
+.mobile-ui [data-auth-mode] form>label:has(>input[type=checkbox]){font-size:12px;line-height:var(--ui-caption-line)}
+
+/* Sheets, confirmations and runtime controls share the same visual language. */
+.mobile-ui [role="dialog"]{font-family:var(--ui-font);padding:24px;border-radius:28px;background:var(--ui-page);box-shadow:0 20px 60px #151A3D26}
+.mobile-ui [role="dialog"] h2{font-size:var(--ui-h2-size);line-height:var(--ui-h2-line);font-weight:600;letter-spacing:var(--ui-h2-tracking)}
+.mobile-ui [role="dialog"] p{font-size:14px;line-height:var(--ui-body-line);color:var(--ui-secondary)}
+.mobile-ui [role="dialog"] label{font-size:13px;line-height:var(--ui-label-line)}
+.mobile-ui [role="dialog"] input:not([type=checkbox]),.mobile-ui [role="dialog"] textarea{font-family:var(--ui-font);font-size:14px;line-height:var(--ui-body-line);min-height:48px;border-radius:12px;padding:12px 16px}
+.mobile-ui [role="dialog"] form>button[type="submit"]{font-size:15px;line-height:var(--ui-button-line);font-weight:600;min-height:48px;border-radius:12px;background:var(--ui-accent);color:white}
+.mobile-ui [role="dialog"] button:not([aria-label="Close dialog"]),.mobile-ui [role="dialog"] a{font-family:var(--ui-font);min-height:44px;font-size:14px;line-height:var(--ui-body-line);border-radius:12px}
+.mobile-ui [role="dialog"] small{font-size:12px;line-height:var(--ui-caption-line)}
+.mobile-ui nav[aria-label="App navigation"] button{font-family:var(--ui-font);font-size:12px;line-height:var(--ui-caption-line)}
+.mobile-ui nav[aria-label="App navigation"] button>span>img{width:22px;height:22px;object-fit:contain}
+.mobile-ui nav[aria-label="App navigation"] button:nth-child(3)>span>img{width:28px;height:28px}
+.mobile-ui nav[aria-label="App navigation"] button:nth-child(3)>span{background:var(--ui-accent);background-image:none}
+.mobile-ui [role="status"],.mobile-ui [role="alert"]{font-family:var(--ui-font);font-size:13px;line-height:var(--ui-label-line)}
+@media(prefers-reduced-motion:reduce){.mobile-ui [data-ui-button],.mobile-ui input,.mobile-ui select{transition:none}}
+
+.mobile-ui [data-ui-surface="card"]{border-radius:var(--ui-radius-card);padding:var(--ui-cardPadding)}
+.mobile-ui [data-name^="Campaign /"]{border-radius:20px}
+.mobile-ui [data-mobile-canvas]>[data-name]{height:auto;min-height:844px}
+.mobile-ui [data-mobile-canvas][data-has-tabs=true]>[data-name]{padding-bottom:112px}
+.mobile-ui [data-mobile-canvas]>[data-name]>[data-name="Header"]{min-height:56px;position:sticky;top:54px;z-index:20;background:var(--ui-page)}
+.mobile-ui [data-mobile-canvas]>[data-name]>:is([data-name="Form"],[data-name="Balance"],[data-name="Send to"],[data-name="Campaigns"],[data-name="Recent updates"]){padding-top:24px}
+.mobile-ui [data-mobile-canvas][data-ready=false] [data-name="Button · Submit referral"],.mobile-ui [data-mobile-canvas][data-budget=false] [data-name="Button · Submit for verification"]{background:#C9C6D4!important;border-color:#C9C6D4;box-shadow:none}
+
+.mobile-ui [data-auth-mode] header>button svg{width:20px;height:20px}
+.mobile-ui [data-auth-mode] form>label>span:has(>input)>span:first-child{font-size:14px;line-height:var(--ui-body-line)}
+
+/* Pill shape for the share sheet Copy action. */
+.mobile-ui [data-name="Button · Copy"]{border-radius:999px}

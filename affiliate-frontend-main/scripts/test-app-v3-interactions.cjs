@@ -28,7 +28,7 @@ async function flush(){await React.act(async()=>{await new Promise(resolve=>setT
 async function mount(screen='Splash',preserve=false){if(root)await React.act(async()=>root.unmount());if(!preserve)win.localStorage.clear();win.history.replaceState(null,'','/app-v3'+(screen==='Splash'?'':'?screen='+screen));host=win.document.createElement('div');win.document.body.replaceChildren(host);root=createRoot(host);await React.act(async()=>root.render(React.createElement(Workspace)));await expectScreen(screen);}
 function current(){return host.querySelector('[data-flow-screen]')?.getAttribute('data-flow-screen');}
 async function expectScreen(screen){for(let i=0;i<30;i++){await flush();if(current()===screen&&!host.querySelector('[data-flow-screen] [data-loading]'))return;}assert.equal(current(),screen);assert.ok(!host.querySelector('[data-loading]'),'screen finished loading');}
-function action(value){return [...host.querySelectorAll('[data-flow-action]')].find(node=>node.dataset.flowAction===value);}
+function action(value){return [...host.querySelectorAll('[data-flow-action],[data-auth-submit]')].find(node=>node.dataset.flowAction===value||node.dataset.authSubmit===value);}
 async function click(value){let node=action(value);for(let i=0;!node&&i<10;i++){await flush();node=action(value);}assert.ok(node,'control '+value+' exists on '+current());await React.act(async()=>node.click());await flush();}
 async function textInput(label,value){const input=[...host.querySelectorAll('input,textarea,select')].find(node=>node.getAttribute('aria-label')===label);assert.ok(input,'input '+label+' exists');await React.act(async()=>{const proto=input.tagName==='TEXTAREA'?win.HTMLTextAreaElement.prototype:input.tagName==='SELECT'?win.HTMLSelectElement.prototype:win.HTMLInputElement.prototype;Object.getOwnPropertyDescriptor(proto,'value').set.call(input,value);input.dispatchEvent(new win.Event(input.tagName==='SELECT'?'change':'input',{bubbles:true}));});await flush();return input;}
 async function buttonText(text){const button=[...host.querySelectorAll('button')].find(node=>node.textContent.trim()===text);assert.ok(button,'button '+text+' exists');await React.act(async()=>button.click());await flush();}
@@ -40,8 +40,18 @@ test('Profile rows, settings, editing, language, and persistence operate without
  await click('language:choose');assert.ok(host.querySelector('[role=dialog]'));await buttonText('বাংলা');assert.equal(saved().language,'bn');assert.ok(host.textContent.includes('প্রোফাইল'));
  await mount('Profile',true);assert.equal(saved().profileName,'Sadia Jahan');assert.equal(action('setting:faceId').getAttribute('aria-checked'),'false');
 });
-test('signup starts at Splash, validates the OTP, and carries profile data into Home',async()=>{
- await mount();await React.act(async()=>win.dispatchEvent(new win.Event('app-v3:splash-complete')));await expectScreen('OnboardingLink');await click('button:Next');await expectScreen('OnboardingRewards');await click('button:Get started — it’s free');await expectScreen('JoinMobile');await textInput('Mobile number','01712345678');await click('button:Send code');await expectScreen('JoinCode');await textInput('Verification digit 1','111111');await click('button:Verify');assert.equal(current(),'JoinCode');assert.ok(host.querySelector('[role=alert]'));await textInput('Verification digit 1','482712');await click('button:Verify');await expectScreen('JoinProfile');await textInput('Full name','Sadia Akter');await click('button:Create account');await expectScreen('FaceUnlock');await click('unlock');await expectScreen('Home');assert.ok(host.textContent.includes('Sadia'));assert.equal(saved().authenticated,'yes');
+test('email signup requires contact details, email proof, password and explicit consent without SMS',async()=>{
+ await mount();await React.act(async()=>win.dispatchEvent(new win.Event('app-v3:splash-complete')));await expectScreen('OnboardingLink');await click('button:Next');await expectScreen('OnboardingRewards');await click('button:Get started — it’s free');await expectScreen('JoinMobile');
+ assert.equal(action('button:Send code').disabled,true);
+ await textInput('Email address','sadia@example.com');await textInput('Mobile number','+8801812345678');
+ await click('button:Send code');await expectScreen('JoinCode');assert.ok(host.textContent.includes('sadia@example.com'));assert.ok(!host.textContent.includes('SMS code'));
+ await textInput('Verification digit 1','111111');await click('button:Verify');assert.equal(current(),'JoinCode');assert.ok(host.querySelector('[role=alert]'));
+ await textInput('Verification digit 1','123456');await click('button:Verify');await expectScreen('JoinProfile');
+ assert.equal(action('button:Create account').disabled,true);await textInput('Full name','Sadia Akter');await textInput('Password','NewLocalPass123');
+ assert.equal(action('button:Create account').disabled,true);
+ await React.act(async()=>host.querySelector('input[aria-label="Accept Rewards Terms and Privacy Policy"]').click());
+ await click('button:Create account');await expectScreen('Home');assert.ok(host.textContent.includes('Sadia'));assert.equal(saved().authenticated,'yes');assert.equal(saved().credentialsEmail,'sadia@example.com');assert.ok(saved().passwordHash);assert.equal(saved().password,undefined);assert.equal(saved().otp,undefined);
+ await mount('SignIn',true);await textInput('Email or mobile number','SADIA@example.com');await textInput('Password','NewLocalPass123');await click('button:Sign in');await expectScreen('FaceUnlock');await click('unlock');await expectScreen('Home');
 });
 test('adding a referral requires documents, stores the new row, and credits verification once',async()=>{
  await mount('AddReferral');await textInput('Friend’s full name','Rahim Islam');await textInput('Mobile number','01812345678');await click('button:Continue');await expectScreen('ReferralDocuments');await click('button:Submit referral');assert.ok(host.querySelector('[role=alert]'));
@@ -62,9 +72,27 @@ test('document slots accept local files, preview them, and remove them without u
 test('reminders and advisor messages save locally and WhatsApp opens a composer without sending',async()=>{
  await mount('Referrals');await click('button:Remind');await textInput('Message','Please send the outstanding certificate.');await buttonText('Open WhatsApp composer ↗');assert.ok(opened.at(-1)[0].startsWith('https://wa.me/?text='));await buttonText('Save reminder');assert.equal(JSON.parse(saved().messages)[0].text,'Please send the outstanding certificate.');await click('referral:Tasnia Rahman');await expectScreen('ReferralDetail');assert.ok(host.textContent.includes('Tasnia Rahman'));await click('advisor');await textInput('Message','Can you explain the offer?');await buttonText('Save message');assert.equal(JSON.parse(saved().messages).length,2);assert.ok(host.querySelector('[role=dialog]').textContent.includes('Can you explain the offer?'));
 });
-test('forgot-password OTP updates a hashed local credential and that credential survives reload',async()=>{
- await mount('SignIn');await textInput('Password','wrong');await click('button:Sign in');assert.ok(host.querySelector('[role=alert]'));await click('reset-password');await expectScreen('JoinMobile');await click('button:Send code');await expectScreen('JoinCode');await textInput('Verification digit 1','482712');await click('button:Verify');await textInput('New password','NewLocalPass123');await textInput('Confirm new password','NewLocalPass123');await buttonText('Save password');await expectScreen('SignIn');assert.equal(saved().resetPassword,undefined);assert.ok(saved().passwordHash);assert.equal(saved().credentialsPassword,undefined);await mount('SignIn',true);await textInput('Password','NewLocalPass123');await click('button:Sign in');await expectScreen('FaceUnlock');await click('unlock');await expectScreen('Home');
+test('email password reset verifies the registered email and signs in with the new hashed credential',async()=>{
+ await mount('SignIn');await textInput('Password','wrong');await click('button:Sign in');assert.ok(host.querySelector('[role=alert]'));await buttonText('Forgot?');await expectScreen('JoinMobile');
+ await textInput('Email address','nusrat.jahan@du.ac.bd');await click('button:Send code');await expectScreen('JoinCode');await textInput('Verification digit 1','123456');await click('button:Verify');
+ await textInput('New password','NewLocalPass123');await textInput('Confirm new password','NewLocalPass123');await buttonText('Save password');await expectScreen('Home');
+ assert.equal(saved().resetPassword,undefined);assert.ok(saved().passwordHash);assert.equal(saved().credentialsPassword,undefined);
+ await mount('SignIn',true);await textInput('Password','NewLocalPass123');await click('button:Sign in');await expectScreen('FaceUnlock');await click('unlock');await expectScreen('Home');
 });
+
 test('campaign selection changes the detail screen and QR/share copy uses the selected campaign',async()=>{
  await mount('Campaigns');await click('campaign:WESTMOOR BUSINESS SCHOOL · UK');await expectScreen('CampaignDetail');assert.ok(host.textContent.includes('January MBA — no GMAT required'));await click('button:Share campaign');await expectScreen('ShareSheet');await click('button:Copy');assert.equal(clipboard,'https://va.link/nusrat24/wm');await click('message-language:en');await textInput('Campaign message','A local edited campaign message.');await click('share:More');assert.ok(clipboard.includes('A local edited campaign message.'));
+});
+
+test('Google signup skips code verification, requires a contact number and explicit policy consent',async()=>{
+ await mount('JoinMobile');await buttonText('Continue with Google');await textInput('Google full name','Farhana Islam');await textInput('Google email address','farhana@example.com');await buttonText('Continue with demo Google account');await expectScreen('JoinProfile');
+ assert.ok(host.textContent.includes('Google email verified'));assert.ok(!host.querySelector('input[aria-label="Password"]'));assert.equal(action('button:Create account').disabled,true);
+ await textInput('Mobile number','01912345678');await React.act(async()=>host.querySelector('input[aria-label="Accept Rewards Terms and Privacy Policy"]').click());await click('button:Create account');await expectScreen('Home');assert.equal(saved().credentialsEmail,'farhana@example.com');assert.equal(saved().emailVerified,'yes');
+ await mount('SignIn',true);await textInput('Email or mobile number','farhana@example.com');await textInput('Password','DemoPass123');await click('button:Sign in');assert.equal(current(),'SignIn');assert.ok(host.querySelector('[role=alert]'));
+});
+test('direct profile navigation cannot bypass verified email',async()=>{
+ await mount('JoinProfile');await click('button:Create account');assert.equal(current(),'JoinProfile');assert.ok(host.textContent.includes('Verify your email before creating an account'));
+});
+test('registration rejects an existing email or contact number',async()=>{
+ await mount('JoinMobile');await click('button:Send code');assert.equal(current(),'JoinMobile');assert.ok(host.textContent.includes('already has a local account'));
 });

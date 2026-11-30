@@ -1,6 +1,10 @@
 "use client";
 import { useCallback, useEffect, useLayoutEffect, useRef, useState, type MouseEvent } from "react";
 import Link from "next/link";
+import { usePinnedStatusBar } from "./use-pinned-status-bar";
+import MobileStatusBar from "./MobileStatusBar";
+import MobileAuth from "./MobileAuth";
+import { DEMO_EMAIL_CODE, emailKey, phoneKey, validEmail, validContactPhone, emailChallenge, verifyEmailCode, type EmailChallenge } from "./auth-model";
 import QRCode from "qrcode";
 import Image from "next/image";
 import catalog from "./catalog.json";
@@ -13,6 +17,7 @@ import { campaignFields } from "./campaign-data";
 import { DemoDialogPanel, type DemoDialog } from "./demo-dialog";
 import s from "./workspace.module.css";
 import "./runtime.css";
+import "./mobile-design-system.css";
 
 const storageKey="varsity-app-v3-local-demo";
 const bindings=controlBindings as Record<string,Record<string,string>>;
@@ -21,7 +26,7 @@ const tabScreens=new Set(["Home","Campaigns","Referrals","Wallet","Profile"]);
 const fileScreens=new Set(["ReferralDocuments","ReferralTestType","ReferralNoTest","VerificationUpload","VerificationChecklist"]);
 const activeNames:Record<string,string>={Home:"Home",Campaigns:"Home",Referrals:"Referrals",Wallet:"Wallet",Profile:"Profile"};
 const fileNames:Record<string,string>={ssc:"SSC_Certificate_Arif.pdf",hsc:"HSC_Certificate_Arif.pdf",academic:"HSC_Transcript_Arif.pdf",passport:"Passport_Arif.jpg",englishReport:"IELTS_TRF_6.5.pdf",receipt:"bkash_receipt_REQ-10582.png"};
-const freshData=():DemoData=>({...initialData,accountType:"Bank account",activeScreen:"Splash",paymentAmount:"2000"});
+const freshData=():DemoData=>({...initialData,credentialsEmail:initialData.email,loginIdentifier:initialData.mobile,accountType:"Bank account",activeScreen:"Splash",paymentAmount:"2000"});
 const normalized=(value:string)=>value.replace(/\s+/g," ").trim();
 const jsonMap=(value:string|undefined):Record<string,string>=>{try{return JSON.parse(value||"{}");}catch{return {};}};
 const adminLeadRecords=[{name:"Arif Hossain",ambassador:"Nusrat Jahan",course:"Engineering 2027 · Riverside Tech"},{name:"Sumaiya Islam",ambassador:"Rakib Hasan",course:"MSc · Northbridge"},{name:"Tanjim Ahmed",ambassador:"Nusrat Jahan",course:"MBA · Westmoor"},{name:"Mim Akter",ambassador:"Sabbir Rahman",course:"BSc CS · Mapleton"},{name:"Rifat Karim",ambassador:"Anika Tabassum",course:"Nursing · Harbourview"},{name:"Shafin Chowdhury",ambassador:"Rakib Hasan",course:"MSc · Northbridge"}];
@@ -31,6 +36,9 @@ export default function AppV3Workspace(){
  const [active,setActive]=useState("Splash");
  const [data,setData]=useState<DemoData>(freshData);
  const dataRef=useRef(data);
+ const challenge=useRef<EmailChallenge|null>(null);
+ const authProof=useRef<{email:string;expiresAt:number;method:"email"|"google"|"reset"}|null>(null);
+ const authBusy=useRef(false);
  const [storageReady,setStorageReady]=useState(false);
  const [notice,setNotice]=useState("");const [error,setError]=useState("");
  const [dialog,setDialog]=useState<DemoDialog|null>(null);
@@ -41,6 +49,8 @@ export default function AppV3Workspace(){
  const history=useRef<string[]>([]);const currentScreen=useRef("Splash");const lastInput=useRef<HTMLInputElement|null>(null);
  const fileStore=useRef(new Map<string,{file:File;url:string}>());
  const entry=catalog.find(screen=>screen.component===active)??catalog[0];const ScreenComponent=screenComponents[active];const admin=entry.width>390;
+ const statusHost=useRef<HTMLDivElement>(null);
+ usePinnedStatusBar(canvas,statusHost,`${active}-${resetNonce}`,scale,!admin);
  const commit=useCallback((update:DemoData|((current:DemoData)=>DemoData))=>{const next=typeof update==="function"?update(dataRef.current):update;dataRef.current=next;setData(next);return next;},[]);
  const closeDialog=useCallback(()=>setDialog(null),[]);
  const openDialog=(value:DemoDialog)=>{setError("");setDialog(value);};
@@ -125,29 +135,62 @@ export default function AppV3Workspace(){
  const previewFile=(field:string)=>{const stored=fileStore.current.get(field);openDialog({kind:"file",title:field==="receipt"?"Payout receipt":"Document preview",filename:stored?.file.name||data[field]||fileNames[field]||"Sample document",url:stored?.url,mime:stored?.file.type,target:field});};
  const useSampleFile=()=>{const field=active==="VerificationUpload"?uploadFor:!data.ssc?"ssc":"hsc";setValue(field,fileNames[field]||"Sample_document.pdf");if(active==="VerificationUpload")back();else if(field==="hsc")go(data.english==="No"?"ReferralNoTest":"ReferralTestType");setNotice("Sample document added locally");};
  const applyLedger=(action:LedgerAction)=>{try{commit(current=>updateLedger(current,action));return true;}catch(error){setError(error instanceof Error?error.message:"Could not update this record.");return false;}};
- const reminder=(name=data.selectedName||"Rafiul Islam")=>{commit(current=>({...current,composeMessage:`Hi ${name.split(" ")[0]}, just checking in on your university application. Please share the outstanding documents with your Varsity advisor so your next step can move forward.`}));openDialog({kind:"reminder",title:`Remind ${name.split(" ")[0]}`,body:"Edit and save a reminder locally, or open WhatsApp to send it yourself.",target:name});};
+ const reminder=(name=data.selectedName||"Rafiul Islam")=>{commit(current=>({...current,composeMessage:`Hi ${name.split(" ")[0]}, just checking in on your university application. Please share the outstanding documents with your BHE Uni advisor so your next step can move forward.`}));openDialog({kind:"reminder",title:`Remind ${name.split(" ")[0]}`,body:"Edit and save a reminder locally, or open WhatsApp to send it yourself.",target:name});};
  const startReferral=()=>{commit(current=>({...current,draftId:String(currentTime()),lastSubmittedDraft:"",profileEditing:"no"}));go("AddReferral");};
  const ensureRequest=()=>{const current=dataRef.current;if(["review","approved"].includes(current.payoutStatus))return true;if(current.payoutStatus==="paid"){setError("This request has already been paid. Create a new request from Wallet.");return false;}return applyLedger("request");};
  const submit=async(button:string,next:string)=>{
   const current=dataRef.current;
-  if(button==="Get started — it’s free")commit(data=>({...data,authIntent:"register",profileEditing:"no"}));
-  if(button==="I already have an account"||button==="Use password instead")commit(data=>({...data,authIntent:"signin"}));
-  if(button==="Use a one-time code instead"){if(!validMobile(current.mobile)){setError("Enter a valid mobile number first.");return;}commit(value=>({...value,authIntent:"signin",otp:"",otpResendAt:String(currentTime()+24000)}));go("JoinCode");return;}
-  if(active==="JoinMobile"){if(!validMobile(current.mobile)){setError("Enter a valid Bangladeshi mobile number.");return;}commit(value=>({...value,otp:"",otpResendAt:String(currentTime()+24000)}));go("JoinCode");setNotice("Local demo verification code: 482712");return;}
+  if(button==="Get started — it’s free"){
+   challenge.current=null;authProof.current=null;
+   commit(value=>({...value,authIntent:"register",signupMethod:"email",profileEditing:"no",email:"",mobile:"",profileName:"",password:"",terms:"no",counsellor:"",counsellorId:""}));
+  }
+  if(button==="I already have an account"||button==="Use password instead"){challenge.current=null;authProof.current=null;commit(value=>({...value,authIntent:"signin",profileEditing:"no"}));}
+  if(button==="Use a one-time code instead"){setError("Sign in with your email or mobile number and password. Use Forgot password for email recovery.");return;}
+  if(active==="JoinMobile"){
+   if(!validEmail(current.email||"")){setError("Enter a valid email address.");return;}
+   if(current.authIntent!=="reset"&&!validContactPhone(current.mobile||"")){setError("Enter a valid Bangladeshi contact number. No SMS verification is required.");return;}
+   if(current.authIntent!=="reset"&&(emailKey(current.email)===emailKey(current.credentialsEmail||initialData.email)||phoneKey(current.mobile)===phoneKey(current.credentialsMobile||""))){setError("This email or mobile number already has a local account. Sign in instead.");return;}
+   const purpose=current.authIntent==="reset"?"reset":"register";
+   if(challenge.current?.email===emailKey(current.email)&&challenge.current.purpose===purpose&&currentTime()<challenge.current.resendAt){setError(`Please wait ${Math.ceil((challenge.current.resendAt-currentTime())/1000)} seconds before requesting another email code.`);return;}
+   challenge.current=emailChallenge(current.email,purpose,currentTime());authProof.current=null;
+   commit(value=>({...value,authIntent:purpose,signupMethod:"email",otp:"",otpResendAt:String(challenge.current!.resendAt)}));
+   go("JoinCode");setNotice(`Local email code: ${DEMO_EMAIL_CODE}. No email is sent.`);return;
+  }
   if(active==="JoinCode"){
-   if(current.otp!=="482712"){setError("Enter demo code 482712 to continue.");return;}
-   if(current.authIntent==="reset"){openDialog({kind:"reset-password",title:"Set a new demo password",body:"This changes only the local prototype login."});return;}
-   if(current.authIntent==="signin"){commit(value=>({...value,authenticated:"yes",authIntent:""}));go(current.faceId==="no"?"Home":"FaceUnlock");return;}
+   const purpose=current.authIntent==="reset"?"reset":"register";
+   const problem=verifyEmailCode(challenge.current,current.email,purpose,current.otp,currentTime());
+   if(problem){setError(problem);return;}
+   if(purpose==="reset"&&emailKey(current.email)!==emailKey(current.credentialsEmail||initialData.email)){setError("Invalid or expired email code. Request a new code for your registered email.");return;}
+   authProof.current={email:emailKey(current.email),expiresAt:currentTime()+30*60_000,method:purpose==="reset"?"reset":"email"};
+   commit(value=>({...value,otp:""}));
+   if(purpose==="reset"){openDialog({kind:"reset-password",title:"Set a new password",body:"Use at least 8 characters. This updates the local prototype account."});return;}
+   go("JoinProfile");return;
   }
   if(active==="JoinProfile"){
-   if(!current.profileName.trim()||(current.profileEditing!=="yes"&&current.terms!=="yes")){setError("Enter your name and accept the demo terms to continue.");return;}
-   if(current.email&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(current.email)){setError("Enter a valid email, or leave it empty.");return;}
-   if(current.profileEditing==="yes"){commit(value=>({...value,profileEditing:"no"}));go("Profile");setNotice("Profile saved");return;}
-   commit(value=>({...value,credentialsMobile:value.mobile.replace(/\D/g,"").replace(/^0/,""),authenticated:"yes",onboardingComplete:"yes"}));
+   if(!current.profileName.trim()||!validEmail(current.email||"")||!validContactPhone(current.mobile||"")){setError("Full name, valid email and a valid contact number are required.");return;}
+   if(current.profileEditing==="yes"){commit(value=>({...value,profileEditing:"no",credentialsMobile:phoneKey(value.mobile)}));go("Profile");setNotice("Profile saved");return;}
+   if(!authProof.current||authProof.current.email!==emailKey(current.email)||authProof.current.expiresAt<=currentTime()||authProof.current.method==="reset"){setError("Verify your email before creating an account. Return to the email step.");return;}
+   if(current.terms!=="yes"){setError("Accept the Rewards Terms and Conditions and Privacy Policy to continue.");return;}
+   const google=authProof.current.method==="google";
+   if(phoneKey(current.mobile)===phoneKey(current.credentialsMobile||"")){setError("This mobile number already has a local account. Use a different number or sign in.");return;}
+   if(!google&&current.password.length<8){setError("Create a password with at least 8 characters.");return;}
+   if(authBusy.current)return;
+   authBusy.current=true;commit(value=>({...value,authBusy:"yes"}));
+   try{
+    const record=google?{passwordHash:"",passwordSalt:""}:await passwordRecord(current.password);
+    authProof.current=null;challenge.current=null;
+    commit(value=>({...value,...record,credentialsEmail:emailKey(current.email),credentialsMobile:phoneKey(current.mobile),credentialsPassword:"",password:"",accountAuthMethod:google?"google":"email",termsAcceptedAt:new Date(currentTime()).toISOString(),emailVerified:"yes",authenticated:"yes",authIntent:"",onboardingComplete:"yes",authBusy:"no"}));
+    go("Home");
+   }catch{setError("Account creation requires Web Crypto on localhost or HTTPS.");}
+   finally{authBusy.current=false;commit(value=>({...value,authBusy:"no"}));}
+   return;
   }
   if(active==="SignIn"){
-   const mobile=current.mobile.replace(/\D/g,"").replace(/^0/,"");if(mobile!==current.credentialsMobile||!await passwordMatches(current,current.password)){setError("The mobile number or demo password is incorrect. Use the sample account or reset the local password.");return;}
-   commit(value=>({...value,authenticated:"yes",unlockDestination:""}));go(current.unlockDestination||(current.faceId==="no"?"Home":"FaceUnlock"));return;
+   const identifier=current.loginIdentifier?.trim()||"";
+   const matches=identifier.includes("@")?emailKey(identifier)===emailKey(current.credentialsEmail||initialData.email):validContactPhone(identifier)&&phoneKey(identifier)===phoneKey(current.credentialsMobile||"");
+   if(!matches||!current.password||!await passwordMatches(current,current.password)){setError("Incorrect email, mobile number or password.");return;}
+   const destination=current.unlockDestination||(current.faceId==="no"?"Home":"FaceUnlock");
+   commit(value=>({...value,authenticated:"yes",password:"",authIntent:"",unlockDestination:""}));go(destination);return;
   }
   if(active==="AddReferral"&&(!current.friendName.trim()||!validMobile(current.friendMobile)||current.consent!=="yes")){setError("Enter your friend’s name and valid mobile number, and confirm their consent.");return;}
   if(["ReferralDocuments","ReferralNoTest","ReferralTestType"].includes(active)){
@@ -186,6 +229,15 @@ export default function AppV3Workspace(){
  const download=(content:string,name:string,type="text/csv;charset=utf-8")=>{const url=URL.createObjectURL(new Blob([content],{type}));const link=document.createElement("a");link.href=url;link.download=name;document.body.append(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);};
  const execute=(action:string,node?:HTMLElement)=>{
   const [kind,...rest]=action.split(":");const value=rest.join(":");const current=dataRef.current;
+  if(kind==="auth"){
+   if(value==="register"){void submit("Get started — it’s free","JoinMobile");return;}
+   if(value==="signin"){challenge.current=null;authProof.current=null;commit(data=>({...data,authIntent:"signin",password:"",profileEditing:"no"}));go("SignIn");return;}
+   if(value==="google"){
+    authProof.current=null;
+    commit(data=>({...data,authIntent:active==="SignIn"?"signin":"register",googleName:"",googleEmail:""}));
+    openDialog({kind:"google-identity",title:"Google account · local preview",body:"Google sign-in is simulated in this prototype. Enter a demo Google identity; this does not contact Google."});return;
+   }
+  }
   if(kind==="button"){
    if(["Remind","Remind on WhatsApp"].includes(value)){reminder();return;}
    if(value==="Copy"){void copy(campaignUrl(),"Campaign link copied");return;}
@@ -199,9 +251,15 @@ export default function AppV3Workspace(){
   if(kind==="unlock"){const destination=current.unlockDestination||"Home";commit(data=>({...data,authenticated:"yes",unlockDestination:""}));go(destination);return;}
   if(kind==="edit-profile"){commit(data=>({...data,profileEditing:"yes"}));go("JoinProfile");return;}
   if(kind==="logout"){openDialog({kind:"confirm-logout",title:"Log out?",body:"Your profile, local referrals and preferences will stay on this device."});return;}
-  if(kind==="reset-password"){commit(data=>({...data,authIntent:"reset"}));go("JoinMobile");return;}
-  if(kind==="change-mobile"){go("JoinMobile");return;}
-  if(kind==="resend-code"){const remaining=Math.ceil((Number(current.otpResendAt||0)-currentTime())/1000);if(remaining>0){setNotice(`You can resend in ${remaining} seconds.`);return;}commit(data=>({...data,otp:"",otpResendAt:String(currentTime()+24000)}));setNotice("Demo verification code: 482712");return;}
+  if(kind==="reset-password"){challenge.current=null;authProof.current=null;commit(data=>({...data,authIntent:"reset",email:"",otp:"",password:""}));go("JoinMobile");return;}
+  if(kind==="change-mobile"){authProof.current=null;challenge.current=null;commit(data=>({...data,otp:""}));go("JoinMobile");return;}
+  if(kind==="resend-code"){
+   if(!challenge.current||challenge.current.email!==emailKey(current.email)){setError("Return to the email step and request a code.");return;}
+   const remaining=Math.ceil((challenge.current.resendAt-currentTime())/1000);
+   if(remaining>0){setNotice(`You can resend in ${remaining} seconds.`);return;}
+   challenge.current=emailChallenge(current.email,challenge.current.purpose,currentTime());authProof.current=null;
+   commit(data=>({...data,otp:"",otpResendAt:String(challenge.current!.resendAt)}));setNotice(`New local email code: ${DEMO_EMAIL_CODE}`);return;
+  }
   if(kind==="keypad"){
    const key=active==="JoinCode"?"otp":lastInput.current?.dataset.flowInput||"mobile";const raw=current[key]||"";const input=lastInput.current;
    if(key==="otp"){const label=input?.getAttribute("aria-label")||"";const index=label.match(/digit (\d)/)?.[1];const position=index?Number(index)-1:Math.min(raw.trim().length,5);const digits=Array.from({length:6},(_,i)=>raw[i]||" ");if(value==="delete")digits[position]=" ";else digits[position]=value;setValue(key,digits.join("").trimEnd());requestAnimationFrame(()=>{const next=canvas.current?.querySelectorAll<HTMLInputElement>(".flow-otp input")[Math.max(0,Math.min(5,position+(value==="delete"?-1:1)))];next?.focus();});return;}
@@ -218,7 +276,7 @@ export default function AppV3Workspace(){
    if(value==="QR code"){void showQr(true);return;}
    const message=value==="reminder-whatsapp"?current.composeMessage:`${currentMessage()}\n${campaignUrl()}`;
    if(value==="WhatsApp"||value==="reminder-whatsapp"){window.open(`https://wa.me/?text=${encodeURIComponent(message)}`,"_blank","noopener,noreferrer");setNotice("WhatsApp composer opened. You choose the recipient and send.");return;}
-   if(navigator.share){void navigator.share({title:current.campaignTitle||"Varsity Ambassadors",text:message}).catch(error=>{if(!(error instanceof Error&&error.name==="AbortError"))void copy(message,"Sharing unavailable; message copied");});}else void copy(message,"Message copied; paste it into your chosen app");return;
+   if(navigator.share){void navigator.share({title:current.campaignTitle||"BHE Uni Ambassadors",text:message}).catch(error=>{if(!(error instanceof Error&&error.name==="AbortError"))void copy(message,"Sharing unavailable; message copied");});}else void copy(message,"Message copied; paste it into your chosen app");return;
   }
   if(kind==="filter"||kind==="admin-filter"){setFilter(value);return;}
   if(kind==="search"){openDialog({kind:"search",title:"Search"});return;}
@@ -257,7 +315,24 @@ export default function AppV3Workspace(){
   if(!dialog)return;const current=dataRef.current;
   if(dialog.kind==="confirm-cancel"){if(applyLedger("cancel")){go("Wallet");setNotice("Request cancelled. The held amount is available again.");}return;}
   if(dialog.kind==="confirm-logout"){commit(data=>({...data,authenticated:"no",password:"",authIntent:"signin"}));go("SignIn");return;}
-  if(dialog.kind==="reset-password"){if((current.resetPassword||"").length<8||current.resetPassword!==current.resetConfirm){setError("Use at least 8 characters and enter the same password twice.");return;}let record;try{record=await passwordRecord(current.resetPassword);}catch{setError("Password reset requires a browser with Web Crypto on localhost or HTTPS.");return;}commit(data=>({...data,...record,credentialsPassword:data.resetPassword,password:data.resetPassword,resetPassword:"",resetConfirm:"",authIntent:"signin"}));go("SignIn");setNotice("Local demo password updated");return;}
+  if(dialog.kind==="reset-password"){
+   if(!authProof.current||authProof.current.method!=="reset"||authProof.current.expiresAt<=currentTime()||authProof.current.email!==emailKey(current.credentialsEmail||initialData.email)){setError("Verify your registered email before resetting the password.");return;}
+   if((current.resetPassword||"").length<8||current.resetPassword!==current.resetConfirm){setError("Use at least 8 characters and enter the same password twice.");return;}
+   let record;try{record=await passwordRecord(current.resetPassword);}catch{setError("Password reset requires Web Crypto on localhost or HTTPS.");return;}
+   authProof.current=null;challenge.current=null;
+   commit(data=>({...data,...record,credentialsPassword:"",password:"",resetPassword:"",resetConfirm:"",authenticated:"yes",authIntent:""}));go("Home");setNotice("Password updated. You are signed in.");return;
+  }
+  if(dialog.kind==="google-identity"){
+   if(!validEmail(current.googleEmail||"")||!current.googleName?.trim()){setError("Enter a demo Google full name and valid email address.");return;}
+   const existing=emailKey(current.googleEmail)===emailKey(current.credentialsEmail||initialData.email);
+   if(current.authIntent==="signin"){
+    if(!existing){setError("No local account matches this Google email. Create an account first.");return;}
+    commit(data=>({...data,authenticated:"yes",authIntent:"",googleName:"",googleEmail:""}));go("Home");return;
+   }
+   if(existing){setError("This Google email already has a local account. Sign in instead.");return;}
+   authProof.current={email:emailKey(current.googleEmail),expiresAt:currentTime()+30*60_000,method:"google"};
+   commit(data=>({...data,profileName:data.googleName.trim(),email:emailKey(data.googleEmail),mobile:"",password:"",terms:"no",signupMethod:"google",googleName:"",googleEmail:""}));go("JoinProfile");return;
+  }
   if(dialog.kind==="reminder"||dialog.kind==="advisor"){
    if(!current.composeMessage?.trim()){setError("Write a message first.");return;}
    let messages:{text:string;at:string;target:string}[]=[];try{messages=JSON.parse(current.messages||"[]");}catch{}
@@ -279,7 +354,7 @@ export default function AppV3Workspace(){
  const restart=()=>{history.current=[];for(const item of fileStore.current.values())URL.revokeObjectURL(item.url);fileStore.current.clear();commit(freshData());currentScreen.current="Splash";setActive("Splash");setResetNonce(value=>value+1);setError("");setDialog(null);window.history.replaceState({appV3:true,screen:"Splash"},"","/app-v3");};
  return <FlowProvider data={data} setValue={setValue}><main className={s.workspace}>
   <aside className={s.tools}>
-   <Link className={s.back} href="/">← Landing page</Link><p className={s.eyebrow}>VARSITY AMBASSADORS</p><h1>App v3 <span>· 2027</span></h1><p className={s.intro}>Complete local prototype · 35 screens</p>
+   <Link className={s.back} href="/">← Landing page</Link><p className={s.eyebrow}>BHE UNI AMBASSADORS</p><h1>App v3 <span>· 2027</span></h1><p className={s.intro}>Complete local prototype · 35 screens</p>
    <div className={s.workspaceActions}><button onClick={back}>← Back</button><button onClick={restart}>Restart from Splash</button></div>
    <nav className={s.screenList} aria-label="Browse every Figma screen">{groups.map(group=><details key={group.label} open={group.screens.includes(active)}><summary>{group.label}<span>{group.screens.length}</span></summary>{group.screens.map(name=><button key={name} onClick={()=>go(name)} aria-current={active===name?"page":undefined}>{catalog.find(screen=>screen.component===name)?.name}<span aria-hidden="true">↗</span></button>)}</details>)}</nav>
    <div className={s.notes}><strong>{admin?"Desktop admin":"390 px · Mobile"} · Local demo</strong><p>Sample data from Figma. OTP: <b>482712</b>. Face ID is simulated. Files stay local; no payments or messages are sent.</p>{fileScreens.has(active)&&<button className={s.sampleButton} onClick={useSampleFile}>Use sample document</button>}
@@ -289,12 +364,13 @@ export default function AppV3Workspace(){
   </aside>
   <section className={s.stage} aria-label={`${entry.name} design preview`}>
    <div className={s.screenLabel}><strong>{entry.name}</strong><span>{entry.width} × {entry.height}</span></div>
-   <div ref={device} className={`${s.device} ${admin?s.desktop:""}`}>
+   <div ref={device} className={`${s.device} ${admin?s.desktop:"mobile-ui"}`} lang={data.language==="bn"?"bn":"en"}>
+    {!admin&&<div ref={statusHost} className={s.fixedStatusBar} aria-hidden="true"><MobileStatusBar scale={scale} dark={["Splash","OnboardingLink","OnboardingRewards"].includes(active)}/></div>}
     <div ref={viewport} className={s.viewport} tabIndex={0} aria-label={`Scroll the ${entry.name} screen`}>
-     <div key={`${active}-${resetNonce}`} ref={canvas} className={s.canvas} data-flow-screen={active} data-has-tabs={tabScreens.has(active)} data-otp-ready={data.otp.replace(/\s/g,"").length===6} data-ready={Boolean(data.hsc)} data-budget={Boolean(data.budget)} data-consent={data.consent} data-terms={data.terms} data-method={data.method} data-language={data.language} data-account-type={data.accountType} data-notifications-read={data.notificationsRead} style={{width:entry.width,height:Math.max(844,entry.height),zoom:scale,marginInline:"auto"}} onClick={handleClick} onFocusCapture={event=>{const target=event.target as HTMLInputElement;if(target.tagName==="INPUT")lastInput.current=target;}} onKeyDown={event=>{if(["Enter"," "].includes(event.key)&&["button","switch","checkbox"].includes((event.target as HTMLElement).getAttribute("role")||"")){event.preventDefault();(event.target as HTMLElement).click();}}}><ScreenComponent/></div>
+     <div key={`${active}-${resetNonce}`} ref={canvas} data-mobile-canvas={!admin || undefined} className={s.canvas} data-flow-screen={active} data-has-tabs={tabScreens.has(active)} data-otp-ready={data.otp.replace(/\s/g,"").length===6} data-ready={Boolean(data.hsc)} data-budget={Boolean(data.budget)} data-consent={data.consent} data-terms={data.terms} data-method={data.method} data-language={data.language} data-account-type={data.accountType} data-notifications-read={data.notificationsRead} style={{width:entry.width,height:Math.max(844,entry.height),zoom:scale,marginInline:"auto"}} onClick={handleClick} onFocusCapture={event=>{const target=event.target as HTMLInputElement;if(target.tagName==="INPUT")lastInput.current=target;}} onKeyDown={event=>{if(["Enter"," "].includes(event.key)&&["button","switch","checkbox"].includes((event.target as HTMLElement).getAttribute("role")||"")){event.preventDefault();(event.target as HTMLElement).click();}}}>{["JoinMobile","JoinCode","JoinProfile","SignIn"].includes(active)?<MobileAuth screen={active} data={data} onChange={setValue} onAction={execute}/>:<ScreenComponent/>}</div>
      {noResults&&<p className={s.emptyResults} role="status">No results match this search or filter.</p>}
     </div>
-    {tabScreens.has(active)&&<nav className={s.mobileTabs} aria-label="App navigation">{Object.entries(tabs).map(([label,target],index)=><button key={label} onClick={()=>execute(`tab:${label}`)} aria-current={activeNames[active]===label?"page":undefined} className={label==="Refer"?s.referTab:undefined}><span><Image src={iconPaths[index]} alt="" width={label==="Refer"?28:24} height={label==="Refer"?28:24} unoptimized/></span>{label}</button>)}</nav>}
+    {tabScreens.has(active)&&<div className={s.fixedBottomNav} style={{bottom:12*scale}}><nav className={s.mobileTabs} style={{zoom:scale}} aria-label="App navigation">{Object.entries(tabs).map(([label,target],index)=><button key={label} onClick={()=>execute(`tab:${label}`)} aria-current={activeNames[active]===label?"page":undefined} className={label==="Refer"?s.referTab:undefined}><span><Image src={iconPaths[index]} alt="" width={label==="Refer"?28:24} height={label==="Refer"?28:24} unoptimized/></span>{label}</button>)}</nav></div>}
     {(error||notice)&&<div className={`${s.toast} ${error?s.error:""}`} role={error?"alert":"status"}>{error||notice}<button onClick={()=>{setError("");setNotice("");}} aria-label="Dismiss notification">×</button></div>}
     {dialog&&<DemoDialogPanel dialog={dialog} data={data} onClose={closeDialog} onSubmit={submitDialog} onAction={execute} onChange={setValue}/>}
    </div>

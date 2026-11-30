@@ -1,8 +1,8 @@
+import BheLogo from "../BheLogo";
 import { FlowText } from "../flow-runtime";
 /* Editable Figma screen. Interaction is supplied by the app-v3 flow shell. */
 const imgIconFileAlert = "/app/v3/assets/85d49fa1-9e01-42a3-a138-37d52f8f4c5c.svg";
 const imgIconSearch = "/app/v3/assets/bb0600b3-eb93-4738-aa54-58d85eb6cb36.svg";
-const imgMark = "/app/v3/assets/96dc3c32-28a9-482e-b38a-90ab4f1c0e68.svg";
 const imgIconHome = "/app/v3/assets/610ce0b9-b435-48a2-b3b8-a84c74ac42b4.svg";
 const imgIconShieldCheck = "/app/v3/assets/8521886d-1482-4867-891a-05dd681e390e.svg";
 const imgIconWallet = "/app/v3/assets/90d7850f-6dee-4898-ad60-46a0fa14108b.svg";
@@ -35,16 +35,8 @@ type LogoProps = {
     className?: string;
     type?: "On dark";
 };
-function Logo({ className, type = "On dark" }: LogoProps) {
-    return (<div className={className || "content-stretch flex gap-[14px] items-center relative"} data-node-id="56:186">
-      <div className="relative shrink-0 size-[48px]" data-node-id="56:194" data-name="Mark">
-        <img alt="" className="absolute block inset-0 max-w-none size-full" src={imgMark}/>
-      </div>
-      <div className="[word-break:break-word] content-stretch flex flex-col gap-[2px] items-start overflow-clip relative shrink-0 whitespace-nowrap" data-node-id="56:198" data-name="Wordmark">
-        <p className="font-bold leading-[26px] relative shrink-0 text-[22px] text-[color:var(--color-text-inverse,white)] tracking-[-0.3px]" data-node-id="56:199"><FlowText text="&#xA;          Varsity&#xA;        "/></p>
-        <p className="font-medium leading-[14px] relative shrink-0 text-[#a0a3be] text-[11px] tracking-[2.4px]" data-node-id="56:200"><FlowText text="&#xA;          AMBASSADORS&#xA;        "/></p>
-      </div>
-    </div>);
+function Logo({ className }: LogoProps) {
+    return <div className={className || "relative"} data-node-id="56:186"><BheLogo /></div>;
 }
 export default function AdminLeadVerification() {
     return (<div className="bg-[var(--color-bg-page,#faf8f6)] content-stretch flex items-start relative size-full" data-node-id="213:1060" data-name="Admin · Lead verification">

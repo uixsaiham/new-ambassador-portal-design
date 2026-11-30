@@ -1,0 +1,217 @@
+{
+  "source": "https://www.figma.com/design/UXEDWVcg0IipuScodm25lK?node-id=3-2",
+  "fonts": {
+    "en": "Plus Jakarta Sans",
+    "bn": "Noto Sans Bengali"
+  },
+  "typography": {
+    "display": {
+      "en": {
+        "size": 32,
+        "lineHeight": 38,
+        "weight": 800,
+        "tracking": -0.6
+      },
+      "bn": {
+        "size": 30,
+        "lineHeight": 44,
+        "weight": 700,
+        "tracking": 0
+      }
+    },
+    "h1": {
+      "en": {
+        "size": 24,
+        "lineHeight": 30,
+        "weight": 800,
+        "tracking": -0.4
+      },
+      "bn": {
+        "size": 22,
+        "lineHeight": 34,
+        "weight": 700,
+        "tracking": 0
+      }
+    },
+    "h2": {
+      "en": {
+        "size": 20,
+        "lineHeight": 26,
+        "weight": 600,
+        "tracking": -0.2
+      },
+      "bn": {
+        "size": 19,
+        "lineHeight": 30,
+        "weight": 600,
+        "tracking": 0
+      }
+    },
+    "h3": {
+      "en": {
+        "size": 17,
+        "lineHeight": 24,
+        "weight": 600,
+        "tracking": -0.1
+      },
+      "bn": {
+        "size": 16,
+        "lineHeight": 26,
+        "weight": 600,
+        "tracking": 0
+      }
+    },
+    "body-lg": {
+      "en": {
+        "size": 16,
+        "lineHeight": 24,
+        "weight": 400,
+        "tracking": 0
+      },
+      "bn": {
+        "size": 16,
+        "lineHeight": 28,
+        "weight": 400,
+        "tracking": 0
+      }
+    },
+    "body": {
+      "en": {
+        "size": 14,
+        "lineHeight": 21,
+        "weight": 400,
+        "tracking": 0
+      },
+      "bn": {
+        "size": 14,
+        "lineHeight": 24,
+        "weight": 400,
+        "tracking": 0
+      }
+    },
+    "body-strong": {
+      "en": {
+        "size": 14,
+        "lineHeight": 21,
+        "weight": 600,
+        "tracking": 0
+      },
+      "bn": {
+        "size": 14,
+        "lineHeight": 24,
+        "weight": 600,
+        "tracking": 0
+      }
+    },
+    "label": {
+      "en": {
+        "size": 13,
+        "lineHeight": 18,
+        "weight": 500,
+        "tracking": 0
+      },
+      "bn": {
+        "size": 13,
+        "lineHeight": 21,
+        "weight": 500,
+        "tracking": 0
+      }
+    },
+    "caption": {
+      "en": {
+        "size": 12,
+        "lineHeight": 17,
+        "weight": 400,
+        "tracking": 0
+      },
+      "bn": {
+        "size": 12,
+        "lineHeight": 20,
+        "weight": 400,
+        "tracking": 0
+      }
+    },
+    "overline": {
+      "en": {
+        "size": 11,
+        "lineHeight": 14,
+        "weight": 600,
+        "tracking": 0.6
+      },
+      "bn": {
+        "size": 12,
+        "lineHeight": 18,
+        "weight": 600,
+        "tracking": 0
+      }
+    },
+    "button": {
+      "en": {
+        "size": 15,
+        "lineHeight": 20,
+        "weight": 600,
+        "tracking": 0
+      },
+      "bn": {
+        "size": 15,
+        "lineHeight": 24,
+        "weight": 600,
+        "tracking": 0
+      }
+    },
+    "amount": {
+      "en": {
+        "size": 28,
+        "lineHeight": 34,
+        "weight": 800,
+        "tracking": -0.5
+      },
+      "bn": {
+        "size": 26,
+        "lineHeight": 38,
+        "weight": 700,
+        "tracking": 0
+      }
+    }
+  },
+  "spacing": [
+    4,
+    8,
+    12,
+    16,
+    20,
+    24,
+    32,
+    40,
+    48
+  ],
+  "layout": {
+    "sideMargin": 20,
+    "sectionGap": 24,
+    "cardPadding": 20,
+    "inputHeight": 48,
+    "bottomNavigation": 82
+  },
+  "radii": {
+    "control": 12,
+    "card": 20,
+    "sheet": 28
+  },
+  "colors": {
+    "brand": "#283270",
+    "accent": "#EA6D28",
+    "page": "#FAF8F6",
+    "surface": "#FFFFFF",
+    "subtle": "#F3F0EC",
+    "text": "#1A1832",
+    "secondary": "#6B6882",
+    "muted": "#9895AA",
+    "border": "#E5E2EB",
+    "success": "#15803D",
+    "successSurface": "#E8F6EE",
+    "warning": "#B25B06",
+    "warningSurface": "#FEF5E1",
+    "error": "#B42318",
+    "errorSurface": "#FEF3F2"
+  }
+}

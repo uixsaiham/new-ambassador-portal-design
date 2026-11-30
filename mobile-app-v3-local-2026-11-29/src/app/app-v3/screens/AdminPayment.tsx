@@ -1,3 +1,4 @@
+import BheLogo from "../BheLogo";
 import { FlowInput } from "../flow-runtime";
 import { FlowText } from "../flow-runtime";
 /* Editable Figma screen. Interaction is supplied by the app-v3 flow shell. */
@@ -6,7 +7,6 @@ const imgIconCalendar = "/app/v3/assets/440bc0b9-9766-4285-87ee-58378cceb14d.svg
 const imgIconChevronDown = "/app/v3/assets/9a67177c-b86b-4942-af7e-72b0338a1e1b.svg";
 const imgIconShieldCheck = "/app/v3/assets/1143788e-632b-4e72-825b-71c4e48aad65.svg";
 const imgIconSearch = "/app/v3/assets/0952ed82-0fb0-4b5d-8cc9-0df77eef0cd0.svg";
-const imgMark = "/app/v3/assets/969934fe-22bd-4b73-bf67-c62b636dd593.svg";
 const imgIconHome = "/app/v3/assets/e076ac92-a4c7-4eac-a684-df85f4a4bac9.svg";
 const imgIconShieldCheck1 = "/app/v3/assets/62beff94-3ec8-4b20-9fac-4d528928e58c.svg";
 const imgIconWallet = "/app/v3/assets/b7fbe6e0-4a3f-4ced-ab19-a9be4c6b73ed.svg";
@@ -64,16 +64,8 @@ type LogoProps = {
     className?: string;
     type?: "On dark";
 };
-function Logo({ className, type = "On dark" }: LogoProps) {
-    return (<div className={className || "content-stretch flex gap-[14px] items-center relative"} data-node-id="56:186">
-      <div className="relative shrink-0 size-[48px]" data-node-id="56:194" data-name="Mark">
-        <img alt="" className="absolute block inset-0 max-w-none size-full" src={imgMark}/>
-      </div>
-      <div className="[word-break:break-word] content-stretch flex flex-col gap-[2px] items-start overflow-clip relative shrink-0 whitespace-nowrap" data-node-id="56:198" data-name="Wordmark">
-        <p className="font-bold leading-[26px] relative shrink-0 text-[22px] text-[color:var(--color-text-inverse,white)] tracking-[-0.3px]" data-node-id="56:199"><FlowText text="&#xA;          Varsity&#xA;        "/></p>
-        <p className="font-medium leading-[14px] relative shrink-0 text-[#a0a3be] text-[11px] tracking-[2.4px]" data-node-id="56:200"><FlowText text="&#xA;          AMBASSADORS&#xA;        "/></p>
-      </div>
-    </div>);
+function Logo({ className }: LogoProps) {
+    return <div className={className || "relative"} data-node-id="56:186"><BheLogo /></div>;
 }
 export default function AdminMarkAsPaid() {
     return (<div className="bg-[var(--color-bg-page,#faf8f6)] content-stretch flex items-start relative size-full" data-node-id="213:1621" data-name="Admin · Mark as paid">
@@ -559,7 +551,7 @@ export default function AdminMarkAsPaid() {
           <div className="content-stretch flex flex-[1_0_0] flex-col gap-[6px] items-start min-w-px overflow-clip relative" data-node-id="213:1908" data-name="Frame">
             <p className="[word-break:break-word] font-medium leading-[18px] relative shrink-0 text-[13px] text-[color:var(--color-text-secondary,#6b6882)] whitespace-nowrap" data-node-id="213:1909"><FlowText text="&#xA;              Sent from&#xA;            "/></p>
             <div className="bg-[var(--color-bg-surface,white)] border border-[var(--color-border-default,#e5e2eb)] border-solid content-stretch flex gap-[8px] h-[46px] items-center overflow-clip pl-[14px] pr-[12px] relative rounded-[12px] shrink-0 w-full" data-node-id="213:1910" data-name="Frame">
-              <p className="[word-break:break-word] flex-[1_0_0] font-semibold leading-[21px] min-w-px relative text-[14px] text-[color:var(--color-text-primary,#1a1832)]" data-node-id="213:1911"><FlowInput field="paymentSender" label="Sent from" initial="Varsity bKash ••210"/></p>
+              <p className="[word-break:break-word] flex-[1_0_0] font-semibold leading-[21px] min-w-px relative text-[14px] text-[color:var(--color-text-primary,#1a1832)]" data-node-id="213:1911"><FlowInput field="paymentSender" label="Sent from" initial="BHE Uni bKash ••210"/></p>
               <IconChevronDown className="relative shrink-0 size-[16px]"/>
             </div>
           </div>

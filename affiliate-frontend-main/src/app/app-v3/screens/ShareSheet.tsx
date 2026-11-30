@@ -32,7 +32,7 @@ type StatusBarProps = {
 function StatusBar({ className, theme = "Dark" }: StatusBarProps) {
     return (<div className={className || "content-stretch flex h-[54px] items-center pt-[2px] px-[16px] relative w-[402px]"} data-node-id="109:595">
       <div className="content-stretch flex flex-[1_0_0] items-center justify-center min-w-px overflow-clip relative" data-node-id="109:596" data-name="Left">
-        <p className="[word-break:break-word] font-semibold leading-[normal] not-italic relative shrink-0 text-[17px] text-white tracking-[-0.17px] whitespace-nowrap" data-node-id="109:597">
+        <p className="[word-break:break-word] font-semibold leading-[normal] not-italic relative shrink-0 text-[17px] text-white tracking-[-0.17px] whitespace-nowrap" data-node-id="109:597" data-ui-type="h3">
           9:41
         </p>
       </div>
@@ -63,14 +63,14 @@ export default function ShareSheet() {
       </div>
       <StatusBar className="absolute content-stretch flex h-[54px] items-center left-0 pt-[2px] px-[16px] top-0 w-[390px]"/>
       <button className="absolute bg-[rgba(15,18,41,0.55)] block cursor-pointer h-[844px] left-0 top-0 w-[390px]" data-node-id="179:798" data-name="Dim"/>
-      <div className="absolute bg-[var(--color-bg-page,#faf8f6)] content-stretch flex flex-col gap-[20px] items-start left-0 overflow-clip pb-[44px] pt-[10px] px-[24px] rounded-tl-[28px] rounded-tr-[28px] top-[350px] w-[390px]" data-node-id="179:799" data-name="Sheet">
+      <div className="absolute bg-[var(--color-bg-page,#faf8f6)] content-stretch flex flex-col gap-[20px] items-start left-0 overflow-clip pb-[44px] pt-[10px] px-[20px] rounded-tl-[28px] rounded-tr-[28px] top-[350px] w-[390px]" data-node-id="179:799" data-name="Sheet">
         <div className="content-stretch flex items-start justify-center overflow-clip relative shrink-0 w-full" data-node-id="179:800" data-name="Frame">
           <div className="bg-[var(--color-border-strong,#c9c6d4)] h-[5px] relative rounded-[3px] shrink-0 w-[36px]" data-node-id="179:801" data-name="Rectangle"/>
         </div>
         <div className="content-stretch flex items-center overflow-clip relative shrink-0 w-full" data-node-id="179:802" data-name="Frame">
           <div className="[word-break:break-word] content-stretch flex flex-[1_0_0] flex-col gap-[2px] items-start min-w-px overflow-clip relative whitespace-nowrap" data-node-id="179:803" data-name="Frame">
-            <p className="font-extrabold leading-[26px] relative shrink-0 text-[20px] text-[color:var(--color-text-primary,#1a1832)] tracking-[-0.2px]" data-node-id="179:804"><FlowText text="&#xA;              Share this campaign&#xA;            "/></p>
-            <p className="font-normal leading-[17px] relative shrink-0 text-[12px] text-[color:var(--color-text-tertiary,#9895aa)]" data-node-id="179:805"><FlowText text="&#xA;              Northbridge · 50% tuition scholarship&#xA;            "/></p>
+            <p className="font-extrabold leading-[26px] relative shrink-0 text-[20px] text-[color:var(--color-text-primary,#1a1832)] tracking-[-0.2px]" data-node-id="179:804" data-ui-type="h2"><FlowText text="&#xA;              Share this campaign&#xA;            "/></p>
+            <p className="font-normal leading-[17px] relative shrink-0 text-[12px] text-[color:var(--color-text-tertiary,#9895aa)]" data-node-id="179:805" data-ui-type="caption"><FlowText text="&#xA;              Northbridge · 50% tuition scholarship&#xA;            "/></p>
           </div>
           <button className="border border-[var(--color-border-default,#e5e2eb)] border-solid content-stretch cursor-pointer flex items-center justify-center overflow-clip relative rounded-[18px] shrink-0 size-[36px]" data-node-id="179:806" data-name="Close">
             <div className="relative shrink-0 size-[16px]" data-node-id="179:807" data-name="Icon/x">
@@ -80,24 +80,24 @@ export default function ShareSheet() {
         </div>
         <div className="bg-[var(--color-bg-surface,white)] border border-[var(--color-border-default,#e5e2eb)] border-solid content-stretch flex gap-[10px] items-center overflow-clip pl-[16px] pr-[6px] py-[6px] relative rounded-[999px] shrink-0 w-full" data-node-id="179:809" data-name="Link">
           <IconLink className="relative shrink-0 size-[16px]"/>
-          <p className="[word-break:break-word] flex-[1_0_0] font-semibold leading-[21px] min-w-px relative text-[14px] text-[color:var(--color-text-primary,#1a1832)]" data-node-id="179:813"><FlowText text="&#xA;            va.link/nusrat24/nb&#xA;          "/></p>
-          <div className="bg-[var(--color-bg-brand,#283270)] content-stretch flex gap-[8px] items-center justify-center overflow-clip pl-[14px] pr-[16px] py-[10px] relative rounded-[999px] shrink-0" data-node-id="179:814" data-name="Button · Copy">
+          <p className="[word-break:break-word] flex-[1_0_0] font-semibold leading-[21px] min-w-px relative text-[14px] text-[color:var(--color-text-primary,#1a1832)]" data-node-id="179:813" data-ui-type="body-strong"><FlowText text="&#xA;            va.link/nusrat24/nb&#xA;          "/></p>
+          <div className="bg-[var(--color-bg-brand,#283270)] content-stretch flex gap-[8px] items-center justify-center overflow-clip pl-[14px] pr-[16px] py-[10px] relative rounded-[999px] shrink-0" data-node-id="179:814" data-name="Button · Copy" data-ui-button="secondary">
             <div className="relative shrink-0 size-[16px]" data-node-id="179:815" data-name="Icon/copy">
               <img alt="" className="absolute block inset-0 max-w-none size-full" src={imgIconCopy}/>
             </div>
-            <p className="[word-break:break-word] font-bold leading-[18px] relative shrink-0 text-[13px] text-[color:var(--color-text-inverse,white)] whitespace-nowrap" data-node-id="179:818"><FlowText text="&#xA;              Copy&#xA;            "/></p>
+            <p className="[word-break:break-word] font-bold leading-[18px] relative shrink-0 text-[13px] text-[color:var(--color-text-inverse,white)] whitespace-nowrap" data-node-id="179:818" data-ui-type="label"><FlowText text="&#xA;              Copy&#xA;            "/></p>
           </div>
         </div>
         <div className="content-stretch flex items-center overflow-clip relative shrink-0 w-full" data-node-id="179:819" data-name="Frame">
-          <p className="[word-break:break-word] flex-[1_0_0] font-medium leading-[18px] min-w-px relative text-[13px] text-[color:var(--color-text-secondary,#6b6882)]" data-node-id="179:820"><FlowText text="&#xA;            Message&#xA;          "/></p>
+          <p className="[word-break:break-word] flex-[1_0_0] font-medium leading-[18px] min-w-px relative text-[13px] text-[color:var(--color-text-secondary,#6b6882)]" data-node-id="179:820" data-ui-type="label"><FlowText text="&#xA;            Message&#xA;          "/></p>
           <div className="bg-[var(--color-bg-muted,#e8e5e2)] content-stretch flex gap-[2px] items-start overflow-clip p-[3px] relative rounded-[999px] shrink-0" data-node-id="179:821" data-name="Language">
             <div className="bg-[var(--color-bg-surface,white)] content-stretch flex items-start overflow-clip px-[12px] py-[5px] relative rounded-[999px] shadow-[0px_1px_3px_0px_rgba(0,0,0,0.08)] shrink-0" data-node-id="179:822" data-name="Frame">
-              <p className="[word-break:break-word] font-bold leading-[17px] relative shrink-0 text-[12px] text-[color:var(--color-text-primary,#1a1832)] whitespace-nowrap" data-node-id="179:823" style={{ fontVariationSettings: '"wdth" 100' }}>
+              <p className="[word-break:break-word] font-bold leading-[17px] relative shrink-0 text-[12px] text-[color:var(--color-text-primary,#1a1832)] whitespace-nowrap" data-node-id="179:823" style={{ fontVariationSettings: '"wdth" 100' }} data-ui-type="caption">
                 বাংলা
               </p>
             </div>
             <div className="content-stretch flex items-start overflow-clip px-[12px] py-[5px] relative rounded-[999px] shrink-0" data-node-id="179:824" data-name="Frame">
-              <p className="[word-break:break-word] font-semibold leading-[17px] relative shrink-0 text-[12px] text-[color:var(--color-text-secondary,#6b6882)] whitespace-nowrap" data-node-id="179:825"><FlowText text="&#xA;                English&#xA;              "/></p>
+              <p className="[word-break:break-word] font-semibold leading-[17px] relative shrink-0 text-[12px] text-[color:var(--color-text-secondary,#6b6882)] whitespace-nowrap" data-node-id="179:825" data-ui-type="caption"><FlowText text="&#xA;                English&#xA;              "/></p>
             </div>
           </div>
         </div>
@@ -105,7 +105,7 @@ export default function ShareSheet() {
           <FlowMessage />
           <div className="content-stretch flex gap-[6px] items-center overflow-clip relative shrink-0" data-node-id="179:828" data-name="Frame">
             <IconEdit className="relative shrink-0 size-[13px]"/>
-            <p className="[word-break:break-word] font-normal leading-[17px] relative shrink-0 text-[12px] text-[color:var(--color-text-tertiary,#9895aa)] whitespace-nowrap" data-node-id="179:832"><FlowText text="&#xA;              Tap to edit&#xA;            "/></p>
+            <p className="[word-break:break-word] font-normal leading-[17px] relative shrink-0 text-[12px] text-[color:var(--color-text-tertiary,#9895aa)] whitespace-nowrap" data-node-id="179:832" data-ui-type="caption"><FlowText text="&#xA;              Tap to edit&#xA;            "/></p>
           </div>
         </div>
         <div className="content-stretch flex items-start justify-between overflow-clip relative shrink-0 w-full" data-node-id="179:833" data-name="Channels">
@@ -115,7 +115,7 @@ export default function ShareSheet() {
                 <img alt="" className="absolute block inset-0 max-w-none size-full" src={imgIconWhatsapp}/>
               </div>
             </div>
-            <p className="[word-break:break-word] font-semibold leading-[17px] relative shrink-0 text-[12px] text-[color:var(--color-text-secondary,#6b6882)] whitespace-nowrap" data-node-id="179:839"><FlowText text="&#xA;              WhatsApp&#xA;            "/></p>
+            <p className="[word-break:break-word] font-semibold leading-[17px] relative shrink-0 text-[12px] text-[color:var(--color-text-secondary,#6b6882)] whitespace-nowrap" data-node-id="179:839" data-ui-type="caption"><FlowText text="&#xA;              WhatsApp&#xA;            "/></p>
           </div>
           <div className="content-stretch flex flex-col gap-[8px] items-center overflow-clip relative shrink-0" data-node-id="179:840" data-name="Channel · Messenger">
             <div className="bg-[var(--color-text-info,#1f57d6)] content-stretch flex items-center justify-center overflow-clip relative rounded-[29px] shrink-0 size-[58px]" data-node-id="179:841" data-name="Frame">
@@ -123,7 +123,7 @@ export default function ShareSheet() {
                 <img alt="" className="absolute block inset-0 max-w-none size-full" src={imgIconMessenger}/>
               </div>
             </div>
-            <p className="[word-break:break-word] font-semibold leading-[17px] relative shrink-0 text-[12px] text-[color:var(--color-text-secondary,#6b6882)] whitespace-nowrap" data-node-id="179:845"><FlowText text="&#xA;              Messenger&#xA;            "/></p>
+            <p className="[word-break:break-word] font-semibold leading-[17px] relative shrink-0 text-[12px] text-[color:var(--color-text-secondary,#6b6882)] whitespace-nowrap" data-node-id="179:845" data-ui-type="caption"><FlowText text="&#xA;              Messenger&#xA;            "/></p>
           </div>
           <div className="content-stretch flex flex-col gap-[8px] items-center overflow-clip relative shrink-0" data-node-id="179:846" data-name="Channel · QR code">
             <div className="bg-[var(--color-bg-muted,#e8e5e2)] content-stretch flex items-center justify-center overflow-clip relative rounded-[29px] shrink-0 size-[58px]" data-node-id="179:847" data-name="Frame">
@@ -131,7 +131,7 @@ export default function ShareSheet() {
                 <img alt="" className="absolute block inset-0 max-w-none size-full" src={imgIconQr}/>
               </div>
             </div>
-            <p className="[word-break:break-word] font-semibold leading-[17px] relative shrink-0 text-[12px] text-[color:var(--color-text-secondary,#6b6882)] whitespace-nowrap" data-node-id="179:853"><FlowText text="&#xA;              QR code&#xA;            "/></p>
+            <p className="[word-break:break-word] font-semibold leading-[17px] relative shrink-0 text-[12px] text-[color:var(--color-text-secondary,#6b6882)] whitespace-nowrap" data-node-id="179:853" data-ui-type="caption"><FlowText text="&#xA;              QR code&#xA;            "/></p>
           </div>
           <div className="content-stretch flex flex-col gap-[8px] items-center overflow-clip relative shrink-0" data-node-id="179:854" data-name="Channel · More">
             <div className="bg-[var(--color-bg-muted,#e8e5e2)] content-stretch flex items-center justify-center overflow-clip relative rounded-[29px] shrink-0 size-[58px]" data-node-id="179:855" data-name="Frame">
@@ -139,7 +139,7 @@ export default function ShareSheet() {
                 <img alt="" className="absolute block inset-0 max-w-none size-full" src={imgIconSend}/>
               </div>
             </div>
-            <p className="[word-break:break-word] font-semibold leading-[17px] relative shrink-0 text-[12px] text-[color:var(--color-text-secondary,#6b6882)] whitespace-nowrap" data-node-id="179:859"><FlowText text="&#xA;              More&#xA;            "/></p>
+            <p className="[word-break:break-word] font-semibold leading-[17px] relative shrink-0 text-[12px] text-[color:var(--color-text-secondary,#6b6882)] whitespace-nowrap" data-node-id="179:859" data-ui-type="caption"><FlowText text="&#xA;              More&#xA;            "/></p>
           </div>
         </div>
       </div>

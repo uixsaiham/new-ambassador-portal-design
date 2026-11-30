@@ -19,7 +19,7 @@ type StatusBarProps = {
 function StatusBar({ className, theme = "Light" }: StatusBarProps) {
     return (<div className={className || "content-stretch flex h-[54px] items-center pt-[2px] px-[16px] relative w-[402px]"} data-node-id="109:577">
       <div className="content-stretch flex flex-[1_0_0] items-center justify-center min-w-px overflow-clip relative" data-node-id="109:578" data-name="Left">
-        <p className="[word-break:break-word] font-semibold leading-[normal] not-italic relative shrink-0 text-[#0a0a0f] text-[17px] tracking-[-0.17px] whitespace-nowrap" data-node-id="109:579">
+        <p className="[word-break:break-word] font-semibold leading-[normal] not-italic relative shrink-0 text-[#0a0a0f] text-[17px] tracking-[-0.17px] whitespace-nowrap" data-node-id="109:579" data-ui-type="h3">
           9:41
         </p>
       </div>
@@ -47,17 +47,17 @@ export default function VerifyLeadUpload() {
     return (<div className="bg-[var(--color-bg-page,#faf8f6)] relative size-full" data-node-id="207:1040" data-name="Verify lead · Upload">
       <StatusBar className="absolute content-stretch flex h-[54px] items-center left-0 pt-[2px] px-[16px] top-0 w-[390px]"/>
       <button className="absolute bg-[rgba(15,18,41,0.5)] block cursor-pointer h-[844px] left-0 top-0 w-[390px]" data-node-id="207:1059" data-name="Dim"/>
-      <div className="absolute bg-[var(--color-bg-page,#faf8f6)] content-stretch flex flex-col gap-[18px] items-start left-0 overflow-clip pb-[44px] pt-[10px] px-[24px] rounded-tl-[28px] rounded-tr-[28px] top-[255px] w-[390px]" data-node-id="207:1060" data-name="Sheet">
+      <div className="absolute bg-[var(--color-bg-page,#faf8f6)] content-stretch flex flex-col gap-[18px] items-start left-0 overflow-clip pb-[44px] pt-[10px] px-[20px] rounded-tl-[28px] rounded-tr-[28px] top-[255px] w-[390px]" data-node-id="207:1060" data-name="Sheet">
         <div className="content-stretch flex items-start justify-center overflow-clip relative shrink-0 w-full" data-node-id="207:1061" data-name="Frame">
           <div className="bg-[var(--color-border-strong,#c9c6d4)] h-[5px] relative rounded-[3px] shrink-0 w-[36px]" data-node-id="207:1062" data-name="Rectangle"/>
         </div>
         <div className="[word-break:break-word] content-stretch flex flex-col gap-[4px] items-start overflow-clip relative shrink-0 w-full" data-node-id="207:1063" data-name="Frame">
-          <p className="font-extrabold leading-[26px] relative shrink-0 text-[20px] text-[color:var(--color-text-primary,#1a1832)] tracking-[-0.2px] whitespace-nowrap" data-node-id="207:1064"><FlowText text="&#xA;            Add passport&#xA;          "/></p>
-          <p className="font-normal leading-[21px] min-w-full relative shrink-0 text-[14px] text-[color:var(--color-text-secondary,#6b6882)] w-[min-content]" data-node-id="207:1065"><FlowText text="&#xA;            Photo page or proof of application. JPG, PNG or PDF up to 10 MB.&#xA;          "/></p>
+          <p className="font-extrabold leading-[26px] relative shrink-0 text-[20px] text-[color:var(--color-text-primary,#1a1832)] tracking-[-0.2px] whitespace-nowrap" data-node-id="207:1064" data-ui-type="h2"><FlowText text="&#xA;            Add passport&#xA;          "/></p>
+          <p className="font-normal leading-[21px] min-w-full relative shrink-0 text-[14px] text-[color:var(--color-text-secondary,#6b6882)] w-[min-content]" data-node-id="207:1065" data-ui-type="body"><FlowText text="&#xA;            Photo page or proof of application. JPG, PNG or PDF up to 10 MB.&#xA;          "/></p>
         </div>
         <div className="bg-[var(--color-bg-muted,#e8e5e2)] h-[170px] overflow-clip relative rounded-[18px] shrink-0 w-full" data-node-id="207:1066" data-name="Scan guide">
           <div className="absolute border-2 border-[var(--color-bg-brand,#283270)] border-dashed h-[130px] left-[56px] rounded-[10px] top-[20px] w-[230px]" data-node-id="207:1067" data-name="Rectangle"/>
-          <p className="[word-break:break-word] absolute font-normal leading-[17px] left-[74.5px] text-[12px] text-[color:var(--color-text-secondary,#6b6882)] top-[76px] whitespace-nowrap" data-node-id="207:1068"><FlowText text="&#xA;            Fit all four corners inside the frame&#xA;          "/></p>
+          <p className="[word-break:break-word] absolute font-normal leading-[17px] left-[74.5px] text-[12px] text-[color:var(--color-text-secondary,#6b6882)] top-[76px] whitespace-nowrap" data-node-id="207:1068" data-ui-type="caption"><FlowText text="&#xA;            Fit all four corners inside the frame&#xA;          "/></p>
         </div>
         <a className="content-stretch cursor-pointer flex gap-[14px] items-center overflow-clip py-[12px] relative shrink-0 w-full" data-node-id="207:1069" data-name="Source · Take a photo">
           <div className="bg-[var(--color-bg-brand-tint,#e6e8f4)] content-stretch flex items-center justify-center overflow-clip relative rounded-[12px] shrink-0 size-[42px]" data-node-id="207:1070" data-name="Frame">
@@ -66,8 +66,8 @@ export default function VerifyLeadUpload() {
             </div>
           </div>
           <div className="[word-break:break-word] content-stretch flex flex-[1_0_0] flex-col gap-px items-start min-w-px overflow-clip relative text-left whitespace-nowrap" data-node-id="207:1074" data-name="Frame">
-            <p className="font-semibold leading-[21px] relative shrink-0 text-[14px] text-[color:var(--color-text-primary,#1a1832)]" data-node-id="207:1075"><FlowText text="&#xA;              Take a photo&#xA;            "/></p>
-            <p className="font-normal leading-[17px] relative shrink-0 text-[12px] text-[color:var(--color-text-tertiary,#9895aa)]" data-node-id="207:1076"><FlowText text="&#xA;              Best for passports and certificates&#xA;            "/></p>
+            <p className="font-semibold leading-[21px] relative shrink-0 text-[14px] text-[color:var(--color-text-primary,#1a1832)]" data-node-id="207:1075" data-ui-type="body-strong"><FlowText text="&#xA;              Take a photo&#xA;            "/></p>
+            <p className="font-normal leading-[17px] relative shrink-0 text-[12px] text-[color:var(--color-text-tertiary,#9895aa)]" data-node-id="207:1076" data-ui-type="caption"><FlowText text="&#xA;              Best for passports and certificates&#xA;            "/></p>
           </div>
           <IconChevronRight className="relative shrink-0 size-[18px]"/>
         </a>
@@ -78,8 +78,8 @@ export default function VerifyLeadUpload() {
             </div>
           </div>
           <div className="[word-break:break-word] content-stretch flex flex-[1_0_0] flex-col gap-px items-start min-w-px overflow-clip relative text-left whitespace-nowrap" data-node-id="207:1083" data-name="Frame">
-            <p className="font-semibold leading-[21px] relative shrink-0 text-[14px] text-[color:var(--color-text-primary,#1a1832)]" data-node-id="207:1084"><FlowText text="&#xA;              Choose from gallery&#xA;            "/></p>
-            <p className="font-normal leading-[17px] relative shrink-0 text-[12px] text-[color:var(--color-text-tertiary,#9895aa)]" data-node-id="207:1085"><FlowText text="&#xA;              Photos already on your phone&#xA;            "/></p>
+            <p className="font-semibold leading-[21px] relative shrink-0 text-[14px] text-[color:var(--color-text-primary,#1a1832)]" data-node-id="207:1084" data-ui-type="body-strong"><FlowText text="&#xA;              Choose from gallery&#xA;            "/></p>
+            <p className="font-normal leading-[17px] relative shrink-0 text-[12px] text-[color:var(--color-text-tertiary,#9895aa)]" data-node-id="207:1085" data-ui-type="caption"><FlowText text="&#xA;              Photos already on your phone&#xA;            "/></p>
           </div>
           <IconChevronRight className="relative shrink-0 size-[18px]"/>
         </a>
@@ -90,8 +90,8 @@ export default function VerifyLeadUpload() {
             </div>
           </div>
           <div className="[word-break:break-word] content-stretch flex flex-[1_0_0] flex-col gap-px items-start min-w-px overflow-clip relative text-left whitespace-nowrap" data-node-id="207:1093" data-name="Frame">
-            <p className="font-semibold leading-[21px] relative shrink-0 text-[14px] text-[color:var(--color-text-primary,#1a1832)]" data-node-id="207:1094"><FlowText text="&#xA;              Upload a PDF&#xA;            "/></p>
-            <p className="font-normal leading-[17px] relative shrink-0 text-[12px] text-[color:var(--color-text-tertiary,#9895aa)]" data-node-id="207:1095"><FlowText text="&#xA;              From Files, Drive or email&#xA;            "/></p>
+            <p className="font-semibold leading-[21px] relative shrink-0 text-[14px] text-[color:var(--color-text-primary,#1a1832)]" data-node-id="207:1094" data-ui-type="body-strong"><FlowText text="&#xA;              Upload a PDF&#xA;            "/></p>
+            <p className="font-normal leading-[17px] relative shrink-0 text-[12px] text-[color:var(--color-text-tertiary,#9895aa)]" data-node-id="207:1095" data-ui-type="caption"><FlowText text="&#xA;              From Files, Drive or email&#xA;            "/></p>
           </div>
           <IconChevronRight className="relative shrink-0 size-[18px]"/>
         </a>

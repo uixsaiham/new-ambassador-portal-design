@@ -59,5 +59,26 @@ test('payout ledger transitions are validated, idempotent, and return held funds
  assert.throws(()=>updateLedger({...initialData,amount:'3000'},'request'),/exceeds/);
 });
 test('lead credit cannot be claimed twice and transient secrets are never persisted',()=>{
- const{updateLedger,snapshot,safeStoredData}=require('../src/app/app-v3/demo-model.ts');const first=updateLedger({...initialData,selectedReferral:'test-student'},'verify');const second=updateLedger(first,'verify');assert.equal(second.available,'2400');const persisted=safeStoredData(snapshot({...second,resetPassword:'secret',resetConfirm:'secret',otp:'482712',credentialsPassword:'secret'}));assert.equal(persisted.resetPassword,undefined);assert.equal(persisted.credentialsPassword,undefined);assert.equal(persisted.otp,undefined);assert.equal(persisted.available,'2400');
+ const{updateLedger,snapshot,safeStoredData}=require('../src/app/app-v3/demo-model.ts');const first=updateLedger({...initialData,selectedReferral:'test-student'},'verify');const second=updateLedger(first,'verify');assert.equal(second.available,'2400');const persisted=safeStoredData(snapshot({...second,resetPassword:'secret',resetConfirm:'secret',otp:'123456',credentialsPassword:'secret'}));assert.equal(persisted.resetPassword,undefined);assert.equal(persisted.credentialsPassword,undefined);assert.equal(persisted.otp,undefined);assert.equal(persisted.available,'2400');
+});
+
+
+test('email codes enforce purpose, recipient, expiry, five attempts, and one-time use',()=>{
+ const {emailChallenge,verifyEmailCode}=require('../src/app/app-v3/auth-model.ts');
+ const now=1000;
+ let proof=emailChallenge(' student@example.com ','register',now);
+ assert.equal(proof.resendAt,now+60000);
+ assert.match(verifyEmailCode(proof,'other@example.com','register','123456',now),/Request a new/);
+ assert.match(verifyEmailCode(proof,'student@example.com','reset','123456',now),/Request a new/);
+ for(let attempt=0;attempt<5;attempt++)assert.ok(verifyEmailCode(proof,'student@example.com','register','111111',now));
+ assert.match(verifyEmailCode(proof,'student@example.com','register','123456',now),/Too many/);
+ proof=emailChallenge('student@example.com','register',now);
+ assert.match(verifyEmailCode(proof,'student@example.com','register','123456',now+600000),/expired/);
+ proof=emailChallenge('student@example.com','register',now);
+ assert.equal(verifyEmailCode(proof,'STUDENT@example.com','register','123456',now),'');
+ assert.match(verifyEmailCode(proof,'student@example.com','register','123456',now),/Request a new/);
+});
+test('contact numbers accept Bangladesh international format without verification',()=>{
+ const {validContactPhone,phoneKey}=require('../src/app/app-v3/auth-model.ts');
+ assert.ok(validContactPhone('+8801812345678'));assert.ok(validContactPhone('01812345678'));assert.equal(phoneKey('+8801812345678'),'1812345678');assert.equal(validContactPhone('01234567890'),false);
 });

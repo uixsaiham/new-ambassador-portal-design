@@ -28,7 +28,7 @@
   },
   {
     "id": "177:236",
-    "name": "Join · Mobile number",
+    "name": "Join · Email & contact number",
     "width": 390,
     "height": 844,
     "key": "screen3",
@@ -37,7 +37,7 @@
   },
   {
     "id": "177:327",
-    "name": "Join · Verify code",
+    "name": "Join · Verify email",
     "width": 390,
     "height": 844,
     "key": "screen4",
