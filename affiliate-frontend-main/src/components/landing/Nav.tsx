@@ -1,12 +1,11 @@
 import Image from "next/image";
-import Link from "next/link";
 // Layout and local assets adapted from the supplied Figma design.
 const imgIconArrowRight = "/landing/08f66e26-e0cd-4437-974e-140fbbf9d0ce.svg";
 
 export default function Nav() {
   return (
     <div className="content-stretch flex gap-[40px] items-center px-[80px] py-[22px] relative size-full" data-node-id="293:3885" data-name="Nav">
-      <Link href="/" aria-label="BHE Uni home" className="shrink-0"><Image src="/logo.png" alt="BHE Uni" width={153} height={61} preload className="h-auto w-[116px]" /></Link>
+      <a href="#hero" aria-label="Back to the hero section" className="shrink-0"><Image src="/logo.png" alt="BHE Uni" width={153} height={61} preload className="h-auto w-[116px]" /></a>
       <div className="[word-break:break-word] content-stretch flex flex-[1_0_0]  font-semibold gap-[32px] items-start justify-center leading-[20px] min-w-px relative text-[14px] text-[rgba(255,255,255,0.78)] whitespace-nowrap" data-node-id="293:3932" data-name="Links">
         <a href="#how-it-works" className="relative shrink-0" data-node-id="293:3933">
           How it works

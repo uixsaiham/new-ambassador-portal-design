@@ -18,7 +18,7 @@ export default function LandingMotion() {
       const targets = new Set<HTMLElement>();
       const mark = (selector: string, effect: string, stagger = false) => {
         root.querySelectorAll<HTMLElement>(selector).forEach((node, index) => {
-          if (targets.has(node)) return;
+          if (targets.has(node) || node.closest("[data-hero-intro], [data-journey-entrance]")) return;
           targets.add(node);
           node.dataset.revealEffect = effect;
           node.style.setProperty("--reveal-delay", `${stagger ? (index % 4) * 70 : 0}ms`);
@@ -30,7 +30,7 @@ export default function LandingMotion() {
       mark('[data-name="Heading"] > p, [data-motion-description]', "up");
       mark('[data-hover-card]', "up", true);
       mark('[data-motion-faq]', "fade", true);
-      mark('[data-node-id="296:588"]', "up");
+      mark('[data-node-id="296:588"]:not([data-payout-copy])', "up");
       mark('[data-node-id="296:716"]', "scale");
       mark('[data-motion-hero-details] > *', "up", true);
       mark('[data-motion-hero-visual]', "scale");

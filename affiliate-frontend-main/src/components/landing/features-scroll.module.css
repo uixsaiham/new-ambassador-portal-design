@@ -1,0 +1,25 @@
+.story.story{width:100%;position:relative}
+.frame{display:flex;flex-direction:column;align-items:center;gap:32px;width:100%;min-width:0}
+.triggerStart,.triggerEnd{position:absolute;left:0;width:1px;height:1px;visibility:hidden;pointer-events:none}
+.triggerStart{top:0}.triggerEnd{bottom:100svh}
+.story[data-scroll-story=true]{height:auto;padding:0 40px}
+.story[data-scroll-story=true] .frame{position:relative;min-height:100svh;justify-content:center;padding:110px 0 30px;gap:18px;isolation:isolate}
+.story[data-scroll-story=true] .frame>[data-name=Heading]{z-index:10;flex-shrink:0;background:white;box-shadow:0 -50px 0 50px white}
+.story[data-scroll-story=true] h2{font-size:38px;line-height:1.2;margin:0;width:auto;max-width:900px}
+.story[data-scroll-story=true] .frame>[data-name=Heading]>p{font-size:14px;line-height:22px;width:auto}
+.story[data-scroll-story=true] .frame>[data-name=Frame]{width:100%;gap:20px;align-items:stretch;flex-shrink:0}
+.story[data-scroll-story=true] [data-feature-card]{width:auto;min-width:0;padding:22px;gap:9px;border-radius:18px;will-change:transform,opacity;box-shadow:0 15px 35px -28px #292c4370;flex:1}
+.story[data-scroll-story=true] [data-node-id="295:880"]{flex:1.7}
+.story[data-scroll-story=true] [data-feature-card]>p{white-space:normal;min-width:0;width:auto}
+.story[data-scroll-story=true] [data-feature-card]>p:nth-of-type(1){font-size:17px;line-height:23px}
+.story[data-scroll-story=true] [data-feature-card]>p:nth-of-type(2){font-size:12px;line-height:18px}
+.story[data-scroll-story=true] [data-feature-card]>div:first-child{width:32px;height:32px}
+.story[data-scroll-story=true] [data-name=Visual]{padding:12px;gap:7px;margin-top:auto}
+.story[data-scroll-story=true] [data-name=Visual]>div{padding-top:7px;padding-bottom:7px}
+@media(max-width:999px){.story.story{padding:64px 24px}.frame>[data-name=Frame]{display:grid;grid-template-columns:1fr;gap:20px;width:100%}.frame>[data-name=Frame]>div{width:100%;min-width:0}.frame>[data-name=Heading]{max-width:100%}.frame h2,.frame>[data-name=Heading]>p{width:auto;max-width:100%}.frame [data-feature-card]>p{white-space:normal;width:auto;min-width:0}}
+
+.following.following{width:100%;padding:0 80px 112px}
+@media(max-width:999px){.following.following{padding:0 24px 64px}}
+
+.story [data-node-id="295:981"]{min-width:0;flex:1;container-type:inline-size}
+.story [data-node-id="295:982"]{font-size:clamp(7px,4.8cqw,12px);white-space:nowrap}

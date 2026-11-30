@@ -1,3 +1,8 @@
+"use client";
+
+import { useRef } from "react";
+import { useFeatureScroll } from "./useFeatureScroll";
+import s from "./features-scroll.module.css";
 import Image from "next/image";
 import MobileShowcase from "./MobileShowcase";
 // Layout and local assets adapted from the supplied Figma design.
@@ -12,8 +17,12 @@ const imgEllipse3 = "/landing/1c52e9aa-96f5-4975-8728-b6fec2200dab.svg";
 const imgIconShieldCheck = "/landing/1f0fb322-78a0-4992-92d8-7447be41b5ff.svg";
 
 export default function Features() {
+  const root = useRef<HTMLDivElement>(null);
+  useFeatureScroll(root);
   return (
-    <div className="bg-white content-stretch flex flex-col gap-[56px] items-center px-[80px] py-[112px] relative size-full" data-node-id="295:873" data-name="Features">
+    <>
+    <div ref={root} className={`${s.story} bg-white content-stretch flex flex-col gap-[56px] items-center px-[80px] py-[112px] relative size-full`} data-node-id="295:873" data-name="Features">
+      <div className={s.frame}>
       <div className="[word-break:break-word] content-stretch flex flex-col gap-[14px] items-center relative shrink-0" data-node-id="295:874" data-name="Heading">
         <h2 className=" font-extrabold leading-[52px] relative shrink-0 text-[#292c43] text-[44px] text-center tracking-[-1.1px] w-[760px]" data-node-id="295:876">
           Everything you need, on every screen.
@@ -23,7 +32,7 @@ export default function Features() {
         </p>
       </div>
       <div className="content-stretch flex gap-[24px] items-start relative shrink-0 w-full" data-node-id="295:878" data-name="Frame">
-        <div className="bg-white border border-[#e8e5e0] border-solid content-stretch flex flex-col gap-[12px] items-start p-[28px] relative rounded-[12px] self-stretch shrink-0 w-[800px]" data-node-id="295:880" data-hover-card="true" data-name="Frame">
+        <div className="bg-white border border-[#e8e5e0] border-solid content-stretch flex flex-col gap-[12px] items-start p-[28px] relative rounded-[12px] self-stretch shrink-0 w-[800px]" data-node-id="295:880" data-feature-card="true" data-name="Frame">
           <div className="bg-[#efecf3] content-stretch flex items-center justify-center relative rounded-[10px] shrink-0 size-[40px]" data-node-id="295:881" data-name="Frame">
             <div className="relative shrink-0 size-[20px]" data-node-id="295:882" data-name="Icon/users">
               <img alt="" className="absolute block inset-0 max-w-none size-full" src={imgIconUsers} />
@@ -89,7 +98,7 @@ export default function Features() {
             </div>
           </div>
         </div>
-        <div className="bg-white border border-[#e8e5e0] border-solid content-stretch flex flex-[1_0_0] flex-col gap-[12px] items-start min-w-px p-[28px] relative rounded-[12px] self-stretch" data-node-id="295:920" data-hover-card="true" data-name="Frame">
+        <div className="bg-white border border-[#e8e5e0] border-solid content-stretch flex flex-[1_0_0] flex-col gap-[12px] items-start min-w-px p-[28px] relative rounded-[12px] self-stretch" data-node-id="295:920" data-feature-card="true" data-name="Frame">
           <div className="bg-[#fdede4] content-stretch flex items-center justify-center relative rounded-[10px] shrink-0 size-[40px]" data-node-id="295:921" data-name="Frame">
             <div className="relative shrink-0 size-[20px]" data-node-id="295:922" data-name="Icon/wallet">
               <img alt="" className="absolute block inset-0 max-w-none size-full" src={imgIconWallet} />
@@ -141,7 +150,7 @@ export default function Features() {
         </div>
       </div>
       <div className="content-stretch flex gap-[24px] items-start relative shrink-0 w-full" data-node-id="295:879" data-name="Frame">
-        <div className="bg-white border border-[#e8e5e0] border-solid content-stretch flex flex-[1_0_0] flex-col gap-[12px] items-start min-w-px p-[28px] relative rounded-[12px] self-stretch" data-node-id="295:938" data-hover-card="true" data-name="Frame">
+        <div className="bg-white border border-[#e8e5e0] border-solid content-stretch flex flex-[1_0_0] flex-col gap-[12px] items-start min-w-px p-[28px] relative rounded-[12px] self-stretch" data-node-id="295:938" data-feature-card="true" data-name="Frame">
           <div className="bg-[#efecf3] content-stretch flex items-center justify-center relative rounded-[10px] shrink-0 size-[40px]" data-node-id="295:939" data-name="Frame">
             <div className="relative shrink-0 size-[20px]" data-node-id="295:940" data-name="Icon/qr">
               <img alt="" className="absolute block inset-0 max-w-none size-full" src={imgIconQr} />
@@ -196,7 +205,7 @@ export default function Features() {
               </div>
               <div className="content-stretch flex flex-col gap-[6px] items-start relative shrink-0" data-node-id="295:981" data-name="Frame">
                 <p className="[word-break:break-word]  font-bold leading-[18px] relative shrink-0 text-[#292c43] text-[13px] whitespace-nowrap" data-node-id="295:982">
-                  bheuni.io/r/SAIH910
+                  ambassadorbd.bheuni.io/r/SAIH910
                 </p>
                 <div className="bg-[#e3f4ec] content-stretch flex gap-[6px] items-center px-[10px] py-[5px] relative rounded-[999px] shrink-0" data-node-id="295:983" data-name="Frame">
                   <div className="relative shrink-0 size-[6px]" data-node-id="295:984" data-name="Ellipse">
@@ -210,7 +219,7 @@ export default function Features() {
             </div>
           </div>
         </div>
-        <div className="bg-white border border-[#e8e5e0] border-solid content-stretch flex flex-[1_0_0] flex-col gap-[12px] items-start min-w-px p-[28px] relative rounded-[12px] self-stretch" data-node-id="295:986" data-hover-card="true" data-name="Frame">
+        <div className="bg-white border border-[#e8e5e0] border-solid content-stretch flex flex-[1_0_0] flex-col gap-[12px] items-start min-w-px p-[28px] relative rounded-[12px] self-stretch" data-node-id="295:986" data-feature-card="true" data-name="Frame">
           <div className="bg-[#e3f4ec] content-stretch flex items-center justify-center relative rounded-[10px] shrink-0 size-[40px]" data-node-id="295:987" data-name="Frame">
             <div className="relative shrink-0 size-[20px]" data-node-id="295:988" data-name="Icon/bell">
               <img alt="" className="absolute block inset-0 max-w-none size-full" src={imgIconBell} />
@@ -249,7 +258,7 @@ export default function Features() {
             </div>
           </div>
         </div>
-        <div className="bg-white border border-[#e8e5e0] border-solid content-stretch flex flex-[1_0_0] flex-col gap-[12px] items-start min-w-px p-[28px] relative rounded-[12px] self-stretch" data-node-id="295:1000" data-hover-card="true" data-name="Frame">
+        <div className="bg-white border border-[#e8e5e0] border-solid content-stretch flex flex-[1_0_0] flex-col gap-[12px] items-start min-w-px p-[28px] relative rounded-[12px] self-stretch" data-node-id="295:1000" data-feature-card="true" data-name="Frame">
           <div className="bg-[#fbf1de] content-stretch flex items-center justify-center relative rounded-[10px] shrink-0 size-[40px]" data-node-id="295:1001" data-name="Frame">
             <div className="relative shrink-0 size-[20px]" data-node-id="295:1002" data-name="Icon/shield-check">
               <img alt="" className="absolute block inset-0 max-w-none size-full" src={imgIconShieldCheck} />
@@ -279,7 +288,9 @@ export default function Features() {
           </div>
         </div>
       </div>
-      <MobileShowcase />
+      </div>
     </div>
+    <div className={s.following}><MobileShowcase /></div>
+    </>
   );
 }

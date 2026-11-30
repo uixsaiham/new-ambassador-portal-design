@@ -113,3 +113,19 @@
 .appleBadge { display: block; width: 132px; height: 44px; }
 .storeLinks .googleStoreLink { width: 148.5px; }
 .googleBadge { position: absolute; width: 170.5px; max-width: none; height: 66px; top: -11px; left: -11px; }
+
+/* Product-first introduction, followed by scroll-selected feature states. */
+.story{position:relative;width:100%}
+.story[data-mobile-story=true]{height:340svh}
+.story[data-mobile-story=true] .showcase{position:sticky;top:100px;margin-top:0;height:calc(100svh - 120px);min-height:610px;overflow:hidden;padding:32px 48px;gap:36px}
+.story[data-mobile-story=true] .phoneScene{will-change:transform}
+.story[data-mobile-story=true] .copy{will-change:transform,opacity}
+.story[data-mobile-story=true] .copy h3{font-size:34px}
+.story[data-mobile-story=true] .featureList{margin-top:18px;gap:5px}
+.story[data-mobile-story=true] .feature{padding:11px 10px}
+.story[data-mobile-story=true] .storeLinks{margin-top:20px}
+.screenLayers{position:relative;width:270px}
+.screenLayer{position:absolute;inset:0 0 auto;opacity:0;transform:translateY(12px);transition:opacity .4s ease,transform .5s cubic-bezier(.22,1,.36,1);pointer-events:none}
+.screenLayer[data-visible=true]{opacity:1;transform:translateY(0);pointer-events:auto;z-index:1}
+@media(max-width:900px){.phoneScene{order:-1}.showcase{gap:32px}}
+@media(prefers-reduced-motion:reduce){.screenLayer{transition:none;transform:none}}

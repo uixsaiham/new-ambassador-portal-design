@@ -44,7 +44,7 @@ export default function HowItWorks() {
               <img alt="" className="absolute block inset-0 max-w-none size-full" src={imgIconLink} />
             </div>
             <p className="[word-break:break-word] flex-[1_0_0]  font-bold leading-[18px] min-w-px relative text-[#292c43] text-[13px]" data-node-id="295:782">
-              bheuni.io/r/SAIH910
+              ambassadorbd.bheuni.io/r/SAIH910
             </p>
             <div className="bg-[#efecf3] content-stretch flex items-center px-[10px] py-[5px] relative rounded-[999px] shrink-0" data-node-id="295:783" data-name="Frame">
               <p className="[word-break:break-word]  font-bold leading-[17px] relative shrink-0 text-[#293171] text-[12px] whitespace-nowrap" data-node-id="295:784">

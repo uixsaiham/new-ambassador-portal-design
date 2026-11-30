@@ -1,0 +1,13 @@
+.motion[data-reward-motion=true] [data-reward-reveal]{opacity:clamp(0,var(--reward-reveal,0),1);transform:translateY(calc((1 - var(--reward-reveal,0)) * 42px)) scale(calc(.96 + var(--reward-reveal,0) * .04))}
+.motion[data-reward-motion=true] [data-reward-card]{transform:perspective(1400px) translate3d(calc((1 - var(--reward-reveal,0)) * var(--reward-direction)),calc((1 - var(--reward-reveal,0)) * 64px),0) rotateX(calc((1 - var(--reward-reveal,0)) * 8deg)) rotateY(calc((1 - var(--reward-reveal,0)) * var(--reward-angle))) scale(calc(.94 + var(--reward-reveal,0) * .06));transform-origin:center bottom}
+.motion [data-reward-card]{isolation:isolate;overflow:hidden;transition:box-shadow .3s ease,translate .3s ease}
+.motion [data-reward-card="lead"]{--reward-direction:-40px;--reward-angle:5deg}
+.motion [data-reward-card="enrolment"]{--reward-direction:40px;--reward-angle:-5deg}
+.motion [data-reward-card]::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(115deg,transparent 25%,#ffffff30 48%,transparent 70%);transform:translateX(-120%)}
+.motion[data-reward-motion=true] [data-reward-card]::after{animation:rewardSheen 1s ease .5s both;animation-play-state:paused}
+.motion[data-reward-motion=true] [data-reward-card][data-reward-entered=true]::after{animation-play-state:running}
+.motion [data-reward-count]{display:inline-block;font-variant-numeric:tabular-nums}
+@keyframes rewardSheen{to{transform:translateX(120%)}}
+@media(hover:hover) and (pointer:fine){.motion [data-reward-card]:hover{translate:0 -6px;box-shadow:0 22px 42px -28px #292c4360}}
+@media(max-width:760px){.motion[data-reward-motion=true] [data-reward-card]{transform:translateY(calc((1 - var(--reward-reveal,0)) * 32px)) scale(calc(.97 + var(--reward-reveal,0) * .03))}}
+@media(prefers-reduced-motion:reduce){.motion [data-reward-reveal]{opacity:1!important;transform:none!important}.motion [data-reward-card]{transition:none;translate:none!important}.motion [data-reward-card]::after{animation:none!important}}

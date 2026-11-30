@@ -18,7 +18,7 @@ export default function HomePage() {
     <LandingMotion />
     <a className={styles.skip} href="#main">Skip to content</a>
     <StickyNav />
-    <div className={styles.hero}>
+    <div id="hero" className={styles.hero}>
       <main id="main"><ReferralHero /></main>
     </div>
     <section data-scroll-fade id="how-it-works"><ReferralJourney /></section>

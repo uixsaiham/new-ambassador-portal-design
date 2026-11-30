@@ -1,0 +1,60 @@
+.motion[data-payout-motion=true] [data-payout-card]{
+  transform:perspective(1200px) translate3d(0,calc((1 - var(--payout-progress,0)) * 58px),0) rotateX(calc((1 - var(--payout-progress,0)) * 9deg)) rotateY(calc((1 - var(--payout-progress,0)) * -5deg)) scale(calc(.94 + var(--payout-progress,0) * .06));
+  opacity:calc(.3 + var(--payout-progress,0) * .7);transform-origin:center bottom;
+}
+.motion[data-payout-motion=true] [data-payout-step]{opacity:calc(.35 + var(--step-progress,0) * .65);translate:0 calc((1 - var(--step-progress,0)) * 16px)}
+.motion[data-payout-motion=true] [data-payout-event]{opacity:calc(.25 + var(--event-progress,0) * .75);translate:0 calc((1 - var(--event-progress,0)) * 10px)}
+.motion[data-payout-motion=true] [data-payout-event]>div>div:last-child:not(:first-child){scale:1 var(--event-progress,0);transform-origin:top}
+.motion[data-payout-motion=true] [data-payout-receipt]{opacity:calc(.3 + var(--payout-progress,0) * .7);translate:0 calc((1 - var(--payout-progress,0)) * 8px)}
+@media(max-width:760px){.motion[data-payout-motion=true] [data-payout-card]{transform:translateY(calc((1 - var(--payout-progress,0)) * 24px))}}
+@media(prefers-reduced-motion:reduce){.motion [data-payout-card],.motion [data-payout-step],.motion [data-payout-event],.motion [data-payout-receipt]{transform:none!important;translate:none!important;opacity:1!important}}
+
+/* Copy unfolds in order before the payment methods settle into place. */
+.motion[data-payout-motion=true] [data-payout-heading]{
+  opacity:calc(.1 + var(--heading-progress,0) * .9);
+  translate:0 calc((1 - var(--heading-progress,0)) * 34px);
+  filter:blur(calc((1 - var(--heading-progress,0)) * 3px));
+}
+.motion[data-payout-motion=true] [data-payout-description]{
+  opacity:calc(.1 + var(--description-progress,0) * .9);
+  translate:0 calc((1 - var(--description-progress,0)) * 24px);
+}
+.motion[data-payout-motion=true] [data-payout-step]{
+  opacity:calc(.15 + var(--step-progress,0) * .85);
+  translate:calc((1 - var(--step-progress,0)) * -22px) 0;
+}
+.motion[data-payout-motion=true] [data-payout-step]>div:first-child{
+  scale:calc(.8 + var(--step-progress,0) * .2);
+}
+.motion[data-payout-motion=true] [data-payout-methods]{
+  opacity:var(--methods-progress,0);
+  translate:0 calc((1 - var(--methods-progress,0)) * 20px);
+}
+@media(prefers-reduced-motion:reduce){
+  .motion [data-payout-heading],.motion [data-payout-description],.motion [data-payout-methods]{opacity:1!important;translate:none!important;filter:none!important}
+  .motion [data-payout-step]>div:first-child{scale:1!important}
+}
+
+/* Whole-section arrival precedes the existing card and copy scroll effects. */
+@media(prefers-reduced-motion:no-preference){
+  .motion[data-payout-entrance=pending]{opacity:0;translate:0 48px;scale:.97;filter:blur(4px)}
+  .motion[data-payout-entrance=visible]{animation:payoutSectionArrival 1.1s cubic-bezier(.16,1,.3,1) both}
+}
+@keyframes payoutSectionArrival{from{opacity:0;translate:0 48px;scale:.97;filter:blur(4px)}to{opacity:1;translate:0 0;scale:1;filter:blur(0)}}
+
+/* Lifestyle photography frames the original payout details. */
+.motion.motion [data-name="Payout visual"]{height:auto;width:560px;max-width:100%;padding:0;display:block;overflow:hidden;border:1px solid #eee7e0;border-radius:22px;background:#faf8f6}
+.studentPhoto{position:relative;width:100%;height:250px;overflow:hidden}
+.studentPhoto img{object-fit:cover;object-position:center 35%}
+.studentPhoto:after{content:"";position:absolute;inset:55% 0 0;background:linear-gradient(transparent,#faf8f6)}
+.motion.motion [data-payout-card]{position:relative;left:0;top:0;width:calc(100% - 40px);margin:-24px 20px 20px;z-index:1;box-shadow:0 14px 35px -18px #292c4325;filter:none}
+@media(max-width:760px){.motion.motion [data-name="Payout visual"]{width:100%;min-height:0}.studentPhoto{height:240px}.motion.motion [data-payout-card]{width:calc(100% - 28px);margin:-24px 14px 14px}}
+
+/* A full editorial portrait replaces the sample payout UI. */
+.motion.motion .photoComposition[data-name="Payout visual"]{position:relative;width:520px;max-width:100%;height:auto;padding:0;background:transparent;border:0;overflow:visible;isolation:isolate}
+.photoComposition:before{content:"";position:absolute;inset:20px -15px -15px 22px;border-radius:85px 28px 85px 28px;background:linear-gradient(150deg,#fff0df,#f4e6dc 60%,#e8efdf);transform:rotate(3deg);z-index:-1}
+.motion.motion .studentPhoto[data-payout-card]{position:relative;width:100%;height:520px;max-height:65vw;margin:0;inset:auto;border-radius:85px 24px 85px 24px;overflow:hidden;border:6px solid #fff;box-shadow:0 22px 55px -30px #57402e55}
+.studentPhoto img{object-fit:cover;object-position:22% center;scale:1}
+.studentPhoto:after{inset:0;background:linear-gradient(180deg,transparent 70%,#8b5a2010)}
+.photoSparkle{position:absolute;right:-15px;top:24px;color:#f26925;font-size:58px;line-height:1;text-shadow:0 3px 0 #fff;rotate:12deg;pointer-events:none}
+@media(max-width:760px){.motion.motion .photoComposition[data-name="Payout visual"]{width:100%;max-width:520px;margin:8px auto 0}.motion.motion .studentPhoto[data-payout-card]{height:450px;max-height:105vw;border-radius:65px 22px 65px 22px}.photoComposition:before{inset:15px -7px -10px 15px;border-radius:65px 22px 65px 22px}.photoSparkle{right:-7px;font-size:44px}}

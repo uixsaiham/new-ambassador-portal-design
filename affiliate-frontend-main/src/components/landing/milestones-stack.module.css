@@ -1,0 +1,88 @@
+.section{position:relative;width:100%;color:#292c43;background:#faf8f6}
+.sticky{position:relative;padding:90px 32px 48px;display:flex;flex-direction:column;align-items:center;gap:28px}
+.heading{text-align:center;max-width:680px;position:relative;z-index:20}
+.eyebrow{font-size:10px;letter-spacing:2.4px;font-weight:800;color:#8a7d73}
+.heading h2{font-size:clamp(30px,3.3vw,44px);line-height:1.15;letter-spacing:-1.5px;font-weight:800;margin:14px 0}
+.heading p{font-size:14px;line-height:1.8;color:#767184;max-width:540px;margin:auto}
+.stage{position:relative;width:100%;max-width:1020px}
+.stack{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;position:relative}
+.card{position:relative;background:linear-gradient(135deg,var(--card-background),#fff);border:1px solid color-mix(in srgb,var(--accent) 25%,white);border-radius:26px;padding:32px;min-height:350px;box-shadow:0 20px 65px -35px #292c4338;color:#292c43;transform-style:preserve-3d}
+.cardTop{display:flex;align-items:center;justify-content:space-between;font-size:11px;letter-spacing:1.4px;font-weight:750;color:var(--accent);transform:translateZ(22px)}
+.emblem{display:grid;place-items:center;width:48px;height:48px;border-radius:14px;background:#ffffffb3;font-size:29px;border:1px solid color-mix(in srgb,var(--accent) 20%,white)}
+.card h3{font-size:44px;letter-spacing:-1.8px;line-height:1.15;font-weight:800;margin:22px 0 8px;transform:translate3d(0,calc(var(--text-shift,0px) * 1.6),42px)}
+.requirement{font-size:14px;color:#6d6775;transform:translate3d(0,var(--text-shift,0px),28px)}
+.requirement strong{color:var(--accent);font-weight:850;font-size:20px}
+.card ul{margin:24px 0 0;padding:20px 0 0;border-top:1px solid color-mix(in srgb,var(--accent) 20%,white);list-style:none;display:grid;gap:10px;transform:translateZ(20px);position:relative;z-index:1}
+.card li{display:flex;align-items:center;gap:10px;font-size:13px;font-weight:600}
+.card li>span{color:var(--accent)}
+.cardNumber{position:absolute;right:24px;bottom:8px;color:var(--accent);opacity:.06;font-size:130px;font-weight:850;letter-spacing:-8px;line-height:1;pointer-events:none}
+.note{font-size:11px;color:#817887;text-align:center;line-height:1.8;position:relative;z-index:20;margin:12px 0 0}
+.glows,.progress,.scrollHint{display:none}
+.section[data-enhanced=true]{height:410svh}
+.section[data-enhanced=true] .sticky{position:sticky;top:0;height:100svh;min-height:720px;padding-top:120px;justify-content:center;gap:22px;overflow:clip}
+.section[data-enhanced=true] .stage{height:410px;flex-shrink:0;perspective:1200px;padding-top:24px;clip-path:inset(0 -60px -40px);isolation:isolate}
+.section[data-enhanced=true] .stack{display:block;width:min(740px,calc(100% - 120px));height:350px;margin:auto;perspective:1200px;transform-style:preserve-3d}
+.section[data-enhanced=true] .card{position:absolute;inset:0;will-change:transform,opacity,filter;backface-visibility:hidden}
+.section[data-enhanced=true] .glows{display:block;position:absolute;inset:-140px -100px;pointer-events:none}
+.glows>div{position:absolute;inset:0;opacity:0}
+.section[data-enhanced=true] .progress{display:flex;position:absolute;right:0;top:65px;flex-direction:column;gap:24px}
+.progress>button{display:flex;gap:10px;align-items:center;color:#8a8291;font-size:10px}
+.progress i{width:6px;height:6px;border-radius:50%;background:var(--accent);opacity:.25}
+.progress>button[data-active=true]{color:var(--accent);font-weight:800}
+.progress>button[data-active=true] i{opacity:1;transform:scale(1.6);box-shadow:0 0 14px var(--accent)}
+.section[data-enhanced=true] .scrollHint{display:flex;gap:12px;align-items:center;font-size:8px;letter-spacing:2px;color:#928591}
+.scrollHint>span{font-size:16px}
+@media(max-width:760px){
+.sticky{padding:64px 22px 40px}.stack{grid-template-columns:1fr}.card{padding:24px;min-height:330px}.card h3{font-size:38px}.heading p{font-size:12px}.note{font-size:10px}
+.section[data-enhanced=true]{height:360svh}
+.section[data-enhanced=true] .sticky{min-height:620px;padding:105px 22px 24px;gap:18px}
+.section[data-enhanced=true] .stage{height:375px}
+.section[data-enhanced=true] .stack{width:100%;height:330px}
+.section[data-enhanced=true] .progress{right:0;top:auto;bottom:-4px;left:0;flex-direction:row;justify-content:center;gap:18px}
+.progress>button>span{display:none}.heading h2{letter-spacing:-1px}.section[data-enhanced=true] .glows{inset:-70px -20px}
+}
+@media(max-height:720px) and (min-width:761px){.section[data-enhanced=true] .sticky{min-height:0;padding-top:100px;gap:10px}.section[data-enhanced=true] .stage{height:340px}.section[data-enhanced=true] .stack{height:300px}.card{min-height:300px;padding:24px}.card h3{margin-top:12px;font-size:36px}.card ul{margin-top:14px;padding-top:14px;gap:7px}.heading p{font-size:12px}.heading h2{font-size:32px;margin:8px 0}.emblem{height:36px;width:36px}.note{margin:0}}
+
+/* Keep the ambient light outside the card clipping plane. */
+.section[data-enhanced=true] .stage{clip-path:none;perspective:none;height:480px}
+.section[data-enhanced=true] .stack{height:440px;clip-path:inset(-24px -60px -35px);transform-style:flat}
+.section[data-enhanced=true] .card{min-height:0;height:100%;padding:32px;overflow:hidden}
+.cardTop{min-height:40px}
+.emblem{width:40px;height:40px;font-size:25px}
+.card h3{margin:16px 0 8px;font-size:40px;line-height:1.15}
+.requirement{line-height:26px;margin:0}
+.card ul{margin-top:18px;padding-top:18px;gap:10px}
+.card li{line-height:20px}
+.section[data-enhanced=true] .glows{inset:-100px -60px;mask-image:radial-gradient(ellipse at center,#000 25%,transparent 70%)}
+@media(max-width:760px){
+  .section[data-enhanced=true] .stage{height:440px}
+  .section[data-enhanced=true] .stack{height:400px;clip-path:inset(-24px -20px -30px)}
+  .section[data-enhanced=true] .card{padding:24px}
+  .card h3{font-size:36px}
+  .section[data-enhanced=true] .glows{inset:-60px -20px}
+}
+@media(max-height:800px) and (min-width:761px){
+  .section[data-enhanced=true] .sticky{padding:100px 32px 20px;gap:12px;min-height:0}
+  .section[data-enhanced=true] .stage{height:430px}
+  .section[data-enhanced=true] .stack{height:390px}
+  .section[data-enhanced=true] .card{padding:24px}
+  .cardTop{min-height:32px}.emblem{width:32px;height:32px;font-size:22px}
+  .card h3{font-size:34px;margin:12px 0 6px}
+  .card ul{margin-top:14px;padding-top:12px;gap:7px}
+  .card li{font-size:12px;line-height:18px}
+  .heading h2{font-size:32px;margin:8px 0}.heading p{font-size:12px}
+  .note{margin:0}
+}
+
+.progress>button{font-family:inherit;border:0;background:transparent;padding:8px 4px;min-height:32px;cursor:pointer;text-align:left;border-radius:6px}
+.progress>button:hover{color:var(--accent)}
+.progress>button:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
+.section[data-enhanced=true] .progress{gap:8px;z-index:20}
+@media(max-width:760px){.progress>button{min-width:32px;justify-content:center}.section[data-enhanced=true] .progress{gap:8px}}
+
+/* Arrival animates the container; scroll and cursor transforms stay on the cards. */
+@media(prefers-reduced-motion:no-preference){
+  .section[data-milestone-entrance=pending] .sticky{opacity:0;translate:0 48px;scale:.97;filter:blur(4px)}
+  .section[data-milestone-entrance=visible] .sticky{animation:milestoneSectionArrival 1.1s cubic-bezier(.16,1,.3,1) both}
+}
+@keyframes milestoneSectionArrival{from{opacity:0;translate:0 48px;scale:.97;filter:blur(4px)}to{opacity:1;translate:0 0;scale:1;filter:blur(0)}}
