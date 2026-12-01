@@ -4,11 +4,11 @@ import MobileHome from "@/components/landing/mobile-preview/Home";
 import MobileReferrals from "@/components/landing/mobile-preview/Referrals";
 import { NewReferralRows } from "./live-data";
 import { translate } from "./demo-i18n";
-import { balances } from "./demo-model";
+import { allReferrals, balances } from "./demo-model";
 import MobileWallet from "@/components/landing/mobile-preview/Wallet";
 import { useFlowData } from "./flow-runtime";
 import type { ComponentType } from "react";
-function HomeScreen(){const{data}=useFlowData();return <MobileHome name={data.profileName} {...balances(data)} t={text=>translate(text,data.language)}/>;}
+function HomeScreen(){const{data}=useFlowData();const records=allReferrals(data).map(record=>record.id===data.selectedReferral?{...record,stage:data.selectedStage||record.stage,needs:data.selectedNeeds??record.needs}:record);return <MobileHome name={data.profileName} {...balances(data)} records={records} t={text=>translate(text,data.language)}/>;}
 function WalletScreen(){const{data}=useFlowData();return <MobileWallet {...balances(data)} t={text=>translate(text,data.language)}/>;}
 function ReferralsScreen(){const{data}=useFlowData();return <MobileReferrals t={text=>translate(text,data.language)} additionalReferrals={<NewReferralRows/>}/>;}
 export const screenComponents:Record<string,ComponentType>={

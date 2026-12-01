@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Answer a few quick questions and a BHE Uni admissions advisor will call you. Takes under a minute.">
+  <title>Your future. A little closer. · BHE Uni</title>
+  <link rel="icon" href="/assets/favicon.ico">
+  <link rel="preload" href="/assets/plus-jakarta-sans.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/tailwind.css">
+  <script src="/config.js" defer></script>
+  <script src="/app.js" defer></script>
+</head>
+<body class="min-h-dvh font-sans text-ink antialiased">
+  <!-- Shared two-pixel outline icons. -->
+  <svg width="0" height="0" class="absolute" aria-hidden="true"><defs>
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M5 12h14m-6-7 7 7-7 7"/></symbol>
+    <symbol id="check" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></symbol>
+    <symbol id="cap" viewBox="0 0 24 24"><path d="m2 9 10-5 10 5-10 5L2 9Zm4 2v6c4 3 8 3 12 0v-6M22 9v7"/></symbol>
+    <symbol id="chat" viewBox="0 0 24 24"><path d="M21 11a8 8 0 0 1-8 8H7l-4 3V7a4 4 0 0 1 4-4h10a4 4 0 0 1 4 4v4ZM7 8h10M7 12h6"/></symbol>
+    <symbol id="shield" viewBox="0 0 24 24"><path d="m12 3 8 3v6c0 5-8 9-8 9s-8-4-8-9V6l8-3Z"/><path d="m8 12 3 3 5-6"/></symbol>
+    <symbol id="link" viewBox="0 0 24 24"><path d="m10 13 4-4m-6 7-1 1a4 4 0 0 1-6-6l4-4a4 4 0 0 1 6 0m2 1 1-1a4 4 0 0 1 6 6l-4 4a4 4 0 0 1-6 0"/></symbol>
+  </defs></svg>
+  <a class="fixed -top-24 left-5 z-10 rounded-lg border-2 border-brand bg-white px-4 py-3 focus:top-3" href="#referral-form">Skip to enquiry form</a>
+  <main class="mx-auto grid max-w-[1248px] items-start gap-0 px-4 py-5 sm:px-8 lg:grid-cols-[.93fr_1.15fr] lg:gap-16 lg:px-12 lg:py-16 xl:gap-[90px] xl:py-20">
+    <section class="reveal hidden lg:sticky lg:top-9 lg:block" aria-labelledby="invitation-title">
+      <a data-portal-path="/" href="http://localhost:3001/" aria-label="BHE Uni home" class="mb-7 block w-fit"><img src="/assets/logo.png" alt="BHE Uni" width="140" height="56" class="h-14 w-[140px] object-contain"></a>
+      <h1 id="invitation-title" class="mb-6 text-[40px] leading-[1.12] font-extrabold tracking-[-1.8px]">Your future.<br>A little <em class="text-accent not-italic">closer.</em></h1>
+      <ul class="mb-5 flex list-none flex-col gap-2.5 p-0" aria-label="How it works">
+        <li class="flex items-center gap-2.5"><span class="grid size-6 shrink-0 place-items-center rounded-full border border-[#e8e3ed] bg-[#f0edf4] text-brand"><svg class="icon size-3.5" aria-hidden="true"><use href="#check"/></svg></span><h2 class="min-w-0 text-sm leading-snug font-semibold text-ink">Tell us a little about you</h2></li>
+        <li class="flex items-center gap-2.5"><span class="grid size-6 shrink-0 place-items-center rounded-full border border-[#e8e3ed] bg-[#f0edf4] text-brand"><svg class="icon size-3.5" aria-hidden="true"><use href="#check"/></svg></span><h2 class="min-w-0 text-sm leading-snug font-semibold text-ink">Get a call from your advisor</h2></li>
+        <li class="flex items-center gap-2.5"><span class="grid size-6 shrink-0 place-items-center rounded-full border border-[#e8e3ed] bg-[#f0edf4] text-brand"><svg class="icon size-3.5" aria-hidden="true"><use href="#check"/></svg></span><h2 class="min-w-0 text-sm leading-snug font-semibold text-ink">Take your next step with confidence</h2></li>
+      </ul>
+      <div class="flex items-center gap-3 border-b border-line pt-2 pb-4">
+        <span id="referrer-initials" class="grid size-[46px] shrink-0 place-items-center rounded-full bg-[#e6e8f4] text-sm font-bold text-brand">…</span>
+        <div><small class="text-[9px] font-semibold tracking-[1.1px] text-[#9890a2]">YOUR PERSONAL INVITATION</small><p class="mt-1 text-sm leading-relaxed text-[#777389]"><strong id="referrer-name" class="font-bold text-brand">Your friend</strong> invited you to BHE Uni.</p></div>
+        <svg class="icon ml-auto text-accent" aria-hidden="true"><use href="#link"/></svg>
+      </div>
+      <figure class="mt-5 w-full" aria-label="Students exploring their next step with an ambassador">
+        <div class="student-scene">
+          <span class="student-scene-orbit" aria-hidden="true"></span>
+          <svg class="student-scene-spark" viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="M16 2c0 9-5 14-14 14 9 0 14 5 14 14 0-9 5-14 14-14C21 16 16 11 16 2Z" fill="currentColor"/></svg>
+          <span class="student-scene-dot" aria-hidden="true"></span>
+          <img src="/assets/students-with-ambassador-wide.png" alt="Happy Bangladeshi students and a student ambassador discussing study options together around a laptop." width="1536" height="1024" class="student-scene-image" decoding="async">
+        </div>
+      </figure>
+    </section>
+    <section class="reveal form-column min-w-0 scroll-mt-6" aria-label="Share your details">
+      <div id="loading-state" class="state-card" role="status">Loading your invitation…</div>
+      <div id="invitation-error" class="state-card" role="status" hidden><span class="mx-auto mb-6 grid size-16 place-items-center rounded-3xl bg-[#fef1e8] text-accent"><svg class="icon size-7" aria-hidden="true"><use href="#link"/></svg></span><h2 id="invitation-error-title" class="text-[28px] leading-tight font-bold tracking-tight"></h2><p id="invitation-error-copy" class="my-5 text-sm leading-relaxed text-[#777389]"></p><button id="retry-invitation" class="primary mb-4" type="button" hidden>Try again</button><a data-portal-path="/" href="http://localhost:3001/" class="flex min-h-10 items-center justify-center rounded-full border border-[#c9cde6] bg-[#e6e8f4] px-5 text-sm font-semibold text-brand">Visit BHE Uni</a></div>
+      <form id="referral-form" class="rounded-3xl border border-line bg-white p-5 shadow-[0_16px_60px_-25px_#3e335320] sm:p-[30px]" aria-label="University enquiry" hidden>
+        <header class="mb-6 flex items-center gap-3 border-b border-[#eeebf1] pb-6"><span class="grid size-12 shrink-0 place-items-center rounded-2xl bg-[#fef1e8] text-accent"><svg class="icon size-6" aria-hidden="true"><use href="#cap"/></svg></span><div><h2 class="mb-1 text-xl leading-snug font-bold tracking-[-.7px]">Let's talk about your future.</h2><p class="text-sm text-[#93899c]">Leave your details. We’ll give you a call.</p></div></header>
+        <fieldset id="contact-fields" class="m-0 min-w-0 border-0 p-0">
+          <label class="field mb-4" for="referral-name">Full name <span class="text-accent">*</span><input class="control" id="referral-name" name="lead_name" autocomplete="name" placeholder="Your full name" maxlength="150" required></label>
+          <div class="mb-4 grid gap-4 sm:grid-cols-2">
+            <label class="field" for="referral-email">Email address <span class="text-accent">*</span><input class="control" id="referral-email" name="lead_email" type="email" autocomplete="email" placeholder="you@example.com" maxlength="254" required></label>
+            <label class="field" for="referral-phone">Mobile / WhatsApp number <span class="text-accent">*</span><span class="phone-control"><span class="shrink-0 border-r border-line pr-3 text-sm text-ink">+880</span><input id="referral-phone" name="lead_phone" type="tel" inputmode="tel" autocomplete="tel-national" placeholder="1712 345 678" required></span></label>
+          </div>
+          <div class="mb-4 grid gap-4 sm:grid-cols-2">
+            <label class="field" for="referral-last_qualification">Last education qualification<select class="control" id="referral-last_qualification" name="last_qualification"><option value="">Select an option</option><option>SSC / O Level</option><option>HSC / A Level</option><option>Diploma</option><option>Bachelor's degree</option><option>Master's degree</option><option>Other</option></select></label>
+            <label class="field" for="referral-english_test_status">English test<select class="control" id="referral-english_test_status" name="english_test_status"><option value="">Select an option</option><option>IELTS</option><option>PTE</option><option>TOEFL</option><option>Duolingo</option><option>MOI</option><option>Not taken yet</option><option>Other</option></select></label>
+          </div>
+          <div class="mb-4 grid gap-4 sm:grid-cols-2">
+            <label class="field" for="referral-preferred_country">Interested country<input class="control" id="referral-preferred_country" name="preferred_country" placeholder="e.g. UK, Canada, or not sure" maxlength="200"></label>
+            <label class="field" for="referral-course_interested">Preferred course <span class="text-xs font-normal text-[#958b9e]">(optional)</span><input class="control" id="referral-course_interested" name="course_interested" placeholder="e.g. Business, CS, or not sure" maxlength="200"></label>
+          </div>
+          <label class="flex cursor-pointer items-start gap-3 rounded-[14px] border border-[#e8e4ed] bg-[#faf9fc] p-4 text-xs leading-[1.9] text-[#8b8095]"><input id="referral-consent" name="lead_consent" type="checkbox" class="mt-1 size-4 shrink-0 accent-brand" required><span>I agree to BHE Uni contacting me with study-abroad guidance and processing my details in line with the <a data-portal-path="/privacy-policy" href="http://localhost:3001/privacy-policy" target="_blank" rel="noreferrer" class="font-semibold text-brand underline underline-offset-4">Privacy Policy</a>. <span class="text-accent">*</span></span></label>
+        </fieldset>
+        <div id="form-error" class="mt-4 rounded-xl border border-[#e8c6c0] bg-[#fff4f1] px-4 py-3 text-sm text-[#a32b28]" role="alert" tabindex="-1" hidden></div>
+        <button id="submit-button" class="primary mt-[22px]" type="submit" disabled><span id="submit-label">Submit my details</span><svg id="submit-arrow" class="icon" aria-hidden="true"><use href="#arrow"/></svg></button>
+        <p class="mt-3 flex items-center justify-center gap-1.5 text-[11px] leading-relaxed text-[#a198ab]"><svg class="icon size-4" aria-hidden="true"><use href="#shield"/></svg>Your details are shared securely with BHE Uni.</p>
+      </form>
+      <section id="success-state" class="state-card relative isolate overflow-hidden" role="status" tabindex="-1" hidden>
+        <div id="confetti" class="confetti" aria-hidden="true"></div>
+        <span class="success-icon mx-auto mb-7 grid size-[68px] place-items-center rounded-3xl bg-[#e8f6ee] text-[#15803d]"><svg class="icon size-[30px]" aria-hidden="true"><use href="#check"/></svg></span>
+        <span class="text-[11px] font-bold tracking-[1.6px] text-accent">CALLBACK REQUEST RECEIVED</span>
+        <h2 class="my-4 text-[30px] leading-tight font-bold tracking-tight">You're all set,<br><span id="success-name"></span>.</h2>
+        <p class="text-sm leading-[1.85] text-[#777389]">Thanks for getting in touch. Our admissions advisor will call you to answer your questions and help you explore your study options.</p>
+        <div class="mt-6 flex items-start gap-3 rounded-[14px] bg-[#faf9fc] p-[18px] text-left text-brand"><svg class="icon" aria-hidden="true"><use href="#chat"/></svg><p class="text-xs leading-relaxed text-[#777389]"><strong class="mb-1 block text-sm font-semibold text-brand">What happens next?</strong>Keep your phone handy. Your advisor will use the contact details you shared.</p></div>
+        <a data-portal-path="/" href="http://localhost:3001/" class="mt-6 flex min-h-10 items-center justify-center rounded-full border border-[#c9cde6] bg-[#e6e8f4] px-5 text-sm font-semibold text-brand">Explore BHE Uni</a>
+      </section>
+    </section>
+  </main>
+  <footer class="mx-auto hidden max-w-[1184px] flex-col items-center justify-between gap-3 border-t border-line px-5 pt-6 pb-8 text-center text-[10px] text-[#a198ab] lg:flex lg:flex-row"><span>© <span id="year"></span> BHE Uni. Good connections, brighter futures.</span><nav class="flex gap-5 text-[#777389]" aria-label="Legal links"><a data-portal-path="/privacy-policy" href="http://localhost:3001/privacy-policy">Privacy Policy</a><a data-portal-path="/rewards-terms-and-conditions" href="http://localhost:3001/rewards-terms-and-conditions">Terms & conditions</a></nav></footer>
+</body>
+</html>

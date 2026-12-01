@@ -10,6 +10,7 @@ const root=path.resolve(__dirname,'..');
 const originalResolve=Module._resolveFilename;
 Module._resolveFilename=function(request,parent,...args){return originalResolve.call(this,request.startsWith('@/')?path.join(root,'src',request.slice(2)):request,parent,...args);};
 for(const ext of ['.ts','.tsx'])require.extensions[ext]=(module,filename)=>module._compile(ts.transpileModule(fs.readFileSync(filename,'utf8'),{compilerOptions:{module:ts.ModuleKind.CommonJS,jsx:ts.JsxEmit.ReactJSX,esModuleInterop:true,target:ts.ScriptTarget.ES2022}}).outputText,filename);
+require.extensions['.css']=(module)=>{module.exports={__esModule:true,default:new Proxy({},{get:(_,key)=>String(key)})};};
 const React=require('react');
 const {renderToStaticMarkup}=require('react-dom/server');
 const catalog=require('../src/app/app-v3/catalog.json');
@@ -81,4 +82,13 @@ test('email codes enforce purpose, recipient, expiry, five attempts, and one-tim
 test('contact numbers accept Bangladesh international format without verification',()=>{
  const {validContactPhone,phoneKey}=require('../src/app/app-v3/auth-model.ts');
  assert.ok(validContactPhone('+8801812345678'));assert.ok(validContactPhone('01812345678'));assert.equal(phoneKey('+8801812345678'),'1812345678');assert.equal(validContactPhone('01234567890'),false);
+});
+
+test('Home derives totals and stages from records and handles an empty account',()=>{
+ const Home=require('../src/components/landing/mobile-preview/Home.tsx').default;
+ const records=[{id:'one',name:'Sample Friend',course:'Computing',stage:'Applied',needs:'English certificate',createdAt:'2026-12-01',mobile:''},{id:'two',name:'Another Friend',course:'Business',stage:'Enrolled',needs:'',createdAt:'2026-12-01',mobile:''}];
+ const html=renderToStaticMarkup(React.createElement(Home,{name:'',available:450,pending:300,paid:900,records}));
+ assert.ok(html.includes('Ambassador'));assert.ok(html.includes('Sample needs a hand.'));assert.ok(html.includes('referral:one'));assert.ok(html.includes('reminder:Sample Friend'));assert.ok(html.includes('450'));assert.ok(!html.includes('clicks this week'));assert.ok(!html.includes('Thu, 10 December'));assert.ok(!html.includes('See all 9'));assert.ok(!html.includes('50% tuition'));
+ const empty=renderToStaticMarkup(React.createElement(Home,{records:[],available:0,pending:0,paid:0}));
+ assert.ok(empty.includes("caught up"));assert.ok(empty.includes('Your first introduction'));assert.ok(!empty.includes('referral:Rafiul'));
 });

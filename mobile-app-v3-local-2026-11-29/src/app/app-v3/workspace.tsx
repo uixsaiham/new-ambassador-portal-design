@@ -138,10 +138,11 @@ export default function AppV3Workspace(){
   });setNoResults(rows.length>0&&count===0);};
   apply();const observer=new MutationObserver(apply);observer.observe(root,{childList:true,subtree:true});return()=>observer.disconnect();
  },[active,filter,search,data.newReferrals,data.adminLeadStatuses,data.adminPayoutStatuses,data.payoutStatus,data.verificationStatus]);
+ const referralUrl=()=>`${window.location.origin}/r/NUSR814`;
  const campaignUrl=()=>`https://va.link/nusrat24/${data.campaignSlug||"nb"}`;
  const currentMessage=()=>data.messageLanguage==="en"?(data.message_en??defaultShareMessage(data,"en")):(data.message_bn??defaultShareMessage(data,"bn"));
  const copy=async(text:string,label="Copied")=>{try{await navigator.clipboard.writeText(text);setNotice(label);}catch{openDialog({kind:"info",title:"Select and copy",body:text});}};
- const showQr=async(campaign=false)=>{const url=campaign?campaignUrl():"https://va.link/nusrat24";try{openDialog({kind:"info",title:"Share your referral link",body:url,qr:await QRCode.toDataURL(url,{width:260,margin:2,color:{dark:"#283270",light:"#ffffff"}})});}catch{setError("Could not create the QR code. Try copying the link.");}};
+ const showQr=async(campaign=false)=>{const url=campaign?campaignUrl():referralUrl();try{openDialog({kind:"info",title:"Share your referral link",body:url,qr:await QRCode.toDataURL(url,{width:260,margin:2,color:{dark:"#283270",light:"#ffffff"}})});}catch{setError("Could not create the QR code. Try copying the link.");}};
  const pickFile=(kind:string,source?:string)=>{const field=kind==="current"?uploadFor:kind;setUploadFor(field);if(fileInput.current){fileInput.current.accept=source?.includes("PDF")?"application/pdf":source?.includes("photo")||source?.includes("gallery")?"image/jpeg,image/png":"application/pdf,image/jpeg,image/png";if(source?.includes("photo"))fileInput.current.setAttribute("capture","environment");else fileInput.current.removeAttribute("capture");fileInput.current.click();}};
  const previewFile=(field:string)=>{const stored=fileStore.current.get(field);openDialog({kind:"file",title:field==="receipt"?"Payout receipt":"Document preview",filename:stored?.file.name||data[field]||fileNames[field]||"Sample document",url:stored?.url,mime:stored?.file.type,target:field});};
  const useSampleFile=()=>{const field=active==="VerificationUpload"?uploadFor:!data.ssc?"ssc":"hsc";setValue(field,fileNames[field]||"Sample_document.pdf");if(active==="VerificationUpload")back();else if(field==="hsc")go(data.english==="No"?"ReferralNoTest":"ReferralTestType");setNotice("Sample document added locally");};
@@ -281,11 +282,11 @@ export default function AppV3Workspace(){
   if(kind==="language"){if(value==="choose"){openDialog({kind:"language",title:"Language"});return;}setValue("language",value);closeDialog();return;}
   if(kind==="message-language"){setValue("messageLanguage",value);return;}
   if(kind==="edit-message"){canvas.current?.querySelector("textarea")?.focus();return;}
-  if(kind==="copy"){void copy(value==="transaction"?current.paymentReference||"9KX4A2B7QH":value==="campaign"?campaignUrl():value==="message"?`${active==="CampaignDetail"?defaultShareMessage(current,current.language==="bn"?"bn":"en"):currentMessage()}\n${campaignUrl()}`:"https://va.link/nusrat24",value==="transaction"?"Transaction reference copied":"Copied");return;}
+  if(kind==="copy"){void copy(value==="transaction"?current.paymentReference||"9KX4A2B7QH":value==="campaign"?campaignUrl():value==="message"?`${active==="CampaignDetail"?defaultShareMessage(current,current.language==="bn"?"bn":"en"):currentMessage()}\n${campaignUrl()}`:referralUrl(),value==="transaction"?"Transaction reference copied":"Copied");return;}
   if(kind==="qr"){void showQr(value==="campaign");return;}
   if(kind==="share"){
    if(value==="QR code"){void showQr(true);return;}
-   const message=value==="reminder-whatsapp"?current.composeMessage:`${currentMessage()}\n${campaignUrl()}`;
+   const message=value==="referral"?`Explore your study options with BHE Uni. Leave your details and an admissions advisor will call you.\n${referralUrl()}`:value==="reminder-whatsapp"?current.composeMessage:`${currentMessage()}\n${campaignUrl()}`;
    if(value==="WhatsApp"||value==="reminder-whatsapp"){window.open(`https://wa.me/?text=${encodeURIComponent(message)}`,"_blank","noopener,noreferrer");setNotice("WhatsApp composer opened. You choose the recipient and send.");return;}
    if(navigator.share){void navigator.share({title:current.campaignTitle||"BHE Uni Ambassadors",text:message}).catch(error=>{if(!(error instanceof Error&&error.name==="AbortError"))void copy(message,"Sharing unavailable; message copied");});}else void copy(message,"Message copied; paste it into your chosen app");return;
   }

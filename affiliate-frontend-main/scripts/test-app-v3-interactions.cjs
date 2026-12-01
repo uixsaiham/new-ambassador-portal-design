@@ -64,7 +64,7 @@ test('payout submission, cancellation, finance approval, and receipt viewing pre
 });
 test('search/filter states, clipboard, file removal, notifications, and support controls respond',async()=>{
  await mount('Campaigns');await click('filter:Canada');assert.equal(action('filter:Canada').getAttribute('aria-pressed'),'true');assert.ok(host.querySelector('[data-name="Campaign / WESTMOOR BUSINESS SCHOOL · UK"]').hidden);await click('search');await textInput('Search this screen','no such university');await buttonText('Done');assert.ok(host.textContent.includes('No results match'));
- await go('Home');await click('copy:referral');assert.equal(clipboard,'https://va.link/nusrat24');await click('qr:referral');assert.ok(host.querySelector('[role=dialog] img'));await buttonText('Done');await go('Notifications');await click('read-notifications');assert.equal(saved().notificationsRead,'yes');await go('Profile');await click('support:help');await textInput('Subject','Testing help');await textInput('Message','Please explain this local demo.');await buttonText('Save support request');assert.equal(JSON.parse(saved().supportRequests).length,1);
+ await go('Home');await click('copy:referral');assert.equal(clipboard,'http://localhost:3000/r/NUSR814');await click('qr:referral');assert.ok(host.querySelector('[role=dialog] img'));await buttonText('Done');await go('Notifications');await click('read-notifications');assert.equal(saved().notificationsRead,'yes');await go('Profile');await click('support:help');await textInput('Subject','Testing help');await textInput('Message','Please explain this local demo.');await buttonText('Save support request');assert.equal(JSON.parse(saved().supportRequests).length,1);
 });
 test('document slots accept local files, preview them, and remove them without uploading',async()=>{
  await mount('ReferralDocuments');await click('remove-file:auto');assert.equal(saved().ssc,'');await click('preview-file:ssc');const input=host.querySelector('input[type=file]');const transfer=new win.DataTransfer();transfer.items.add(new win.File(['local preview'],'ssc-photo.png',{type:'image/png'}));await React.act(async()=>{Object.defineProperty(input,'files',{configurable:true,value:transfer.files});input.dispatchEvent(new win.Event('change',{bubbles:true}));});await flush();assert.equal(saved().ssc,'ssc-photo.png');await click('preview-file:ssc');assert.ok(host.querySelector('[role=dialog] img[src^="blob:"]'));await buttonText('Done');await click('remove-file:auto');assert.equal(saved().ssc,'');
@@ -125,4 +125,10 @@ test('new referral intake, campaign, consent and validation work and persist',as
  await click('button:Continue');await expectScreen('ReferralDocuments');
  await buttonText('Use sample document');await expectScreen('ReferralTestType');await click('test:IELTS');await expectScreen('ReferralDocuments');await click('button:Submit referral');await expectScreen('VerificationChecklist');
  const record=JSON.parse(saved().newReferrals)[0];assert.equal(record.name,'Farah Ahmed');assert.equal(record.course,'January MBA · Westmoor');assert.equal(record.intake,'Sep 2027');assert.equal(record.consentAccepted,true);
+});
+
+test('Home uses saved referrals for the overview and the recent-row destination',async()=>{
+ await mount('AddReferral');await textInput('Friend’s full name','Maliha Akter');await textInput('Mobile number','01812345678');await click('button:Continue');await buttonText('Use sample document');await click('test:IELTS');await click('button:Submit referral');await expectScreen('VerificationChecklist');
+ const record=JSON.parse(saved().newReferrals)[0];await go('Home');assert.ok(host.textContent.includes('Maliha Akter'));
+ const homeTotal=host.querySelector('[data-name=Pipeline]');assert.ok(homeTotal.textContent.includes('8'));await click('referral:'+record.id);await expectScreen('ReferralDetail');assert.ok(host.textContent.includes('Maliha Akter'));
 });

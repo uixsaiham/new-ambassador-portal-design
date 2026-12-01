@@ -1,3 +1,7 @@
+"use client";
+import { useEffect, useRef, useState } from "react";
+import { seedReferrals, type ReferralRecord } from "../../../app/app-v3/demo-model";
+import s from "./home-refresh.module.css";
 // Mobile app design adapted from the supplied Figma file.
 const imgWiFi = "/landing/mobile/767cf056-5bb6-488a-99e5-47812c6fb295.svg";
 const imgImage = "/landing/mobile/06681839-4658-4ab9-8855-229b171866ff.png";
@@ -48,309 +52,69 @@ function StatusBar({ className, theme = "Light" }: StatusBarProps) {
       </div>
     </div>);
 }
-export default function Home({ name = "Nusrat", available = 2100, pending = 25600, paid = 1500, t = (text: string) => text }: {
-    name?: string;
-    available?: number;
-    pending?: number;
-    paid?: number;
-    t?: (text: string) => string;
+function HomeIcon({name,size=20}:{name:"arrow"|"bell"|"wallet"|"check"|"cap"|"link"|"copy"|"qr"|"share"|"document"|"chat"|"people"|"shield";size?:number}){
+ const paths={arrow:<path d="M5 12h14m-6-7 7 7-7 7"/>,bell:<><path d="M5 9a7 7 0 0 1 14 0v5l2 3H3l2-3V9ZM9 21h6"/></>,wallet:<><rect x="3" y="5" width="18" height="15" rx="3"/><path d="M3 8h18m-5 5h5m-5 0v3h5M6 5V3h12"/></>,check:<path d="m5 12 4 4L19 6"/>,cap:<path d="m2 9 10-5 10 5-10 5L2 9Zm4 2v6c4 3 8 3 12 0v-6M22 9v7"/>,link:<><path d="m9 15 6-6m-7 8-1 1a4 4 0 0 1-6-6l4-4a4 4 0 0 1 6 0m2 1 1-1a4 4 0 0 1 6 6l-4 4a4 4 0 0 1-6 0"/></>,copy:<><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M5 16H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2"/></>,qr:<><path d="M3 3h6v6H3zM15 3h6v6h-6zM3 15h6v6H3zM15 15h3v3h3v3h-6v-6Zm6-3v3M12 3v3M12 12h3M3 12h3M12 18v3"/></>,share:<><circle cx="18" cy="5" r="3"/><circle cx="5" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8 11 7-4M8 13l7 4"/></>,document:<><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9l-6-6Zm0 0v6h6M8 13h8M8 17h5"/></>,chat:<path d="M21 11a8 8 0 0 1-8 8H7l-4 3V7a4 4 0 0 1 4-4h10a4 4 0 0 1 4 4v4ZM7 8h10M7 12h6"/>,people:<><circle cx="9" cy="7" r="3"/><path d="M2 21v-3a7 7 0 0 1 14 0v3M16 4a3 3 0 0 1 0 6m3 5a5 5 0 0 1 3 5"/></>,shield:<><path d="m12 3 8 3v6c0 5-8 9-8 9s-8-4-8-9V6l8-3Z"/><path d="m8 12 3 3 5-6"/></>};
+ return <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">{paths[name]}</svg>;
+}
+export default function Home({ name = "Nusrat", available = 2100, pending = 25600, paid = 1500, records = seedReferrals, referralUrl = "", preview = true, t = (text: string) => text }: {
+    name?: string; available?: number; pending?: number; paid?: number; records?: ReferralRecord[]; referralUrl?: string; preview?: boolean; t?: (text: string) => string;
 } = {}) {
-    return (<div className="bg-[var(--color-bg-page,#faf8f6)] content-stretch flex flex-col items-start pb-[110px] relative size-full" data-node-id="179:223" data-name="Home">
+    const host=useRef<HTMLDivElement>(null);
+    const [clock,setClock]=useState<Date|null>(null);
+    const [origin,setOrigin]=useState("");
+    useEffect(()=>{setClock(new Date());setOrigin(window.location.origin);},[]);
+    const fullName=name.trim()||t("Ambassador");
+    const total=records.length;
+    const stages=["Enquired","Potential","Applied","Offer","Enrolled"];
+    const stageCounts=stages.map(stage=>records.filter(record=>record.stage===stage).length);
+    const attention=records.filter(record=>record.needs&&record.stage!=="Enrolled"&&!/advisor verification/i.test(record.needs));
+    const next=attention[0];
+    const recent=records.slice(0,3);
+    const url=referralUrl||`${origin}/r/NUSR814`;
+    const displayLink=url.replace(/^https?:\/\//,"");
+    const hour=clock?Number(new Intl.DateTimeFormat("en-GB",{hour:"numeric",hourCycle:"h23",timeZone:"Asia/Dhaka"}).format(clock)):null;
+    const greeting=hour===null?t("Welcome back"):t(hour<12?"Good morning":hour<18?"Good afternoon":"Good evening");
+    const date=clock?new Intl.DateTimeFormat("en-GB",{weekday:"short",day:"numeric",month:"long",timeZone:"Asia/Dhaka"}).format(clock):"";
+    useEffect(()=>{
+      const elements=host.current?.querySelectorAll<HTMLElement>('[data-home-reveal]');if(!elements)return;
+      if(!window.IntersectionObserver||window.matchMedia?.('(prefers-reduced-motion: reduce)').matches){elements.forEach(node=>node.dataset.inView="true");return;}
+      const observer=new window.IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){(entry.target as HTMLElement).dataset.inView="true";observer.unobserve(entry.target);}}),{threshold:.12});
+      elements.forEach(node=>observer.observe(node));return()=>observer.disconnect();
+    },[]);
+    return (<div ref={host} className={s.home} data-node-id="179:223" data-name="Home">
       <StatusBar className="content-stretch flex h-[54px] items-center pt-[2px] px-[16px] relative shrink-0 w-full"/>
-      <div className="content-stretch flex flex-col items-start overflow-clip pt-[10px] px-[20px] relative shrink-0 w-full" data-node-id="179:225" data-name="Header">
-        <div className="content-stretch flex gap-[12px] items-center overflow-clip relative shrink-0 w-full" data-node-id="179:226" data-name="Frame">
-          <div className="[word-break:break-word] content-stretch flex flex-[1_0_0] flex-col gap-[2px] items-start min-w-px overflow-clip relative whitespace-nowrap" data-node-id="179:227" data-name="Frame">
-            <p className=" font-normal leading-[17px] relative shrink-0 text-[12px] text-[color:var(--color-text-tertiary,#9895aa)]" data-node-id="179:228" data-ui-type="caption">{t("\n              Thu, 10 December\n            ")}</p>
-            <p className=" font-semibold leading-[24px] relative shrink-0 text-[17px] text-[color:var(--color-text-primary,#1a1832)] tracking-[-0.1px]" data-node-id="179:229" data-ui-type="h3">{t("\n              Good evening, ")}{name.split(" ")[0]}
-            </p>
-          </div>
-          <div className="border border-[var(--color-border-default,#e5e2eb)] border-solid content-stretch flex items-start overflow-clip px-[10px] py-[6px] relative rounded-[999px] shrink-0" data-node-id="179:230" data-name="Frame">
-            <p className="[word-break:break-word] font-[family-name:var(--font-bengali)] font-normal leading-[17px] relative shrink-0 text-[12px] text-[color:var(--color-text-secondary,#6b6882)] whitespace-nowrap" data-node-id="179:231" style={{ fontVariationSettings: '"wdth" 100' }} data-ui-type="caption">
-              বাংলা
-            </p>
-          </div>
-          <a className="block cursor-pointer relative shrink-0 size-[30px]" data-node-id="179:232" data-name="Notifications">
-            <img alt="" className="absolute block inset-0 max-w-none size-full" src={imgNotifications}/>
-          </a>
-        </div>
-      </div>
-      <div className="content-stretch flex flex-col items-start overflow-clip pb-[28px] pt-[36px] px-[20px] relative shrink-0 w-full" data-node-id="179:235" data-name="Balance">
-        <p className="[word-break:break-word]  font-medium leading-[18px] relative shrink-0 text-[13px] text-[color:var(--color-text-secondary,#6b6882)] whitespace-nowrap" data-node-id="179:236" data-ui-type="label">{t("\n          Available to withdraw\n        ")}</p>
-        <div className="content-stretch flex gap-[12px] items-baseline overflow-clip relative shrink-0 w-full" data-node-id="179:237" data-name="Frame">
-          <p className="[word-break:break-word] flex-[1_0_0]  font-extrabold leading-[0] min-w-px relative text-[0px] text-[color:var(--color-text-primary,#1a1832)] tracking-[-1.92px]" data-node-id="179:238" data-ui-type="amount">
-            <span className="font-[family-name:var(--font-bengali)] font-bold leading-[68px] text-[48px]" style={{ fontVariationSettings: '"wdth" 100' }} data-ui-currency>
-              ৳
-            </span>
-            <span className="leading-[68px] text-[48px]">{available.toLocaleString("en-US")}</span>
-          </p>
-          <a className="bg-[var(--color-bg-brand,#283270)] content-stretch cursor-pointer flex gap-[6px] items-center overflow-clip pl-[16px] pr-[14px] py-[10px] relative rounded-[999px] shrink-0" data-node-id="179:239" data-name="Withdraw" data-ui-button="primary">
-            <p className="[word-break:break-word]  font-bold leading-[18px] relative shrink-0 text-[13px] text-[color:var(--color-text-inverse,white)] text-left whitespace-nowrap" data-node-id="179:240" data-ui-type="label">{t("\n              Request payout\n            ")}</p>
-            <div className="relative shrink-0 size-[14px]" data-node-id="179:241" data-name="Icon/arrow-right">
-              <img alt="" className="absolute block inset-0 max-w-none size-full" src={imgIconArrowRight}/>
-            </div>
-          </a>
-        </div>
-        <div className="h-[14px] relative shrink-0 w-[10px]" data-node-id="179:242" data-name="Frame"/>
-        <div className="content-stretch flex gap-[20px] items-center overflow-clip relative shrink-0" data-node-id="179:243" data-name="Frame">
-          <div className="content-stretch flex gap-[8px] items-center overflow-clip relative shrink-0" data-node-id="179:244" data-name="Frame">
-            <div className="relative shrink-0 size-[6px]" data-node-id="179:245" data-name="Ellipse">
-              <img alt="" className="absolute block inset-0 max-w-none size-full" src={imgEllipse}/>
-            </div>
-            <p className="[word-break:break-word]  font-bold leading-[0] relative shrink-0 text-[14px] text-[color:var(--color-text-primary,#1a1832)] whitespace-nowrap" data-node-id="179:246" data-ui-type="body-strong">
-              <span className="font-[family-name:var(--font-bengali)] leading-[21px]" style={{ fontVariationSettings: '"wdth" 100' }} data-ui-currency>
-                ৳
-              </span>
-              <span className="leading-[21px]">{pending.toLocaleString("en-US")}</span>
-            </p>
-            <p className="[word-break:break-word]  font-normal leading-[21px] relative shrink-0 text-[14px] text-[color:var(--color-text-tertiary,#9895aa)] whitespace-nowrap" data-node-id="179:247" data-ui-type="body">{t("\n              in review\n            ")}</p>
-          </div>
-          <div className="bg-[var(--color-border-default,#e5e2eb)] h-[16px] relative shrink-0 w-px" data-node-id="179:248" data-name="Rectangle"/>
-          <div className="content-stretch flex gap-[8px] items-center overflow-clip relative shrink-0" data-node-id="179:249" data-name="Frame">
-            <div className="relative shrink-0 size-[6px]" data-node-id="179:250" data-name="Ellipse">
-              <img alt="" className="absolute block inset-0 max-w-none size-full" src={imgEllipse1}/>
-            </div>
-            <p className="[word-break:break-word]  font-bold leading-[0] relative shrink-0 text-[14px] text-[color:var(--color-text-primary,#1a1832)] whitespace-nowrap" data-node-id="179:251" data-ui-type="body-strong">
-              <span className="font-[family-name:var(--font-bengali)] leading-[21px]" style={{ fontVariationSettings: '"wdth" 100' }} data-ui-currency>
-                ৳
-              </span>
-              <span className="leading-[21px]">{paid.toLocaleString("en-US")}</span>
-            </p>
-            <p className="[word-break:break-word]  font-normal leading-[21px] relative shrink-0 text-[14px] text-[color:var(--color-text-tertiary,#9895aa)] whitespace-nowrap" data-node-id="179:252" data-ui-type="body">{t("\n              paid out\n            ")}</p>
-          </div>
-        </div>
-        <div className="h-[6px] relative shrink-0 w-[10px]" data-node-id="179:253" data-name="Frame"/>
-        <p className="[word-break:break-word]  font-normal leading-[17px] relative shrink-0 text-[12px] text-[color:var(--color-text-tertiary,#9895aa)] whitespace-nowrap" data-node-id="179:254" data-ui-type="caption">{t("\n          Nabila\u2019s enrolment and 2 leads are being verified.\n        ")}</p>
-      </div>
-      <div className="content-stretch flex flex-col gap-[10px] items-start overflow-clip pb-[32px] px-[20px] relative shrink-0 w-full" data-node-id="179:255" data-name="Needs you">
-        <div className="bg-[var(--color-border-default,#e5e2eb)] h-px relative shrink-0 w-full" data-node-id="179:256" data-name="Hairline"/>
-        <div className="h-[14px] relative shrink-0 w-[10px]" data-node-id="179:257" data-name="Frame"/>
-        <div className="content-stretch flex gap-[8px] items-center overflow-clip relative shrink-0" data-node-id="179:258" data-name="Frame">
-          <div className="bg-[var(--color-bg-accent,#ea6d28)] h-[12px] relative shrink-0 w-[3px]" data-node-id="179:259" data-name="Rectangle"/>
-          <p className="[word-break:break-word]  font-semibold leading-[14px] relative shrink-0 text-[11px] text-[color:var(--color-text-accent,#ea6d28)] tracking-[0.6px] uppercase whitespace-nowrap" data-node-id="179:260" data-ui-type="overline">{t("\n            NEEDS YOU \u00B7 1\n          ")}</p>
-        </div>
-        <p className="[word-break:break-word]  font-semibold leading-[28px] min-w-full relative shrink-0 text-[21px] text-[color:var(--color-text-primary,#1a1832)] tracking-[-0.21px] w-[min-content]" data-node-id="179:261" data-ui-type="h2">{t("\n          Rafiul\u2019s application is waiting on his IELTS certificate.\n        ")}</p>
-        <p className="[word-break:break-word]  font-normal leading-[21px] min-w-full relative shrink-0 text-[14px] text-[color:var(--color-text-secondary,#6b6882)] w-[min-content]" data-node-id="179:262" data-ui-type="body">{t("\n          Northbridge starts its 3\u20135 day review once it\u2019s uploaded. A nudge from you usually helps.\n        ")}</p>
-        <div className="content-stretch cursor-pointer flex gap-[16px] items-center overflow-clip pt-[6px] relative shrink-0" data-node-id="179:263" data-name="Frame">
-          <a className="border border-[var(--color-border-strong,#c9c6d4)] border-solid content-stretch flex gap-[8px] items-center overflow-clip pl-[14px] pr-[16px] py-[10px] relative rounded-[999px] shrink-0" data-node-id="179:264" data-name="Remind on WhatsApp">
-            <div className="relative shrink-0 size-[16px]" data-node-id="179:265" data-name="Icon/whatsapp">
-              <img alt="" className="absolute block inset-0 max-w-none size-full" src={imgIconWhatsapp}/>
-            </div>
-            <p className="[word-break:break-word]  font-bold leading-[18px] relative shrink-0 text-[13px] text-[color:var(--color-text-primary,#1a1832)] text-left whitespace-nowrap" data-node-id="179:266" data-ui-type="label">{t("\n              Remind Rafiul\n            ")}</p>
-          </a>
-          <a className="content-stretch flex gap-[4px] items-center overflow-clip relative shrink-0" data-node-id="179:267" data-name="Open referral">
-            <p className="[word-break:break-word]  font-bold leading-[18px] relative shrink-0 text-[13px] text-[color:var(--color-text-brand,#323d86)] text-left whitespace-nowrap" data-node-id="179:268" data-ui-type="label">{t("\n              Open referral\n            ")}</p>
-            <div className="relative shrink-0 size-[14px]" data-node-id="179:269" data-name="Icon/chevron-right">
-              <img alt="" className="absolute block inset-0 max-w-none size-full" src={imgIconChevronRight}/>
-            </div>
-          </a>
-        </div>
-      </div>
-      <div className="bg-[var(--color-bg-brand,#283270)] content-stretch flex flex-col gap-[14px] items-start overflow-clip p-[24px] relative shrink-0 w-full" data-node-id="179:270" data-name="Your link">
-        <p className="[word-break:break-word]  font-semibold leading-[14px] relative shrink-0 text-[11px] text-[color:var(--color-text-inverse,rgba(255,255,255,0.55))] tracking-[0.6px] uppercase whitespace-nowrap" data-node-id="179:271" data-ui-type="overline">{t("\n          YOUR REFERRAL LINK\n        ")}</p>
-        <div className="content-stretch flex gap-[10px] items-center overflow-clip relative shrink-0 w-full" data-node-id="179:272" data-name="Frame">
-          <p className="[word-break:break-word] flex-[1_0_0]  font-bold leading-[28px] min-w-px relative text-[22px] text-[color:var(--color-text-inverse,white)] tracking-[-0.22px]" data-node-id="179:273" data-ui-type="h2">{t("\n            va.link/nusrat24\n          ")}</p>
-          <div className="bg-[rgba(255,255,255,0.1)] content-stretch flex items-start overflow-clip p-[10px] relative rounded-[999px] shrink-0" data-node-id="179:274" data-name="Link · copy">
-            <div className="relative shrink-0 size-[18px]" data-node-id="179:275" data-name="Icon/copy">
-              <img alt="" className="absolute block inset-0 max-w-none size-full" src={imgIconCopy}/>
-            </div>
-          </div>
-          <div className="bg-[rgba(255,255,255,0.1)] content-stretch flex items-start overflow-clip p-[10px] relative rounded-[999px] shrink-0" data-node-id="179:276" data-name="Link · qr">
-            <div className="relative shrink-0 size-[18px]" data-node-id="179:277" data-name="Icon/qr">
-              <img alt="" className="absolute block inset-0 max-w-none size-full" src={imgIconQr}/>
-            </div>
-          </div>
-          <a className="bg-[var(--color-bg-accent,#ea6d28)] content-stretch cursor-pointer flex items-start overflow-clip p-[10px] relative rounded-[999px] shrink-0" data-node-id="179:278" data-name="Link · share">
-            <div className="relative shrink-0 size-[18px]" data-node-id="179:279" data-name="Icon/share">
-              <img alt="" className="absolute block inset-0 max-w-none size-full" src={imgIconShare}/>
-            </div>
-          </a>
-        </div>
-        <div className="[word-break:break-word] content-stretch flex gap-[18px] items-start overflow-clip relative shrink-0 whitespace-nowrap" data-node-id="179:280" data-name="Frame">
-          <div className="content-stretch flex gap-[6px] items-baseline overflow-clip relative shrink-0" data-node-id="179:281" data-name="Frame">
-            <p className=" font-extrabold leading-[21px] relative shrink-0 text-[14px] text-[color:var(--color-text-inverse,white)]" data-node-id="179:282" data-ui-type="body-strong">
-              42
-            </p>
-            <p className=" font-normal leading-[17px] relative shrink-0 text-[12px] text-[color:var(--color-text-inverse,rgba(255,255,255,0.6))]" data-node-id="179:283" data-ui-type="caption">{t("\n              clicks this week\n            ")}</p>
-          </div>
-          <div className="content-stretch flex gap-[6px] items-baseline overflow-clip relative shrink-0" data-node-id="179:284" data-name="Frame">
-            <p className=" font-extrabold leading-[21px] relative shrink-0 text-[14px] text-[color:var(--color-text-inverse,white)]" data-node-id="179:285" data-ui-type="body-strong">
-              3
-            </p>
-            <p className=" font-normal leading-[17px] relative shrink-0 text-[12px] text-[color:var(--color-text-inverse,rgba(255,255,255,0.6))]" data-node-id="179:286" data-ui-type="caption">{t("\n              new enquiries\n            ")}</p>
-          </div>
-        </div>
-      </div>
-      <div className="content-stretch flex flex-col gap-[14px] items-start overflow-clip pb-[8px] pt-[32px] px-[20px] relative shrink-0 w-full" data-node-id="179:287" data-name="Pipeline">
-        <div className="[word-break:break-word] content-stretch flex items-baseline overflow-clip relative shrink-0 w-full" data-node-id="179:288" data-name="Frame">
-          <p className="flex-[1_0_0]  font-semibold leading-[24px] min-w-px relative text-[17px] text-[color:var(--color-text-primary,#1a1832)] tracking-[-0.1px]" data-node-id="179:289" data-ui-type="h3">{t("\n            Your referrals\n          ")}</p>
-          <a className="block cursor-pointer  font-bold leading-[0] relative shrink-0 text-[13px] text-[color:var(--color-text-brand,#323d86)] whitespace-nowrap" data-node-id="179:290">
-            <p className="leading-[18px]">{t("See all 9")}</p>
-          </a>
-        </div>
-        <div className="content-stretch flex gap-[2px] items-start overflow-clip relative shrink-0 w-full" data-node-id="179:291" data-name="Stage bar">
-          <div className="bg-[var(--color-bg-brand,rgba(40,50,112,0.22))] flex-[3_0_0] h-[10px] min-w-px relative rounded-[2px]" data-node-id="179:292" data-name="Rectangle"/>
-          <div className="bg-[var(--color-bg-brand,rgba(40,50,112,0.42))] flex-[2_0_0] h-[10px] min-w-px relative rounded-[2px]" data-node-id="179:293" data-name="Rectangle"/>
-          <div className="bg-[var(--color-bg-brand,rgba(40,50,112,0.68))] flex-[2_0_0] h-[10px] min-w-px relative rounded-[2px]" data-node-id="179:294" data-name="Rectangle"/>
-          <div className="bg-[var(--color-bg-brand,#283270)] flex-[1_0_0] h-[10px] min-w-px relative rounded-[2px]" data-node-id="179:295" data-name="Rectangle"/>
-          <div className="bg-[var(--color-bg-accent,#ea6d28)] flex-[1_0_0] h-[10px] min-w-px relative rounded-[2px]" data-node-id="179:296" data-name="Rectangle"/>
-        </div>
-        <div className="content-stretch flex items-start justify-between overflow-clip relative shrink-0 w-full" data-node-id="179:297" data-name="Stage labels">
-          <div className="content-stretch flex flex-col items-start overflow-clip relative shrink-0" data-node-id="179:298" data-name="Frame">
-            <div className="content-stretch flex gap-[6px] items-center overflow-clip relative shrink-0" data-node-id="179:299" data-name="Frame">
-              <div className="bg-[var(--color-bg-brand,rgba(40,50,112,0.22))] relative rounded-[2px] shrink-0 size-[8px]" data-node-id="179:300" data-name="Rectangle"/>
-              <p className="[word-break:break-word]  font-extrabold leading-[21px] relative shrink-0 text-[14px] text-[color:var(--color-text-primary,#1a1832)] whitespace-nowrap" data-node-id="179:301" data-ui-type="body-strong">
-                3
-              </p>
-            </div>
-            <p className="[word-break:break-word]  font-normal leading-[17px] relative shrink-0 text-[12px] text-[color:var(--color-text-tertiary,#9895aa)] whitespace-nowrap" data-node-id="179:302" data-ui-type="caption">{t("\n              Enquired\n            ")}</p>
-          </div>
-          <div className="content-stretch flex flex-col items-center overflow-clip relative shrink-0" data-node-id="179:303" data-name="Frame">
-            <div className="content-stretch flex gap-[6px] items-center overflow-clip relative shrink-0" data-node-id="179:304" data-name="Frame">
-              <div className="bg-[var(--color-bg-brand,rgba(40,50,112,0.42))] relative rounded-[2px] shrink-0 size-[8px]" data-node-id="179:305" data-name="Rectangle"/>
-              <p className="[word-break:break-word]  font-extrabold leading-[21px] relative shrink-0 text-[14px] text-[color:var(--color-text-primary,#1a1832)] whitespace-nowrap" data-node-id="179:306" data-ui-type="body-strong">
-                2
-              </p>
-            </div>
-            <p className="[word-break:break-word]  font-normal leading-[17px] relative shrink-0 text-[12px] text-[color:var(--color-text-tertiary,#9895aa)] whitespace-nowrap" data-node-id="179:307" data-ui-type="caption">{t("\n              Potential\n            ")}</p>
-          </div>
-          <div className="content-stretch flex flex-col items-center overflow-clip relative shrink-0" data-node-id="179:308" data-name="Frame">
-            <div className="content-stretch flex gap-[6px] items-center overflow-clip relative shrink-0" data-node-id="179:309" data-name="Frame">
-              <div className="bg-[var(--color-bg-brand,rgba(40,50,112,0.68))] relative rounded-[2px] shrink-0 size-[8px]" data-node-id="179:310" data-name="Rectangle"/>
-              <p className="[word-break:break-word]  font-extrabold leading-[21px] relative shrink-0 text-[14px] text-[color:var(--color-text-primary,#1a1832)] whitespace-nowrap" data-node-id="179:311" data-ui-type="body-strong">
-                2
-              </p>
-            </div>
-            <p className="[word-break:break-word]  font-normal leading-[17px] relative shrink-0 text-[12px] text-[color:var(--color-text-tertiary,#9895aa)] whitespace-nowrap" data-node-id="179:312" data-ui-type="caption">{t("\n              Applied\n            ")}</p>
-          </div>
-          <div className="content-stretch flex flex-col items-center overflow-clip relative shrink-0" data-node-id="179:313" data-name="Frame">
-            <div className="content-stretch flex gap-[6px] items-center overflow-clip relative shrink-0" data-node-id="179:314" data-name="Frame">
-              <div className="bg-[var(--color-bg-brand,#283270)] relative rounded-[2px] shrink-0 size-[8px]" data-node-id="179:315" data-name="Rectangle"/>
-              <p className="[word-break:break-word]  font-extrabold leading-[21px] relative shrink-0 text-[14px] text-[color:var(--color-text-primary,#1a1832)] whitespace-nowrap" data-node-id="179:316" data-ui-type="body-strong">
-                1
-              </p>
-            </div>
-            <p className="[word-break:break-word]  font-normal leading-[17px] relative shrink-0 text-[12px] text-[color:var(--color-text-tertiary,#9895aa)] whitespace-nowrap" data-node-id="179:317" data-ui-type="caption">{t("\n              Offer\n            ")}</p>
-          </div>
-          <div className="content-stretch flex flex-col items-end overflow-clip relative shrink-0" data-node-id="179:318" data-name="Frame">
-            <div className="content-stretch flex gap-[6px] items-center overflow-clip relative shrink-0" data-node-id="179:319" data-name="Frame">
-              <div className="bg-[var(--color-bg-accent,#ea6d28)] relative rounded-[2px] shrink-0 size-[8px]" data-node-id="179:320" data-name="Rectangle"/>
-              <p className="[word-break:break-word]  font-extrabold leading-[21px] relative shrink-0 text-[14px] text-[color:var(--color-text-primary,#1a1832)] whitespace-nowrap" data-node-id="179:321" data-ui-type="body-strong">
-                1
-              </p>
-            </div>
-            <p className="[word-break:break-word]  font-normal leading-[17px] relative shrink-0 text-[12px] text-[color:var(--color-text-tertiary,#9895aa)] whitespace-nowrap" data-node-id="179:322" data-ui-type="caption">{t("\n              Enrolled\n            ")}</p>
-          </div>
-        </div>
-      </div>
-      <div className="content-stretch flex flex-col items-start overflow-clip pb-[24px] pt-[14px] px-[20px] relative shrink-0 w-full" data-node-id="179:323" data-name="Recent">
-        <div className="bg-[var(--color-border-default,#e5e2eb)] h-px relative shrink-0 w-full" data-node-id="179:324" data-name="Hairline"/>
-        <a className="content-stretch cursor-pointer flex gap-[14px] items-center overflow-clip py-[14px] relative shrink-0 w-full" data-node-id="179:325" data-name="Row / Rafiul Islam">
-          <div className="bg-[var(--color-bg-accent-soft,#fef2ea)] content-stretch flex items-center justify-center overflow-clip relative rounded-[20px] shrink-0 size-[40px]" data-node-id="179:326" data-name="Frame">
-            <p className="[word-break:break-word]  font-bold leading-[18px] relative shrink-0 text-[13px] text-[color:var(--color-text-accent,#ea6d28)] text-left whitespace-nowrap" data-node-id="179:327" data-ui-type="label">{t("\n              RI\n            ")}</p>
-          </div>
-          <div className="[word-break:break-word] content-stretch flex flex-[1_0_0] flex-col gap-[2px] items-start min-w-px overflow-clip relative text-left whitespace-nowrap" data-node-id="179:328" data-name="Frame">
-            <p className=" font-semibold leading-[21px] overflow-hidden relative shrink-0 text-[14px] text-[color:var(--color-text-primary,#1a1832)] text-ellipsis w-full" data-node-id="179:329" data-ui-type="body-strong">{t("\n              Rafiul Islam\n            ")}</p>
-            <p className=" font-normal leading-[17px] overflow-hidden relative shrink-0 text-[12px] text-[color:var(--color-text-tertiary,#9895aa)] text-ellipsis w-full" data-node-id="179:330" data-ui-type="caption">{t("\n              MSc Data Science \u00B7 Northbridge\n            ")}</p>
-          </div>
-          <div className="content-stretch flex flex-col gap-[3px] items-end overflow-clip relative shrink-0" data-node-id="179:331" data-name="Frame">
-            <p className="[word-break:break-word]  font-normal leading-[17px] relative shrink-0 text-[12px] text-[color:var(--color-text-tertiary,#9895aa)] text-left whitespace-nowrap" data-node-id="179:332" data-ui-type="caption">{t("\n              2h\n            ")}</p>
-            <div className="content-stretch flex gap-[5px] items-center overflow-clip relative shrink-0" data-node-id="179:333" data-name="Frame">
-              <div className="relative shrink-0 size-[6px]" data-node-id="179:334" data-name="Ellipse">
-                <img alt="" className="absolute block inset-0 max-w-none size-full" src={imgEllipse}/>
-              </div>
-              <p className="[word-break:break-word]  font-semibold leading-[17px] relative shrink-0 text-[12px] text-[color:var(--color-text-primary,#1a1832)] text-left whitespace-nowrap" data-node-id="179:335" data-ui-type="caption">{t("\n                Documents needed\n              ")}</p>
-            </div>
-          </div>
-        </a>
-        <div className="bg-[var(--color-border-default,#e5e2eb)] h-px relative shrink-0 w-full" data-node-id="179:336" data-name="Hairline"/>
-        <div className="content-stretch flex gap-[14px] items-center overflow-clip py-[14px] relative shrink-0 w-full" data-node-id="179:337" data-name="Row / Tasnia Rahman">
-          <div className="bg-[var(--color-bg-brand-tint,#e6e8f4)] content-stretch flex items-center justify-center overflow-clip relative rounded-[20px] shrink-0 size-[40px]" data-node-id="179:338" data-name="Frame">
-            <p className="[word-break:break-word]  font-bold leading-[18px] relative shrink-0 text-[13px] text-[color:var(--color-text-brand,#323d86)] whitespace-nowrap" data-node-id="179:339" data-ui-type="label">{t("\n              TR\n            ")}</p>
-          </div>
-          <div className="[word-break:break-word] content-stretch flex flex-[1_0_0] flex-col gap-[2px] items-start min-w-px overflow-clip relative whitespace-nowrap" data-node-id="179:340" data-name="Frame">
-            <p className=" font-semibold leading-[21px] overflow-hidden relative shrink-0 text-[14px] text-[color:var(--color-text-primary,#1a1832)] text-ellipsis w-full" data-node-id="179:341" data-ui-type="body-strong">{t("\n              Tasnia Rahman\n            ")}</p>
-            <p className=" font-normal leading-[17px] overflow-hidden relative shrink-0 text-[12px] text-[color:var(--color-text-tertiary,#9895aa)] text-ellipsis w-full" data-node-id="179:342" data-ui-type="caption">{t("\n              MSc Finance \u00B7 Northbridge\n            ")}</p>
-          </div>
-          <div className="content-stretch flex flex-col gap-[3px] items-end overflow-clip relative shrink-0" data-node-id="179:343" data-name="Frame">
-            <p className="[word-break:break-word]  font-normal leading-[17px] relative shrink-0 text-[12px] text-[color:var(--color-text-tertiary,#9895aa)] whitespace-nowrap" data-node-id="179:344" data-ui-type="caption">{t("\n              Yesterday\n            ")}</p>
-            <div className="content-stretch flex gap-[5px] items-center overflow-clip relative shrink-0" data-node-id="179:345" data-name="Frame">
-              <div className="relative shrink-0 size-[6px]" data-node-id="179:346" data-name="Ellipse">
-                <img alt="" className="absolute block inset-0 max-w-none size-full" src={imgEllipse1}/>
-              </div>
-              <p className="[word-break:break-word]  font-semibold leading-[17px] relative shrink-0 text-[12px] text-[color:var(--color-text-primary,#1a1832)] whitespace-nowrap" data-node-id="179:347" data-ui-type="caption">{t("\n                Offer received\n              ")}</p>
-            </div>
-          </div>
-        </div>
-        <div className="bg-[var(--color-border-default,#e5e2eb)] h-px relative shrink-0 w-full" data-node-id="179:348" data-name="Hairline"/>
-        <div className="content-stretch flex gap-[14px] items-center overflow-clip py-[14px] relative shrink-0 w-full" data-node-id="179:349" data-name="Row / Arif Hossain">
-          <div className="bg-[var(--color-bg-muted,#e8e5e2)] content-stretch flex items-center justify-center overflow-clip relative rounded-[20px] shrink-0 size-[40px]" data-node-id="179:350" data-name="Frame">
-            <p className="[word-break:break-word]  font-bold leading-[18px] relative shrink-0 text-[13px] text-[color:var(--color-text-secondary,#6b6882)] whitespace-nowrap" data-node-id="179:351" data-ui-type="label">{t("\n              AH\n            ")}</p>
-          </div>
-          <div className="[word-break:break-word] content-stretch flex flex-[1_0_0] flex-col gap-[2px] items-start min-w-px overflow-clip relative whitespace-nowrap" data-node-id="179:352" data-name="Frame">
-            <p className=" font-semibold leading-[21px] overflow-hidden relative shrink-0 text-[14px] text-[color:var(--color-text-primary,#1a1832)] text-ellipsis w-full" data-node-id="179:353" data-ui-type="body-strong">{t("\n              Arif Hossain\n            ")}</p>
-            <p className=" font-normal leading-[17px] overflow-hidden relative shrink-0 text-[12px] text-[color:var(--color-text-tertiary,#9895aa)] text-ellipsis w-full" data-node-id="179:354" data-ui-type="caption">{t("\n              Engineering 2027 \u00B7 Riverside Tech\n            ")}</p>
-          </div>
-          <div className="content-stretch flex flex-col gap-[3px] items-end overflow-clip relative shrink-0" data-node-id="179:355" data-name="Frame">
-            <p className="[word-break:break-word]  font-normal leading-[17px] relative shrink-0 text-[12px] text-[color:var(--color-text-tertiary,#9895aa)] whitespace-nowrap" data-node-id="179:356" data-ui-type="caption">{t("\n              Mon\n            ")}</p>
-            <div className="content-stretch flex gap-[5px] items-center overflow-clip relative shrink-0" data-node-id="179:357" data-name="Frame">
-              <div className="relative shrink-0 size-[6px]" data-node-id="179:358" data-name="Ellipse">
-                <img alt="" className="absolute block inset-0 max-w-none size-full" src={imgEllipse2}/>
-              </div>
-              <p className="[word-break:break-word]  font-semibold leading-[17px] relative shrink-0 text-[12px] text-[color:var(--color-text-primary,#1a1832)] whitespace-nowrap" data-node-id="179:359" data-ui-type="caption">{t("\n                New enquiry\n              ")}</p>
-            </div>
-          </div>
-        </div>
-        <div className="bg-[var(--color-border-default,#e5e2eb)] h-px relative shrink-0 w-full" data-node-id="179:360" data-name="Hairline"/>
-      </div>
-      <div className="content-stretch flex flex-col gap-[10px] items-start overflow-clip pb-[32px] pt-[8px] px-[20px] relative shrink-0 w-full" data-node-id="179:361" data-name="Tier">
-        <div className="[word-break:break-word] content-stretch flex gap-[8px] items-baseline overflow-clip relative shrink-0 w-full" data-node-id="179:362" data-name="Frame">
-          <p className=" font-semibold leading-[24px] relative shrink-0 text-[17px] text-[color:var(--color-text-primary,#1a1832)] tracking-[-0.1px] whitespace-nowrap" data-node-id="179:363" data-ui-type="h3">{t("\n            Bronze\n          ")}</p>
-          <p className="flex-[1_0_0]  font-normal leading-[21px] min-w-px relative text-[14px] text-[color:var(--color-text-secondary,#6b6882)]" data-node-id="179:364" data-ui-type="body">{t("\n            9 more verified leads to reach Silver\n          ")}</p>
-          <p className=" font-extrabold leading-[18px] relative shrink-0 text-[13px] text-[color:var(--color-text-primary,#1a1832)] whitespace-nowrap" data-node-id="179:365" data-ui-type="label">
-            6/15
-          </p>
-        </div>
-        <div className="bg-[var(--color-bg-muted,#e8e5e2)] content-stretch flex h-[4px] items-start overflow-clip relative rounded-[2px] shrink-0 w-full" data-node-id="179:366" data-name="Frame">
-          <div className="bg-[var(--color-bg-brand,#283270)] h-[4px] relative rounded-[2px] shrink-0 w-[137px]" data-node-id="179:367" data-name="Rectangle"/>
-        </div>
-        <p className="[word-break:break-word]  font-normal leading-[17px] relative shrink-0 text-[12px] text-[color:var(--color-text-tertiary,#9895aa)] whitespace-nowrap" data-node-id="179:368" data-ui-type="caption">{t("\n          Silver adds 10% to every reward you earn.\n        ")}</p>
-      </div>
-      <div className="content-stretch flex flex-col gap-[14px] items-start overflow-clip pb-[8px] px-[20px] relative shrink-0 w-full" data-node-id="179:369" data-name="Campaign">
-        <div className="bg-[var(--color-border-default,#e5e2eb)] h-px relative shrink-0 w-full" data-node-id="179:370" data-name="Hairline"/>
-        <div className="relative shrink-0 size-[10px]" data-node-id="179:371" data-name="Frame"/>
-        <div className="[word-break:break-word] content-stretch flex items-baseline overflow-clip relative shrink-0 w-full" data-node-id="179:372" data-name="Frame">
-          <p className="flex-[1_0_0]  font-semibold leading-[24px] min-w-px relative text-[17px] text-[color:var(--color-text-primary,#1a1832)] tracking-[-0.1px]" data-node-id="179:373" data-ui-type="h3">{t("\n            Worth sharing this week\n          ")}</p>
-          <a className="block cursor-pointer  font-bold leading-[0] relative shrink-0 text-[13px] text-[color:var(--color-text-brand,#323d86)] whitespace-nowrap" data-node-id="179:374">
-            <p className="leading-[18px]">{t("All campaigns")}</p>
-          </a>
-        </div>
-        <a className="content-stretch cursor-pointer flex gap-[16px] items-start overflow-clip relative shrink-0 w-full" data-node-id="179:375" data-name="Spotlight">
-          <div className="h-[136px] relative rounded-[6px] shrink-0 w-[108px]" data-node-id="179:376" data-name="Image">
-            <img alt="" className="absolute inset-0 max-w-none object-cover pointer-events-none rounded-[6px] size-full" src={imgImage}/>
-          </div>
-          <div className="content-stretch flex flex-[1_0_0] flex-col gap-[6px] items-start min-w-px overflow-clip relative" data-node-id="179:377" data-name="Frame">
-            <p className="[word-break:break-word]  font-semibold leading-[14px] relative shrink-0 text-[11px] text-[color:var(--color-text-tertiary,#9895aa)] text-left tracking-[0.6px] uppercase whitespace-nowrap" data-node-id="179:378" data-ui-type="overline">{t("\n              NORTHBRIDGE UNIVERSITY \u00B7 UK\n            ")}</p>
-            <p className="[word-break:break-word]  font-semibold leading-[22px] min-w-full relative shrink-0 text-[16px] text-[color:var(--color-text-primary,#1a1832)] text-left w-[min-content]" data-node-id="179:379" data-ui-type="body-lg">{t("\n              50% tuition scholarship for Masters 2027\n            ")}</p>
-            <p className="[word-break:break-word]  font-normal leading-[17px] relative shrink-0 text-[12px] text-[color:var(--color-text-secondary,#6b6882)] text-left whitespace-nowrap" data-node-id="179:380" data-ui-type="caption">{t("\n              Closes 15 Jan \u00B7 36 days left\n            ")}</p>
-            <div className="[word-break:break-word] content-stretch flex gap-[6px] items-baseline overflow-clip pt-[6px] relative shrink-0 text-left whitespace-nowrap" data-node-id="179:381" data-name="Frame">
-              <p className=" font-extrabold leading-[0] relative shrink-0 text-[14px] text-[color:var(--color-text-accent,#ea6d28)]" data-node-id="179:382" data-ui-type="body-strong">
-                <span className="leading-[21px]">{t("Up to ")}</span>
-                <span className="font-[family-name:var(--font-bengali)] font-bold leading-[21px]" style={{ fontVariationSettings: '"wdth" 100' }} data-ui-currency>
-                  ৳
-                </span>
-                <span className="leading-[21px]">25,300</span>
-              </p>
-              <p className=" font-normal leading-[17px] relative shrink-0 text-[12px] text-[color:var(--color-text-tertiary,#9895aa)]" data-node-id="179:383" data-ui-type="caption">{t("\n                per enrolment\n              ")}</p>
-            </div>
-            <div className="content-stretch cursor-pointer flex gap-[6px] items-center overflow-clip pt-[4px] relative shrink-0" data-node-id="179:384" data-name="Share campaign">
-              <div className="relative shrink-0 size-[14px]" data-node-id="179:385" data-name="Icon/share">
-                <img alt="" className="absolute block inset-0 max-w-none size-full" src={imgIconShare1}/>
-              </div>
-              <p className="[word-break:break-word]  font-bold leading-[18px] relative shrink-0 text-[13px] text-[color:var(--color-text-brand,#323d86)] text-left whitespace-nowrap" data-node-id="179:386" data-ui-type="label">{t("\n                Share\n              ")}</p>
-            </div>
-          </div>
-        </a>
-      </div>
+      <header className={s.header} data-node-id="179:225" data-home-reveal>
+        <div className={s.welcome}><span className={s.profileAvatar}>{fullName.split(/\s+/).map(part=>part[0]).slice(0,2).join("")}</span><div><p className={s.date}>{date||t("Your ambassador space")}</p><h1>{greeting}, <span>{fullName.split(" ")[0]}.</span></h1></div></div>
+        <div className={s.headerActions}><button className={s.language} data-node-id="179:230" aria-label="Choose language">বাংলা</button><button className={s.notification} data-node-id="179:232" aria-label={t("Notifications")}><HomeIcon name="bell"/></button></div>
+      </header>
+      {preview&&<p className={s.preview}>{t("Preview account")}<span>·</span>{t("Your saved demo activity")}</p>}
+      <section className={s.wallet} data-name="Balance" data-node-id="179:235" data-home-reveal aria-label={t("Your wallet")}>
+        <div className={s.walletArt} aria-hidden="true"><svg viewBox="0 0 200 200"><circle cx="100" cy="100" r="75"/><circle cx="100" cy="100" r="95"/><g><circle cx="100" cy="25" r="4"/><path d="M100 5a95 95 0 0 1 83 49"/></g></svg><span>৳</span></div>
+        <div className={s.walletTop}><span><HomeIcon name="wallet" size={16}/>{t("YOUR REWARDS")}</span><span className={s.currency}>BDT</span></div>
+        <p className={s.balanceLabel}>{t("Available to withdraw")}</p>
+        <div className={s.balanceRow}><strong className={s.amount}><span data-ui-currency>৳</span>{available.toLocaleString("en-US")}</strong><button data-node-id="179:239" data-name="Withdraw" data-ui-button="primary" className={s.payout}>{t("Request payout")}<HomeIcon name="arrow" size={16}/></button></div>
+        <div className={s.walletStats}><div><span className={s.reviewMark}/><span>{t("In review")}<strong><span data-ui-currency>৳</span>{pending.toLocaleString("en-US")}</strong></span></div><div><HomeIcon name="check" size={16}/><span>{t("Paid out")}<strong><span data-ui-currency>৳</span>{paid.toLocaleString("en-US")}</strong></span></div></div>
+        <p className={s.walletNote}>{t("Rewards become available after approval.")}</p>
+      </section>
+      <section className={s.invitation} data-name="Your link" data-node-id="179:270" data-home-reveal>
+        <div className={s.inviteHeading}><div><p className={s.eyebrow}>{t("GOOD CONNECTIONS START WITH YOU")}</p><h2>{t("One link. A new possibility.")}</h2></div><span className={s.inviteIllustration} aria-hidden="true"><i/><HomeIcon name="cap" size={24}/><i/></span></div>
+        <p className={s.inviteCopy}>{t("Help a friend explore studying abroad. Your advisor takes it from there.")}</p>
+        <div className={s.linkBox}><HomeIcon name="link" size={16}/><span title={url}>{displayLink}</span><span className={s.demoTag}>{t("Demo")}</span></div>
+        <div className={s.linkActions}><button data-node-id="179:274" data-name="Link · copy" data-ui-button="secondary"><HomeIcon name="copy" size={16}/>{t("Copy link")}</button><button data-node-id="179:276" data-name="Link · qr" aria-label={t("Show referral QR code")}><HomeIcon name="qr"/></button><button data-node-id="179:278" data-name="Link · share" aria-label={t("Share your referral link")}><HomeIcon name="share"/></button></div>
+      </section>
+      <section className={s.attention} data-name="Needs you" data-home-reveal>
+        <div className={s.attentionHeader}><span className={s.attentionIcon}><HomeIcon name="document" size={18}/></span><span>{t("A little nudge goes a long way")}</span><b>{attention.length}</b></div>
+        {next?<><h2>{next.name.split(" ")[0]} {t("needs a hand.")}</h2><p>{next.needs}. {t("Help your friend complete their next step.")}</p><div className={s.attentionActions}><button data-node-id="179:264" data-flow-action={`reminder:${next.name}`} className={s.remind}><HomeIcon name="chat" size={16}/>{t("Send a reminder")}</button><button data-node-id="179:267" data-flow-action={`referral:${next.id}`} className={s.open}>{t("View referral")}<HomeIcon name="arrow" size={16}/></button></div></>:<><h2>{t("You're all caught up.")}</h2><p>{t("No outstanding documents in your referral list.")}</p></>}
+      </section>
+      <section className={s.connections} data-name="Pipeline" data-home-reveal>
+        <div className={s.sectionHeading}><div><p className={s.eyebrow}>{t("YOUR IMPACT")}</p><h2>{t("Connections that go places.")}</h2></div><button data-node-id="179:290" className={s.seeAll}>{t("See all")}<HomeIcon name="arrow" size={16}/></button></div>
+        <div className={s.impactSummary}><strong>{total}</strong><span>{t("friends introduced")}<small>{stageCounts[4]} {t("enrolled")} · {stageCounts[1]+stageCounts[2]+stageCounts[3]} {t("moving forward")}</small></span><span className={s.impactIcon}><HomeIcon name="people" size={27}/></span></div>
+        <figure className={s.stageChart} aria-label={t("Referral stages")}><div className={s.chartColumns}>{stages.map((stage,index)=><div key={stage}><strong>{stageCounts[index]}</strong><span className={s.barTrack}><i style={{height:`${stageCounts[index]?12+stageCounts[index]/Math.max(1,...stageCounts)*24:3}px`,background:index===4?"var(--ui-accent,#ea6d28)":`rgba(40,50,112,${.24+index*.18})`}}/></span><small>{t(stage)}</small></div>)}</div></figure>
+        <div className={s.recent} data-name="Recent">{recent.map((record,index)=><button key={record.id} data-node-id={["179:325","179:337","179:349"][index]} data-flow-action={`referral:${record.id}`} data-name={`Row / ${record.name}`} className={s.referralRow}><span className={s.rowAvatar}>{record.name.split(/\s+/).map(word=>word[0]).slice(0,2).join("")}</span><span className={s.rowName}><strong>{record.name}</strong><small>{record.course}</small></span><span className={s.rowStage} data-stage={record.stage}>{t(record.stage)}</span><HomeIcon name="arrow" size={14}/></button>)}</div>
+        {!total&&<p className={s.empty}>{t("Your first introduction could open a new door. Tap Refer to get started.")}</p>}
+      </section>
+      <section className={s.campaign} data-home-reveal><div className={s.sectionHeading}><h2>{t("Something worth sharing")}</h2><button data-node-id="179:374" className={s.seeAll}>{t("Campaigns")}<HomeIcon name="arrow" size={16}/></button></div><div className={s.campaignCard}><button className={s.campaignOpen} data-node-id="179:375" data-name="Campaign / NORTHBRIDGE UNIVERSITY · UK"><span className={s.campaignLabel}>{t("SAMPLE OPPORTUNITY")}<HomeIcon name="cap" size={20}/></span><strong>{t("A next chapter in the UK.")}</strong><p>{t("Explore the Northbridge Master's campaign with your advisor.")}</p></button><div className={s.campaignFooter}><span>{t("Confirm eligibility with your advisor")}</span><button data-node-id="179:384" aria-label={t("Share campaign")}><HomeIcon name="share" size={18}/></button></div></div></section>
+      <p className={s.bottomNote}><HomeIcon name="shield" size={14}/>{t("Every introduction matters. Every reward is reviewed.")}</p>
       <div className="absolute bottom-0 h-[90px] left-0 right-0" data-node-id="200:7579" data-name="Tab Bar">
         <div className="absolute backdrop-blur-[12px] bg-[var(--surface\/glass,rgba(255,255,255,0.82))] border border-[rgba(255,255,255,0.55)] border-solid content-stretch drop-shadow-[0px_10px_15px_rgba(13,15,38,0.14)] flex items-start left-[20px] p-[6px] rounded-[34px] top-[4px]" data-node-id="I200:7579;194:8080" data-name="Glass Pill">
           <div className="bg-[#dbdded] content-stretch flex flex-col gap-[3px] h-[56px] items-center justify-center overflow-clip relative rounded-[28px] shrink-0 w-[69.6px]" data-node-id="I200:7579;194:8081" data-name="Tab/Home">

@@ -1,0 +1,56 @@
+@import "tailwindcss";
+@source "./index.html";
+@source "./app.js";
+@theme {
+  --font-sans: "Plus Jakarta Sans", sans-serif;
+  --color-brand: #283270;
+  --color-accent: #ea6d28;
+  --color-ink: #292c43;
+  --color-muted: #9895aa;
+  --color-line: #e5e2eb;
+  --color-page: #faf8f6;
+}
+@font-face{font-family:"Plus Jakarta Sans";font-style:normal;font-weight:200 800;font-display:swap;src:url("./assets/plus-jakarta-sans.woff2") format("woff2")}
+@layer base {
+  body{background:radial-gradient(ellipse 48% 35% at 0% 10%,#f6e9e052,transparent),radial-gradient(ellipse 45% 30% at 100% 20%,#e8e8f350,transparent),#faf8f6}
+  button,input,select{font:inherit}
+  button,a,input,select{-webkit-tap-highlight-color:transparent}
+  button:not(:disabled),select,input[type=checkbox]{cursor:pointer}
+  :is(a,button):focus-visible{outline:2px solid #9a9fbc;outline-offset:3px}
+  input:focus,select:focus{outline:none;border-color:#9a9fbc}
+  [hidden]{display:none!important}
+}
+@layer components {
+  .field{display:block;font-size:14px;font-weight:500;line-height:1.6;color:#666077}
+  .control{display:block;width:100%;min-width:0;height:48px;margin-top:7px;border:1px solid #e5e2eb;border-radius:12px;padding:0 16px;background:#fff;color:#292c43;font-size:14px;line-height:normal;box-shadow:none;transition:border-color .2s}
+  .control::placeholder{color:#afa7b7;font-weight:400}
+  select.control{appearance:none;padding-right:44px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none'%3E%3Cpath d='m5 8 7 7 7-7' stroke='%23292c43' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") right 16px center/16px no-repeat}
+  select:has(option:checked[value=""]){color:#aaa1b2}
+  .primary{width:100%;height:56px;display:flex;align-items:center;justify-content:center;gap:12px;border:0;border-radius:999px;background:#ea6d28;color:white;font-size:14px;font-weight:700;transition:background .2s}
+  .primary:hover:not(:disabled){background:#db6021}.primary:disabled{background:#c9c6d4;cursor:not-allowed}
+  .icon{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0}
+  .phone-control{display:flex;align-items:center;gap:12px;height:48px;margin-top:7px;border:1px solid #e5e2eb;border-radius:12px;padding:0 16px;background:white;color:#292c43}
+  .phone-control:focus-within{border-color:#9a9fbc}.phone-control input{width:100%;min-width:0;flex:1;height:100%;border:0;outline:0;box-shadow:none;background:transparent;font-size:14px}.phone-control input::placeholder{color:#afa7b7}
+  .state-card{padding:48px 34px;background:white;border:1px solid #e5e2eb;border-radius:24px;text-align:center;outline:none}
+  .confetti{position:absolute;inset:0;pointer-events:none;z-index:-1}.confetti i{position:absolute;left:50%;top:92px;width:7px;height:12px;border-radius:2px;background:var(--confetti-color);opacity:0}.confetti i:nth-child(3n){width:7px;height:7px;border-radius:50%}
+}
+@media(min-width:1200px){.intro-copy>span{display:block;white-space:nowrap}}
+@media(prefers-reduced-motion:no-preference){
+  .reveal{animation:reveal .8s cubic-bezier(.16,1,.3,1) both}.form-column{animation-delay:.1s}
+  .celebration{animation:reveal .65s cubic-bezier(.16,1,.3,1) both}.success-icon{animation:icon-reveal .85s cubic-bezier(.16,1,.3,1) both}
+  .confetti i{animation:celebrate 2.2s cubic-bezier(.12,.6,.3,1) var(--confetti-delay) both}
+}
+@keyframes reveal{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
+@keyframes icon-reveal{from{opacity:0;transform:scale(.8)}to{opacity:1;transform:scale(1)}}
+@keyframes celebrate{0%{opacity:0;transform:translate3d(0,0,0) rotate(0deg) scale(.4)}12%{opacity:1}45%{opacity:1;transform:translate3d(var(--confetti-x),var(--confetti-y),0) rotate(var(--confetti-turn)) scale(1)}100%{opacity:.55;transform:translate3d(var(--confetti-x),var(--confetti-rest-y),0) rotate(var(--confetti-turn)) scale(.75)}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.confetti i{opacity:.4;transform:translate(var(--confetti-x),var(--confetti-rest-y)) rotate(var(--confetti-turn)) scale(.75)}}
+
+
+/* A soft editorial scene: the whole cutout sits inside a quiet brand arch. */
+.student-scene{position:relative;isolation:isolate;width:100%;padding:24px 0 4px;margin-top:8px}
+.student-scene::before{content:"";position:absolute;z-index:-2;inset:8% 5% 10%;border-radius:48% 48% 30% 30%;background:radial-gradient(ellipse at 75% 25%,#ffe8d8aa,transparent 65%),linear-gradient(145deg,#eeedf6,#f6f0ef 70%,#faf8f6);border:1px solid #e8e3ee}
+.student-scene::after{content:"";position:absolute;z-index:-1;left:16%;right:16%;bottom:8%;height:14%;border-radius:50%;background:#b7afc326;filter:blur(18px)}
+.student-scene-image{display:block;position:relative;z-index:1;width:100%;height:auto;max-width:100%;mask-image:linear-gradient(to bottom,#000 0%,#000 70%,#000b 83%,transparent 100%);-webkit-mask-image:linear-gradient(to bottom,#000 0%,#000 70%,#000b 83%,transparent 100%)}
+.student-scene-orbit{position:absolute;z-index:-1;inset:3% 9% 16%;border:1px solid #dadcebaa;border-radius:49% 49% 40% 40%;transform:rotate(-9deg)}
+.student-scene-spark{position:absolute;left:7%;top:15%;width:27px;height:27px;color:#ea6d28;transform:rotate(12deg);z-index:2}
+.student-scene-dot{position:absolute;right:9%;top:38%;width:9px;height:9px;background:#283270;border:3px solid #faf8f6;border-radius:50%;box-sizing:content-box;z-index:2}
