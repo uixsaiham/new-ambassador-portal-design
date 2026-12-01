@@ -114,7 +114,7 @@ export default function OnboardingEveryStepPays() {
             </div>
           </div>
           <div className="[word-break:break-word] content-stretch flex flex-[1_0_0] flex-col gap-px items-start min-w-px overflow-clip relative whitespace-nowrap" data-node-id="177:172" data-name="Frame">
-            <p className="font-semibold leading-[0] relative shrink-0 text-[0px] text-[color:var(--color-text-primary,#1a1832)]" data-node-id="177:173" data-ui-type="amount">
+            <p className="font-semibold leading-[21px] relative shrink-0 text-[14px] text-[color:var(--color-text-primary,#1a1832)] w-full" data-node-id="177:173" data-ui-type="body-strong">
               <span className="font-bold leading-[21px] text-[14px]" style={{ fontVariationSettings: '"wdth" 100' }} data-ui-currency>
                 ৳
               </span>

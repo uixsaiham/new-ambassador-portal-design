@@ -25,7 +25,7 @@ const storageKey="varsity-app-v3-local-demo";
 const bindings=controlBindings as Record<string,Record<string,string>>;
 const iconPaths=["/landing/mobile/889da443-dd77-4f4e-98f8-1080f9026345.svg","/landing/mobile/274771a3-95e9-4a99-a455-4861563017ec.svg","/landing/mobile/cb7dc68e-0e6f-4493-87d3-e9392e31bdd0.svg","/landing/mobile/3edcd4fe-dfc8-41bb-9cd7-ad9549cc4d8c.svg","/landing/mobile/b324d050-5fa5-493f-bef0-8e68ad5389db.svg"];
 const tabScreens=new Set(["Home","Campaigns","Referrals","Wallet","Profile"]);
-const fileScreens=new Set(["ReferralDocuments","ReferralTestType","ReferralNoTest","VerificationUpload","VerificationChecklist"]);
+const fileScreens=new Set(["ReferralDocuments","ReferralTestType","ReferralNoTest","VerificationChecklist"]);
 const activeNames:Record<string,string>={Home:"Home",Campaigns:"Home",Referrals:"Referrals",Wallet:"Wallet",Profile:"Profile"};
 const fileNames:Record<string,string>={ssc:"SSC_Certificate_Arif.pdf",hsc:"HSC_Certificate_Arif.pdf",academic:"HSC_Transcript_Arif.pdf",passport:"Passport_Arif.jpg",englishReport:"IELTS_TRF_6.5.pdf",receipt:"bkash_receipt_REQ-10582.png"};
 const freshData=():DemoData=>({...initialData,credentialsEmail:initialData.email,loginIdentifier:initialData.mobile,accountType:"Bank account",activeScreen:"Splash",paymentAmount:"2000"});
@@ -145,7 +145,7 @@ export default function AppV3Workspace(){
  const showQr=async(campaign=false)=>{const url=campaign?campaignUrl():referralUrl();try{openDialog({kind:"info",title:"Share your referral link",body:url,qr:await QRCode.toDataURL(url,{width:260,margin:2,color:{dark:"#283270",light:"#ffffff"}})});}catch{setError("Could not create the QR code. Try copying the link.");}};
  const pickFile=(kind:string,source?:string)=>{const field=kind==="current"?uploadFor:kind;setUploadFor(field);if(fileInput.current){fileInput.current.accept=source?.includes("PDF")?"application/pdf":source?.includes("photo")||source?.includes("gallery")?"image/jpeg,image/png":"application/pdf,image/jpeg,image/png";if(source?.includes("photo"))fileInput.current.setAttribute("capture","environment");else fileInput.current.removeAttribute("capture");fileInput.current.click();}};
  const previewFile=(field:string)=>{const stored=fileStore.current.get(field);openDialog({kind:"file",title:field==="receipt"?"Payout receipt":"Document preview",filename:stored?.file.name||data[field]||fileNames[field]||"Sample document",url:stored?.url,mime:stored?.file.type,target:field});};
- const useSampleFile=()=>{const field=active==="VerificationUpload"?uploadFor:!data.ssc?"ssc":"hsc";setValue(field,fileNames[field]||"Sample_document.pdf");if(active==="VerificationUpload")back();else if(field==="hsc")go(data.english==="No"?"ReferralNoTest":"ReferralTestType");setNotice("Sample document added locally");};
+ const useSampleFile=()=>{const field=!data.ssc?"ssc":"hsc";setValue(field,fileNames[field]||"Sample_document.pdf");if(field==="hsc")go(data.english==="No"?"ReferralNoTest":"ReferralTestType");setNotice("Sample document added locally");};
  const applyLedger=(action:LedgerAction)=>{try{commit(current=>updateLedger(current,action));return true;}catch(error){setError(error instanceof Error?error.message:"Could not update this record.");return false;}};
  const reminder=(name=data.selectedName||"Rafiul Islam")=>{commit(current=>({...current,composeMessage:`Hi ${name.split(" ")[0]}, just checking in on your university application. Please share the outstanding documents with your BHE Uni advisor so your next step can move forward.`}));openDialog({kind:"reminder",title:`Remind ${name.split(" ")[0]}`,body:"Edit and save a reminder locally, or open WhatsApp to send it yourself.",target:name});};
  const startReferral=()=>{commit(current=>({...current,draftId:String(currentTime()),lastSubmittedDraft:"",profileEditing:"no"}));go("AddReferral");};
@@ -304,7 +304,7 @@ export default function AppV3Workspace(){
   if(kind==="edit-account"){commit(data=>({...data,accountType:value,account_number:value==="bKash"?(data.bkashNumber||"01712345678"):(data.bankAccountNumber||"107 151 0004821")}));go("PayoutAccount");return;}
   if(kind==="upload"){pickFile(value);return;}
   if(kind==="upload-source"){pickFile("current",value);return;}
-  if(kind==="replace"){setUploadFor(value);go("VerificationUpload");return;}
+  if(kind==="replace"){pickFile(value);return;}
   if(kind==="remove-file"){const field=value==="auto"?node?.closest<HTMLElement>('[data-flow-file]')?.dataset.flowFile:value;if(field){const file=fileStore.current.get(field);if(file)URL.revokeObjectURL(file.url);fileStore.current.delete(field);setValue(field,"");setNotice("Document removed. Click the empty slot to add another.");}return;}
   if(kind==="preview-file"){if(!current[value])pickFile(value);else previewFile(value);return;}
   if(kind==="select"){const select=node?.querySelector<HTMLSelectElement>(`select[data-flow-input="${value}"]`);if(select){select.focus();try{select.showPicker?.();}catch{}}return;}
@@ -361,7 +361,7 @@ export default function AppV3Workspace(){
   if(file.size>10*1024*1024){setError("Choose a PDF, JPG, or PNG up to 10 MB.");return;}
   if(!["application/pdf","image/jpeg","image/png"].includes(file.type)){setError("Choose a PDF, JPG, or PNG file.");return;}
   const previous=fileStore.current.get(uploadFor);if(previous)URL.revokeObjectURL(previous.url);fileStore.current.set(uploadFor,{file,url:URL.createObjectURL(file)});setValue(uploadFor,file.name);
-  if(active==="VerificationUpload")back();else if(uploadFor==="hsc")go(data.english==="No"?"ReferralNoTest":"ReferralTestType");else if(dialog?.kind==="file")closeDialog();setNotice(`${file.name} added locally`);
+  if(uploadFor==="hsc")go(data.english==="No"?"ReferralNoTest":"ReferralTestType");else if(dialog?.kind==="file")closeDialog();setNotice(`${file.name} added locally`);
  };
  const restart=()=>{history.current=[];for(const item of fileStore.current.values())URL.revokeObjectURL(item.url);fileStore.current.clear();commit(freshData());currentScreen.current="Splash";setActive("Splash");setResetNonce(value=>value+1);setError("");setDialog(null);window.history.replaceState({appV3:true,screen:"Splash"},"","/app-v3");};
  return <FlowProvider data={data} setValue={setValue}><main className={s.workspace}>

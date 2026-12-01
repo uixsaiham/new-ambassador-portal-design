@@ -40,7 +40,6 @@ export const screenComponents:Record<string,ComponentType>={
   Notifications:dynamic(()=>import("./screens/Notifications")),
   Profile:dynamic(()=>import("./screens/Profile")),
   VerificationChecklist:dynamic(()=>import("./screens/VerificationChecklist")),
-  VerificationUpload:dynamic(()=>import("./screens/VerificationUpload")),
   VerificationReview:dynamic(()=>import("./screens/VerificationReview")),
   VerificationApproved:dynamic(()=>import("./screens/VerificationApproved")),
   VerificationRejected:dynamic(()=>import("./screens/VerificationRejected")),

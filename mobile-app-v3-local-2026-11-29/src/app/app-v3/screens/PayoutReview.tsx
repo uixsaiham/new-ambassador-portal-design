@@ -58,7 +58,7 @@ export default function RequestUnderReview() {
         </div>
         <div className="h-[4px] relative shrink-0 w-[10px]" data-node-id="210:1297" data-name="Gap"/>
         <p className="[word-break:break-word] font-extrabold leading-[29px] min-w-full relative shrink-0 text-[24px] text-[color:var(--color-text-primary,#1a1832)] text-center tracking-[-0.6px] w-[min-content]" data-node-id="210:1298" data-ui-type="h1"><FlowText text="&#xA;          Request sent to finance&#xA;        "/></p>
-        <p className="[word-break:break-word] font-normal leading-[0] min-w-full relative shrink-0 text-[0px] text-[color:var(--color-text-secondary,#6b6882)] text-center w-[min-content]" data-node-id="210:1299" data-ui-type="amount">
+        <p className="[word-break:break-word] font-normal leading-[21px] relative shrink-0 text-[14px] text-[color:var(--color-text-secondary,#6b6882)] text-center w-full" data-node-id="210:1299" data-ui-type="body">
           <span className="leading-[21px] text-[14px]" style={{ fontVariationSettings: '"wdth" 100' }} data-ui-currency>
             ৳
           </span>

@@ -291,12 +291,6 @@
     "207:1002": "setting:leadConfirmed",
     "207:1036": "button:Submit for verification"
   },
-  "VerificationUpload": {
-    "207:1059": "back",
-    "207:1069": "upload-source:Take a photo",
-    "207:1079": "upload-source:Choose from gallery",
-    "207:1088": "upload-source:Upload a PDF"
-  },
   "VerificationReview": {
     "207:1119": "back",
     "207:1166": "button:Back to referrals",

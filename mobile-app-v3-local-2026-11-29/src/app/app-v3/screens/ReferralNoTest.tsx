@@ -81,7 +81,7 @@ export default function AddReferralDocumentsNoTest() {
         </div>
         <p className="[word-break:break-word] font-semibold leading-[14px] relative shrink-0 text-[11px] text-[color:var(--color-text-tertiary,#9895aa)] tracking-[0.6px] uppercase whitespace-nowrap" data-node-id="227:1461" data-ui-type="overline"><FlowText text="&#xA;          STEP 2 OF 2 · DOCUMENTS&#xA;        "/></p>
         <p className="[word-break:break-word] font-extrabold leading-[34px] min-w-full relative shrink-0 text-[28px] text-[color:var(--color-text-primary,#1a1832)] tracking-[-0.7px] w-[min-content]" data-node-id="227:1462" data-ui-type="h1"><FlowText text="&#xA;          Add Arif’s certificates&#xA;        "/></p>
-        <p className="[word-break:break-word] font-normal leading-[0] min-w-full relative shrink-0 text-[0px] text-[color:var(--color-text-secondary,#6b6882)] w-[min-content]" data-node-id="227:1463" data-ui-type="amount">
+        <p className="[word-break:break-word] font-normal leading-[21px] relative shrink-0 text-[14px] text-[color:var(--color-text-secondary,#6b6882)] w-full" data-node-id="227:1463" data-ui-type="body">
           <span className="leading-[21px] text-[14px]"><FlowText text="These help an advisor verify Arif as a potential student — that’s when you earn "/></span>
           <span className="leading-[21px] text-[14px]" style={{ fontVariationSettings: '"wdth" 100' }} data-ui-currency>
             ৳

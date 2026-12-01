@@ -59,7 +59,7 @@ export default function RequestPayout() {
           <FlowAmount className="[word-break:break-word] font-extrabold leading-[0] relative shrink-0 text-[56px] text-[color:var(--color-text-primary,#1a1832)] tracking-[-2.24px] whitespace-nowrap"/>
           <div className="bg-[var(--color-bg-accent,#ea6d28)] h-[46px] relative shrink-0 w-[3px]" data-node-id="210:1064" data-name="Rectangle"/>
         </div>
-        <p className="[word-break:break-word] font-normal leading-[0] relative shrink-0 text-[0px] text-[color:var(--color-text-tertiary,#9895aa)] whitespace-nowrap" data-node-id="210:1065" data-ui-type="amount">
+        <p className="[word-break:break-word] font-normal leading-[21px] relative shrink-0 text-[14px] text-[color:var(--color-text-tertiary,#9895aa)] text-center" data-node-id="210:1065" data-ui-type="body">
           <span className="leading-[21px] text-[14px]"><FlowText text="of "/></span>
           <span className="leading-[21px] text-[14px]" style={{ fontVariationSettings: '"wdth" 100' }} data-ui-currency>
             ৳

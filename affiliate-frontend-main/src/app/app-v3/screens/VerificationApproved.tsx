@@ -51,13 +51,13 @@ export default function VerifyLeadVerified() {
         </div>
         <div className="relative shrink-0 size-[40px]" data-node-id="207:1194" data-name="Frame"/>
       </div>
-      <div className="content-stretch flex flex-col gap-[10px] items-center overflow-clip pb-[26px] pt-[28px] px-[20px] relative shrink-0 w-full" data-node-id="207:1195" data-name="Status">
+      <div className="content-stretch flex flex-col gap-[12px] items-center overflow-clip pb-[24px] pt-[28px] px-[24px] relative shrink-0 w-full" data-node-id="207:1195" data-name="Status">
         <div className="bg-[var(--color-bg-success,#e8f6ee)] content-stretch flex items-center justify-center overflow-clip relative rounded-[36px] shrink-0 size-[72px]" data-node-id="207:1196" data-name="Frame">
           <div className="relative shrink-0 size-[32px]" data-node-id="207:1197" data-name="Icon/check">
             <img alt="" className="absolute block inset-0 max-w-none size-full" src={imgIconCheck}/>
           </div>
         </div>
-        <div className="h-[6px] relative shrink-0 w-[10px]" data-node-id="207:1199" data-name="Gap"/>
+        <div className="h-[4px] relative shrink-0 w-[10px]" data-node-id="207:1199" data-name="Gap"/>
         <p className="[word-break:break-word] font-extrabold leading-[0] relative shrink-0 text-[44px] text-[color:var(--color-text-success,#15803d)] tracking-[-1.32px] whitespace-nowrap" data-node-id="207:1200" data-ui-type="amount">
           <span className="leading-[52px]">+</span>
           <span className="font-bold leading-[52px]" style={{ fontVariationSettings: '"wdth" 100' }} data-ui-currency>
@@ -65,13 +65,13 @@ export default function VerifyLeadVerified() {
           </span>
           <span className="leading-[52px]">300</span>
         </p>
-        <p className="[word-break:break-word] font-extrabold leading-[29px] min-w-full relative shrink-0 text-[24px] text-[color:var(--color-text-primary,#1a1832)] text-center tracking-[-0.6px] w-[min-content]" data-node-id="207:1201" data-ui-type="h1"><FlowText text="&#xA;          Arif is a potential student&#xA;        "/></p>
-        <p className="[word-break:break-word] font-normal leading-[0] min-w-full relative shrink-0 text-[0px] text-[color:var(--color-text-secondary,#6b6882)] text-center w-[min-content]" data-node-id="207:1202" data-ui-type="amount">
-          <span className="leading-[21px] text-[14px]"><FlowText text="Tanvir verified his documents on 11 Dec. "/></span>
-          <span className="leading-[21px] text-[14px]" style={{ fontVariationSettings: '"wdth" 100' }} data-ui-currency>
+        <p className="[word-break:break-word] font-extrabold leading-[29px] relative shrink-0 text-[24px] text-[color:var(--color-text-primary,#1a1832)] text-center tracking-[-0.6px] w-full" data-node-id="207:1201" data-ui-type="h1"><FlowText text="&#xA;          Arif is a potential student&#xA;        "/></p>
+        <p className="[word-break:break-word] font-normal leading-[21px] relative shrink-0 text-[14px] text-[color:var(--color-text-secondary,#6b6882)] text-center w-full" data-node-id="207:1202" data-ui-type="body">
+          <span><FlowText text="Tanvir verified his documents on 11 Dec. "/></span>
+          <span style={{ fontVariationSettings: '"wdth" 100' }} data-ui-currency>
             ৳
           </span>
-          <span className="leading-[21px] text-[14px]"><FlowText text="300 is now in your wallet."/></span>
+          <span><FlowText text="300 is now in your wallet."/></span>
         </p>
       </div>
       <div className="content-stretch flex flex-col items-start overflow-clip px-[20px] relative shrink-0 w-full" data-node-id="207:1203" data-name="Next">
@@ -82,15 +82,15 @@ export default function VerifyLeadVerified() {
               <img alt="" className="absolute block inset-0 max-w-none size-full" src={imgIconGraduationCap}/>
             </div>
           </div>
-          <div className="[word-break:break-word] content-stretch flex flex-[1_0_0] flex-col gap-[2px] items-start min-w-px overflow-clip relative" data-node-id="207:1210" data-name="Frame">
-            <p className="font-semibold leading-[0] relative shrink-0 text-[0px] text-[color:var(--color-text-primary,#1a1832)] whitespace-nowrap" data-node-id="207:1211" data-ui-type="amount">
-              <span className="leading-[21px] text-[14px]"><FlowText text="Next: "/></span>
-              <span className="font-bold leading-[21px] text-[14px]" style={{ fontVariationSettings: '"wdth" 100' }} data-ui-currency>
+          <div className="[word-break:break-word] content-stretch flex flex-[1_0_0] flex-col gap-[4px] items-start min-w-0 relative" data-node-id="207:1210" data-name="Frame">
+            <p className="font-semibold leading-[21px] relative shrink-0 text-[14px] text-[color:var(--color-text-primary,#1a1832)] w-full" data-node-id="207:1211" data-ui-type="body-strong">
+              <span><FlowText text="Next: "/></span>
+              <span className="font-bold" style={{ fontVariationSettings: '"wdth" 100' }} data-ui-currency>
                 ৳
               </span>
-              <span className="leading-[21px] text-[14px]"><FlowText text="25,000 when Arif enrols"/></span>
+              <span><FlowText text="25,000 when Arif enrols"/></span>
             </p>
-            <p className="font-normal leading-[17px] min-w-full relative shrink-0 text-[12px] text-[color:var(--color-text-secondary,#6b6882)] w-[min-content]" data-node-id="207:1212" data-ui-type="caption"><FlowText text="&#xA;              His advisor will call him within 2 working days.&#xA;            "/></p>
+            <p className="font-normal leading-[17px] relative shrink-0 text-[12px] text-[color:var(--color-text-secondary,#6b6882)] w-full" data-node-id="207:1212" data-ui-type="caption"><FlowText text="&#xA;              His advisor will call him within 2 working days.&#xA;            "/></p>
           </div>
         </div>
         <div className="bg-[var(--color-border-default,#e5e2eb)] h-px relative shrink-0 w-full" data-node-id="207:1213" data-name="Hairline"/>

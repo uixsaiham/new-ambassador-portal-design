@@ -252,15 +252,6 @@
     "existing": null
   },
   {
-    "id": "207:1040",
-    "name": "Verify lead \u00b7 Upload",
-    "width": 390,
-    "height": 844,
-    "key": "screen28",
-    "component": "VerificationUpload",
-    "existing": null
-  },
-  {
     "id": "207:1099",
     "name": "Verify lead \u00b7 In review",
     "width": 390,

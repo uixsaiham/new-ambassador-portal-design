@@ -25,6 +25,8 @@
 .mobile-ui [data-ui-button="secondary"]{background:#E6E8F4;color:var(--ui-brand);border-color:#C9CDE6;box-shadow:none}
 .mobile-ui [data-ui-button="text"]{min-height:44px;background:transparent;color:var(--ui-brand);border:0;box-shadow:none}
 .mobile-ui [data-ui-button] [data-name^="Icon/"]{width:20px;height:20px;flex-shrink:0}
+.mobile-ui [data-ui-button="primary"] [data-name^="Icon/"] img{filter:brightness(0) invert(1)}
+.mobile-ui :is([data-ui-button="secondary"],[data-ui-button="text"]) [data-name^="Icon/"] img{filter:brightness(0) saturate(100%) invert(18%) sepia(42%) saturate(1650%) hue-rotate(211deg) brightness(93%) contrast(95%)}
 .mobile-ui [data-name="Back"],.mobile-ui [data-name="Close"]{width:44px;height:44px;min-width:44px;min-height:44px;border-radius:50%}
 .mobile-ui [data-ui-button]:focus-visible,.mobile-ui button:focus-visible,.mobile-ui a:focus-visible{outline:2px solid var(--ui-accent);outline-offset:3px}
 

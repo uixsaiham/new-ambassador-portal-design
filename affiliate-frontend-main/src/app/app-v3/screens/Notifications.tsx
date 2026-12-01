@@ -95,7 +95,7 @@ export default function Notifications() {
             </div>
           </div>
           <div className="[word-break:break-word] content-stretch flex flex-[1_0_0] flex-col font-normal gap-[4px] items-start min-w-px overflow-clip relative text-left" data-node-id="185:909" data-name="Frame">
-            <p className="leading-[0] relative shrink-0 text-[0px] text-[color:var(--color-text-primary,#1a1832)] w-full" data-node-id="185:910" data-ui-type="amount">
+            <p className="leading-[21px] relative shrink-0 text-[14px] text-[color:var(--color-text-primary,#1a1832)] w-full" data-node-id="185:910" data-ui-type="body">
               <span className="font-bold leading-[21px] text-[14px]" style={{ fontVariationSettings: '"wdth" 100' }} data-ui-currency>
                 ৳
               </span>
@@ -195,7 +195,7 @@ export default function Notifications() {
             </div>
           </div>
           <div className="[word-break:break-word] content-stretch flex flex-[1_0_0] flex-col font-normal gap-[4px] items-start min-w-px overflow-clip relative" data-node-id="185:972" data-name="Frame">
-            <p className="leading-[0] relative shrink-0 text-[0px] text-[color:var(--color-text-primary,#1a1832)] w-full" data-node-id="185:973" data-ui-type="amount">
+            <p className="leading-[21px] relative shrink-0 text-[14px] text-[color:var(--color-text-primary,#1a1832)] w-full" data-node-id="185:973" data-ui-type="body">
               <span className="font-bold leading-[21px] text-[14px]">+</span>
               <span className="font-bold leading-[21px] text-[14px]" style={{ fontVariationSettings: '"wdth" 100' }} data-ui-currency>
                 ৳

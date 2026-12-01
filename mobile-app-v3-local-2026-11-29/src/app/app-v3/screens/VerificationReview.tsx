@@ -101,7 +101,7 @@ export default function VerifyLeadInReview() {
               <p className="flex-[1_0_0] font-semibold leading-[21px] min-w-px relative text-[14px]" data-node-id="207:1161" data-ui-type="body-strong"><FlowText text="&#xA;                Verified as potential&#xA;              "/></p>
               <p className="font-normal leading-[17px] relative shrink-0 text-[12px] whitespace-nowrap" data-node-id="207:1162" data-ui-type="caption"><FlowText text="&#xA;                Expected by 12 Dec&#xA;              "/></p>
             </div>
-            <p className="font-normal leading-[0] relative shrink-0 text-[0px] text-[color:var(--color-text-secondary,#6b6882)] w-full" data-node-id="207:1163" data-ui-type="amount">
+            <p className="font-normal leading-[17px] relative shrink-0 text-[12px] text-[color:var(--color-text-secondary,#6b6882)] w-full" data-node-id="207:1163" data-ui-type="caption">
               <span className="leading-[17px] text-[12px]">+</span>
               <span className="leading-[17px] text-[12px]" style={{ fontVariationSettings: '"wdth" 100' }} data-ui-currency>
                 ৳

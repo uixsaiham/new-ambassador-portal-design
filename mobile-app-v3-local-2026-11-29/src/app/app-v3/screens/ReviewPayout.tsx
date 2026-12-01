@@ -118,7 +118,7 @@ export default function ReviewRequest() {
       <div className="content-stretch flex flex-col gap-[12px] items-center overflow-clip pb-[40px] px-[20px] relative shrink-0 w-full" data-node-id="210:1248" data-name="CTA">
         <div className="content-stretch flex gap-[8px] items-start overflow-clip relative shrink-0 w-full" data-node-id="210:1249" data-name="Frame">
           <IconInfo className="relative shrink-0 size-[14px]"/>
-          <p className="[word-break:break-word] flex-[1_0_0] font-normal leading-[0] min-w-px relative text-[0px] text-[color:var(--color-text-tertiary,#9895aa)]" data-node-id="210:1253" data-ui-type="amount">
+          <p className="[word-break:break-word] flex-[1_0_0] font-normal leading-[17px] min-w-px relative text-[12px] text-[color:var(--color-text-tertiary,#9895aa)]" data-node-id="210:1253" data-ui-type="caption">
             <span className="leading-[17px] text-[12px]" style={{ fontVariationSettings: '"wdth" 100' }} data-ui-currency>
               ৳
             </span>
