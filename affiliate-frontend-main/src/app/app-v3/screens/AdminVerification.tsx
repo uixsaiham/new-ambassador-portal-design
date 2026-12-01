@@ -221,7 +221,7 @@ export default function AdminLeadVerification() {
                   <p className="[word-break:break-word] font-normal leading-[17px] relative shrink-0 text-[12px] text-[color:var(--color-text-tertiary,#9895aa)] whitespace-nowrap" data-node-id="213:1192"><FlowText text="&#xA;                    5 of 5&#xA;                  "/></p>
                 </div>
                 <div className="content-stretch flex flex-col items-start overflow-clip relative shrink-0 w-[80px]" data-node-id="213:1193" data-name="Frame">
-                  <p className="[word-break:break-word] font-bold leading-[21px] relative shrink-0 text-[14px] text-[color:var(--color-text-accent,#c4531a)] whitespace-nowrap" data-node-id="213:1194"><FlowText text="&#xA;                    3 h left&#xA;                  "/></p>
+                  <p className="[word-break:break-word] font-bold leading-[21px] relative shrink-0 text-[14px] text-[color:var(--color-text-accent,#ea6d28)] whitespace-nowrap" data-node-id="213:1194"><FlowText text="&#xA;                    3 h left&#xA;                  "/></p>
                 </div>
               </div>
               <div className="border-[var(--color-border-default,#e5e2eb)] border-solid border-t content-stretch flex gap-[12px] items-center overflow-clip px-[18px] py-[14px] relative shrink-0 w-full" data-node-id="213:1195" data-name="Row · 2">
@@ -247,7 +247,7 @@ export default function AdminLeadVerification() {
                   <p className="[word-break:break-word] font-normal leading-[17px] relative shrink-0 text-[12px] text-[color:var(--color-text-tertiary,#9895aa)] whitespace-nowrap" data-node-id="213:1211"><FlowText text="&#xA;                    4 of 5&#xA;                  "/></p>
                 </div>
                 <div className="content-stretch flex flex-col items-start overflow-clip relative shrink-0 w-[80px]" data-node-id="213:1212" data-name="Frame">
-                  <p className="[word-break:break-word] font-bold leading-[21px] relative shrink-0 text-[14px] text-[color:var(--color-text-accent,#c4531a)] whitespace-nowrap" data-node-id="213:1213"><FlowText text="&#xA;                    6 h left&#xA;                  "/></p>
+                  <p className="[word-break:break-word] font-bold leading-[21px] relative shrink-0 text-[14px] text-[color:var(--color-text-accent,#ea6d28)] whitespace-nowrap" data-node-id="213:1213"><FlowText text="&#xA;                    6 h left&#xA;                  "/></p>
                 </div>
               </div>
               <div className="border-[var(--color-border-default,#e5e2eb)] border-solid border-t content-stretch flex gap-[12px] items-center overflow-clip px-[18px] py-[14px] relative shrink-0 w-full" data-node-id="213:1214" data-name="Row · 3">
@@ -299,7 +299,7 @@ export default function AdminLeadVerification() {
                   <p className="[word-break:break-word] font-normal leading-[17px] relative shrink-0 text-[12px] text-[color:var(--color-text-tertiary,#9895aa)] whitespace-nowrap" data-node-id="213:1249"><FlowText text="&#xA;                    3 of 5&#xA;                  "/></p>
                 </div>
                 <div className="content-stretch flex flex-col items-start overflow-clip relative shrink-0 w-[80px]" data-node-id="213:1250" data-name="Frame">
-                  <p className="[word-break:break-word] font-bold leading-[21px] relative shrink-0 text-[14px] text-[color:var(--color-text-accent,#c4531a)] whitespace-nowrap" data-node-id="213:1251"><FlowText text="&#xA;                    Overdue&#xA;                  "/></p>
+                  <p className="[word-break:break-word] font-bold leading-[21px] relative shrink-0 text-[14px] text-[color:var(--color-text-accent,#ea6d28)] whitespace-nowrap" data-node-id="213:1251"><FlowText text="&#xA;                    Overdue&#xA;                  "/></p>
                 </div>
               </div>
               <div className="border-[var(--color-border-default,#e5e2eb)] border-solid border-t content-stretch flex gap-[12px] items-center overflow-clip px-[18px] py-[14px] relative shrink-0 w-full" data-node-id="213:1252" data-name="Row · 5">
@@ -343,7 +343,7 @@ export default function AdminLeadVerification() {
                 <div className="relative shrink-0 size-[6px]" data-node-id="213:1279" data-name="Ellipse">
                   <img alt="" className="absolute block inset-0 max-w-none size-full" src={imgEllipse}/>
                 </div>
-                <p className="[word-break:break-word] font-semibold leading-[17px] relative shrink-0 text-[12px] text-[color:var(--color-text-accent,#c4531a)] whitespace-nowrap" data-node-id="213:1280"><FlowText text="&#xA;                  Pending&#xA;                "/></p>
+                <p className="[word-break:break-word] font-semibold leading-[17px] relative shrink-0 text-[12px] text-[color:var(--color-text-accent,#ea6d28)] whitespace-nowrap" data-node-id="213:1280"><FlowText text="&#xA;                  Pending&#xA;                "/></p>
               </div>
             </div>
             <div className="bg-[var(--color-border-default,#e5e2eb)] h-px relative shrink-0 w-full" data-node-id="213:1281" data-name="Rectangle"/>

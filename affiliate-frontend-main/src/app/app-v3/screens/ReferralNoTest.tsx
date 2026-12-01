@@ -93,7 +93,7 @@ export default function AddReferralDocumentsNoTest() {
         <div className="content-stretch flex gap-[8px] items-center overflow-clip relative shrink-0 w-full" data-node-id="227:1465" data-name="Frame">
           <p className="[word-break:break-word] font-semibold leading-[21px] relative shrink-0 text-[14px] text-[color:var(--color-text-primary,#1a1832)] whitespace-nowrap" data-node-id="227:1466" data-ui-type="body-strong"><FlowText text="&#xA;            SSC certificate&#xA;          "/></p>
           <div className="bg-[var(--color-bg-accent-soft,#fef2ea)] content-stretch flex items-start overflow-clip px-[8px] py-[2px] relative rounded-[999px] shrink-0" data-node-id="227:1467" data-name="Frame">
-            <p className="[word-break:break-word] font-semibold leading-[17px] relative shrink-0 text-[12px] text-[color:var(--color-text-accent,#c4531a)] whitespace-nowrap" data-node-id="227:1468" data-ui-type="caption"><FlowText text="&#xA;              Required&#xA;            "/></p>
+            <p className="[word-break:break-word] font-semibold leading-[17px] relative shrink-0 text-[12px] text-[color:var(--color-text-accent,#ea6d28)] whitespace-nowrap" data-node-id="227:1468" data-ui-type="caption"><FlowText text="&#xA;              Required&#xA;            "/></p>
           </div>
         </div>
         <div className="bg-[var(--color-bg-surface,white)] border border-[var(--color-border-default,#e5e2eb)] border-solid content-stretch flex gap-[12px] items-center overflow-clip pl-[10px] pr-[12px] py-[10px] relative rounded-[14px] shrink-0 w-full" data-node-id="227:1469" data-name="File · SSC_Certificate_Arif.pdf" data-ui-surface="card">
@@ -119,7 +119,7 @@ export default function AddReferralDocumentsNoTest() {
         <div className="content-stretch flex gap-[8px] items-center overflow-clip relative shrink-0 w-full" data-node-id="227:1484" data-name="Frame">
           <p className="[word-break:break-word] font-semibold leading-[21px] relative shrink-0 text-[14px] text-[color:var(--color-text-primary,#1a1832)] whitespace-nowrap" data-node-id="227:1485" data-ui-type="body-strong"><FlowText text="&#xA;            HSC certificate&#xA;          "/></p>
           <div className="bg-[var(--color-bg-accent-soft,#fef2ea)] content-stretch flex items-start overflow-clip px-[8px] py-[2px] relative rounded-[999px] shrink-0" data-node-id="227:1486" data-name="Frame">
-            <p className="[word-break:break-word] font-semibold leading-[17px] relative shrink-0 text-[12px] text-[color:var(--color-text-accent,#c4531a)] whitespace-nowrap" data-node-id="227:1487" data-ui-type="caption"><FlowText text="&#xA;              Required&#xA;            "/></p>
+            <p className="[word-break:break-word] font-semibold leading-[17px] relative shrink-0 text-[12px] text-[color:var(--color-text-accent,#ea6d28)] whitespace-nowrap" data-node-id="227:1487" data-ui-type="caption"><FlowText text="&#xA;              Required&#xA;            "/></p>
           </div>
         </div>
         <div className="bg-[var(--color-bg-surface,white)] border border-[var(--color-border-default,#e5e2eb)] border-solid content-stretch flex gap-[12px] items-center overflow-clip pl-[10px] pr-[12px] py-[10px] relative rounded-[14px] shrink-0 w-full" data-node-id="227:1488" data-name="File · HSC_Certificate_Arif.pdf" data-ui-surface="card">

@@ -41,6 +41,9 @@ def push_lead_to_crm(referral, ambassador, extra: dict | None = None) -> str | N
         "last_qualification": extra.get("last_qualification"),
     }
 
+    if extra.get("international_student_profile"):
+        payload["international_student_profile"] = extra["international_student_profile"]
+
     try:
         resp = httpx.post(
             f"{base_url}/api/integrations/affiliate/lead",

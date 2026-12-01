@@ -1,4 +1,4 @@
-from pydantic import BaseModel, EmailStr, Field, field_validator
+from pydantic import BaseModel, EmailStr, Field, field_validator, model_validator
 from typing import Optional, List, Dict, Any, Literal
 from decimal import Decimal
 from datetime import datetime
@@ -276,6 +276,7 @@ class ReferralResponse(ReferralBase):
     external_lead_id: Optional[str] = None
     application_stage: Optional[str] = None
     application_status: Optional[str] = None
+    enquiry_details: Optional[Dict[str, Any]] = None
     application_notes: Optional[str] = None
     application_university: Optional[str] = None
     application_course: Optional[str] = None
@@ -338,6 +339,35 @@ class PublicReferrerInfo(BaseModel):
     valid: bool = True
 
 class PublicReferralCapture(BaseModel):
+    student_market: Optional[Literal["bangladesh"]] = None
+    study_level: Optional[str] = Field(None, max_length=100)
+    preferred_country: Optional[str] = Field(None, max_length=200)
+    preferred_intake: Optional[str] = Field(None, max_length=200)
+    current_city: Optional[str] = Field(None, max_length=200)
+    academic_result: Optional[str] = Field(None, max_length=200)
+    passing_year: Optional[str] = Field(None, max_length=200)
+    english_test_status: Optional[str] = Field(None, max_length=100)
+    english_test_score: Optional[str] = Field(None, max_length=200)
+    passport_status: Optional[str] = Field(None, max_length=100)
+    yearly_budget_bdt: Optional[str] = Field(None, max_length=200)
+
+    @model_validator(mode="after")
+    def validate_bangladesh_contact(self):
+        if self.student_market != "bangladesh":
+            return self
+        import re
+        digits = re.sub(r"[\s()-]", "", self.lead_phone).removeprefix("+")
+        if digits.startswith("00880"):
+            digits = digits[2:]
+        local = digits[3:] if digits.startswith("880") else digits[1:] if digits.startswith("0") else digits
+        if not re.fullmatch(r"1[3-9]\d{8}", local):
+            raise ValueError("Enter a valid Bangladeshi mobile number, e.g. 01712 345678.")
+        if not self.lead_name.strip():
+            raise ValueError("Please enter your full name.")
+        self.lead_phone = "+880" + local
+        self.lead_name = self.lead_name.strip()
+        return self
+
     lead_name: str
     lead_email: EmailStr
     lead_phone: str

@@ -10,7 +10,7 @@
   },
   {
     "id": "177:42",
-    "name": "Onboarding · Your link",
+    "name": "Onboarding \u00b7 Your link",
     "width": 390,
     "height": 844,
     "key": "screen1",
@@ -19,7 +19,7 @@
   },
   {
     "id": "177:152",
-    "name": "Onboarding · Every step pays",
+    "name": "Onboarding \u00b7 Every step pays",
     "width": 390,
     "height": 844,
     "key": "screen2",
@@ -28,7 +28,7 @@
   },
   {
     "id": "177:236",
-    "name": "Join · Email & contact number",
+    "name": "Join \u00b7 Email & contact number",
     "width": 390,
     "height": 844,
     "key": "screen3",
@@ -37,7 +37,7 @@
   },
   {
     "id": "177:327",
-    "name": "Join · Verify email",
+    "name": "Join \u00b7 Verify email",
     "width": 390,
     "height": 844,
     "key": "screen4",
@@ -46,7 +46,7 @@
   },
   {
     "id": "177:422",
-    "name": "Join · About you",
+    "name": "Join \u00b7 About you",
     "width": 390,
     "height": 865,
     "key": "screen5",
@@ -55,7 +55,7 @@
   },
   {
     "id": "177:491",
-    "name": "Unlock · Face ID",
+    "name": "Unlock \u00b7 Face ID",
     "width": 390,
     "height": 844,
     "key": "screen6",
@@ -136,7 +136,7 @@
   },
   {
     "id": "227:1204",
-    "name": "Add referral · Documents",
+    "name": "Add referral \u00b7 Documents",
     "width": 390,
     "height": 1084,
     "key": "screen15",
@@ -145,7 +145,7 @@
   },
   {
     "id": "227:1308",
-    "name": "Add referral · Documents (test type)",
+    "name": "Add referral \u00b7 Documents (test type)",
     "width": 390,
     "height": 1280,
     "key": "screen16",
@@ -154,7 +154,7 @@
   },
   {
     "id": "227:1431",
-    "name": "Add referral · Documents (no test)",
+    "name": "Add referral \u00b7 Documents (no test)",
     "width": 390,
     "height": 940,
     "key": "screen17",
@@ -199,7 +199,7 @@
   },
   {
     "id": "210:1266",
-    "name": "Request · Under review",
+    "name": "Request \u00b7 Under review",
     "width": 390,
     "height": 844,
     "key": "screen22",
@@ -208,7 +208,7 @@
   },
   {
     "id": "210:1346",
-    "name": "Request · Paid",
+    "name": "Request \u00b7 Paid",
     "width": 390,
     "height": 844,
     "key": "screen23",
@@ -217,7 +217,7 @@
   },
   {
     "id": "210:1443",
-    "name": "Request · Declined",
+    "name": "Request \u00b7 Declined",
     "width": 390,
     "height": 844,
     "key": "screen24",
@@ -244,7 +244,7 @@
   },
   {
     "id": "207:890",
-    "name": "Verify lead · Checklist",
+    "name": "Verify lead \u00b7 Checklist",
     "width": 390,
     "height": 1225,
     "key": "screen27",
@@ -253,7 +253,7 @@
   },
   {
     "id": "207:1040",
-    "name": "Verify lead · Upload",
+    "name": "Verify lead \u00b7 Upload",
     "width": 390,
     "height": 844,
     "key": "screen28",
@@ -262,7 +262,7 @@
   },
   {
     "id": "207:1099",
-    "name": "Verify lead · In review",
+    "name": "Verify lead \u00b7 In review",
     "width": 390,
     "height": 844,
     "key": "screen29",
@@ -271,7 +271,7 @@
   },
   {
     "id": "207:1169",
-    "name": "Verify lead · Verified",
+    "name": "Verify lead \u00b7 Verified",
     "width": 390,
     "height": 844,
     "key": "screen30",
@@ -280,38 +280,11 @@
   },
   {
     "id": "207:1227",
-    "name": "Verify lead · Not verified",
+    "name": "Verify lead \u00b7 Not verified",
     "width": 390,
     "height": 844,
     "key": "screen31",
     "component": "VerificationRejected",
-    "existing": null
-  },
-  {
-    "id": "213:1060",
-    "name": "Admin · Lead verification",
-    "width": 1440,
-    "height": 1024,
-    "key": "screen32",
-    "component": "AdminVerification",
-    "existing": null
-  },
-  {
-    "id": "213:1357",
-    "name": "Admin · Payout requests",
-    "width": 1440,
-    "height": 1024,
-    "key": "screen33",
-    "component": "AdminPayouts",
-    "existing": null
-  },
-  {
-    "id": "213:1621",
-    "name": "Admin · Mark as paid",
-    "width": 1440,
-    "height": 1024,
-    "key": "screen34",
-    "component": "AdminPayment",
     "existing": null
   }
 ]

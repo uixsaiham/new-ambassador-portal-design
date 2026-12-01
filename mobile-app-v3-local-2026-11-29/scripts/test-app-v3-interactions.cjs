@@ -55,11 +55,11 @@ test('email signup requires contact details, email proof, password and explicit 
 });
 test('adding a referral requires documents, stores the new row, and credits verification once',async()=>{
  await mount('AddReferral');await textInput('Friend’s full name','Rahim Islam');await textInput('Mobile number','01812345678');await click('button:Continue');await expectScreen('ReferralDocuments');await click('button:Submit referral');assert.ok(host.querySelector('[role=alert]'));
- await buttonText('Use sample document');await expectScreen('ReferralTestType');await click('test:IELTS');await expectScreen('ReferralDocuments');await click('button:Submit referral');await expectScreen('VerificationChecklist');await textInput('Yearly budget','৳18–22 lakh per year');await click('button:Submit for verification');await expectScreen('VerificationReview');await go('AdminVerification');await click('button:Verify as potential · ৳300');await expectScreen('VerificationApproved');assert.equal(saved().available,'2400');await click('button:View wallet');await expectScreen('Wallet');await go('Referrals');assert.ok(host.textContent.includes('Rahim Islam'));const record=JSON.parse(saved().newReferrals)[0];await click('referral:'+record.id);await expectScreen('ReferralDetail');assert.ok(host.textContent.includes('Rahim Islam'));await go('AdminVerification');await click('button:Verify as potential · ৳300');await expectScreen('VerificationApproved');assert.equal(saved().available,'2400');
+ await buttonText('Use sample document');await expectScreen('ReferralTestType');await click('test:IELTS');await expectScreen('ReferralDocuments');await click('button:Submit referral');await expectScreen('VerificationChecklist');await textInput('Yearly budget','৳18–22 lakh per year');await click('button:Submit for verification');await expectScreen('VerificationReview');await buttonText('Preview verified');await expectScreen('VerificationApproved');assert.equal(saved().available,'2400');await click('button:View wallet');await expectScreen('Wallet');await go('Referrals');assert.ok(host.textContent.includes('Rahim Islam'));const record=JSON.parse(saved().newReferrals)[0];await click('referral:'+record.id);await expectScreen('ReferralDetail');assert.ok(host.textContent.includes('Rahim Islam'));assert.equal(saved().available,'2400');
 });
 test('payout submission, cancellation, finance approval, and receipt viewing preserve the ledger',async()=>{
  await mount('Wallet');await click('button:Withdraw');await expectScreen('RequestPayout');await click('amount:1000');await click('method:Bank');await click('button:Continue');await expectScreen('ReviewPayout');await click('button:Send request');await expectScreen('FaceUnlock');await click('unlock');await expectScreen('PayoutReview');assert.equal(saved().available,'1100');assert.equal(saved().pending,'26600');await click('button:Cancel request');await buttonText('Cancel payout request');await expectScreen('Wallet');assert.equal(saved().available,'2100');assert.equal(saved().pending,'25600');
- await click('button:Withdraw');await expectScreen('RequestPayout');await click('amount:1500');await click('button:Continue');await expectScreen('ReviewPayout');await click('button:Send request');await expectScreen('FaceUnlock');await click('unlock');await expectScreen('PayoutReview');await go('AdminPayouts');await click('button:Approve ৳2,000');await expectScreen('AdminPayment');await textInput('bKash transaction reference','LOCAL-TEST-001');await click('button:Confirm payment sent');await expectScreen('PayoutPaid');assert.equal(saved().available,'600');assert.equal(saved().paid,'3000');assert.equal(saved().pending,'25600');
+ await click('button:Withdraw');await expectScreen('RequestPayout');await click('amount:1500');await click('button:Continue');await expectScreen('ReviewPayout');await click('button:Send request');await expectScreen('FaceUnlock');await click('unlock');await expectScreen('PayoutReview');await buttonText('Preview paid');await expectScreen('PayoutPaid');assert.equal(saved().available,'600');assert.equal(saved().paid,'3000');assert.equal(saved().pending,'25600');
  await go('Notifications');await click('notification:৳1,500');await expectScreen('PayoutPaid');assert.equal(saved().available,'600');assert.equal(saved().paid,'3000');
 });
 test('search/filter states, clipboard, file removal, notifications, and support controls respond',async()=>{
@@ -70,7 +70,7 @@ test('document slots accept local files, preview them, and remove them without u
  await mount('ReferralDocuments');await click('remove-file:auto');assert.equal(saved().ssc,'');await click('preview-file:ssc');const input=host.querySelector('input[type=file]');const transfer=new win.DataTransfer();transfer.items.add(new win.File(['local preview'],'ssc-photo.png',{type:'image/png'}));await React.act(async()=>{Object.defineProperty(input,'files',{configurable:true,value:transfer.files});input.dispatchEvent(new win.Event('change',{bubbles:true}));});await flush();assert.equal(saved().ssc,'ssc-photo.png');await click('preview-file:ssc');assert.ok(host.querySelector('[role=dialog] img[src^="blob:"]'));await buttonText('Done');await click('remove-file:auto');assert.equal(saved().ssc,'');
 });
 test('reminders and advisor messages save locally and WhatsApp opens a composer without sending',async()=>{
- await mount('Referrals');await click('button:Remind');await textInput('Message','Please send the outstanding certificate.');await buttonText('Open WhatsApp composer ↗');assert.ok(opened.at(-1)[0].startsWith('https://wa.me/?text='));await buttonText('Save reminder');assert.equal(JSON.parse(saved().messages)[0].text,'Please send the outstanding certificate.');await click('referral:Tasnia Rahman');await expectScreen('ReferralDetail');assert.ok(host.textContent.includes('Tasnia Rahman'));await click('advisor');await textInput('Message','Can you explain the offer?');await buttonText('Save message');assert.equal(JSON.parse(saved().messages).length,2);assert.ok(host.querySelector('[role=dialog]').textContent.includes('Can you explain the offer?'));
+ await mount('Referrals');await click('button:Remind');await textInput('Message','Please send the outstanding certificate.');await buttonText('Open WhatsApp composer');assert.ok(opened.at(-1)[0].startsWith('https://wa.me/?text='));await buttonText('Save reminder');assert.equal(JSON.parse(saved().messages)[0].text,'Please send the outstanding certificate.');await click('referral:Tasnia Rahman');await expectScreen('ReferralDetail');assert.ok(host.textContent.includes('Tasnia Rahman'));await click('advisor');await textInput('Message','Can you explain the offer?');await buttonText('Save message');assert.equal(JSON.parse(saved().messages).length,2);assert.ok(host.querySelector('[role=dialog]').textContent.includes('Can you explain the offer?'));
 });
 test('email password reset verifies the registered email and signs in with the new hashed credential',async()=>{
  await mount('SignIn');await textInput('Password','wrong');await click('button:Sign in');assert.ok(host.querySelector('[role=alert]'));await buttonText('Forgot?');await expectScreen('JoinMobile');
@@ -95,4 +95,34 @@ test('direct profile navigation cannot bypass verified email',async()=>{
 });
 test('registration rejects an existing email or contact number',async()=>{
  await mount('JoinMobile');await click('button:Send code');assert.equal(current(),'JoinMobile');assert.ok(host.textContent.includes('already has a local account'));
+});
+
+test('verification checklist follows document, confirmation and study-plan state',async()=>{
+ await mount('VerificationChecklist');
+ assert.ok(host.textContent.includes('4 of 5 done'));
+ assert.equal(action('button:Submit for verification').getAttribute('aria-disabled'),'true');
+ await click('button:Submit for verification');assert.equal(current(),'VerificationChecklist');
+ await textInput('Intake','Jan 2028');await textInput('Yearly budget','৳18–22 lakh per year');
+ assert.ok(host.textContent.includes('5 of 5 done'));
+ await click('setting:leadConfirmed');assert.ok(host.textContent.includes('4 of 5 done'));
+ await click('button:Submit for verification');assert.equal(current(),'VerificationChecklist');
+ await click('setting:leadConfirmed');
+ await click('preview-file:academic');assert.ok(host.querySelector('[role=dialog]'));await buttonText('Done');
+ await click('button:Submit for verification');await expectScreen('VerificationReview');
+ assert.equal(saved().verificationStatus,'review');
+});
+
+test('new referral intake, campaign, consent and validation work and persist',async()=>{
+ await mount('AddReferral');
+ await textInput('Friend’s full name','');await click('button:Continue');assert.equal(current(),'AddReferral');assert.ok(host.querySelector('[role=alert]'));
+ await textInput('Friend’s full name','Farah Ahmed');await textInput('Mobile number','123');await click('button:Continue');assert.equal(current(),'AddReferral');
+ await textInput('Mobile number','01812345678');await textInput('Campaign','January MBA · Westmoor');
+ await buttonText('Jan 2028');assert.equal(saved().intake,'Jan 2028');
+ await buttonText('Not sure');assert.equal(saved().intake,'Not sure');
+ await buttonText('Sep 2027');assert.equal(saved().intake,'Sep 2027');
+ await click('consent:friend');await click('button:Continue');assert.equal(current(),'AddReferral');assert.equal(action('consent:friend').getAttribute('aria-checked'),'false');
+ await click('consent:friend');await mount('AddReferral',true);assert.equal(saved().campaign,'January MBA · Westmoor');assert.equal(saved().friendName,'Farah Ahmed');
+ await click('button:Continue');await expectScreen('ReferralDocuments');
+ await buttonText('Use sample document');await expectScreen('ReferralTestType');await click('test:IELTS');await expectScreen('ReferralDocuments');await click('button:Submit referral');await expectScreen('VerificationChecklist');
+ const record=JSON.parse(saved().newReferrals)[0];assert.equal(record.name,'Farah Ahmed');assert.equal(record.course,'January MBA · Westmoor');assert.equal(record.intake,'Sep 2027');assert.equal(record.consentAccepted,true);
 });

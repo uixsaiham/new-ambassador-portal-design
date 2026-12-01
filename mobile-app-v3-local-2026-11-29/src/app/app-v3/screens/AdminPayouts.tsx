@@ -409,7 +409,7 @@ export default function AdminPayoutRequests() {
                 <div className="relative shrink-0 size-[6px]" data-node-id="213:1582" data-name="Ellipse">
                   <img alt="" className="absolute block inset-0 max-w-none size-full" src={imgEllipse2}/>
                 </div>
-                <p className="[word-break:break-word] font-semibold leading-[17px] relative shrink-0 text-[12px] text-[color:var(--color-text-accent,#c4531a)] whitespace-nowrap" data-node-id="213:1583"><FlowText text="&#xA;                  Pending review&#xA;                "/></p>
+                <p className="[word-break:break-word] font-semibold leading-[17px] relative shrink-0 text-[12px] text-[color:var(--color-text-accent,#ea6d28)] whitespace-nowrap" data-node-id="213:1583"><FlowText text="&#xA;                  Pending review&#xA;                "/></p>
               </div>
             </div>
             <div className="[word-break:break-word] border-[var(--color-border-default,#e5e2eb)] border-solid border-t content-stretch flex gap-[8px] items-center leading-[21px] overflow-clip py-[10px] relative shrink-0 text-[14px] w-full" data-node-id="213:1584" data-name="Frame">

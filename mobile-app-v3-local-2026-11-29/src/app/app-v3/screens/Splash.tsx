@@ -43,12 +43,13 @@ export default function Splash() {
     useEffect(() => {
         let frame = 0;
         let completeTimer: ReturnType<typeof setTimeout>;
-        const finish = () => { completeTimer = setTimeout(() => window.dispatchEvent(new Event("app-v3:splash-complete")), 180); };
+        const finish = () => { completeTimer = setTimeout(() => window.dispatchEvent(new Event("app-v3:splash-complete")), 350); };
         const started = performance.now();
         const tick = (now: number) => {
-            const value = Math.min(100, (now - started) / 20);
-            setProgress(Math.round(value));
-            if (value < 100)
+            const elapsed = Math.min(1, (now - started) / 2000);
+            const eased = elapsed * elapsed * (3 - 2 * elapsed);
+            setProgress(Math.round(eased * 100));
+            if (elapsed < 1)
                 frame = requestAnimationFrame(tick);
             else
                 finish();

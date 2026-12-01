@@ -94,7 +94,7 @@ export default function RequestUnderReview() {
           <div className="[word-break:break-word] content-stretch flex flex-[1_0_0] flex-col gap-[2px] items-start min-w-px overflow-clip pb-[20px] relative text-left" data-node-id="210:1317" data-name="Frame">
             <div className="content-stretch flex items-start overflow-clip relative shrink-0 w-full" data-node-id="210:1318" data-name="Frame">
               <p className="flex-[1_0_0] font-semibold leading-[21px] min-w-px relative text-[14px] text-[color:var(--color-text-primary,#1a1832)]" data-node-id="210:1319" data-ui-type="body-strong"><FlowText text="&#xA;                Under review&#xA;              "/></p>
-              <p className="font-bold leading-[17px] relative shrink-0 text-[12px] text-[color:var(--color-text-accent,#c4531a)] whitespace-nowrap" data-node-id="210:1320" data-ui-type="caption"><FlowText text="&#xA;                In progress&#xA;              "/></p>
+              <p className="font-bold leading-[17px] relative shrink-0 text-[12px] text-[color:var(--color-text-accent,#ea6d28)] whitespace-nowrap" data-node-id="210:1320" data-ui-type="caption"><FlowText text="&#xA;                In progress&#xA;              "/></p>
             </div>
             <p className="font-normal leading-[17px] relative shrink-0 text-[12px] text-[color:var(--color-text-secondary,#6b6882)] w-full" data-node-id="210:1321" data-ui-type="caption"><FlowText text="&#xA;              Finance is checking your balance and account&#xA;            "/></p>
           </div>

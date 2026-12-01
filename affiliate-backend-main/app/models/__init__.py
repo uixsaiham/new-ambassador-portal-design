@@ -149,6 +149,7 @@ class Referral(Base):
     lead_email = Column(String(255), nullable=False)
     lead_phone = Column(String(50), nullable=True)
     education_interest = Column(String(255), nullable=True)
+    enquiry_details = Column(JSON, nullable=True)
     status = Column(Enum(ReferralStatus), default=ReferralStatus.submitted, nullable=False)
     # Why the counsellor rejected the lead (shown to the ambassador). Set only
     # when a lead_rejected event arrives from the CRM.

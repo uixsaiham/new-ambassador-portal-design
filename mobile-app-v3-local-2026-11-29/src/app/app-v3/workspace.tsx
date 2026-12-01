@@ -1,4 +1,6 @@
 "use client";
+import { verificationChecks } from "./verification-model";
+import BrandArrow from "./BrandArrow";
 import { useCallback, useEffect, useLayoutEffect, useRef, useState, type MouseEvent } from "react";
 import Link from "next/link";
 import { usePinnedStatusBar } from "./use-pinned-status-bar";
@@ -77,6 +79,15 @@ export default function AppV3Workspace(){
   const timer=window.setTimeout(()=>{const target=dataRef.current.unlockDestination||"Home";commit(current=>({...current,authenticated:"yes",unlockDestination:""}));go(target);},data.faceId==="no"&&!data.unlockDestination?0:2400);
   return()=>window.clearTimeout(timer);
  },[active,go,commit,data.faceId,data.unlockDestination]);
+ useEffect(()=>{
+  if(active!=="Wallet")return;
+  const chart=canvas.current?.querySelector<HTMLElement>('[data-node-id="183:683"]');
+  if(!chart)return;
+  if(!("IntersectionObserver" in window)){chart.dataset.chartVisible="true";return;}
+  const observer=new window.IntersectionObserver(entries=>{if(entries.some(entry=>entry.isIntersecting)){chart.dataset.chartVisible="true";observer.disconnect();}},{threshold:.25});
+  observer.observe(chart);
+  return()=>observer.disconnect();
+ },[active,resetNonce]);
  useEffect(()=>{if(!notice)return;const timer=window.setTimeout(()=>setNotice(""),4000);return()=>window.clearTimeout(timer);},[notice]);
  useLayoutEffect(()=>{if(!device.current)return;const measure=()=>{if(device.current)setScale(Math.min(1,device.current.clientWidth/entry.width,admin?1:device.current.clientHeight/844));};measure();const observer=new ResizeObserver(measure);observer.observe(device.current);return()=>observer.disconnect();},[entry.width,admin]);
  useEffect(()=>{
@@ -99,7 +110,7 @@ export default function AppV3Workspace(){
    if(active==="ReferralDetail"){
     const stage=Math.max(0,["Enquired","Potential","Applied","Offer","Enrolled"].indexOf(data.selectedStage||"Applied"));
     ["182:905","182:913","182:921","182:927","182:933"].forEach((id,index)=>{const dot=root.querySelector<HTMLElement>(`[data-node-id="${id}"]`);if(!dot)return;dot.style.background=index<stage?"#283270":index===stage?"#ea6d28":"#faf8f6";dot.style.border=index>stage?"1.5px solid #c9c6d4":"0";dot.style.boxShadow=index===stage?"0 0 0 5px #ea6d2840":"none";dot.querySelectorAll<HTMLElement>("img").forEach(img=>img.style.visibility=index<stage?"visible":"hidden");});
-    ["182:909","182:917","182:923","182:929","182:934"].forEach((id,index)=>{const label=root.querySelector<HTMLElement>(`[data-node-id="${id}"]`);if(label){label.style.color=index===stage?"#c4531a":index<stage?"#1a1832":"#9895aa";label.style.fontWeight=index===stage?"700":"400";}});
+    ["182:909","182:917","182:923","182:929","182:934"].forEach((id,index)=>{const label=root.querySelector<HTMLElement>(`[data-node-id="${id}"]`);if(label){label.style.color=index===stage?"#ea6d28":index<stage?"#1a1832":"#9895aa";label.style.fontWeight=index===stage?"700":"400";}});
     ["182:908","182:912","182:916","182:920","182:922","182:926","182:928","182:932"].forEach((id,index)=>{const line=root.querySelector<HTMLElement>(`[data-node-id="${id}"]`);if(line)line.style.background=stage>Math.floor(index/2)?"#283270":"#e5e2eb";});
     const waiting=root.querySelector<HTMLElement>('[data-name="Waiting on Rafiul"]');if(waiting)waiting.hidden=!data.selectedNeeds;
    }
@@ -197,7 +208,7 @@ export default function AppV3Workspace(){
    if(!current.ssc||!current.hsc){setError("Both SSC and HSC certificates are required. Add a file or use a sample document.");return;}
    if(current.lastSubmittedDraft!==current.draftId||!current.lastSubmittedReferral){commit(value=>({...addReferral(value),lastSubmittedDraft:value.draftId||"sample"}));}
   }
-  if(active==="VerificationChecklist"){if(!current.academic||!current.passport||!current.budget){setError("Add the academic document, passport and yearly budget before submitting.");return;}commit(value=>({...value,verificationStatus:"review"}));}
+  if(active==="VerificationChecklist"){if(!verificationChecks(current).every(Boolean)){setError("Complete all five checks: academic document, passport, English evidence, confirmation and study plan.");return;}commit(value=>({...value,verificationStatus:"review"}));}
   if(active==="RequestPayout"){const issue=validateAmount(current);if(issue){setError(issue);return;}}
   if(active==="PayoutAccount"){
    const issue=validateAccount(current);if(issue){setError(issue);return;}
@@ -354,13 +365,13 @@ export default function AppV3Workspace(){
  const restart=()=>{history.current=[];for(const item of fileStore.current.values())URL.revokeObjectURL(item.url);fileStore.current.clear();commit(freshData());currentScreen.current="Splash";setActive("Splash");setResetNonce(value=>value+1);setError("");setDialog(null);window.history.replaceState({appV3:true,screen:"Splash"},"","/app-v3");};
  return <FlowProvider data={data} setValue={setValue}><main className={s.workspace}>
   <aside className={s.tools}>
-   <Link className={s.back} href="/">← Landing page</Link><p className={s.eyebrow}>BHE UNI AMBASSADORS</p><h1>App v3 <span>· 2027</span></h1><p className={s.intro}>Complete local prototype · 35 screens</p>
-   <div className={s.workspaceActions}><button onClick={back}>← Back</button><button onClick={restart}>Restart from Splash</button></div>
-   <nav className={s.screenList} aria-label="Browse every Figma screen">{groups.map(group=><details key={group.label} open={group.screens.includes(active)}><summary>{group.label}<span>{group.screens.length}</span></summary>{group.screens.map(name=><button key={name} onClick={()=>go(name)} aria-current={active===name?"page":undefined}>{catalog.find(screen=>screen.component===name)?.name}<span aria-hidden="true">↗</span></button>)}</details>)}</nav>
+   <Link className={s.back} href="/"><BrandArrow direction="left" /> Landing page</Link><p className={s.eyebrow}>BHE UNI AMBASSADORS</p><h1>App v3 <span>· 2027</span></h1><p className={s.intro}>Complete local prototype · 32 screens</p>
+   <div className={s.workspaceActions}><button onClick={back}><BrandArrow direction="left" /> Back</button><button onClick={restart}>Restart from Splash</button></div>
+   <nav className={s.screenList} aria-label="Browse every Figma screen">{groups.map(group=><details key={group.label} open={group.screens.includes(active)}><summary>{group.label}<span>{group.screens.length}</span></summary>{group.screens.map(name=><button key={name} onClick={()=>go(name)} aria-current={active===name?"page":undefined}>{catalog.find(screen=>screen.component===name)?.name}</button>)}</details>)}</nav>
    <div className={s.notes}><strong>{admin?"Desktop admin":"390 px · Mobile"} · Local demo</strong><p>Sample data from Figma. OTP: <b>482712</b>. Face ID is simulated. Files stay local; no payments or messages are sent.</p>{fileScreens.has(active)&&<button className={s.sampleButton} onClick={useSampleFile}>Use sample document</button>}
-   {active==="VerificationReview"&&<div className={s.scenarios}><strong>Advisor outcome</strong><button onClick={()=>go("AdminVerification")}>Review as admin</button><button onClick={()=>{applyLedger("verify");go("VerificationApproved");}}>Verified</button><button onClick={()=>{applyLedger("reject-lead");go("VerificationRejected");}}>Needs corrections</button></div>}
-   {active==="PayoutReview"&&<div className={s.scenarios}><strong>Finance outcome</strong><button onClick={()=>go("AdminPayouts")}>Review as finance</button><button onClick={()=>{if(ensureRequest()&&applyLedger("paid"))go("PayoutPaid");}}>Paid</button><button onClick={()=>{applyLedger("decline");go("PayoutDeclined");}}>Declined</button></div>}
-   <a href={`https://www.figma.com/design/UXEDWVcg0IipuScodm25lK?node-id=${entry.id.replace(":","-")}`} target="_blank" rel="noreferrer">Open this screen in Figma ↗</a></div>
+   {active==="VerificationReview"&&<div className={s.scenarios}><strong>Advisor outcome</strong><button onClick={()=>{applyLedger("verify");go("VerificationApproved");}}>Verified</button><button onClick={()=>{applyLedger("reject-lead");go("VerificationRejected");}}>Needs corrections</button></div>}
+   {active==="PayoutReview"&&<div className={s.scenarios}><strong>Finance outcome</strong><button onClick={()=>{if(ensureRequest()&&applyLedger("paid"))go("PayoutPaid");}}>Paid</button><button onClick={()=>{applyLedger("decline");go("PayoutDeclined");}}>Declined</button></div>}
+   <a href={`https://www.figma.com/design/UXEDWVcg0IipuScodm25lK?node-id=${entry.id.replace(":","-")}`} target="_blank" rel="noreferrer">Open this screen in Figma <BrandArrow /></a></div>
   </aside>
   <section className={s.stage} aria-label={`${entry.name} design preview`}>
    <div className={s.screenLabel}><strong>{entry.name}</strong><span>{entry.width} × {entry.height}</span></div>
@@ -375,8 +386,8 @@ export default function AppV3Workspace(){
     {dialog&&<DemoDialogPanel dialog={dialog} data={data} onClose={closeDialog} onSubmit={submitDialog} onAction={execute} onChange={setValue}/>}
    </div>
    {fileScreens.has(active)&&<button className={s.sampleButton} onClick={useSampleFile}>Use sample document</button>}
-   {active==="VerificationReview"&&<div className={s.stateActions}><button onClick={()=>go("AdminVerification")}>Review as advisor</button><button onClick={()=>{applyLedger("verify");go("VerificationApproved");}}>Preview verified</button><button onClick={()=>{applyLedger("reject-lead");go("VerificationRejected");}}>Preview corrections</button></div>}
-   {active==="PayoutReview"&&<div className={s.stateActions}><button onClick={()=>go("AdminPayouts")}>Review as finance</button><button onClick={()=>{if(ensureRequest()&&applyLedger("paid"))go("PayoutPaid");}}>Preview paid</button><button onClick={()=>{applyLedger("decline");go("PayoutDeclined");}}>Preview declined</button></div>}
+   {active==="VerificationReview"&&<div className={s.stateActions}><button onClick={()=>{applyLedger("verify");go("VerificationApproved");}}>Preview verified</button><button onClick={()=>{applyLedger("reject-lead");go("VerificationRejected");}}>Preview corrections</button></div>}
+   {active==="PayoutReview"&&<div className={s.stateActions}><button onClick={()=>{if(ensureRequest()&&applyLedger("paid"))go("PayoutPaid");}}>Preview paid</button><button onClick={()=>{applyLedger("decline");go("PayoutDeclined");}}>Preview declined</button></div>}
    <p className={s.localHint}>Editable React screens · Click through the app or choose any screen on the left.</p>
   </section>
   <input ref={fileInput} className={s.hiddenInput} type="file" accept="application/pdf,image/jpeg,image/png" onChange={event=>{const file=event.target.files?.[0];if(file)onFileSelected(file);event.target.value="";}}/>

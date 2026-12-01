@@ -3,8 +3,6 @@ import { FlowText } from "../flow-runtime";
 /* Editable Figma screen. Interaction is supplied by the app-v3 flow shell. */
 const imgWiFi = "/app/v3/assets/4a5171f4-e35b-4974-8041-b1a5bc49d60c.svg";
 const imgGlow = "/app/v3/assets/1e045e42-15ad-4df7-a2f7-b9ae7452260d.svg";
-const imgRing = "/app/v3/assets/3e019ccb-24fa-4f29-a782-4d92510bd97c.svg";
-const imgArc = "/app/v3/assets/54ec746b-085f-4bde-b3b9-dcd68b1aa3d4.svg";
 const imgEllipse = "/app/v3/assets/331167ed-5122-4202-8972-28e78c5bd513.svg";
 const imgIconAward = "/app/v3/assets/3968d951-f450-459c-985b-21ac070f2ff1.svg";
 const imgIconLink = "/app/v3/assets/7cd8bec2-e87f-4981-9a94-6909479ae36d.svg";
@@ -73,13 +71,8 @@ export default function OnboardingYourLink() {
             <img alt="" className="block max-w-none size-full" src={imgGlow}/>
           </div>
         </div>
-        <div className="absolute left-[30px] size-[330px] top-[145px]" data-node-id="177:45" data-name="Ring">
-          <img alt="" className="absolute block inset-0 max-w-none size-full" src={imgRing}/>
-        </div>
-        <div className="absolute left-[30px] size-[330px] top-[145px]" data-node-id="177:46" data-name="Arc">
-          <div className="absolute inset-[0_6.66%_74.55%_49.7%]">
-            <img alt="" className="block max-w-none size-full" src={imgArc}/>
-          </div>
+        <div data-onboarding-bubbles aria-hidden="true">
+          <span /><span /><span /><span /><span /><span />
         </div>
         <div className="absolute flex h-[186.092px] items-center justify-center left-[80px] top-[137.03px] w-[273.311px]" data-node-id="177:47">
           <div className="-rotate-6 flex-none">
@@ -173,7 +166,7 @@ export default function OnboardingYourLink() {
         <div className="h-[16px] relative shrink-0 w-[10px]" data-node-id="177:94" data-name="Frame"/>
         <div className="[word-break:break-word] font-extrabold leading-[0] min-w-full relative shrink-0 text-[31px] text-[color:var(--color-text-primary,#1a1832)] tracking-[-0.775px] w-[min-content]" data-node-id="177:95">
           <p className="leading-[38px] mb-0"><FlowText text="Your link opens"/></p>
-          <p className="leading-[38px] text-[color:var(--color-text-accent,#c4531a)]"><FlowText text="doors abroad."/></p>
+          <p className="leading-[38px] text-[color:var(--color-text-accent,#ea6d28)]"><FlowText text="doors abroad."/></p>
         </div>
         <div className="h-[8px] relative shrink-0 w-[10px]" data-node-id="177:96" data-name="Frame"/>
         <p className="[word-break:break-word] font-normal leading-[21px] min-w-full relative shrink-0 text-[14px] text-[color:var(--color-text-secondary,#6b6882)] w-[min-content]" data-node-id="177:97" data-ui-type="body"><FlowText text="&#xA;          Share it with friends planning to study abroad — and earn as they move ahead.&#xA;        "/></p>

@@ -113,7 +113,7 @@ export default function Wallet({ available = 2100, pending = 25600, paid = 1500,
           <div className="content-stretch flex flex-[1_0_0] flex-col gap-[2px] items-start min-w-px overflow-clip relative" data-node-id="183:676" data-name="Frame">
             <div className="content-stretch flex gap-[8px] items-center overflow-clip relative shrink-0" data-node-id="183:677" data-name="Frame">
               <div className="bg-[var(--color-bg-accent,#ea6d28)] h-[12px] relative shrink-0 w-[3px]" data-node-id="183:678" data-name="Rectangle"/>
-              <p className="[word-break:break-word]  font-semibold leading-[14px] relative shrink-0 text-[11px] text-[color:var(--color-text-accent,#c4531a)] tracking-[0.6px] uppercase whitespace-nowrap" data-node-id="183:679" data-ui-type="overline">{t("\n                EARNED SINCE JULY\n              ")}</p>
+              <p className="[word-break:break-word]  font-semibold leading-[14px] relative shrink-0 text-[11px] text-[color:var(--color-text-accent,#ea6d28)] tracking-[0.6px] uppercase whitespace-nowrap" data-node-id="183:679" data-ui-type="overline">{t("\n                EARNED SINCE JULY\n              ")}</p>
             </div>
             <p className="[word-break:break-word]  font-extrabold leading-[0] relative shrink-0 text-[26px] text-[color:var(--color-text-primary,#1a1832)] tracking-[-0.52px] whitespace-nowrap" data-node-id="183:680" data-ui-type="amount">
               <span className="font-[family-name:var(--font-bengali)] font-bold leading-[32px]" style={{ fontVariationSettings: '"wdth" 100' }} data-ui-currency>
@@ -163,7 +163,7 @@ export default function Wallet({ available = 2100, pending = 25600, paid = 1500,
             <p className="[word-break:break-word]  font-normal leading-[17px] relative shrink-0 text-[12px] text-[color:var(--color-text-tertiary,#9895aa)] whitespace-nowrap" data-node-id="183:703" data-ui-type="caption">{t("\n              Nov\n            ")}</p>
           </div>
           <div className="content-stretch flex flex-[1_0_0] flex-col gap-[6px] items-center min-w-px overflow-clip relative" data-node-id="183:704" data-name="Frame">
-            <p className="[word-break:break-word] font-[family-name:var(--font-bengali)] font-bold leading-[17px] relative shrink-0 text-[12px] text-[color:var(--color-text-accent,#c4531a)] whitespace-nowrap" data-node-id="183:705" style={{ fontVariationSettings: '"wdth" 100' }} data-ui-type="caption">
+            <p className="[word-break:break-word] font-[family-name:var(--font-bengali)] font-bold leading-[17px] relative shrink-0 text-[12px] text-[color:var(--color-text-accent,#ea6d28)] whitespace-nowrap" data-node-id="183:705" style={{ fontVariationSettings: '"wdth" 100' }} data-ui-type="caption">
               ৳300
             </p>
             <div className="bg-[var(--color-bg-accent,#ea6d28)] h-[32px] relative rounded-bl-[2px] rounded-br-[2px] rounded-tl-[6px] rounded-tr-[6px] shrink-0 w-full" data-node-id="183:706" data-name="Rectangle"/>
@@ -208,7 +208,7 @@ export default function Wallet({ available = 2100, pending = 25600, paid = 1500,
         <div className="content-stretch flex items-center overflow-clip pb-[4px] relative shrink-0 w-full" data-node-id="183:729" data-name="Frame">
           <div className="content-stretch flex gap-[8px] items-center overflow-clip relative shrink-0" data-node-id="183:730" data-name="Frame">
             <div className="bg-[var(--color-bg-accent,#ea6d28)] h-[12px] relative shrink-0 w-[3px]" data-node-id="183:731" data-name="Rectangle"/>
-            <p className="[word-break:break-word]  font-semibold leading-[14px] relative shrink-0 text-[11px] text-[color:var(--color-text-accent,#c4531a)] tracking-[0.6px] uppercase whitespace-nowrap" data-node-id="183:732" data-ui-type="overline">{t("\n              ACTIVITY\n            ")}</p>
+            <p className="[word-break:break-word]  font-semibold leading-[14px] relative shrink-0 text-[11px] text-[color:var(--color-text-accent,#ea6d28)] tracking-[0.6px] uppercase whitespace-nowrap" data-node-id="183:732" data-ui-type="overline">{t("\n              ACTIVITY\n            ")}</p>
           </div>
           <div className="flex-[1_0_0] h-px min-w-px relative" data-node-id="183:733" data-name="Frame"/>
           <p className="[word-break:break-word]  font-bold leading-[18px] relative shrink-0 text-[13px] text-[color:var(--color-text-brand,#323d86)] whitespace-nowrap" data-node-id="183:734" data-ui-type="label">{t("\n            See all\n          ")}</p>

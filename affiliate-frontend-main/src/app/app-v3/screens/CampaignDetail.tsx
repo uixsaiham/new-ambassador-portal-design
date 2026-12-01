@@ -95,7 +95,7 @@ export default function CampaignDetail() {
         <div className="bg-[var(--color-border-default,#e5e2eb)] h-px relative shrink-0 w-full" data-node-id="179:706" data-name="Hairline"/>
         <div className="content-stretch flex gap-[8px] items-center overflow-clip relative shrink-0" data-node-id="179:707" data-name="Frame">
           <div className="bg-[var(--color-bg-accent,#ea6d28)] h-[12px] relative shrink-0 w-[3px]" data-node-id="179:708" data-name="Rectangle"/>
-          <p className="[word-break:break-word] font-semibold leading-[14px] relative shrink-0 text-[11px] text-[color:var(--color-text-accent,#c4531a)] tracking-[0.6px] uppercase whitespace-nowrap" data-node-id="179:709" data-ui-type="overline"><FlowText text="&#xA;            WHAT YOU EARN&#xA;          "/></p>
+          <p className="[word-break:break-word] font-semibold leading-[14px] relative shrink-0 text-[11px] text-[color:var(--color-text-accent,#ea6d28)] tracking-[0.6px] uppercase whitespace-nowrap" data-node-id="179:709" data-ui-type="overline"><FlowText text="&#xA;            WHAT YOU EARN&#xA;          "/></p>
         </div>
         <div className="content-stretch flex items-start overflow-clip relative shrink-0 w-full" data-node-id="179:710" data-name="Reward ladder">
           <div className="content-stretch flex flex-[1_0_0] flex-col gap-[8px] items-start min-w-px overflow-clip relative" data-node-id="179:711" data-name="Frame">
@@ -143,7 +143,7 @@ export default function CampaignDetail() {
           </div>
         </div>
         <div className="[word-break:break-word] content-stretch flex gap-[8px] items-baseline overflow-clip relative shrink-0 whitespace-nowrap" data-node-id="179:730" data-name="Frame">
-          <p className="font-extrabold leading-[0] relative shrink-0 text-[22px] text-[color:var(--color-text-accent,#c4531a)] tracking-[-0.33px]" data-node-id="179:731" data-ui-type="h2">
+          <p className="font-extrabold leading-[0] relative shrink-0 text-[22px] text-[color:var(--color-text-accent,#ea6d28)] tracking-[-0.33px]" data-node-id="179:731" data-ui-type="h2">
             <span className="leading-[28px]"><FlowText text="Up to "/></span>
             <span className="font-bold leading-[28px]" style={{ fontVariationSettings: '"wdth" 100' }} data-ui-currency>
               ৳
@@ -157,7 +157,7 @@ export default function CampaignDetail() {
         <div className="bg-[var(--color-border-default,#e5e2eb)] h-px relative shrink-0 w-full" data-node-id="179:734" data-name="Hairline"/>
         <div className="content-stretch flex gap-[8px] items-center overflow-clip relative shrink-0" data-node-id="179:735" data-name="Frame">
           <div className="bg-[var(--color-bg-accent,#ea6d28)] h-[12px] relative shrink-0 w-[3px]" data-node-id="179:736" data-name="Rectangle"/>
-          <p className="[word-break:break-word] font-semibold leading-[14px] relative shrink-0 text-[11px] text-[color:var(--color-text-accent,#c4531a)] tracking-[0.6px] uppercase whitespace-nowrap" data-node-id="179:737" data-ui-type="overline"><FlowText text="&#xA;            WHO IT’S FOR&#xA;          "/></p>
+          <p className="[word-break:break-word] font-semibold leading-[14px] relative shrink-0 text-[11px] text-[color:var(--color-text-accent,#ea6d28)] tracking-[0.6px] uppercase whitespace-nowrap" data-node-id="179:737" data-ui-type="overline"><FlowText text="&#xA;            WHO IT’S FOR&#xA;          "/></p>
         </div>
         <div className="content-stretch flex gap-[12px] items-center overflow-clip relative shrink-0" data-node-id="179:738" data-name="Frame">
           <div className="bg-[var(--color-bg-brand-tint,#e6e8f4)] content-stretch flex items-start overflow-clip p-[4px] relative rounded-[999px] shrink-0" data-node-id="179:739" data-name="Frame">
@@ -188,7 +188,7 @@ export default function CampaignDetail() {
         <div className="bg-[var(--color-border-default,#e5e2eb)] h-px relative shrink-0 w-full" data-node-id="179:754" data-name="Hairline"/>
         <div className="content-stretch flex gap-[8px] items-center overflow-clip relative shrink-0" data-node-id="179:755" data-name="Frame">
           <div className="bg-[var(--color-bg-accent,#ea6d28)] h-[12px] relative shrink-0 w-[3px]" data-node-id="179:756" data-name="Rectangle"/>
-          <p className="[word-break:break-word] font-semibold leading-[14px] relative shrink-0 text-[11px] text-[color:var(--color-text-accent,#c4531a)] tracking-[0.6px] uppercase whitespace-nowrap" data-node-id="179:757" data-ui-type="overline"><FlowText text="&#xA;            HOW FRIENDS SAY IT BEST&#xA;          "/></p>
+          <p className="[word-break:break-word] font-semibold leading-[14px] relative shrink-0 text-[11px] text-[color:var(--color-text-accent,#ea6d28)] tracking-[0.6px] uppercase whitespace-nowrap" data-node-id="179:757" data-ui-type="overline"><FlowText text="&#xA;            HOW FRIENDS SAY IT BEST&#xA;          "/></p>
         </div>
         <div className="content-stretch flex gap-[14px] items-start overflow-clip relative shrink-0 w-full" data-node-id="179:758" data-name="Frame">
           <div className="bg-[var(--color-bg-accent,#ea6d28)] relative self-stretch shrink-0 w-[3px]" data-node-id="179:759" data-name="Rectangle"/>

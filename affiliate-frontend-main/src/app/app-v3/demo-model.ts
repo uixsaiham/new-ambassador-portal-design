@@ -1,5 +1,5 @@
 export type DemoData = Record<string,string>;
-export type ReferralRecord = {id:string;name:string;mobile:string;course:string;stage:string;needs:string;createdAt:string};
+export type ReferralRecord = {id:string;name:string;mobile:string;intake?:string;consentAccepted?:boolean;course:string;stage:string;needs:string;createdAt:string};
 export const seedReferrals:ReferralRecord[]=[
  {id:"rafiul",name:"Rafiul Islam",mobile:"",course:"MSc Data Science · Northbridge",stage:"Applied",needs:"IELTS certificate",createdAt:"2026-11-22"},
  {id:"tasnia",name:"Tasnia Rahman",mobile:"",course:"MSc Finance · Northbridge",stage:"Offer",needs:"",createdAt:"2026-11-22"},
@@ -12,7 +12,7 @@ export const seedReferrals:ReferralRecord[]=[
 export function parseRecords(data:DemoData):ReferralRecord[]{try{const value=JSON.parse(data.newReferrals??"[]");return Array.isArray(value)?value.filter(record=>record&&typeof record.id==="string"&&typeof record.name==="string"&&typeof record.stage==="string"):[];}catch{return [];}}
 export function allReferrals(data:DemoData){return [...parseRecords(data),...seedReferrals];}
 export function selectReferral(data:DemoData,nameOrId:string):DemoData {const record=allReferrals(data).find(record=>record.id===nameOrId||record.name===nameOrId)??seedReferrals[0];return {...data,selectedReferral:record.id,selectedName:record.name,selectedCourse:record.course,selectedStage:record.stage,selectedNeeds:record.needs};}
-export function addReferral(data:DemoData,now=new Date()):DemoData {const records=parseRecords(data);const id=`local-${now.getTime()}-${records.length}`;const record:ReferralRecord={id,name:data.friendName.trim(),mobile:data.friendMobile,course:data.campaign||"Engineering 2027 · Riverside Tech",stage:"Enquired",needs:"Advisor verification",createdAt:now.toISOString()};return selectReferral({...data,newReferrals:JSON.stringify([...records,record]),lastSubmittedReferral:id},id);}
+export function addReferral(data:DemoData,now=new Date()):DemoData {const records=parseRecords(data);const id=`local-${now.getTime()}-${records.length}`;const record:ReferralRecord={id,name:data.friendName.trim(),mobile:data.friendMobile,intake:data.intake,consentAccepted:data.consent==="yes",course:data.campaign||"Engineering 2027 · Riverside Tech",stage:"Enquired",needs:"Advisor verification",createdAt:now.toISOString()};return selectReferral({...data,newReferrals:JSON.stringify([...records,record]),lastSubmittedReferral:id},id);}
 export const balances=(data:DemoData)=>({available:Number(data.available??2100),pending:Number(data.pending??25600),paid:Number(data.paid??1500)});
 export function validateAmount(data:DemoData){const amount=Number(data.amount);if(!Number.isFinite(amount)||!Number.isInteger(amount)||amount<1000)return "Enter a payout amount of at least ৳1,000.";if(amount>balances(data).available)return "The amount exceeds your available balance.";if(["review","approved"].includes(data.payoutStatus))return "Your existing request is still being reviewed. Open that request or cancel it first.";return "";}
 export type LedgerAction="request"|"approve"|"paid"|"decline"|"cancel"|"verify"|"reject-lead";

@@ -80,7 +80,7 @@ export default function ReferralDetail() {
       <div className="content-stretch flex flex-col gap-[14px] items-start overflow-clip pt-[16px] px-[20px] relative shrink-0 w-full" data-node-id="182:889" data-name="Identity">
         <div className="content-stretch flex gap-[16px] items-center overflow-clip relative shrink-0 w-full" data-node-id="182:890" data-name="Frame">
           <div className="bg-[var(--color-bg-accent-soft,#fef2ea)] content-stretch flex items-center justify-center overflow-clip relative rounded-[30px] shrink-0 size-[60px]" data-node-id="182:891" data-name="Frame">
-            <p className="[word-break:break-word] font-bold leading-[24px] relative shrink-0 text-[17px] text-[color:var(--color-text-accent,#c4531a)] tracking-[-0.1px] whitespace-nowrap" data-node-id="182:892" data-ui-type="h3"><FlowText text="&#xA;              RI&#xA;            "/></p>
+            <p className="[word-break:break-word] font-bold leading-[24px] relative shrink-0 text-[17px] text-[color:var(--color-text-accent,#ea6d28)] tracking-[-0.1px] whitespace-nowrap" data-node-id="182:892" data-ui-type="h3"><FlowText text="&#xA;              RI&#xA;            "/></p>
           </div>
           <div className="[word-break:break-word] content-stretch flex flex-[1_0_0] flex-col gap-[2px] items-start min-w-px overflow-clip relative" data-node-id="182:893" data-name="Frame">
             <p className="font-extrabold leading-[31px] relative shrink-0 text-[26px] text-[color:var(--color-text-primary,#1a1832)] tracking-[-0.65px] w-full" data-node-id="182:894" data-ui-type="h1"><FlowText text="&#xA;              Rafiul Islam&#xA;            "/></p>
@@ -123,7 +123,7 @@ export default function ReferralDetail() {
               <div className="bg-[var(--color-bg-accent,#ea6d28)] relative rounded-[10px] shadow-[0px_0px_0px_5px_rgba(234,109,40,0.25)] shrink-0 size-[20px]" data-node-id="182:921" data-name="Frame"/>
               <div className="bg-[var(--color-border-default,#e5e2eb)] flex-[1_0_0] h-[2px] min-w-px relative" data-node-id="182:922" data-name="Rectangle"/>
             </div>
-            <p className="[word-break:break-word] font-bold leading-[17px] relative shrink-0 text-[12px] text-[color:var(--color-text-accent,#c4531a)] whitespace-nowrap" data-node-id="182:923" data-ui-type="caption"><FlowText text="&#xA;              Applied&#xA;            "/></p>
+            <p className="[word-break:break-word] font-bold leading-[17px] relative shrink-0 text-[12px] text-[color:var(--color-text-accent,#ea6d28)] whitespace-nowrap" data-node-id="182:923" data-ui-type="caption"><FlowText text="&#xA;              Applied&#xA;            "/></p>
           </div>
           <div className="content-stretch flex flex-[1_0_0] flex-col gap-[8px] items-center min-w-px overflow-clip relative" data-node-id="182:924" data-name="Frame">
             <div className="content-stretch flex h-[31px] items-center overflow-clip relative shrink-0 w-full" data-node-id="182:925" data-name="Frame">
@@ -145,7 +145,7 @@ export default function ReferralDetail() {
       <div className="bg-[var(--color-bg-accent-soft,#fef2ea)] content-stretch flex flex-col gap-[10px] items-start overflow-clip pb-[24px] pt-[22px] px-[20px] relative shrink-0 w-full" data-node-id="182:935" data-name="Waiting on Rafiul">
         <div className="content-stretch flex gap-[8px] items-center overflow-clip relative shrink-0" data-node-id="182:936" data-name="Frame">
           <div className="bg-[var(--color-bg-accent,#ea6d28)] h-[12px] relative shrink-0 w-[3px]" data-node-id="182:937" data-name="Rectangle"/>
-          <p className="[word-break:break-word] font-semibold leading-[14px] relative shrink-0 text-[11px] text-[color:var(--color-text-accent,#c4531a)] tracking-[0.6px] uppercase whitespace-nowrap" data-node-id="182:938" data-ui-type="overline"><FlowText text="&#xA;            WAITING ON RAFIUL&#xA;          "/></p>
+          <p className="[word-break:break-word] font-semibold leading-[14px] relative shrink-0 text-[11px] text-[color:var(--color-text-accent,#ea6d28)] tracking-[0.6px] uppercase whitespace-nowrap" data-node-id="182:938" data-ui-type="overline"><FlowText text="&#xA;            WAITING ON RAFIUL&#xA;          "/></p>
         </div>
         <p className="[word-break:break-word] font-extrabold leading-[28px] relative shrink-0 text-[22px] text-[color:var(--color-text-primary,#1a1832)] tracking-[-0.33px] whitespace-nowrap" data-node-id="182:939" data-ui-type="h2"><FlowText text="&#xA;          IELTS certificate&#xA;        "/></p>
         <p className="[word-break:break-word] font-normal leading-[21px] min-w-full relative shrink-0 text-[14px] text-[color:var(--color-text-secondary,#6b6882)] w-[min-content]" data-node-id="182:940" data-ui-type="body"><FlowText text="&#xA;          Admissions asked on 10 Dec. Their review takes 3–5 working days once it’s uploaded.&#xA;        "/></p>
@@ -164,7 +164,7 @@ export default function ReferralDetail() {
       <div className="content-stretch flex flex-col items-start overflow-clip pt-[30px] px-[20px] relative shrink-0 w-full" data-node-id="182:949" data-name="Timeline"><FlowTimeline>
         <div className="content-stretch flex gap-[8px] items-center overflow-clip relative shrink-0" data-node-id="182:950" data-name="Frame">
           <div className="bg-[var(--color-bg-accent,#ea6d28)] h-[12px] relative shrink-0 w-[3px]" data-node-id="182:951" data-name="Rectangle"/>
-          <p className="[word-break:break-word] font-semibold leading-[14px] relative shrink-0 text-[11px] text-[color:var(--color-text-accent,#c4531a)] tracking-[0.6px] uppercase whitespace-nowrap" data-node-id="182:952" data-ui-type="overline"><FlowText text="&#xA;            TIMELINE&#xA;          "/></p>
+          <p className="[word-break:break-word] font-semibold leading-[14px] relative shrink-0 text-[11px] text-[color:var(--color-text-accent,#ea6d28)] tracking-[0.6px] uppercase whitespace-nowrap" data-node-id="182:952" data-ui-type="overline"><FlowText text="&#xA;            TIMELINE&#xA;          "/></p>
         </div>
         <div className="h-[16px] relative shrink-0 w-[10px]" data-node-id="182:953" data-name="Gap"/>
         <div className="content-stretch flex gap-[14px] items-start overflow-clip relative shrink-0 w-full" data-node-id="182:954" data-name="Frame">
@@ -257,7 +257,7 @@ export default function ReferralDetail() {
         <div className="h-[20px] relative shrink-0 w-[10px]" data-node-id="182:1004" data-name="Gap"/>
         <div className="content-stretch flex gap-[8px] items-center overflow-clip relative shrink-0" data-node-id="182:1005" data-name="Frame">
           <div className="bg-[var(--color-bg-accent,#ea6d28)] h-[12px] relative shrink-0 w-[3px]" data-node-id="182:1006" data-name="Rectangle"/>
-          <p className="[word-break:break-word] font-semibold leading-[14px] relative shrink-0 text-[11px] text-[color:var(--color-text-accent,#c4531a)] tracking-[0.6px] uppercase whitespace-nowrap" data-node-id="182:1007" data-ui-type="overline"><FlowText text="&#xA;            YOUR REWARDS FROM RAFIUL&#xA;          "/></p>
+          <p className="[word-break:break-word] font-semibold leading-[14px] relative shrink-0 text-[11px] text-[color:var(--color-text-accent,#ea6d28)] tracking-[0.6px] uppercase whitespace-nowrap" data-node-id="182:1007" data-ui-type="overline"><FlowText text="&#xA;            YOUR REWARDS FROM RAFIUL&#xA;          "/></p>
         </div>
         <div className="h-[8px] relative shrink-0 w-[10px]" data-node-id="182:1008" data-name="Gap"/>
         <div className="content-stretch flex gap-[12px] items-center overflow-clip py-[14px] relative shrink-0 w-full" data-node-id="182:1009" data-name="Frame">
@@ -303,7 +303,7 @@ export default function ReferralDetail() {
         <div className="bg-[var(--color-border-default,#e5e2eb)] h-px relative shrink-0 w-full" data-node-id="182:1027" data-name="Hairline"/>
         <div className="[word-break:break-word] content-stretch flex items-start overflow-clip pt-[14px] relative shrink-0 w-full" data-node-id="182:1028" data-name="Frame">
           <p className="flex-[1_0_0] font-normal leading-[21px] min-w-px relative text-[14px] text-[color:var(--color-text-secondary,#6b6882)]" data-node-id="182:1029" data-ui-type="body"><FlowText text="&#xA;            Total from Rafiul&#xA;          "/></p>
-          <p className="font-extrabold leading-[0] relative shrink-0 text-[17px] text-[color:var(--color-text-accent,#c4531a)] tracking-[-0.1px] whitespace-nowrap" data-node-id="182:1030" data-ui-type="h3">
+          <p className="font-extrabold leading-[0] relative shrink-0 text-[17px] text-[color:var(--color-text-accent,#ea6d28)] tracking-[-0.1px] whitespace-nowrap" data-node-id="182:1030" data-ui-type="h3">
             <span className="font-bold leading-[24px]" style={{ fontVariationSettings: '"wdth" 100' }} data-ui-currency>
               ৳
             </span>

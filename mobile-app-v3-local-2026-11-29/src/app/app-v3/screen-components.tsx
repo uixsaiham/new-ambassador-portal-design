@@ -44,7 +44,4 @@ export const screenComponents:Record<string,ComponentType>={
   VerificationReview:dynamic(()=>import("./screens/VerificationReview")),
   VerificationApproved:dynamic(()=>import("./screens/VerificationApproved")),
   VerificationRejected:dynamic(()=>import("./screens/VerificationRejected")),
-  AdminVerification:dynamic(()=>import("./screens/AdminVerification")),
-  AdminPayouts:dynamic(()=>import("./screens/AdminPayouts")),
-  AdminPayment:dynamic(()=>import("./screens/AdminPayment")),
 };

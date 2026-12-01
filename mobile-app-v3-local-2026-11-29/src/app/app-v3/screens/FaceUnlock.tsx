@@ -51,6 +51,7 @@ export default function UnlockFaceId() {
         <div className="h-[24px] relative shrink-0 w-[10px]" data-node-id="177:530" data-name="Gap"/>
         <p className="[word-break:break-word] font-normal leading-[21px] relative shrink-0 text-[14px] text-[color:var(--color-text-secondary,#6b6882)] whitespace-nowrap" data-node-id="177:531" data-ui-type="body"><FlowText text="&#xA;          Look at your phone to unlock&#xA;        "/></p>
         <div className="flex-[1_0_0] min-h-px relative w-[10px]" data-node-id="177:532" data-name="Spacer"/>
+        <button type="button" data-flow-action="unlock" data-ui-button="secondary" className="relative shrink-0 w-full mb-[12px]">Not now</button>
         <a className="content-stretch cursor-pointer flex items-center justify-center overflow-clip px-[22px] py-[17px] relative rounded-[999px] shrink-0" data-node-id="177:533" data-name="Button · Use password instead" data-ui-button="text">
           <p className="[word-break:break-word] font-bold leading-[20px] relative shrink-0 text-[15px] text-[color:var(--color-text-brand,#323d86)] text-left whitespace-nowrap" data-node-id="177:534" data-ui-type="body-strong"><FlowText text="&#xA;            Use password instead&#xA;          "/></p>
         </a>

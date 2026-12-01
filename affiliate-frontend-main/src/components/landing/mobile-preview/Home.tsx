@@ -126,7 +126,7 @@ export default function Home({ name = "Nusrat", available = 2100, pending = 2560
         <div className="h-[14px] relative shrink-0 w-[10px]" data-node-id="179:257" data-name="Frame"/>
         <div className="content-stretch flex gap-[8px] items-center overflow-clip relative shrink-0" data-node-id="179:258" data-name="Frame">
           <div className="bg-[var(--color-bg-accent,#ea6d28)] h-[12px] relative shrink-0 w-[3px]" data-node-id="179:259" data-name="Rectangle"/>
-          <p className="[word-break:break-word]  font-semibold leading-[14px] relative shrink-0 text-[11px] text-[color:var(--color-text-accent,#c4531a)] tracking-[0.6px] uppercase whitespace-nowrap" data-node-id="179:260" data-ui-type="overline">{t("\n            NEEDS YOU \u00B7 1\n          ")}</p>
+          <p className="[word-break:break-word]  font-semibold leading-[14px] relative shrink-0 text-[11px] text-[color:var(--color-text-accent,#ea6d28)] tracking-[0.6px] uppercase whitespace-nowrap" data-node-id="179:260" data-ui-type="overline">{t("\n            NEEDS YOU \u00B7 1\n          ")}</p>
         </div>
         <p className="[word-break:break-word]  font-semibold leading-[28px] min-w-full relative shrink-0 text-[21px] text-[color:var(--color-text-primary,#1a1832)] tracking-[-0.21px] w-[min-content]" data-node-id="179:261" data-ui-type="h2">{t("\n          Rafiul\u2019s application is waiting on his IELTS certificate.\n        ")}</p>
         <p className="[word-break:break-word]  font-normal leading-[21px] min-w-full relative shrink-0 text-[14px] text-[color:var(--color-text-secondary,#6b6882)] w-[min-content]" data-node-id="179:262" data-ui-type="body">{t("\n          Northbridge starts its 3\u20135 day review once it\u2019s uploaded. A nudge from you usually helps.\n        ")}</p>
@@ -246,7 +246,7 @@ export default function Home({ name = "Nusrat", available = 2100, pending = 2560
         <div className="bg-[var(--color-border-default,#e5e2eb)] h-px relative shrink-0 w-full" data-node-id="179:324" data-name="Hairline"/>
         <a className="content-stretch cursor-pointer flex gap-[14px] items-center overflow-clip py-[14px] relative shrink-0 w-full" data-node-id="179:325" data-name="Row / Rafiul Islam">
           <div className="bg-[var(--color-bg-accent-soft,#fef2ea)] content-stretch flex items-center justify-center overflow-clip relative rounded-[20px] shrink-0 size-[40px]" data-node-id="179:326" data-name="Frame">
-            <p className="[word-break:break-word]  font-bold leading-[18px] relative shrink-0 text-[13px] text-[color:var(--color-text-accent,#c4531a)] text-left whitespace-nowrap" data-node-id="179:327" data-ui-type="label">{t("\n              RI\n            ")}</p>
+            <p className="[word-break:break-word]  font-bold leading-[18px] relative shrink-0 text-[13px] text-[color:var(--color-text-accent,#ea6d28)] text-left whitespace-nowrap" data-node-id="179:327" data-ui-type="label">{t("\n              RI\n            ")}</p>
           </div>
           <div className="[word-break:break-word] content-stretch flex flex-[1_0_0] flex-col gap-[2px] items-start min-w-px overflow-clip relative text-left whitespace-nowrap" data-node-id="179:328" data-name="Frame">
             <p className=" font-semibold leading-[21px] overflow-hidden relative shrink-0 text-[14px] text-[color:var(--color-text-primary,#1a1832)] text-ellipsis w-full" data-node-id="179:329" data-ui-type="body-strong">{t("\n              Rafiul Islam\n            ")}</p>
@@ -333,7 +333,7 @@ export default function Home({ name = "Nusrat", available = 2100, pending = 2560
             <p className="[word-break:break-word]  font-semibold leading-[22px] min-w-full relative shrink-0 text-[16px] text-[color:var(--color-text-primary,#1a1832)] text-left w-[min-content]" data-node-id="179:379" data-ui-type="body-lg">{t("\n              50% tuition scholarship for Masters 2027\n            ")}</p>
             <p className="[word-break:break-word]  font-normal leading-[17px] relative shrink-0 text-[12px] text-[color:var(--color-text-secondary,#6b6882)] text-left whitespace-nowrap" data-node-id="179:380" data-ui-type="caption">{t("\n              Closes 15 Jan \u00B7 36 days left\n            ")}</p>
             <div className="[word-break:break-word] content-stretch flex gap-[6px] items-baseline overflow-clip pt-[6px] relative shrink-0 text-left whitespace-nowrap" data-node-id="179:381" data-name="Frame">
-              <p className=" font-extrabold leading-[0] relative shrink-0 text-[14px] text-[color:var(--color-text-accent,#c4531a)]" data-node-id="179:382" data-ui-type="body-strong">
+              <p className=" font-extrabold leading-[0] relative shrink-0 text-[14px] text-[color:var(--color-text-accent,#ea6d28)]" data-node-id="179:382" data-ui-type="body-strong">
                 <span className="leading-[21px]">{t("Up to ")}</span>
                 <span className="font-[family-name:var(--font-bengali)] font-bold leading-[21px]" style={{ fontVariationSettings: '"wdth" 100' }} data-ui-currency>
                   ৳

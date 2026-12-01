@@ -4,7 +4,6 @@ import { FlowText } from "../flow-runtime";
 const imgWiFi = "/app/v3/assets/6da7e380-f66f-488a-8960-6a7641b67abe.svg";
 const imgGlow = "/app/v3/assets/ba248c9c-2c8c-484a-a474-d9da97e788c7.svg";
 const imgRing = "/app/v3/assets/7bbc2214-ac9b-45f1-a13d-226fba870338.svg";
-const imgArc = "/app/v3/assets/42b117fa-4964-4ee9-9d94-ff12e94802d5.svg";
 const imgIconCheck = "/app/v3/assets/038df2f5-0199-45c6-81f7-8f8f64271f7e.svg";
 const imgIconGraduationCap = "/app/v3/assets/dba5ec4b-9757-4893-a1b7-1405347386a0.svg";
 const imgIconWallet = "/app/v3/assets/4d849638-e326-40e0-af37-73e326bbb625.svg";
@@ -74,12 +73,13 @@ export default function OnboardingEveryStepPays() {
         <div className="absolute left-[30px] size-[330px] top-[135px]" data-node-id="177:155" data-name="Ring">
           <img alt="" className="absolute block inset-0 max-w-none size-full" src={imgRing}/>
         </div>
-        <div className="absolute left-[30px] size-[330px] top-[135px]" data-node-id="177:156" data-name="Arc">
-          <div className="absolute inset-[0_6.66%_74.55%_49.7%]">
-            <img alt="" className="block max-w-none size-full" src={imgArc}/>
-          </div>
-        </div>
-        <div className="absolute bg-[rgba(255,255,255,0.9)] content-stretch flex gap-[12px] items-center left-[46.5px] opacity-60 overflow-clip pl-[14px] pr-[16px] py-[12px] rounded-[20px] shadow-[0px_10px_24px_0px_rgba(8,10,38,0.18)] top-[166.5px] w-[297px]" data-node-id="177:157" data-name="Notif · Referral qualified" data-ui-surface="card">
+        <svg className="absolute left-[30px] size-[330px] top-[135px]" viewBox="0 0 330 330" fill="none" aria-hidden="true" data-name="Reward orbit">
+          <g data-reward-orbit>
+            <circle cx="165" cy="165" r="164" stroke="#EA6D28" strokeWidth="2" strokeLinecap="round" pathLength="100" strokeDasharray="28 72" transform="rotate(-90 165 165)"/>
+            <circle cx="165" cy="1" r="3" fill="#EA6D28"/>
+          </g>
+        </svg>
+        <div className="absolute bg-[rgba(255,255,255,0.9)] content-stretch flex gap-[12px] items-center left-[46.5px] opacity-60 overflow-clip pl-[14px] pr-[16px] py-[12px] rounded-[20px] shadow-[0px_10px_24px_0px_rgba(8,10,38,0.18)] top-[148px] w-[297px]" data-node-id="177:157" data-name="Notif · Referral qualified" data-ui-surface="card">
           <div className="bg-[var(--color-bg-success,#e8f6ee)] content-stretch flex items-start overflow-clip p-[9px] relative rounded-[12px] shrink-0" data-node-id="177:158" data-name="Frame">
             <div className="relative shrink-0 size-[18px]" data-node-id="177:159" data-name="Icon/check">
               <img alt="" className="absolute block inset-0 max-w-none size-full" src={imgIconCheck}/>
@@ -96,7 +96,7 @@ export default function OnboardingEveryStepPays() {
             </p>
           </div>
         </div>
-        <div className="absolute bg-[rgba(255,255,255,0.9)] content-stretch flex gap-[12px] items-center left-[38px] opacity-82 overflow-clip pl-[14px] pr-[16px] py-[12px] rounded-[20px] shadow-[0px_10px_24px_0px_rgba(8,10,38,0.18)] top-[241.5px] w-[314px]" data-node-id="177:163" data-name="Notif · Offer received" data-ui-surface="card">
+        <div className="absolute bg-[rgba(255,255,255,0.9)] content-stretch flex gap-[12px] items-center left-[38px] opacity-82 overflow-clip pl-[14px] pr-[16px] py-[12px] rounded-[20px] shadow-[0px_10px_24px_0px_rgba(8,10,38,0.18)] top-[236px] w-[314px]" data-node-id="177:163" data-name="Notif · Offer received" data-ui-surface="card">
           <div className="bg-[var(--color-bg-accent-soft,#fef2ea)] content-stretch flex items-start overflow-clip p-[9px] relative rounded-[12px] shrink-0" data-node-id="177:164" data-name="Frame">
             <div className="relative shrink-0 size-[18px]" data-node-id="177:165" data-name="Icon/graduation-cap">
               <img alt="" className="absolute block inset-0 max-w-none size-full" src={imgIconGraduationCap}/>
@@ -107,7 +107,7 @@ export default function OnboardingEveryStepPays() {
             <p className="font-normal leading-[17px] relative shrink-0 text-[12px] text-[color:var(--color-text-secondary,#6b6882)]" data-node-id="177:168" data-ui-type="caption"><FlowText text="&#xA;              Northbridge University&#xA;            "/></p>
           </div>
         </div>
-        <div className="absolute bg-white content-stretch flex gap-[12px] items-center left-[30px] overflow-clip pl-[14px] pr-[16px] py-[12px] rounded-[20px] shadow-[0px_20px_40px_0px_rgba(8,10,38,0.35)] top-[316.5px] w-[330px]" data-node-id="177:169" data-name="Notif · ৳1,500 sent to bKash" data-ui-surface="card">
+        <div className="absolute bg-white content-stretch flex gap-[12px] items-center left-[30px] overflow-clip pl-[14px] pr-[16px] py-[12px] rounded-[20px] shadow-[0px_20px_40px_0px_rgba(8,10,38,0.35)] top-[324px] w-[330px]" data-node-id="177:169" data-name="Notif · ৳1,500 sent to bKash" data-ui-surface="card">
           <div className="bg-[var(--color-bg-bkash,#e2136e)] content-stretch flex items-start overflow-clip p-[9px] relative rounded-[12px] shrink-0" data-node-id="177:170" data-name="Frame">
             <div className="relative shrink-0 size-[18px]" data-node-id="177:171" data-name="Icon/wallet">
               <img alt="" className="absolute block inset-0 max-w-none size-full" src={imgIconWallet}/>
@@ -122,9 +122,9 @@ export default function OnboardingEveryStepPays() {
             </p>
             <p className="font-normal leading-[17px] relative shrink-0 text-[12px] text-[color:var(--color-text-secondary,#6b6882)]" data-node-id="177:174" data-ui-type="caption"><FlowText text="&#xA;              Paid · TrxID 9KX4A2B7QH&#xA;            "/></p>
           </div>
-          <p className="[word-break:break-word] font-normal leading-[17px] relative shrink-0 text-[12px] text-[color:var(--color-text-accent,#c4531a)] whitespace-nowrap" data-node-id="177:175" data-ui-type="caption"><FlowText text="&#xA;            now&#xA;          "/></p>
+          <p className="[word-break:break-word] font-normal leading-[17px] relative shrink-0 text-[12px] text-[color:var(--color-text-accent,#ea6d28)] whitespace-nowrap" data-node-id="177:175" data-ui-type="caption"><FlowText text="&#xA;            now&#xA;          "/></p>
         </div>
-        <div className="absolute bg-[var(--color-bg-accent,#ea6d28)] content-stretch flex items-center left-[114.5px] overflow-clip pl-[14px] pr-[16px] py-[8px] rounded-[999px] shadow-[0px_10px_24px_0px_rgba(153,64,13,0.3)] top-[401.5px]" data-node-id="177:176" data-name="Total">
+        <div className="absolute bg-[var(--color-bg-accent,#ea6d28)] content-stretch flex items-center left-[114.5px] overflow-clip pl-[14px] pr-[16px] py-[8px] rounded-[999px] shadow-[0px_10px_24px_0px_rgba(153,64,13,0.3)] top-[438px]" data-node-id="177:176" data-name="Total">
           <p className="[word-break:break-word] font-medium leading-[0] relative shrink-0 text-[13px] text-white whitespace-pre" data-node-id="177:177" data-ui-type="label">
             <span className="leading-[18px]"><FlowText text="Earned so far  "/></span>
             <span className="font-normal leading-[18px]" style={{ fontVariationSettings: '"wdth" 100' }} data-ui-currency>
@@ -148,7 +148,7 @@ export default function OnboardingEveryStepPays() {
         <div className="h-[16px] relative shrink-0 w-[10px]" data-node-id="177:186" data-name="Frame"/>
         <div className="[word-break:break-word] font-extrabold leading-[0] min-w-full relative shrink-0 text-[31px] text-[color:var(--color-text-primary,#1a1832)] tracking-[-0.775px] w-[min-content]" data-node-id="177:187">
           <p className="leading-[38px] mb-0"><FlowText text="Every step"/></p>
-          <p className="leading-[38px] text-[color:var(--color-text-accent,#c4531a)]"><FlowText text="pays you back."/></p>
+          <p className="leading-[38px] text-[color:var(--color-text-accent,#ea6d28)]"><FlowText text="pays you back."/></p>
         </div>
         <div className="h-[8px] relative shrink-0 w-[10px]" data-node-id="177:188" data-name="Frame"/>
         <p className="[word-break:break-word] font-normal leading-[0] min-w-full relative shrink-0 text-[14px] text-[color:var(--color-text-secondary,#6b6882)] w-[min-content]" data-node-id="177:189" data-ui-type="body">

@@ -103,7 +103,7 @@ export default function Campaigns() {
       <div className="content-stretch flex flex-col items-start overflow-clip pt-[24px] px-[20px] relative shrink-0 w-full" data-node-id="179:465" data-name="Closing soon">
         <div className="content-stretch flex gap-[8px] items-center overflow-clip relative shrink-0" data-node-id="179:466" data-name="Frame">
           <div className="bg-[var(--color-bg-accent,#ea6d28)] h-[12px] relative shrink-0 w-[3px]" data-node-id="179:467" data-name="Rectangle"/>
-          <p className="[word-break:break-word] font-semibold leading-[14px] relative shrink-0 text-[11px] text-[color:var(--color-text-accent,#c4531a)] tracking-[0.6px] uppercase whitespace-nowrap" data-node-id="179:468" data-ui-type="overline"><FlowText text="&#xA;            CLOSING SOON&#xA;          "/></p>
+          <p className="[word-break:break-word] font-semibold leading-[14px] relative shrink-0 text-[11px] text-[color:var(--color-text-accent,#ea6d28)] tracking-[0.6px] uppercase whitespace-nowrap" data-node-id="179:468" data-ui-type="overline"><FlowText text="&#xA;            CLOSING SOON&#xA;          "/></p>
         </div>
         <div className="h-[6px] relative shrink-0 w-[10px]" data-node-id="179:469" data-name="Gap"/>
         <div className="bg-[var(--color-border-default,#e5e2eb)] h-px relative shrink-0 w-full" data-node-id="179:470" data-name="Hairline"/>
@@ -119,7 +119,7 @@ export default function Campaigns() {
               <div className="relative shrink-0 size-[3px]" data-node-id="179:478" data-name="Ellipse">
                 <img alt="" className="absolute block inset-0 max-w-none size-full" src={imgEllipse}/>
               </div>
-              <p className="[word-break:break-word] font-bold leading-[17px] relative shrink-0 text-[12px] text-[color:var(--color-text-accent,#c4531a)] text-left whitespace-nowrap" data-node-id="179:479" data-ui-type="caption"><FlowText text="&#xA;                14 days left&#xA;              "/></p>
+              <p className="[word-break:break-word] font-bold leading-[17px] relative shrink-0 text-[12px] text-[color:var(--color-text-accent,#ea6d28)] text-left whitespace-nowrap" data-node-id="179:479" data-ui-type="caption"><FlowText text="&#xA;                14 days left&#xA;              "/></p>
             </div>
             <div className="[word-break:break-word] content-stretch flex gap-[4px] items-baseline overflow-clip pt-[4px] relative shrink-0 text-left whitespace-nowrap" data-node-id="179:480" data-name="Frame">
               <p className="font-extrabold leading-[0] relative shrink-0 text-[14px] text-[color:var(--color-text-primary,#1a1832)]" data-node-id="179:481" data-ui-type="body-strong">
@@ -150,7 +150,7 @@ export default function Campaigns() {
               <div className="relative shrink-0 size-[3px]" data-node-id="179:497" data-name="Ellipse">
                 <img alt="" className="absolute block inset-0 max-w-none size-full" src={imgEllipse}/>
               </div>
-              <p className="[word-break:break-word] font-bold leading-[17px] relative shrink-0 text-[12px] text-[color:var(--color-text-accent,#c4531a)] text-left whitespace-nowrap" data-node-id="179:498" data-ui-type="caption"><FlowText text="&#xA;                18 days left&#xA;              "/></p>
+              <p className="[word-break:break-word] font-bold leading-[17px] relative shrink-0 text-[12px] text-[color:var(--color-text-accent,#ea6d28)] text-left whitespace-nowrap" data-node-id="179:498" data-ui-type="caption"><FlowText text="&#xA;                18 days left&#xA;              "/></p>
             </div>
             <div className="[word-break:break-word] content-stretch flex gap-[4px] items-baseline overflow-clip pt-[4px] relative shrink-0 text-left whitespace-nowrap" data-node-id="179:499" data-name="Frame">
               <p className="font-extrabold leading-[0] relative shrink-0 text-[14px] text-[color:var(--color-text-primary,#1a1832)]" data-node-id="179:500" data-ui-type="body-strong">
@@ -181,7 +181,7 @@ export default function Campaigns() {
               <div className="relative shrink-0 size-[3px]" data-node-id="179:516" data-name="Ellipse">
                 <img alt="" className="absolute block inset-0 max-w-none size-full" src={imgEllipse}/>
               </div>
-              <p className="[word-break:break-word] font-bold leading-[17px] relative shrink-0 text-[12px] text-[color:var(--color-text-accent,#c4531a)] text-left whitespace-nowrap" data-node-id="179:517" data-ui-type="caption"><FlowText text="&#xA;                26 days left&#xA;              "/></p>
+              <p className="[word-break:break-word] font-bold leading-[17px] relative shrink-0 text-[12px] text-[color:var(--color-text-accent,#ea6d28)] text-left whitespace-nowrap" data-node-id="179:517" data-ui-type="caption"><FlowText text="&#xA;                26 days left&#xA;              "/></p>
             </div>
             <div className="[word-break:break-word] content-stretch flex gap-[4px] items-baseline overflow-clip pt-[4px] relative shrink-0 text-left whitespace-nowrap" data-node-id="179:518" data-name="Frame">
               <p className="font-extrabold leading-[0] relative shrink-0 text-[14px] text-[color:var(--color-text-primary,#1a1832)]" data-node-id="179:519" data-ui-type="body-strong">
@@ -203,7 +203,7 @@ export default function Campaigns() {
       <div className="content-stretch flex flex-col items-start overflow-clip pt-[28px] px-[20px] relative shrink-0 w-full" data-node-id="179:527" data-name="More">
         <div className="content-stretch flex gap-[8px] items-center overflow-clip relative shrink-0" data-node-id="179:528" data-name="Frame">
           <div className="bg-[var(--color-bg-accent,#ea6d28)] h-[12px] relative shrink-0 w-[3px]" data-node-id="179:529" data-name="Rectangle"/>
-          <p className="[word-break:break-word] font-semibold leading-[14px] relative shrink-0 text-[11px] text-[color:var(--color-text-accent,#c4531a)] tracking-[0.6px] uppercase whitespace-nowrap" data-node-id="179:530" data-ui-type="overline"><FlowText text="&#xA;            MORE CAMPAIGNS&#xA;          "/></p>
+          <p className="[word-break:break-word] font-semibold leading-[14px] relative shrink-0 text-[11px] text-[color:var(--color-text-accent,#ea6d28)] tracking-[0.6px] uppercase whitespace-nowrap" data-node-id="179:530" data-ui-type="overline"><FlowText text="&#xA;            MORE CAMPAIGNS&#xA;          "/></p>
         </div>
         <div className="h-[6px] relative shrink-0 w-[10px]" data-node-id="179:531" data-name="Gap"/>
         <div className="bg-[var(--color-border-default,#e5e2eb)] h-px relative shrink-0 w-full" data-node-id="179:532" data-name="Hairline"/>

@@ -4,6 +4,7 @@
 .mobile-ui{
   --color-bg-page:var(--ui-page);--color-bg-surface:var(--ui-surface);--color-bg-subtle:var(--ui-subtle);--color-bg-muted:#E8E5E2;
   --color-bg-brand:var(--ui-brand);--color-bg-accent:var(--ui-accent);
+  --color-text-accent:var(--ui-accent);
   --color-text-primary:var(--ui-text);--color-text-secondary:var(--ui-secondary);--color-text-tertiary:var(--ui-muted);--color-text-inverse:#fff;
   --color-border-default:var(--ui-border);--color-border-strong:#C9C6D4;--color-border-brand:#3E4A9C;
   font-family:var(--ui-font);color:var(--ui-text);font-size:var(--ui-body-size);line-height:var(--ui-body-line);
@@ -95,3 +96,94 @@
 
 /* Pill shape for the share sheet Copy action. */
 .mobile-ui [data-name="Button · Copy"]{border-radius:999px}
+
+/* One rounded arrow silhouette for all directional navigation icons. */
+.mobile-ui :is([data-name^="Icon/arrow-"],[data-name^="Icon/chevron-"],[data-brand-arrow]){display:inline-block;position:relative;width:20px;height:20px;flex-shrink:0;color:inherit}
+.mobile-ui :is([data-name^="Icon/arrow-"],[data-name^="Icon/chevron-"])>img{visibility:hidden}
+.mobile-ui :is([data-name^="Icon/arrow-"],[data-name^="Icon/chevron-"],[data-brand-arrow])::after{content:"";position:absolute;inset:0;background:currentColor;mask:url('/app/v3/brand-arrow.svg') center/contain no-repeat}
+.mobile-ui :is([data-name="Icon/arrow-left"],[data-name="Icon/chevron-left"])::after{transform:rotate(180deg)}
+.mobile-ui :is([data-name="Icon/arrow-down"],[data-name="Icon/chevron-down"])::after{transform:rotate(90deg)}
+.mobile-ui :is([data-name="Icon/arrow-up"],[data-name="Icon/chevron-up"])::after{transform:rotate(-90deg)}
+.mobile-ui :is(button,[data-ui-button],[data-name^="Button · "]){border-radius:999px!important}
+
+/* Shared action heights, including authentication and modal actions. */
+.mobile-ui [data-ui-button="primary"]{height:40px!important;min-height:40px!important;padding-block:0!important;display:flex;align-items:center;justify-content:center}
+.mobile-ui [data-ui-button="secondary"]{height:40px!important;min-height:40px!important;padding-block:0!important;display:flex;align-items:center;justify-content:center}
+.mobile-ui [data-auth-submit]{justify-content:center;gap:10px}
+.mobile-ui [data-auth-submit]>[data-brand-arrow]{position:relative;right:auto;top:auto;transform:none}
+
+/* Arrow sizing follows the action height; larger navigation icons stay 20px. */
+.mobile-ui [data-ui-button]{--button-arrow-size:16px}
+.mobile-ui [data-ui-button][data-button-size="56"]{height:56px!important;min-height:56px!important;--button-arrow-size:20px}
+.mobile-ui [data-ui-button] :is([data-name^="Icon/arrow-"],[data-name^="Icon/chevron-"],[data-brand-arrow],[data-brand-arrow-svg]){width:var(--button-arrow-size)!important;height:var(--button-arrow-size)!important}
+
+.mobile-ui [data-terms-link][data-ui-button]{justify-content:space-between;text-align:left;gap:12px}
+.mobile-ui [data-terms-link]>[data-brand-arrow-svg]{margin-inline-start:auto}
+
+/* Full-width primary actions use the larger size; compact actions retain 40px. */
+.mobile-ui [data-ui-button="primary"]:is([class~="w-full"],[data-auth-submit]){height:56px!important;min-height:56px!important;--button-arrow-size:20px}
+
+/* Field groups keep square outer corners so labels cannot be clipped. */
+.mobile-ui [data-name^="Select · "]{border-radius:0!important;overflow:visible}
+.mobile-ui [data-name^="Select · "]>div:has(select){border-radius:12px!important;min-height:48px;overflow:visible}
+
+/* Dropdowns share the rounded V chevron, independent of navigation arrows. */
+.mobile-ui select{appearance:none!important;background-image:url('/app/v3/dropdown-chevron.svg')!important;background-repeat:no-repeat!important;background-position:right 14px center!important;background-size:16px 16px!important;padding-right:40px!important}
+.mobile-ui :is([data-name="Icon/chevron-down"],[data-name="Icon/arrow-down"])::after{mask-image:url('/app/v3/dropdown-chevron.svg');transform:none}
+.mobile-ui div:has(>select)>:is([data-name="Icon/chevron-down"],[data-name="Icon/arrow-down"]){display:none}
+
+/* Shared dropdown inset: keep text at 16px and the chevron at 16px. */
+.mobile-ui{--ui-dropdown-inset:16px}
+.mobile-ui select{background-position:right var(--ui-dropdown-inset) center!important}
+.mobile-ui div:has(>select[data-flow-input]){padding-left:var(--ui-dropdown-inset)!important;padding-right:0!important;gap:0}
+.mobile-ui div:has(>select[data-flow-input])>select{padding-left:0!important;padding-right:44px!important;box-sizing:border-box}
+.mobile-ui div:has(>select[data-flow-input])>div{display:none}
+.mobile-ui [data-auth-mode] select{padding-left:var(--ui-dropdown-inset)!important;padding-right:44px!important}
+
+/* Apply the approved dropdown treatment to native and custom controls. */
+.mobile-ui select:not([data-flow-input]){padding-left:var(--ui-dropdown-inset)!important;padding-right:44px!important;box-sizing:border-box}
+.mobile-ui :is([data-name="Icon/chevron-down"],[data-name="Icon/arrow-down"]){width:16px!important;height:16px!important;flex:0 0 16px}
+.mobile-ui [class~="rotate-180"]:has(>[data-name="Icon/chevron-down"]){transform:none!important;rotate:0deg!important}
+.mobile-ui [data-name^="Select · "]>div{padding-inline:var(--ui-dropdown-inset)}
+.mobile-ui [data-name^="Select · "]>div:has(>select[data-flow-input]){padding-right:0!important}
+
+/* Verification checklist: readable copy, aligned fields and a natural footer. */
+.mobile-ui [data-flow-screen=VerificationChecklist] [data-node-id="207:918"]{font-size:14px!important;line-height:21px!important;font-weight:400!important;white-space:normal!important;overflow-wrap:anywhere}
+.mobile-ui [data-flow-screen=VerificationChecklist] [data-node-id="207:918"]>span{font-size:inherit!important;line-height:inherit!important}
+.mobile-ui [data-flow-screen=VerificationChecklist] [data-name=Title]{overflow:visible}
+.mobile-ui [data-flow-screen=VerificationChecklist] [data-name="Sticky CTA"]{position:relative;inset:auto;width:100%;margin-top:20px;overflow:visible}
+.mobile-ui [data-flow-screen=VerificationChecklist]>[data-name]{padding-bottom:24px!important;height:auto!important}
+.mobile-ui [data-flow-screen=VerificationChecklist] [data-node-id="207:1038"]{white-space:normal;text-align:center}
+.mobile-ui [data-flow-screen=VerificationChecklist] [data-node-id="207:1015"]{padding-left:0;flex-wrap:wrap}
+.mobile-ui [data-flow-screen=VerificationChecklist] :is([data-node-id="207:1016"],[data-node-id="207:1022"]){min-width:140px}
+.mobile-ui [data-flow-screen=VerificationChecklist] [data-name^="File · "]{padding:14px;border-radius:16px}
+.mobile-ui [data-flow-screen=VerificationChecklist] [data-name^="File · "] p{white-space:normal;overflow-wrap:anywhere}
+.mobile-ui [data-verification-done=false]{background:#faf8f6!important;border:1px solid #c9c6d4}
+.mobile-ui [data-verification-done=false] img{visibility:hidden}
+.mobile-ui [data-verification-done=true]{background:#15803d!important;border:0}
+.mobile-ui [data-node-id="207:1011"][data-verification-done=true]::after{content:"✓";display:grid;place-items:center;color:white;height:100%;font-size:16px}
+.mobile-ui [data-ui-button="primary"][aria-disabled=true]{background:#c9c6d4!important;box-shadow:none;cursor:not-allowed}
+
+/* Full-width bottom actions share the primary action height in every flow. */
+.mobile-ui :is([data-name="CTA"],[data-name="Sticky CTA"],[data-name="Bottom"],[data-name="Footer"]) [data-ui-button]:not([data-ui-button="text"]){height:56px!important;min-height:56px!important;--button-arrow-size:20px}
+
+.mobile-ui [data-flow-screen=AddReferral] [data-node-id="182:841"] button{border:0;font:inherit;cursor:pointer}
+.mobile-ui [data-flow-screen=AddReferral] [data-node-id="182:841"] button[aria-pressed=true] p{color:var(--ui-text)}
+.mobile-ui [data-flow-screen=AddReferral] [data-node-id="182:841"] button[aria-pressed=false] p{color:var(--ui-secondary)}
+.mobile-ui [data-flow-screen=AddReferral] [data-name=Consent][data-checked=false]{opacity:1;background:#faf8f6!important;border:1px solid #c9c6d4}
+.mobile-ui [data-flow-screen=AddReferral] [data-name=Consent][data-checked=false] [data-node-id="182:851"]{background:transparent;border:1px solid #c9c6d4}
+.mobile-ui [data-flow-screen=AddReferral] [data-name=Consent][data-checked=false] img{visibility:hidden}
+
+/* Focus belongs to the whole field, never an inner rectangular outline. */
+.mobile-ui :is(input:not([type=checkbox]):not([type=radio]),select,textarea):focus{outline:none!important;border-color:var(--ui-brand);box-shadow:0 0 0 1px var(--ui-brand)}
+.mobile-ui div:has(>[data-flow-input]):focus-within{border-color:var(--ui-brand)!important;box-shadow:0 0 0 1px var(--ui-brand)}
+.mobile-ui div>[data-flow-input],.mobile-ui div>[data-flow-input]:is(:focus,:focus-visible){border:0!important;box-shadow:none!important;outline:0!important;outline-offset:0!important}
+.mobile-ui [data-auth-mode] :is(div,span):has(>input):focus-within{outline:none!important;border-color:var(--ui-brand);box-shadow:0 0 0 1px var(--ui-brand)}
+.mobile-ui [data-auth-mode] :is(div,span)>input:is(:focus,:focus-visible){border:0!important;box-shadow:none!important;outline:0!important}
+.mobile-ui [data-name^="Select · "]:focus-visible{outline:none!important}
+
+/* A single quiet focus border, without a second outline or layout shift. */
+.mobile-ui div:has(>[data-flow-input]):focus-within,
+.mobile-ui [data-auth-mode] :is(div,span):has(>input):focus-within{border-color:#9A9FBC!important;box-shadow:none!important;outline:none!important}
+.mobile-ui :is(input:not([type=checkbox]):not([type=radio]),select,textarea):focus{border-color:#9A9FBC;box-shadow:none!important;outline:none!important}
+.mobile-ui div:has(>[data-flow-input]){border-width:1px!important}

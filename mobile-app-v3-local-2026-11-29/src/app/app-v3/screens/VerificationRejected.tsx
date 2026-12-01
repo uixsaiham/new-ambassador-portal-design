@@ -75,7 +75,7 @@ export default function VerifyLeadNotVerified() {
         <div className="h-[6px] relative shrink-0 w-[10px]" data-node-id="207:1263" data-name="Gap"/>
         <div className="content-stretch flex gap-[8px] items-center overflow-clip relative shrink-0" data-node-id="207:1264" data-name="Frame">
           <div className="bg-[var(--color-bg-accent,#ea6d28)] h-[12px] relative shrink-0 w-[3px]" data-node-id="207:1265" data-name="Rectangle"/>
-          <p className="[word-break:break-word] font-semibold leading-[14px] relative shrink-0 text-[11px] text-[color:var(--color-text-accent,#c4531a)] tracking-[0.6px] uppercase whitespace-nowrap" data-node-id="207:1266" data-ui-type="overline"><FlowText text="&#xA;            NEEDS FIXING&#xA;          "/></p>
+          <p className="[word-break:break-word] font-semibold leading-[14px] relative shrink-0 text-[11px] text-[color:var(--color-text-accent,#ea6d28)] tracking-[0.6px] uppercase whitespace-nowrap" data-node-id="207:1266" data-ui-type="overline"><FlowText text="&#xA;            NEEDS FIXING&#xA;          "/></p>
         </div>
         <div className="content-stretch flex flex-col gap-[8px] items-start overflow-clip py-[8px] relative shrink-0 w-full" data-node-id="207:1267" data-name="Frame">
           <div className="content-stretch flex gap-[10px] items-center overflow-clip relative shrink-0" data-node-id="207:1268" data-name="Frame">

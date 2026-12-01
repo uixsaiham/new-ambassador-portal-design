@@ -85,7 +85,7 @@ export default function Notifications() {
       <div className="content-stretch flex flex-col items-start overflow-clip pt-[20px] px-[20px] relative shrink-0 w-full" data-node-id="185:898" data-name="Today">
         <div className="content-stretch flex gap-[8px] items-center overflow-clip relative shrink-0" data-node-id="185:899" data-name="Frame">
           <div className="bg-[var(--color-bg-accent,#ea6d28)] h-[12px] relative shrink-0 w-[3px]" data-node-id="185:900" data-name="Rectangle"/>
-          <p className="[word-break:break-word] font-semibold leading-[14px] relative shrink-0 text-[11px] text-[color:var(--color-text-accent,#c4531a)] tracking-[0.6px] uppercase whitespace-nowrap" data-node-id="185:901" data-ui-type="overline"><FlowText text="&#xA;            TODAY&#xA;          "/></p>
+          <p className="[word-break:break-word] font-semibold leading-[14px] relative shrink-0 text-[11px] text-[color:var(--color-text-accent,#ea6d28)] tracking-[0.6px] uppercase whitespace-nowrap" data-node-id="185:901" data-ui-type="overline"><FlowText text="&#xA;            TODAY&#xA;          "/></p>
         </div>
         <div className="h-[4px] relative shrink-0 w-[10px]" data-node-id="185:902" data-name="Gap"/>
         <a className="content-stretch cursor-pointer flex gap-[14px] items-start overflow-clip py-[16px] relative shrink-0 w-full" data-node-id="185:903" data-name="Notif · ৳1,500">
@@ -143,7 +143,7 @@ export default function Notifications() {
       <div className="content-stretch flex flex-col items-start overflow-clip pt-[20px] px-[20px] relative shrink-0 w-full" data-node-id="185:933" data-name="Yesterday">
         <div className="content-stretch flex gap-[8px] items-center overflow-clip relative shrink-0" data-node-id="185:934" data-name="Frame">
           <div className="bg-[var(--color-bg-accent,#ea6d28)] h-[12px] relative shrink-0 w-[3px]" data-node-id="185:935" data-name="Rectangle"/>
-          <p className="[word-break:break-word] font-semibold leading-[14px] relative shrink-0 text-[11px] text-[color:var(--color-text-accent,#c4531a)] tracking-[0.6px] uppercase whitespace-nowrap" data-node-id="185:936" data-ui-type="overline"><FlowText text="&#xA;            YESTERDAY&#xA;          "/></p>
+          <p className="[word-break:break-word] font-semibold leading-[14px] relative shrink-0 text-[11px] text-[color:var(--color-text-accent,#ea6d28)] tracking-[0.6px] uppercase whitespace-nowrap" data-node-id="185:936" data-ui-type="overline"><FlowText text="&#xA;            YESTERDAY&#xA;          "/></p>
         </div>
         <div className="h-[4px] relative shrink-0 w-[10px]" data-node-id="185:937" data-name="Gap"/>
         <a className="content-stretch cursor-pointer flex gap-[14px] items-start overflow-clip py-[16px] relative shrink-0 w-full" data-node-id="185:938" data-name="Notif · Tasnia">
@@ -185,7 +185,7 @@ export default function Notifications() {
       <div className="content-stretch flex flex-col items-start overflow-clip pt-[20px] px-[20px] relative shrink-0 w-full" data-node-id="185:961" data-name="Earlier">
         <div className="content-stretch flex gap-[8px] items-center overflow-clip relative shrink-0" data-node-id="185:962" data-name="Frame">
           <div className="bg-[var(--color-bg-accent,#ea6d28)] h-[12px] relative shrink-0 w-[3px]" data-node-id="185:963" data-name="Rectangle"/>
-          <p className="[word-break:break-word] font-semibold leading-[14px] relative shrink-0 text-[11px] text-[color:var(--color-text-accent,#c4531a)] tracking-[0.6px] uppercase whitespace-nowrap" data-node-id="185:964" data-ui-type="overline"><FlowText text="&#xA;            EARLIER&#xA;          "/></p>
+          <p className="[word-break:break-word] font-semibold leading-[14px] relative shrink-0 text-[11px] text-[color:var(--color-text-accent,#ea6d28)] tracking-[0.6px] uppercase whitespace-nowrap" data-node-id="185:964" data-ui-type="overline"><FlowText text="&#xA;            EARLIER&#xA;          "/></p>
         </div>
         <div className="h-[4px] relative shrink-0 w-[10px]" data-node-id="185:965" data-name="Gap"/>
         <div className="content-stretch flex gap-[14px] items-start overflow-clip py-[16px] relative shrink-0 w-full" data-node-id="185:966" data-name="Notif · +৳500">

@@ -18,8 +18,8 @@ const {FlowProvider,initialData}=require('../src/app/app-v3/flow-runtime.tsx');
 const renders={};
 for(const screen of catalog){const file=screen.existing?path.join(root,'src/components/landing/mobile-preview',screen.existing+'.tsx'):path.join(root,'src/app/app-v3/screens',screen.component+'.tsx');const Component=require(file).default;renders[screen.component]=renderToStaticMarkup(React.createElement(FlowProvider,{data:initialData,setValue:()=>{}},React.createElement(Component)));}
 if(process.env.APP_V3_AUDIT)fs.writeFileSync(process.env.APP_V3_AUDIT,JSON.stringify(renders));
-test('all 35 screens render actual markup and reference non-empty local assets',()=>{
- assert.equal(catalog.length,35);
+test('all 32 screens render actual markup and reference non-empty local assets',()=>{
+ assert.equal(catalog.length,32);
  for(const screen of catalog){const html=renders[screen.component];assert.ok(html.includes('data-node-id="'+screen.id+'"'),screen.component+' has its Figma root');assert.ok(html.length>1500,screen.component+' is not blank');assert.ok(!html.includes('https://www.figma.com/api/mcp/asset/'),screen.component+' has no temporary asset URLs');for(const [,src]of html.matchAll(/src="([^\"]+)"/g)){if(src.startsWith('/landing/')||src.startsWith('/app/'))assert.ok(fs.statSync(path.join(root,'public',src)).size>0,src);}}
 });
 test('each configured button transition corresponds to a real rendered Figma button',()=>{

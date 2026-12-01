@@ -1,5 +1,5 @@
 import { FlowText } from "../flow-runtime";
-import { FlowInput } from "../flow-runtime";
+import { useFlowData, FlowInput } from "../flow-runtime";
 /* Editable Figma screen. Interaction is supplied by the app-v3 flow shell. */
 const imgIconChevronDown = "/app/v3/assets/6105fb1d-0370-4d99-b8de-e1ce0a47c169.svg";
 const imgWiFi = "/app/v3/assets/6e5da314-0ca6-470b-9b9c-dcc7f74a86d1.svg";
@@ -44,6 +44,7 @@ function StatusBar({ className, theme = "Light" }: StatusBarProps) {
     </div>);
 }
 export default function AddReferral() {
+    const {data,setValue}=useFlowData();
     return (<div className="bg-[var(--color-bg-page,#faf8f6)] content-stretch flex flex-col items-start relative size-full" data-node-id="182:789" data-name="Add referral">
       <StatusBar className="content-stretch flex h-[54px] items-center pt-[2px] px-[16px] relative shrink-0 w-full"/>
       <div className="content-stretch flex gap-[10px] items-center overflow-clip px-[20px] py-[8px] relative shrink-0 w-full" data-node-id="182:808" data-name="Header">
@@ -71,7 +72,6 @@ export default function AddReferral() {
           <p className="[word-break:break-word] font-medium leading-[18px] relative shrink-0 text-[13px] text-[color:var(--color-text-secondary,#6b6882)] whitespace-nowrap" data-node-id="182:820" data-ui-type="label"><FlowText text="&#xA;            Friend’s full name&#xA;          "/></p>
           <div className="bg-[var(--color-bg-surface,white)] border border-[var(--color-border-default,#e5e2eb)] border-solid content-stretch flex gap-[12px] h-[56px] items-center overflow-clip px-[16px] relative rounded-[16px] shrink-0 w-full" data-node-id="182:821" data-name="Frame" data-ui-surface="card">
             <FlowInput field="friendName" label="Friend’s full name" initial="Arif Hossain" className="[word-break:break-word] font-medium leading-[24px] relative shrink-0 text-[16px] text-[color:var(--color-text-primary,#1a1832)] whitespace-nowrap"/>
-            <div className="flex-[1_0_0] h-px min-w-px relative" data-node-id="182:823" data-name="Frame"/>
           </div>
         </div>
         <div className="content-stretch flex flex-col gap-[8px] items-start overflow-clip relative shrink-0 w-full" data-node-id="182:824" data-name="Field · Mobile number">
@@ -82,8 +82,6 @@ export default function AddReferral() {
             </p>
             <div className="bg-[var(--color-border-default,#e5e2eb)] h-[22px] relative shrink-0 w-px" data-node-id="182:828" data-name="Rectangle"/>
             <FlowInput field="friendMobile" label="Mobile number" initial="1819 224 466" className="[word-break:break-word] font-medium leading-[24px] relative shrink-0 text-[16px] text-[color:var(--color-text-primary,#1a1832)] whitespace-nowrap"/>
-            <div className="bg-[var(--color-bg-accent,#ea6d28)] h-[22px] relative shrink-0 w-[2px]" data-node-id="182:830" data-name="Rectangle"/>
-            <div className="flex-[1_0_0] h-px min-w-px relative" data-node-id="182:831" data-name="Frame"/>
           </div>
         </div>
         <div className="content-stretch flex flex-col gap-[8px] items-start overflow-clip relative shrink-0 w-full" data-node-id="182:832" data-name="Field · Campaign">
@@ -97,15 +95,15 @@ export default function AddReferral() {
         <div className="content-stretch flex flex-col gap-[8px] items-start overflow-clip relative shrink-0 w-full" data-node-id="182:839" data-name="Frame">
           <p className="[word-break:break-word] font-medium leading-[18px] relative shrink-0 text-[13px] text-[color:var(--color-text-secondary,#6b6882)] whitespace-nowrap" data-node-id="182:840" data-ui-type="label"><FlowText text="&#xA;            Preferred intake&#xA;          "/></p>
           <div className="bg-[var(--color-bg-muted,#e8e5e2)] content-stretch flex gap-[4px] items-start overflow-clip p-[4px] relative rounded-[999px] shrink-0 w-full" data-node-id="182:841" data-name="Frame">
-            <div className="bg-[var(--color-bg-surface,white)] content-stretch flex flex-[1_0_0] items-start justify-center min-w-px overflow-clip py-[10px] relative rounded-[999px] shadow-[0px_1px_3px_0px_rgba(0,0,0,0.08)]" data-node-id="182:842" data-name="Frame">
+            <button type="button" className="bg-[var(--color-bg-surface,white)] content-stretch flex flex-[1_0_0] items-start justify-center min-w-px overflow-clip py-[10px] relative rounded-[999px] shadow-[0px_1px_3px_0px_rgba(0,0,0,0.08)]" data-node-id="182:842" data-name="Frame" aria-pressed={data.intake === "Sep 2027"} onClick={()=>setValue("intake","Sep 2027")} style={{background:data.intake === "Sep 2027"?"#fff":"transparent",boxShadow:data.intake === "Sep 2027"?"0 1px 3px #00000014":"none"}}>
               <p className="[word-break:break-word] font-semibold leading-[18px] relative shrink-0 text-[13px] text-[color:var(--color-text-primary,#1a1832)] whitespace-nowrap" data-node-id="182:843" data-ui-type="label"><FlowText text="&#xA;                Sep 2027&#xA;              "/></p>
-            </div>
-            <div className="content-stretch flex flex-[1_0_0] items-start justify-center min-w-px overflow-clip py-[10px] relative rounded-[999px]" data-node-id="182:844" data-name="Frame">
+            </button>
+            <button type="button" className="content-stretch flex flex-[1_0_0] items-start justify-center min-w-px overflow-clip py-[10px] relative rounded-[999px]" data-node-id="182:844" data-name="Frame" aria-pressed={data.intake === "Jan 2028"} onClick={()=>setValue("intake","Jan 2028")} style={{background:data.intake === "Jan 2028"?"#fff":"transparent",boxShadow:data.intake === "Jan 2028"?"0 1px 3px #00000014":"none"}}>
               <p className="[word-break:break-word] font-semibold leading-[18px] relative shrink-0 text-[13px] text-[color:var(--color-text-secondary,#6b6882)] whitespace-nowrap" data-node-id="182:845" data-ui-type="label"><FlowText text="&#xA;                Jan 2028&#xA;              "/></p>
-            </div>
-            <div className="content-stretch flex flex-[1_0_0] items-start justify-center min-w-px overflow-clip py-[10px] relative rounded-[999px]" data-node-id="182:846" data-name="Frame">
+            </button>
+            <button type="button" className="content-stretch flex flex-[1_0_0] items-start justify-center min-w-px overflow-clip py-[10px] relative rounded-[999px]" data-node-id="182:846" data-name="Frame" aria-pressed={data.intake === "Not sure"} onClick={()=>setValue("intake","Not sure")} style={{background:data.intake === "Not sure"?"#fff":"transparent",boxShadow:data.intake === "Not sure"?"0 1px 3px #00000014":"none"}}>
               <p className="[word-break:break-word] font-semibold leading-[18px] relative shrink-0 text-[13px] text-[color:var(--color-text-secondary,#6b6882)] whitespace-nowrap" data-node-id="182:847" data-ui-type="label"><FlowText text="&#xA;                Not sure&#xA;              "/></p>
-            </div>
+            </button>
           </div>
         </div>
       </div>
@@ -119,7 +117,7 @@ export default function AddReferral() {
           </div>
           <div className="[word-break:break-word] content-stretch flex flex-[1_0_0] flex-col gap-[2px] items-start min-w-px overflow-clip relative" data-node-id="182:854" data-name="Frame">
             <p className="font-semibold leading-[21px] relative shrink-0 text-[14px] text-[color:var(--color-text-primary,#1a1832)] w-full" data-node-id="182:855" data-ui-type="body-strong"><FlowText text="&#xA;              Arif agreed to share these details&#xA;            "/></p>
-            <p className="font-normal leading-[17px] relative shrink-0 text-[12px] text-[color:var(--color-text-secondary,#6b6882)] w-full" data-node-id="182:856" data-ui-type="caption"><FlowText text="&#xA;              We’ll text him to confirm before anyone calls.&#xA;            "/></p>
+            <p className="font-normal leading-[17px] relative shrink-0 text-[12px] text-[color:var(--color-text-secondary,#6b6882)] w-full" data-node-id="182:856" data-ui-type="caption"><FlowText text="&#xA;              Local demo: consent is saved; no SMS is sent.&#xA;            "/></p>
           </div>
         </div>
         <a className="bg-[var(--color-bg-brand,#283270)] content-stretch cursor-pointer flex items-center justify-center overflow-clip px-[22px] py-[17px] relative rounded-[999px] shrink-0 w-full" data-node-id="182:857" data-name="Button · Continue" data-ui-button="primary">

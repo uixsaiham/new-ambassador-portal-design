@@ -41,6 +41,7 @@ def _ensure_referral_columns():
     unreachable."""
     from sqlalchemy import inspect, text
     additive_columns = {
+        "enquiry_details": "JSON",
         "application_stage": "VARCHAR(60)",
         "application_status": "VARCHAR(60)",
         "application_notes": "TEXT",

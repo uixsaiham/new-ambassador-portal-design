@@ -698,12 +698,17 @@ def capture_public_referral(db: Session, code: str, capture):
     else:
         _crm_cid, _crm_cname = ambassador.counsellor_id, ambassador.counsellor_name
 
+    enquiry_details = None
+    if getattr(capture, "student_market", None) == "bangladesh":
+        enquiry_details = capture.model_dump(include={"student_market", "study_level", "preferred_country", "preferred_intake", "current_city", "academic_result", "passing_year", "english_test_status", "english_test_score", "passport_status", "yearly_budget_bdt", "last_qualification"}, exclude_none=True)
+
     db_referral = Referral(
         referrer_id=ambassador.id,
         lead_name=capture.lead_name,
         lead_email=capture.lead_email,
         lead_phone=capture.lead_phone,
         education_interest=capture.course_interested,
+        enquiry_details=enquiry_details,
         status=ReferralStatus.submitted,
         source="affiliate_site",
         crm_counsellor_id=_crm_cid,
@@ -720,6 +725,7 @@ def capture_public_referral(db: Session, code: str, capture):
     # Best-effort push to the CRM. On failure the local referral still exists.
     from app.integrations.crm_client import push_lead_to_crm
     extra = {
+        "international_student_profile": enquiry_details,
         "english_confidence": capture.english_confidence,
         "student_finance": capture.student_finance,
         "preferred_campus": capture.preferred_campus,
