@@ -1,15 +1,13 @@
+import AppIcon from "../../../components/AppIcon";
 import { FlowText } from "../flow-runtime";
 /* Editable Figma screen. Interaction is supplied by the app-v3 flow shell. */
-const imgIconInfo = "/app/v3/assets/a129b775-b9b7-45ac-b21f-f6e0decd7e51.svg";
 const imgWiFi = "/app/v3/assets/c793c41f-2f11-49f6-bf29-71a9b3317208.svg";
-const imgIconChevronLeft = "/app/v3/assets/de688ffb-6667-41d5-a5e8-033c8e80e55d.svg";
-const imgIconPhone = "/app/v3/assets/0d385964-7114-4778-a6b5-2a568274e4fd.svg";
 const imgIconFaceId = "/app/v3/assets/58f2345f-cff7-49bd-a621-bb45fec20eb4.svg";
 function IconInfo({ className }: {
     className?: string;
 }) {
     return (<div className={className || "relative size-[24px]"} data-node-id="4:131" data-name="Icon/info">
-      <img alt="" className="absolute block inset-0 max-w-none size-full" src={imgIconInfo}/>
+      <AppIcon name="circle-info" className="absolute block inset-0 max-w-none size-full" style={{width:"100%",height:"100%"}}/>
     </div>);
 }
 type StatusBarProps = {
@@ -49,7 +47,7 @@ export default function ReviewRequest() {
       <div className="content-stretch flex gap-[10px] items-center overflow-clip px-[20px] py-[8px] relative shrink-0 w-full" data-node-id="210:1205" data-name="Header">
         <button className="border border-[var(--color-border-default,#e5e2eb)] border-solid content-stretch cursor-pointer flex items-center justify-center overflow-clip relative rounded-[20px] shrink-0 size-[40px]" data-node-id="210:1206" data-name="Back">
           <div className="relative shrink-0 size-[20px]" data-node-id="210:1207" data-name="Icon/chevron-left">
-            <img alt="" className="absolute block inset-0 max-w-none size-full" src={imgIconChevronLeft}/>
+            <AppIcon name="chevron-left" className="absolute block inset-0 max-w-none size-full" style={{width:"100%",height:"100%"}}/>
           </div>
         </button>
         <div className="content-stretch flex flex-[1_0_0] items-start justify-center min-w-px overflow-clip relative" data-node-id="210:1209" data-name="Frame">
@@ -68,7 +66,7 @@ export default function ReviewRequest() {
         <div className="border border-[var(--color-border-default,#e5e2eb)] border-solid content-stretch flex gap-[8px] items-center overflow-clip pl-[6px] pr-[14px] py-[6px] relative rounded-[999px] shrink-0" data-node-id="210:1215" data-name="Frame">
           <div className="bg-[var(--color-bg-bkash,#e2136e)] content-stretch flex items-center justify-center overflow-clip relative rounded-[12px] shrink-0 size-[26px]" data-node-id="210:1216" data-name="Frame">
             <div className="relative shrink-0 size-[12px]" data-node-id="210:1217" data-name="Icon/phone">
-              <img alt="" className="absolute block inset-0 max-w-none size-full" src={imgIconPhone}/>
+              <AppIcon name="phone" className="absolute block inset-0 max-w-none size-full" style={{width:"100%",height:"100%"}}/>
             </div>
           </div>
           <p className="[word-break:break-word] font-semibold leading-[18px] relative shrink-0 text-[13px] text-[color:var(--color-text-primary,#1a1832)] whitespace-nowrap" data-node-id="210:1220" data-ui-type="label"><FlowText text="&#xA;            bKash · Nusrat Jahan&#xA;          " amount/></p>

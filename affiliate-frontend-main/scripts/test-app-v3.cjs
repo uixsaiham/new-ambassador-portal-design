@@ -32,7 +32,7 @@ test('every imported screen is reachable from Splash, including review outcomes 
  assert.deepEqual(new Set(groups.flatMap(group=>group.screens)),new Set(catalog.map(screen=>screen.component)));
 });
 test('signup and payout inputs are editable and OTP is split into six accessible fields',()=>{
- for(const [screen,label]of [['JoinMobile','Mobile number'],['JoinProfile','Full name'],['AddReferral','Friend’s full name'],['PayoutAccount','Account number'],['RequestPayout','Payout amount']])assert.ok(renders[screen].includes('aria-label="'+label+'"'),screen+' exposes '+label);
+ for(const [screen,label]of [['JoinMobile','Mobile number'],['JoinProfile','Full name'],['AddReferral','Full name'],['PayoutAccount','Account number'],['RequestPayout','Payout amount']])assert.ok(renders[screen].includes('aria-label="'+label+'"'),screen+' exposes '+label);
  assert.equal([...renders.JoinCode.matchAll(/aria-label="Verification digit/g)].length,6);
  assert.ok(renders.VerificationChecklist.includes('aria-label="Yearly budget"'));
 });

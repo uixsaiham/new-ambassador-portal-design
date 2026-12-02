@@ -1,18 +1,12 @@
-import { FlowText } from "../flow-runtime";
+import AppIcon from "../../../components/AppIcon";
+import { FlowCopyContent, FlowText } from "../flow-runtime";
 /* Editable Figma screen. Interaction is supplied by the app-v3 flow shell. */
-const imgIconEye = "/app/v3/assets/0de12e8b-a95e-4693-b5b8-b00c17216bd3.svg";
 const imgWiFi = "/app/v3/assets/d442aefa-fa3e-4fd8-8bb5-319bdc286d60.svg";
-const imgIconX = "/app/v3/assets/9569b594-c25b-4f75-99d9-60cc51c81a16.svg";
-const imgIconCheck = "/app/v3/assets/030cd9af-3b1d-40ab-8f69-91ee62e9416c.svg";
-const imgIconCheck1 = "/app/v3/assets/72c65c31-31d1-44f4-ab57-a35423d6af8a.svg";
-const imgIconCopy = "/app/v3/assets/04e1f61c-272b-451a-8e98-867045c8fe4d.svg";
-const imgIconFileAlert = "/app/v3/assets/611057e8-1415-4ab3-8c2e-3574e8455b75.svg";
-const imgIconHelp = "/app/v3/assets/83217497-0d1e-4486-a369-de675a397721.svg";
 function IconEye({ className }: {
     className?: string;
 }) {
     return (<div className={className || "relative size-[24px]"} data-node-id="4:127" data-name="Icon/eye">
-      <img alt="" className="absolute block inset-0 max-w-none size-full" src={imgIconEye}/>
+      <AppIcon name="eye" className="absolute block inset-0 max-w-none size-full" style={{width:"100%",height:"100%"}}/>
     </div>);
 }
 type StatusBarProps = {
@@ -52,7 +46,7 @@ export default function RequestPaid() {
       <div className="content-stretch flex gap-[10px] items-center overflow-clip px-[20px] py-[8px] relative shrink-0 w-full" data-node-id="210:1365" data-name="Header">
         <a className="border border-[var(--color-border-default,#e5e2eb)] border-solid content-stretch cursor-pointer flex items-center justify-center overflow-clip relative rounded-[20px] shrink-0 size-[40px]" data-node-id="210:1366" data-name="Close">
           <div className="relative shrink-0 size-[20px]" data-node-id="210:1367" data-name="Icon/x">
-            <img alt="" className="absolute block inset-0 max-w-none size-full" src={imgIconX}/>
+            <AppIcon name="xmark" className="absolute block inset-0 max-w-none size-full" style={{width:"100%",height:"100%"}}/>
           </div>
         </a>
         <div className="content-stretch flex flex-[1_0_0] items-start justify-center min-w-px overflow-clip relative" data-node-id="210:1369" data-name="Frame">
@@ -63,7 +57,7 @@ export default function RequestPaid() {
       <div className="content-stretch flex flex-col gap-[8px] items-center overflow-clip px-[20px] py-[22px] relative shrink-0 w-full" data-node-id="210:1372" data-name="Status">
         <div className="bg-[var(--color-bg-success,#e8f6ee)] content-stretch flex items-center justify-center overflow-clip relative rounded-[34px] shrink-0 size-[68px]" data-node-id="210:1373" data-name="Frame">
           <div className="relative shrink-0 size-[30px]" data-node-id="210:1374" data-name="Icon/check">
-            <img alt="" className="absolute block inset-0 max-w-none size-full" src={imgIconCheck}/>
+            <AppIcon name="check" className="absolute block inset-0 max-w-none size-full" style={{width:"100%",height:"100%"}}/>
           </div>
         </div>
         <div className="h-[4px] relative shrink-0 w-[10px]" data-node-id="210:1376" data-name="Gap"/>
@@ -82,7 +76,7 @@ export default function RequestPaid() {
           <div className="content-stretch flex flex-col items-center overflow-clip relative self-stretch shrink-0" data-node-id="210:1383" data-name="Frame">
             <div className="bg-[var(--color-icon-success,#15803d)] content-stretch flex items-center justify-center overflow-clip relative rounded-[11px] shrink-0 size-[22px]" data-node-id="210:1384" data-name="Frame">
               <div className="relative shrink-0 size-[12px]" data-node-id="210:1385" data-name="Icon/check">
-                <img alt="" className="absolute block inset-0 max-w-none size-full" src={imgIconCheck1}/>
+                <AppIcon name="check" className="absolute block inset-0 max-w-none size-full" style={{width:"100%",height:"100%"}}/>
               </div>
             </div>
             <div className="bg-[var(--color-icon-success,#15803d)] flex-[1_0_0] min-h-px relative w-[2px]" data-node-id="210:1387" data-name="Rectangle"/>
@@ -98,7 +92,7 @@ export default function RequestPaid() {
           <div className="content-stretch flex flex-col items-center overflow-clip relative self-stretch shrink-0" data-node-id="210:1393" data-name="Frame">
             <div className="bg-[var(--color-icon-success,#15803d)] content-stretch flex items-center justify-center overflow-clip relative rounded-[11px] shrink-0 size-[22px]" data-node-id="210:1394" data-name="Frame">
               <div className="relative shrink-0 size-[12px]" data-node-id="210:1395" data-name="Icon/check">
-                <img alt="" className="absolute block inset-0 max-w-none size-full" src={imgIconCheck1}/>
+                <AppIcon name="check" className="absolute block inset-0 max-w-none size-full" style={{width:"100%",height:"100%"}}/>
               </div>
             </div>
             <div className="bg-[var(--color-icon-success,#15803d)] flex-[1_0_0] min-h-px relative w-[2px]" data-node-id="210:1397" data-name="Rectangle"/>
@@ -115,7 +109,7 @@ export default function RequestPaid() {
           <div className="content-stretch flex flex-col items-center overflow-clip relative self-stretch shrink-0" data-node-id="210:1404" data-name="Frame">
             <div className="bg-[var(--color-icon-success,#15803d)] content-stretch flex items-center justify-center overflow-clip relative rounded-[11px] shrink-0 size-[22px]" data-node-id="210:1405" data-name="Frame">
               <div className="relative shrink-0 size-[12px]" data-node-id="210:1406" data-name="Icon/check">
-                <img alt="" className="absolute block inset-0 max-w-none size-full" src={imgIconCheck1}/>
+                <AppIcon name="check" className="absolute block inset-0 max-w-none size-full" style={{width:"100%",height:"100%"}}/>
               </div>
             </div>
           </div>
@@ -132,15 +126,13 @@ export default function RequestPaid() {
         <div className="content-stretch flex gap-[8px] items-center overflow-clip py-[12px] relative shrink-0 w-full" data-node-id="210:1415" data-name="Frame">
           <p className="[word-break:break-word] flex-[1_0_0] font-normal leading-[21px] min-w-px relative text-[14px] text-[color:var(--color-text-secondary,#6b6882)]" data-node-id="210:1416" data-ui-type="body"><FlowText text="&#xA;            TrxID&#xA;          "/></p>
           <p className="[word-break:break-word] font-semibold leading-[21px] relative shrink-0 text-[14px] text-[color:var(--color-text-primary,#1a1832)] whitespace-nowrap" data-node-id="210:1417" data-ui-type="body-strong"><FlowText text="&#xA;            9KX4A2B7QH&#xA;          "/></p>
-          <div className="relative shrink-0 size-[15px]" data-node-id="210:1418" data-name="Icon/copy">
-            <img alt="" className="absolute block inset-0 max-w-none size-full" src={imgIconCopy}/>
-          </div>
+          <button type="button" className="copy-action" data-ui-button="secondary" data-node-id="210:1418" aria-label="Copy transaction reference"><FlowCopyContent kind="transaction"/></button>
         </div>
         <div className="bg-[var(--color-border-default,#e5e2eb)] h-px relative shrink-0 w-full" data-node-id="210:1421" data-name="Hairline"/>
         <div className="bg-[var(--color-bg-surface,white)] border border-[var(--color-border-default,#e5e2eb)] border-solid content-stretch flex gap-[10px] items-center overflow-clip pl-[10px] pr-[12px] py-[8px] relative rounded-[12px] shrink-0 w-full" data-node-id="210:1422" data-name="Receipt">
           <div className="bg-[var(--color-bg-brand-tint,#e6e8f4)] content-stretch flex items-center justify-center overflow-clip relative rounded-[12px] shrink-0 size-[30px]" data-node-id="210:1423" data-name="Frame">
             <div className="relative shrink-0 size-[14px]" data-node-id="210:1424" data-name="Icon/file-alert">
-              <img alt="" className="absolute block inset-0 max-w-none size-full" src={imgIconFileAlert}/>
+              <AppIcon name="file-circle-exclamation" className="absolute block inset-0 max-w-none size-full" style={{width:"100%",height:"100%"}}/>
             </div>
           </div>
           <div className="[word-break:break-word] content-stretch flex flex-[1_0_0] flex-col items-start min-w-px overflow-clip relative whitespace-nowrap" data-node-id="210:1427" data-name="Frame">
@@ -157,7 +149,7 @@ export default function RequestPaid() {
         </a>
         <div className="content-stretch flex gap-[8px] items-center justify-center overflow-clip px-[22px] py-[17px] relative rounded-[999px] shrink-0 w-full" data-node-id="210:1437" data-name="Button · Report a problem" data-ui-button="text">
           <div className="relative shrink-0 size-[18px]" data-node-id="210:1438" data-name="Icon/help">
-            <img alt="" className="absolute block inset-0 max-w-none size-full" src={imgIconHelp}/>
+            <AppIcon name="circle-question" className="absolute block inset-0 max-w-none size-full" style={{width:"100%",height:"100%"}}/>
           </div>
           <p className="[word-break:break-word] font-bold leading-[20px] relative shrink-0 text-[15px] text-[color:var(--color-text-brand,#323d86)] whitespace-nowrap" data-node-id="210:1441" data-ui-type="body-strong"><FlowText text="&#xA;            Report a problem&#xA;          "/></p>
         </div>

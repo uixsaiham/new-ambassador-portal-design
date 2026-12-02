@@ -72,7 +72,7 @@
     "179:274": "copy:referral",
     "179:276": "qr:referral",
     "179:278": "share:referral",
-    "179:375": "campaign:NORTHBRIDGE UNIVERSITY \u00b7 UK",
+    "179:375": "go:CampaignDetail",
     "179:384": "go:ShareSheet",
     "I200:7579;194:8081": "tab:Home",
     "I200:7579;194:8084": "tab:Referrals",
@@ -84,36 +84,13 @@
     "179:374": "go:Campaigns"
   },
   "Campaigns": {
-    "179:443": "search",
-    "179:450": "filter:All",
-    "179:453": "filter:Closing soon",
-    "179:456": "filter:UK",
-    "179:459": "filter:Canada",
-    "179:462": "filter:Australia",
-    "179:471": "campaign:WESTMOOR BUSINESS SCHOOL \u00b7 UK",
-    "179:483": "go:ShareSheet",
-    "179:490": "campaign:KINGSBRIDGE COLLEGE \u00b7 UK",
-    "179:502": "go:ShareSheet",
-    "179:509": "campaign:MAPLETON UNIVERSITY \u00b7 CANADA",
-    "179:521": "go:ShareSheet",
-    "179:533": "campaign:NORTHBRIDGE UNIVERSITY \u00b7 UK",
-    "179:545": "go:ShareSheet",
-    "179:552": "campaign:RIVERSIDE TECH \u00b7 CANADA",
-    "179:564": "go:ShareSheet",
-    "179:571": "campaign:HARBOURVIEW COLLEGE \u00b7 AUSTRALIA",
-    "179:583": "go:ShareSheet",
-    "I200:7611;194:8081": "tab:Home",
-    "I200:7611;194:8084": "tab:Referrals",
-    "I200:7611;215:10126": "tab:Refer",
-    "I200:7611;215:10127": "go:AddReferral",
-    "I200:7611;194:8087": "tab:Wallet",
-    "I200:7611;194:8090": "tab:Profile"
+    "179:443": "search"
   },
   "CampaignDetail": {
     "179:675": "back",
     "179:679": "go:ShareSheet",
     "179:765": "copy:message",
-    "179:770": "button:Share campaign"
+    "179:770": "button:Share details"
   },
   "ShareSheet": {
     "179:798": "back",
@@ -121,7 +98,6 @@
     "179:814": "button:Copy",
     "179:822": "message-language:bn",
     "179:824": "message-language:en",
-    "179:832": "edit-message",
     "179:834": "share:WhatsApp",
     "179:840": "share:Messenger",
     "179:846": "share:QR code",
@@ -152,7 +128,7 @@
   "AddReferral": {
     "182:809": "back",
     "182:850": "consent:friend",
-    "182:857": "button:Continue"
+    "182:857": "button:Submit referral"
   },
   "ReferralDetail": {
     "182:880": "back",
@@ -255,7 +231,7 @@
     "185:938": "notification:Tasnia",
     "185:948": "notification:Arif",
     "185:966": "notification:+\u09f3500",
-    "185:978": "notification:Westmoor MBA",
+    "185:978": "notification:BHE UNI event recap",
     "185:990": "notification:9 more"
   },
   "Profile": {

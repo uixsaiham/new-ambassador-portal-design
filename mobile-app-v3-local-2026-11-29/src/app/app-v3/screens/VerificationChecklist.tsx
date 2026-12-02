@@ -1,34 +1,28 @@
+import AppIcon from "../../../components/AppIcon";
 import { FlowText } from "../flow-runtime";
 import { verificationChecks } from "../verification-model";
 import { useFlowData, FlowInput } from "../flow-runtime";
 /* Editable Figma screen. Interaction is supplied by the app-v3 flow shell. */
-const imgIconLock = "/app/v3/assets/f1dc4945-b264-4a43-a82a-cb3e8baaa0d1.svg";
-const imgIconChevronDown = "/app/v3/assets/dd130e55-ed55-4645-bbaa-cb4a11ec825a.svg";
-const imgIconEye = "/app/v3/assets/d0fa7090-d3f1-450e-9908-515ca5ce99c3.svg";
 const imgWiFi = "/app/v3/assets/78430e16-22de-4bee-9e3c-89763eeb754f.svg";
-const imgIconChevronLeft = "/app/v3/assets/7b5210e8-2c41-4c1f-b495-8d45a1d21f7e.svg";
-const imgIconCheck = "/app/v3/assets/16f8e30c-74fc-459a-b3b6-22257e151c42.svg";
-const imgIconFileAlert = "/app/v3/assets/183f6dfa-7e82-4d76-8572-e91b80ff3972.svg";
-const imgIconPhone = "/app/v3/assets/36fefeaf-f463-4386-baf7-0edfae9ba540.svg";
 function IconLock({ className }: {
     className?: string;
 }) {
     return (<div className={className || "relative size-[24px]"} data-node-id="4:123" data-name="Icon/lock">
-      <img alt="" className="absolute block inset-0 max-w-none size-full" src={imgIconLock}/>
+      <AppIcon name="lock" className="absolute block inset-0 max-w-none size-full" style={{width:"100%",height:"100%"}}/>
     </div>);
 }
 function IconChevronDown({ className }: {
     className?: string;
 }) {
     return (<div className={className || "relative size-[24px]"} data-node-id="4:71" data-name="Icon/chevron-down">
-      <img alt="" className="absolute block inset-0 max-w-none size-full" src={imgIconChevronDown}/>
+      <AppIcon name="chevron-down" className="absolute block inset-0 max-w-none size-full" style={{width:"100%",height:"100%"}}/>
     </div>);
 }
 function IconEye({ className }: {
     className?: string;
 }) {
     return (<div className={className || "relative size-[24px]"} data-node-id="4:127" data-name="Icon/eye">
-      <img alt="" className="absolute block inset-0 max-w-none size-full" src={imgIconEye}/>
+      <AppIcon name="eye" className="absolute block inset-0 max-w-none size-full" style={{width:"100%",height:"100%"}}/>
     </div>);
 }
 type StatusBarProps = {
@@ -72,7 +66,7 @@ export default function VerifyLeadChecklist() {
       <div className="content-stretch flex gap-[10px] items-center overflow-clip px-[20px] py-[8px] relative shrink-0 w-full" data-node-id="207:909" data-name="Header">
         <button className="border border-[var(--color-border-default,#e5e2eb)] border-solid content-stretch cursor-pointer flex items-center justify-center overflow-clip relative rounded-[20px] shrink-0 size-[40px]" data-node-id="207:910" data-name="Back">
           <div className="relative shrink-0 size-[20px]" data-node-id="207:911" data-name="Icon/chevron-left">
-            <img alt="" className="absolute block inset-0 max-w-none size-full" src={imgIconChevronLeft}/>
+            <AppIcon name="chevron-left" className="absolute block inset-0 max-w-none size-full" style={{width:"100%",height:"100%"}}/>
           </div>
         </button>
         <div className="content-stretch flex flex-[1_0_0] items-start justify-center min-w-px overflow-clip relative" data-node-id="207:913" data-name="Frame">
@@ -115,7 +109,7 @@ export default function VerifyLeadChecklist() {
           <div className="content-stretch flex gap-[12px] items-center overflow-clip relative shrink-0 w-full" data-node-id="207:932" data-name="Frame">
             <div className="bg-[var(--color-icon-success,#15803d)] content-stretch flex items-center justify-center overflow-clip relative rounded-[12px] shrink-0 size-[24px]" data-node-id="207:933" data-verification-done={checks[0]} data-name="Frame">
               <div className="relative shrink-0 size-[13px]" data-node-id="207:934" data-name="Icon/check">
-                <img alt="" className="absolute block inset-0 max-w-none size-full" src={imgIconCheck}/>
+                <AppIcon name="check" className="absolute block inset-0 max-w-none size-full" style={{width:"100%",height:"100%"}}/>
               </div>
             </div>
             <div className="[word-break:break-word] content-stretch flex flex-[1_0_0] flex-col gap-px items-start min-w-px overflow-clip relative text-left" data-node-id="207:936" data-name="Frame">
@@ -127,7 +121,7 @@ export default function VerifyLeadChecklist() {
           <div className="bg-[var(--color-bg-surface,white)] border border-[var(--color-border-default,#e5e2eb)] border-solid content-stretch flex gap-[10px] items-center overflow-clip pl-[10px] pr-[12px] py-[8px] relative rounded-[12px] shrink-0 w-full" data-node-id="207:940" data-name="File · HSC_Transcript_Arif.pdf">
             <div className="bg-[var(--color-bg-brand-tint,#e6e8f4)] content-stretch flex items-center justify-center overflow-clip relative rounded-[12px] shrink-0 size-[30px]" data-node-id="207:941" data-name="Frame">
               <div className="relative shrink-0 size-[14px]" data-node-id="207:942" data-name="Icon/file-alert">
-                <img alt="" className="absolute block inset-0 max-w-none size-full" src={imgIconFileAlert}/>
+                <AppIcon name="file-circle-exclamation" className="absolute block inset-0 max-w-none size-full" style={{width:"100%",height:"100%"}}/>
               </div>
             </div>
             <div className="[word-break:break-word] content-stretch flex flex-[1_0_0] flex-col items-start min-w-px overflow-clip relative text-left whitespace-nowrap" data-node-id="207:945" data-name="Frame">
@@ -142,7 +136,7 @@ export default function VerifyLeadChecklist() {
           <div className="content-stretch flex gap-[12px] items-center overflow-clip relative shrink-0 w-full" data-node-id="207:953" data-name="Frame">
             <div className="bg-[var(--color-icon-success,#15803d)] content-stretch flex items-center justify-center overflow-clip relative rounded-[12px] shrink-0 size-[24px]" data-node-id="207:954" data-verification-done={checks[1]} data-name="Frame">
               <div className="relative shrink-0 size-[13px]" data-node-id="207:955" data-name="Icon/check">
-                <img alt="" className="absolute block inset-0 max-w-none size-full" src={imgIconCheck}/>
+                <AppIcon name="check" className="absolute block inset-0 max-w-none size-full" style={{width:"100%",height:"100%"}}/>
               </div>
             </div>
             <div className="[word-break:break-word] content-stretch flex flex-[1_0_0] flex-col gap-px items-start min-w-px overflow-clip relative text-left" data-node-id="207:957" data-name="Frame">
@@ -154,7 +148,7 @@ export default function VerifyLeadChecklist() {
           <div className="bg-[var(--color-bg-surface,white)] border border-[var(--color-border-default,#e5e2eb)] border-solid content-stretch flex gap-[10px] items-center overflow-clip pl-[10px] pr-[12px] py-[8px] relative rounded-[12px] shrink-0 w-full" data-node-id="207:961" data-name="File · Passport_Arif.jpg">
             <div className="bg-[var(--color-bg-brand-tint,#e6e8f4)] content-stretch flex items-center justify-center overflow-clip relative rounded-[12px] shrink-0 size-[30px]" data-node-id="207:962" data-name="Frame">
               <div className="relative shrink-0 size-[14px]" data-node-id="207:963" data-name="Icon/file-alert">
-                <img alt="" className="absolute block inset-0 max-w-none size-full" src={imgIconFileAlert}/>
+                <AppIcon name="file-circle-exclamation" className="absolute block inset-0 max-w-none size-full" style={{width:"100%",height:"100%"}}/>
               </div>
             </div>
             <div className="[word-break:break-word] content-stretch flex flex-[1_0_0] flex-col items-start min-w-px overflow-clip relative text-left whitespace-nowrap" data-node-id="207:966" data-name="Frame">
@@ -169,7 +163,7 @@ export default function VerifyLeadChecklist() {
           <div className="content-stretch flex gap-[12px] items-center overflow-clip relative shrink-0 w-full" data-node-id="207:974" data-name="Frame">
             <div className="bg-[var(--color-icon-success,#15803d)] content-stretch flex items-center justify-center overflow-clip relative rounded-[12px] shrink-0 size-[24px]" data-node-id="207:975" data-verification-done={checks[2]} data-name="Frame">
               <div className="relative shrink-0 size-[13px]" data-node-id="207:976" data-name="Icon/check">
-                <img alt="" className="absolute block inset-0 max-w-none size-full" src={imgIconCheck}/>
+                <AppIcon name="check" className="absolute block inset-0 max-w-none size-full" style={{width:"100%",height:"100%"}}/>
               </div>
             </div>
             <div className="[word-break:break-word] content-stretch flex flex-[1_0_0] flex-col gap-px items-start min-w-px overflow-clip relative text-left" data-node-id="207:978" data-name="Frame">
@@ -181,7 +175,7 @@ export default function VerifyLeadChecklist() {
           <div className="bg-[var(--color-bg-surface,white)] border border-[var(--color-border-default,#e5e2eb)] border-solid content-stretch flex gap-[10px] items-center overflow-clip pl-[10px] pr-[12px] py-[8px] relative rounded-[12px] shrink-0 w-full" data-node-id="207:982" data-name="File · IELTS_TRF_6.5.pdf">
             <div className="bg-[var(--color-bg-brand-tint,#e6e8f4)] content-stretch flex items-center justify-center overflow-clip relative rounded-[12px] shrink-0 size-[30px]" data-node-id="207:983" data-name="Frame">
               <div className="relative shrink-0 size-[14px]" data-node-id="207:984" data-name="Icon/file-alert">
-                <img alt="" className="absolute block inset-0 max-w-none size-full" src={imgIconFileAlert}/>
+                <AppIcon name="file-circle-exclamation" className="absolute block inset-0 max-w-none size-full" style={{width:"100%",height:"100%"}}/>
               </div>
             </div>
             <div className="[word-break:break-word] content-stretch flex flex-[1_0_0] flex-col items-start min-w-px overflow-clip relative text-left whitespace-nowrap" data-node-id="207:987" data-name="Frame">
@@ -196,7 +190,7 @@ export default function VerifyLeadChecklist() {
           <div className="content-stretch flex gap-[12px] items-center overflow-clip relative shrink-0 w-full" data-node-id="207:995" data-name="Frame">
             <div className="bg-[var(--color-icon-success,#15803d)] content-stretch flex items-center justify-center overflow-clip relative rounded-[12px] shrink-0 size-[24px]" data-node-id="207:996" data-verification-done={checks[3]} data-name="Frame">
               <div className="relative shrink-0 size-[13px]" data-node-id="207:997" data-name="Icon/check">
-                <img alt="" className="absolute block inset-0 max-w-none size-full" src={imgIconCheck}/>
+                <AppIcon name="check" className="absolute block inset-0 max-w-none size-full" style={{width:"100%",height:"100%"}}/>
               </div>
             </div>
             <div className="[word-break:break-word] content-stretch flex flex-[1_0_0] flex-col gap-px items-start min-w-px overflow-clip relative" data-node-id="207:999" data-name="Frame">
@@ -207,7 +201,7 @@ export default function VerifyLeadChecklist() {
           </div>
           <div className="content-stretch flex gap-[8px] items-center overflow-clip pl-[36px] relative shrink-0" data-node-id="207:1003" data-name="Frame">
             <div className="relative shrink-0 size-[14px]" data-node-id="207:1004" data-name="Icon/phone">
-              <img alt="" className="absolute block inset-0 max-w-none size-full" src={imgIconPhone}/>
+              <AppIcon name="phone" className="absolute block inset-0 max-w-none size-full" style={{width:"100%",height:"100%"}}/>
             </div>
             <p className="[word-break:break-word] font-semibold leading-[17px] relative shrink-0 text-[12px] text-[color:var(--color-text-success,#15803d)] whitespace-nowrap" data-node-id="207:1007" data-ui-type="caption">{data.leadConfirmed === "yes" ? "Confirmed locally · demo" : "Confirmation needed"}</p>
           </div>

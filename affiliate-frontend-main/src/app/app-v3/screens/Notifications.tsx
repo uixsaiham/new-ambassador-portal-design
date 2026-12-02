@@ -1,15 +1,8 @@
+import AppIcon from "../../../components/AppIcon";
 import { FlowText } from "../flow-runtime";
 /* Editable Figma screen. Interaction is supplied by the app-v3 flow shell. */
 const imgWiFi = "/app/v3/assets/8ecbc007-3f90-4811-bf0d-d6ca793d96f8.svg";
-const imgIconChevronLeft = "/app/v3/assets/c1a2faf5-86bf-4577-800b-4f555256ea9f.svg";
-const imgIconWallet = "/app/v3/assets/1150736f-2d59-4e82-905b-9504ac46b0f3.svg";
 const imgEllipse = "/app/v3/assets/b12df139-09d9-413a-ae18-8df7bc9589fa.svg";
-const imgIconFileAlert = "/app/v3/assets/4460bba4-4730-4ba7-8b09-14cf3c424e23.svg";
-const imgIconWhatsapp = "/app/v3/assets/ee4d20d8-d807-474d-a646-7c21ff2d92e3.svg";
-const imgIconGraduationCap = "/app/v3/assets/c411bd8e-5ee9-4172-a072-151705442473.svg";
-const imgIconUsers = "/app/v3/assets/bb8bc0d5-e175-418e-a33f-170d297c62f8.svg";
-const imgIconMegaphone = "/app/v3/assets/1d3d99dc-716d-43cf-8bbd-94d6f2586651.svg";
-const imgIconAward = "/app/v3/assets/f0d6e61d-4129-4ee8-95bd-e87d7f7539b4.svg";
 type StatusBarProps = {
     className?: string;
     theme?: "Light";
@@ -47,7 +40,7 @@ export default function Notifications() {
       <div className="content-stretch flex gap-[10px] items-center overflow-clip px-[20px] py-[8px] relative shrink-0 w-full" data-node-id="185:877" data-name="Header">
         <button className="border border-[var(--color-border-default,#e5e2eb)] border-solid content-stretch cursor-pointer flex items-center justify-center overflow-clip relative rounded-[20px] shrink-0 size-[40px]" data-node-id="185:878" data-name="Back">
           <div className="relative shrink-0 size-[20px]" data-node-id="185:879" data-name="Icon/chevron-left">
-            <img alt="" className="absolute block inset-0 max-w-none size-full" src={imgIconChevronLeft}/>
+            <AppIcon name="chevron-left" className="absolute block inset-0 max-w-none size-full" style={{width:"100%",height:"100%"}}/>
           </div>
         </button>
         <div className="flex-[1_0_0] h-px min-w-px relative" data-node-id="185:881" data-name="Frame"/>
@@ -76,7 +69,7 @@ export default function Notifications() {
           </p>
         </div>
         <div className="border border-[var(--color-border-default,#e5e2eb)] border-solid content-stretch flex gap-[6px] items-start overflow-clip px-[14px] py-[9px] relative rounded-[999px] shrink-0" data-node-id="185:895" data-name="Frame">
-          <p className="font-semibold relative shrink-0 text-[color:var(--color-text-primary,#1a1832)]" data-node-id="185:896"><FlowText text="&#xA;            Campaigns&#xA;          "/></p>
+          <p className="font-semibold relative shrink-0 text-[color:var(--color-text-primary,#1a1832)]" data-node-id="185:896"><FlowText text="&#xA;            Events &amp; News&#xA;          "/></p>
           <p className="font-medium relative shrink-0 text-[color:var(--color-text-tertiary,#9895aa)]" data-node-id="185:897">
             2
           </p>
@@ -91,7 +84,7 @@ export default function Notifications() {
         <a className="content-stretch cursor-pointer flex gap-[14px] items-start overflow-clip py-[16px] relative shrink-0 w-full" data-node-id="185:903" data-name="Notif · ৳1,500">
           <div className="bg-[var(--color-bg-success,#e8f6ee)] content-stretch flex items-center justify-center overflow-clip relative rounded-[12px] shrink-0 size-[40px]" data-node-id="185:904" data-name="Frame">
             <div className="relative shrink-0 size-[18px]" data-node-id="185:905" data-name="Icon/wallet">
-              <img alt="" className="absolute block inset-0 max-w-none size-full" src={imgIconWallet}/>
+              <AppIcon name="wallet" className="absolute block inset-0 max-w-none size-full" style={{width:"100%",height:"100%"}}/>
             </div>
           </div>
           <div className="[word-break:break-word] content-stretch flex flex-[1_0_0] flex-col font-normal gap-[4px] items-start min-w-px overflow-clip relative text-left" data-node-id="185:909" data-name="Frame">
@@ -115,7 +108,7 @@ export default function Notifications() {
         <a className="content-stretch cursor-pointer flex gap-[14px] items-start overflow-clip py-[16px] relative shrink-0 w-full" data-node-id="185:916" data-name="Notif · Rafiul">
           <div className="bg-[var(--color-bg-accent-soft,#fef2ea)] content-stretch flex items-center justify-center overflow-clip relative rounded-[12px] shrink-0 size-[40px]" data-node-id="185:917" data-name="Frame">
             <div className="relative shrink-0 size-[18px]" data-node-id="185:918" data-name="Icon/file-alert">
-              <img alt="" className="absolute block inset-0 max-w-none size-full" src={imgIconFileAlert}/>
+              <AppIcon name="file-circle-exclamation" className="absolute block inset-0 max-w-none size-full" style={{width:"100%",height:"100%"}}/>
             </div>
           </div>
           <div className="content-stretch flex flex-[1_0_0] flex-col gap-[4px] items-start min-w-px overflow-clip relative" data-node-id="185:921" data-name="Frame">
@@ -126,7 +119,7 @@ export default function Notifications() {
             <p className="[word-break:break-word] font-normal leading-[17px] min-w-full relative shrink-0 text-[12px] text-[color:var(--color-text-tertiary,#9895aa)] text-left w-[min-content]" data-node-id="185:923" data-ui-type="caption"><FlowText text="&#xA;              Admissions review can’t start without it.&#xA;            "/></p>
             <div className="border border-[var(--color-border-strong,#c9c6d4)] border-solid content-stretch flex gap-[6px] items-center overflow-clip pl-[12px] pr-[14px] py-[7px] relative rounded-[999px] shrink-0" data-node-id="185:924" data-name="Frame">
               <div className="relative shrink-0 size-[14px]" data-node-id="185:925" data-name="Icon/whatsapp">
-                <img alt="" className="absolute block inset-0 max-w-none size-full" src={imgIconWhatsapp}/>
+                <AppIcon name="whatsapp" className="absolute block inset-0 max-w-none size-full" style={{width:"100%",height:"100%"}}/>
               </div>
               <p className="[word-break:break-word] font-bold leading-[17px] relative shrink-0 text-[12px] text-[color:var(--color-text-primary,#1a1832)] text-left whitespace-nowrap" data-node-id="185:928" data-ui-type="caption"><FlowText text="&#xA;                Remind Rafiul&#xA;              "/></p>
             </div>
@@ -149,7 +142,7 @@ export default function Notifications() {
         <a className="content-stretch cursor-pointer flex gap-[14px] items-start overflow-clip py-[16px] relative shrink-0 w-full" data-node-id="185:938" data-name="Notif · Tasnia">
           <div className="bg-[var(--color-bg-brand-tint,#e6e8f4)] content-stretch flex items-center justify-center overflow-clip relative rounded-[12px] shrink-0 size-[40px]" data-node-id="185:939" data-name="Frame">
             <div className="relative shrink-0 size-[18px]" data-node-id="185:940" data-name="Icon/graduation-cap">
-              <img alt="" className="absolute block inset-0 max-w-none size-full" src={imgIconGraduationCap}/>
+              <AppIcon name="graduation-cap" className="absolute block inset-0 max-w-none size-full" style={{width:"100%",height:"100%"}}/>
             </div>
           </div>
           <div className="content-stretch flex flex-[1_0_0] flex-col items-start min-w-px overflow-clip relative" data-node-id="185:943" data-name="Frame">
@@ -166,7 +159,7 @@ export default function Notifications() {
         <a className="content-stretch cursor-pointer flex gap-[14px] items-start overflow-clip py-[16px] relative shrink-0 w-full" data-node-id="185:948" data-name="Notif · Arif">
           <div className="bg-[var(--color-bg-muted,#e8e5e2)] content-stretch flex items-center justify-center overflow-clip relative rounded-[12px] shrink-0 size-[40px]" data-node-id="185:949" data-name="Frame">
             <div className="relative shrink-0 size-[18px]" data-node-id="185:950" data-name="Icon/users">
-              <img alt="" className="absolute block inset-0 max-w-none size-full" src={imgIconUsers}/>
+              <AppIcon name="users" className="absolute block inset-0 max-w-none size-full" style={{width:"100%",height:"100%"}}/>
             </div>
           </div>
           <div className="[word-break:break-word] content-stretch flex flex-[1_0_0] flex-col font-normal gap-[4px] items-start min-w-px overflow-clip relative text-left" data-node-id="185:955" data-name="Frame">
@@ -191,7 +184,7 @@ export default function Notifications() {
         <div className="content-stretch flex gap-[14px] items-start overflow-clip py-[16px] relative shrink-0 w-full" data-node-id="185:966" data-name="Notif · +৳500">
           <div className="bg-[var(--color-bg-success,#e8f6ee)] content-stretch flex items-center justify-center overflow-clip relative rounded-[12px] shrink-0 size-[40px]" data-node-id="185:967" data-name="Frame">
             <div className="relative shrink-0 size-[18px]" data-node-id="185:968" data-name="Icon/wallet">
-              <img alt="" className="absolute block inset-0 max-w-none size-full" src={imgIconWallet}/>
+              <AppIcon name="wallet" className="absolute block inset-0 max-w-none size-full" style={{width:"100%",height:"100%"}}/>
             </div>
           </div>
           <div className="[word-break:break-word] content-stretch flex flex-[1_0_0] flex-col font-normal gap-[4px] items-start min-w-px overflow-clip relative" data-node-id="185:972" data-name="Frame">
@@ -210,18 +203,18 @@ export default function Notifications() {
           </div>
         </div>
         <div className="bg-[var(--color-border-default,#e5e2eb)] h-px relative shrink-0 w-full" data-node-id="185:977" data-name="Hairline"/>
-        <div className="content-stretch flex gap-[14px] items-start overflow-clip py-[16px] relative shrink-0 w-full" data-node-id="185:978" data-name="Notif · Westmoor MBA">
+        <div className="content-stretch flex gap-[14px] items-start overflow-clip py-[16px] relative shrink-0 w-full" data-node-id="185:978" data-name="Notif · BHE UNI event recap">
           <div className="bg-[var(--color-bg-muted,#e8e5e2)] content-stretch flex items-center justify-center overflow-clip relative rounded-[12px] shrink-0 size-[40px]" data-node-id="185:979" data-name="Frame">
             <div className="relative shrink-0 size-[18px]" data-node-id="185:980" data-name="Icon/megaphone">
-              <img alt="" className="absolute block inset-0 max-w-none size-full" src={imgIconMegaphone}/>
+              <AppIcon name="bullhorn" className="absolute block inset-0 max-w-none size-full" style={{width:"100%",height:"100%"}}/>
             </div>
           </div>
           <div className="[word-break:break-word] content-stretch flex flex-[1_0_0] flex-col font-normal gap-[4px] items-start min-w-px overflow-clip relative" data-node-id="185:984" data-name="Frame">
             <p className="leading-[0] relative shrink-0 text-[0px] text-[color:var(--color-text-primary,#1a1832)] w-full" data-node-id="185:985">
-              <span className="font-bold leading-[21px] text-[14px]"><FlowText text="Westmoor MBA"/></span>
-              <span className="leading-[21px] text-[14px]"><FlowText text=" closes in 14 days."/></span>
+              <span className="font-bold leading-[21px] text-[14px]"><FlowText text="BHE UNI event recap"/></span>
+              <span className="leading-[21px] text-[14px]"><FlowText text=" is ready to explore."/></span>
             </p>
-            <p className="leading-[17px] relative shrink-0 text-[12px] text-[color:var(--color-text-tertiary,#9895aa)] w-full" data-node-id="185:986" data-ui-type="caption"><FlowText text="&#xA;              A good fit for friends finishing BBA this year&#xA;            "/></p>
+            <p className="leading-[17px] relative shrink-0 text-[12px] text-[color:var(--color-text-tertiary,#9895aa)] w-full" data-node-id="185:986" data-ui-type="caption"><FlowText text="&#xA;              Explore our latest education events and student guidance&#xA;            "/></p>
           </div>
           <div className="content-stretch flex flex-col items-end overflow-clip relative shrink-0" data-node-id="185:987" data-name="Frame">
             <p className="[word-break:break-word] font-normal leading-[17px] relative shrink-0 text-[12px] text-[color:var(--color-text-tertiary,#9895aa)] whitespace-nowrap" data-node-id="185:988" data-ui-type="caption"><FlowText text="&#xA;              26 Nov&#xA;            "/></p>
@@ -231,7 +224,7 @@ export default function Notifications() {
         <div className="content-stretch flex gap-[14px] items-start overflow-clip py-[16px] relative shrink-0 w-full" data-node-id="185:990" data-name="Notif · 9 more">
           <div className="bg-[var(--color-bg-accent-soft,#fef2ea)] content-stretch flex items-center justify-center overflow-clip relative rounded-[12px] shrink-0 size-[40px]" data-node-id="185:991" data-name="Frame">
             <div className="relative shrink-0 size-[18px]" data-node-id="185:992" data-name="Icon/award">
-              <img alt="" className="absolute block inset-0 max-w-none size-full" src={imgIconAward}/>
+              <AppIcon name="award" className="absolute block inset-0 max-w-none size-full" style={{width:"100%",height:"100%"}}/>
             </div>
           </div>
           <div className="[word-break:break-word] content-stretch flex flex-[1_0_0] flex-col font-normal gap-[4px] items-start min-w-px overflow-clip relative" data-node-id="185:995" data-name="Frame">

@@ -1,12 +1,10 @@
+import AppIcon from "../../../components/AppIcon";
 import BheLogo from "../BheLogo";
 import { FlowText } from "../flow-runtime";
 /* Editable Figma screen. Interaction is supplied by the app-v3 flow shell. */
 const imgWiFi = "/app/v3/assets/6da7e380-f66f-488a-8960-6a7641b67abe.svg";
 const imgGlow = "/app/v3/assets/ba248c9c-2c8c-484a-a474-d9da97e788c7.svg";
 const imgRing = "/app/v3/assets/7bbc2214-ac9b-45f1-a13d-226fba870338.svg";
-const imgIconCheck = "/app/v3/assets/038df2f5-0199-45c6-81f7-8f8f64271f7e.svg";
-const imgIconGraduationCap = "/app/v3/assets/dba5ec4b-9757-4893-a1b7-1405347386a0.svg";
-const imgIconWallet = "/app/v3/assets/4d849638-e326-40e0-af37-73e326bbb625.svg";
 const imgIcon = "/app/v3/assets/548b54b1-4be2-4c28-a3af-27cc448449ec.svg";
 type LanguageSwitchProps = {
     className?: string;
@@ -82,7 +80,7 @@ export default function OnboardingEveryStepPays() {
         <div className="absolute bg-[rgba(255,255,255,0.9)] content-stretch flex gap-[12px] items-center left-[46.5px] opacity-60 overflow-clip pl-[14px] pr-[16px] py-[12px] rounded-[20px] shadow-[0px_10px_24px_0px_rgba(8,10,38,0.18)] top-[148px] w-[297px]" data-node-id="177:157" data-name="Notif · Referral qualified" data-ui-surface="card">
           <div className="bg-[var(--color-bg-success,#e8f6ee)] content-stretch flex items-start overflow-clip p-[9px] relative rounded-[12px] shrink-0" data-node-id="177:158" data-name="Frame">
             <div className="relative shrink-0 size-[18px]" data-node-id="177:159" data-name="Icon/check">
-              <img alt="" className="absolute block inset-0 max-w-none size-full" src={imgIconCheck}/>
+              <AppIcon name="check" className="absolute block inset-0 max-w-none size-full" style={{width:"100%",height:"100%"}}/>
             </div>
           </div>
           <div className="[word-break:break-word] content-stretch flex flex-[1_0_0] flex-col gap-px items-start min-w-px overflow-clip relative whitespace-nowrap" data-node-id="177:160" data-name="Frame">
@@ -99,7 +97,7 @@ export default function OnboardingEveryStepPays() {
         <div className="absolute bg-[rgba(255,255,255,0.9)] content-stretch flex gap-[12px] items-center left-[38px] opacity-82 overflow-clip pl-[14px] pr-[16px] py-[12px] rounded-[20px] shadow-[0px_10px_24px_0px_rgba(8,10,38,0.18)] top-[236px] w-[314px]" data-node-id="177:163" data-name="Notif · Offer received" data-ui-surface="card">
           <div className="bg-[var(--color-bg-accent-soft,#fef2ea)] content-stretch flex items-start overflow-clip p-[9px] relative rounded-[12px] shrink-0" data-node-id="177:164" data-name="Frame">
             <div className="relative shrink-0 size-[18px]" data-node-id="177:165" data-name="Icon/graduation-cap">
-              <img alt="" className="absolute block inset-0 max-w-none size-full" src={imgIconGraduationCap}/>
+              <AppIcon name="graduation-cap" className="absolute block inset-0 max-w-none size-full" style={{width:"100%",height:"100%"}}/>
             </div>
           </div>
           <div className="[word-break:break-word] content-stretch flex flex-[1_0_0] flex-col gap-px items-start min-w-px overflow-clip relative whitespace-nowrap" data-node-id="177:166" data-name="Frame">
@@ -110,7 +108,7 @@ export default function OnboardingEveryStepPays() {
         <div className="absolute bg-white content-stretch flex gap-[12px] items-center left-[30px] overflow-clip pl-[14px] pr-[16px] py-[12px] rounded-[20px] shadow-[0px_20px_40px_0px_rgba(8,10,38,0.35)] top-[324px] w-[330px]" data-node-id="177:169" data-name="Notif · ৳1,500 sent to bKash" data-ui-surface="card">
           <div className="bg-[var(--color-bg-bkash,#e2136e)] content-stretch flex items-start overflow-clip p-[9px] relative rounded-[12px] shrink-0" data-node-id="177:170" data-name="Frame">
             <div className="relative shrink-0 size-[18px]" data-node-id="177:171" data-name="Icon/wallet">
-              <img alt="" className="absolute block inset-0 max-w-none size-full" src={imgIconWallet}/>
+              <AppIcon name="wallet" className="absolute block inset-0 max-w-none size-full" style={{width:"100%",height:"100%"}}/>
             </div>
           </div>
           <div className="[word-break:break-word] content-stretch flex flex-[1_0_0] flex-col gap-px items-start min-w-px overflow-clip relative whitespace-nowrap" data-node-id="177:172" data-name="Frame">

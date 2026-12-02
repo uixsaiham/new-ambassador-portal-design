@@ -1,13 +1,8 @@
+import AppIcon from "../../../components/AppIcon";
 import { FlowTimeline } from "../flow-runtime";
 import { FlowText } from "../flow-runtime";
 /* Editable Figma screen. Interaction is supplied by the app-v3 flow shell. */
-const imgIconLock = "/app/v3/assets/ad1895b3-bd23-4b2c-90a2-1206a10f2576.svg";
-const imgIconLink = "/app/v3/assets/7db00540-3263-46b1-8eed-19bf77123c84.svg";
 const imgWiFi = "/app/v3/assets/ff3ab39b-0b70-4a3d-8a6b-78837d3c90eb.svg";
-const imgIconChevronLeft = "/app/v3/assets/8ca15750-ee55-49bc-9ea0-f7f088dd71da.svg";
-const imgIconPhone = "/app/v3/assets/e821d862-c7f8-43f7-a206-ccd4e96a9bb4.svg";
-const imgIconCheck = "/app/v3/assets/b29f1234-3e63-49ad-83bc-a37740910adc.svg";
-const imgIconWhatsapp = "/app/v3/assets/c8317eda-2814-438b-bcdf-6720ec6a51e9.svg";
 const imgEllipse = "/app/v3/assets/39b29e3c-5c59-4c96-8ca2-f7d530955ac5.svg";
 const imgEllipse1 = "/app/v3/assets/e044db2e-5395-4643-b5ff-965d8d22fa16.svg";
 const imgEllipse2 = "/app/v3/assets/71ad1ccf-5614-4e4a-9be4-eef4f9c9e6cb.svg";
@@ -18,14 +13,14 @@ function IconLock({ className }: {
     className?: string;
 }) {
     return (<div className={className || "relative size-[24px]"} data-node-id="4:123" data-name="Icon/lock">
-      <img alt="" className="absolute block inset-0 max-w-none size-full" src={imgIconLock}/>
+      <AppIcon name="lock" className="absolute block inset-0 max-w-none size-full" style={{width:"100%",height:"100%"}}/>
     </div>);
 }
 function IconLink({ className }: {
     className?: string;
 }) {
     return (<div className={className || "relative size-[24px]"} data-node-id="4:50" data-name="Icon/link">
-      <img alt="" className="absolute block inset-0 max-w-none size-full" src={imgIconLink}/>
+      <AppIcon name="link" className="absolute block inset-0 max-w-none size-full" style={{width:"100%",height:"100%"}}/>
     </div>);
 }
 type StatusBarProps = {
@@ -65,7 +60,7 @@ export default function ReferralDetail() {
       <div className="content-stretch flex gap-[10px] items-center overflow-clip px-[20px] py-[8px] relative shrink-0 w-full" data-node-id="182:879" data-name="Header">
         <button className="border border-[var(--color-border-default,#e5e2eb)] border-solid content-stretch cursor-pointer flex items-center justify-center overflow-clip relative rounded-[20px] shrink-0 size-[40px]" data-node-id="182:880" data-name="Back">
           <div className="relative shrink-0 size-[20px]" data-node-id="182:881" data-name="Icon/chevron-left">
-            <img alt="" className="absolute block inset-0 max-w-none size-full" src={imgIconChevronLeft}/>
+            <AppIcon name="chevron-left" className="absolute block inset-0 max-w-none size-full" style={{width:"100%",height:"100%"}}/>
           </div>
         </button>
         <div className="content-stretch flex flex-[1_0_0] items-start justify-center min-w-px overflow-clip relative" data-node-id="182:883" data-name="Frame">
@@ -73,13 +68,14 @@ export default function ReferralDetail() {
         </div>
         <div className="border border-[var(--color-border-default,#e5e2eb)] border-solid content-stretch flex items-center justify-center overflow-clip relative rounded-[20px] shrink-0 size-[40px]" data-node-id="182:885" data-name="Call advisor">
           <div className="relative shrink-0 size-[20px]" data-node-id="182:886" data-name="Icon/phone">
-            <img alt="" className="absolute block inset-0 max-w-none size-full" src={imgIconPhone}/>
+            <AppIcon name="phone" className="absolute block inset-0 max-w-none size-full" style={{width:"100%",height:"100%"}}/>
           </div>
         </div>
       </div>
       <div className="content-stretch flex flex-col gap-[14px] items-start overflow-clip pt-[16px] px-[20px] relative shrink-0 w-full" data-node-id="182:889" data-name="Identity">
         <div className="content-stretch flex gap-[16px] items-center overflow-clip relative shrink-0 w-full" data-node-id="182:890" data-name="Frame">
-          <div className="bg-[var(--color-bg-accent-soft,#fef2ea)] content-stretch flex items-center justify-center overflow-clip relative rounded-[30px] shrink-0 size-[60px]" data-node-id="182:891" data-name="Frame">
+          <div className="referral-documents-action"><button type="button" data-ui-button="secondary" data-flow-action="go:ReferralDocuments"><AppIcon name="file-lines"/> Add supporting documents</button></div>
+      <div className="bg-[var(--color-bg-accent-soft,#fef2ea)] content-stretch flex items-center justify-center overflow-clip relative rounded-[30px] shrink-0 size-[60px]" data-node-id="182:891" data-name="Frame">
             <p className="[word-break:break-word] font-bold leading-[24px] relative shrink-0 text-[17px] text-[color:var(--color-text-accent,#ea6d28)] tracking-[-0.1px] whitespace-nowrap" data-node-id="182:892" data-ui-type="h3"><FlowText text="&#xA;              RI&#xA;            "/></p>
           </div>
           <div className="[word-break:break-word] content-stretch flex flex-[1_0_0] flex-col gap-[2px] items-start min-w-px overflow-clip relative" data-node-id="182:893" data-name="Frame">
@@ -98,7 +94,7 @@ export default function ReferralDetail() {
             <div className="content-stretch flex h-[31px] items-center overflow-clip relative shrink-0 w-full" data-node-id="182:904" data-name="Frame">
               <div className="bg-[var(--color-bg-brand,#283270)] content-stretch flex items-center justify-center overflow-clip relative rounded-[10px] shrink-0 size-[20px]" data-node-id="182:905" data-name="Frame">
                 <div className="relative shrink-0 size-[12px]" data-node-id="182:906" data-name="Icon/check">
-                  <img alt="" className="absolute block inset-0 max-w-none size-full" src={imgIconCheck}/>
+                  <AppIcon name="check" className="absolute block inset-0 max-w-none size-full" style={{width:"100%",height:"100%"}}/>
                 </div>
               </div>
               <div className="bg-[var(--color-bg-brand,#283270)] flex-[1_0_0] h-[2px] min-w-px relative" data-node-id="182:908" data-name="Rectangle"/>
@@ -110,7 +106,7 @@ export default function ReferralDetail() {
               <div className="bg-[var(--color-bg-brand,#283270)] flex-[1_0_0] h-[2px] min-w-px relative" data-node-id="182:912" data-name="Rectangle"/>
               <div className="bg-[var(--color-bg-brand,#283270)] content-stretch flex items-center justify-center overflow-clip relative rounded-[10px] shrink-0 size-[20px]" data-node-id="182:913" data-name="Frame">
                 <div className="relative shrink-0 size-[12px]" data-node-id="182:914" data-name="Icon/check">
-                  <img alt="" className="absolute block inset-0 max-w-none size-full" src={imgIconCheck}/>
+                  <AppIcon name="check" className="absolute block inset-0 max-w-none size-full" style={{width:"100%",height:"100%"}}/>
                 </div>
               </div>
               <div className="bg-[var(--color-bg-brand,#283270)] flex-[1_0_0] h-[2px] min-w-px relative" data-node-id="182:916" data-name="Rectangle"/>
@@ -152,7 +148,7 @@ export default function ReferralDetail() {
         <div className="content-stretch flex gap-[14px] items-center overflow-clip pt-[6px] relative shrink-0" data-node-id="182:941" data-name="Frame">
           <div className="bg-[var(--color-bg-brand,#283270)] content-stretch flex gap-[8px] items-center justify-center overflow-clip pl-[14px] pr-[16px] py-[9px] relative rounded-[999px] shrink-0" data-node-id="182:942" data-name="Button · Remind on WhatsApp" data-ui-button="text">
             <div className="relative shrink-0 size-[15px]" data-node-id="182:943" data-name="Icon/whatsapp">
-              <img alt="" className="absolute block inset-0 max-w-none size-full" src={imgIconWhatsapp}/>
+              <AppIcon name="whatsapp" className="absolute block inset-0 max-w-none size-full" style={{width:"100%",height:"100%"}}/>
             </div>
             <p className="[word-break:break-word] font-bold leading-[18px] relative shrink-0 text-[13px] text-[color:var(--color-text-inverse,white)] whitespace-nowrap" data-node-id="182:946" data-ui-type="label"><FlowText text="&#xA;              Remind on WhatsApp&#xA;            "/></p>
           </div>

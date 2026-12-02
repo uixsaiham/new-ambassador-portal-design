@@ -1,33 +1,26 @@
+import AppIcon from "../../../components/AppIcon";
 import { FlowText, FlowInput } from "../flow-runtime";
 /* Editable Figma screen. Interaction is supplied by the app-v3 flow shell. */
-const imgIconLock = "/app/v3/assets/e8f54035-3422-4a94-893d-a05d037437db.svg";
-const imgIconChevronDown = "/app/v3/assets/399fab9c-22df-4e6a-98d5-f8f137369882.svg";
-const imgIconX = "/app/v3/assets/678130ad-ece3-46d2-92a8-2ecb8d26a2c6.svg";
 const imgWiFi = "/app/v3/assets/f59c640b-4293-4a97-9013-2299f238f44f.svg";
-const imgIconChevronLeft = "/app/v3/assets/3fbe5904-61ee-4de7-b438-0628926984e2.svg";
-const imgIconFileAlert = "/app/v3/assets/a83bafeb-c701-4c7b-858e-92d488741387.svg";
-const imgIconCheck = "/app/v3/assets/28e6c8a7-62c9-42cd-a3dd-70a9e67df4c7.svg";
-const imgIconDownload = "/app/v3/assets/3b393583-cbd6-4ada-9aa6-2ec8e3bac2ae.svg";
-const imgIconPlus = "/app/v3/assets/5a2c9d87-c3da-41cc-b089-92200df2bb23.svg";
 function IconLock({ className }: {
     className?: string;
 }) {
     return (<div className={className || "relative size-[24px]"} data-node-id="4:123" data-name="Icon/lock">
-      <img alt="" className="absolute block inset-0 max-w-none size-full" src={imgIconLock}/>
+      <AppIcon name="lock" className="absolute block inset-0 max-w-none size-full" style={{width:"100%",height:"100%"}}/>
     </div>);
 }
 function IconChevronDown({ className }: {
     className?: string;
 }) {
     return (<div className={className || "relative size-[24px]"} data-node-id="4:71" data-name="Icon/chevron-down">
-      <img alt="" className="absolute block inset-0 max-w-none size-full" src={imgIconChevronDown}/>
+      <AppIcon name="chevron-down" className="absolute block inset-0 max-w-none size-full" style={{width:"100%",height:"100%"}}/>
     </div>);
 }
 function IconX({ className }: {
     className?: string;
 }) {
     return (<div className={className || "relative size-[24px]"} data-node-id="4:80" data-name="Icon/x">
-      <img alt="" className="absolute block inset-0 max-w-none size-full" src={imgIconX}/>
+      <AppIcon name="xmark" className="absolute block inset-0 max-w-none size-full" style={{width:"100%",height:"100%"}}/>
     </div>);
 }
 type StatusBarProps = {
@@ -67,7 +60,7 @@ export default function AddReferralDocuments() {
       <div className="content-stretch flex gap-[10px] items-center overflow-clip px-[20px] py-[8px] relative shrink-0 w-full" data-node-id="227:1223" data-name="Header">
         <button className="border border-[var(--color-border-default,#e5e2eb)] border-solid content-stretch cursor-pointer flex items-center justify-center overflow-clip relative rounded-[20px] shrink-0 size-[40px]" data-node-id="227:1224" data-name="Back">
           <div className="relative shrink-0 size-[20px]" data-node-id="227:1225" data-name="Icon/chevron-left">
-            <img alt="" className="absolute block inset-0 max-w-none size-full" src={imgIconChevronLeft}/>
+            <AppIcon name="chevron-left" className="absolute block inset-0 max-w-none size-full" style={{width:"100%",height:"100%"}}/>
           </div>
         </button>
         <div className="content-stretch flex flex-[1_0_0] items-start justify-center min-w-px overflow-clip relative" data-node-id="227:1227" data-name="Frame">
@@ -100,7 +93,7 @@ export default function AddReferralDocuments() {
         <div className="bg-[var(--color-bg-surface,white)] border border-[var(--color-border-default,#e5e2eb)] border-solid content-stretch flex gap-[12px] items-center overflow-clip pl-[10px] pr-[12px] py-[10px] relative rounded-[14px] shrink-0 w-full" data-node-id="227:1242" data-name="File · SSC_Certificate_Arif.pdf" data-ui-surface="card">
           <div className="bg-[var(--color-bg-brand-tint,#e6e8f4)] content-stretch flex h-[44px] items-center justify-center overflow-clip relative rounded-[8px] shrink-0 w-[36px]" data-node-id="227:1243" data-name="Frame">
             <div className="relative shrink-0 size-[16px]" data-node-id="227:1244" data-name="Icon/file-alert">
-              <img alt="" className="absolute block inset-0 max-w-none size-full" src={imgIconFileAlert}/>
+              <AppIcon name="file-circle-exclamation" className="absolute block inset-0 max-w-none size-full" style={{width:"100%",height:"100%"}}/>
             </div>
           </div>
           <div className="content-stretch flex flex-[1_0_0] flex-col gap-px items-start min-w-px overflow-clip relative" data-node-id="227:1247" data-name="Frame">
@@ -108,7 +101,7 @@ export default function AddReferralDocuments() {
             <div className="content-stretch flex gap-[5px] items-center overflow-clip relative shrink-0" data-node-id="227:1249" data-name="Frame">
               <div className="bg-[var(--color-icon-success,#15803d)] content-stretch flex items-center justify-center overflow-clip relative rounded-[7px] shrink-0 size-[14px]" data-node-id="227:1250" data-name="Frame">
                 <div className="relative shrink-0 size-[9px]" data-node-id="227:1251" data-name="Icon/check">
-                  <img alt="" className="absolute block inset-0 max-w-none size-full" src={imgIconCheck}/>
+                  <AppIcon name="check" className="absolute block inset-0 max-w-none size-full" style={{width:"100%",height:"100%"}}/>
                 </div>
               </div>
               <p className="[word-break:break-word] font-normal leading-[17px] relative shrink-0 text-[12px] text-[color:var(--color-text-tertiary,#9895aa)] whitespace-nowrap" data-node-id="227:1253" data-ui-type="caption"><FlowText text="&#xA;                980 KB · uploaded&#xA;              "/></p>
@@ -126,7 +119,7 @@ export default function AddReferralDocuments() {
         <a className="bg-[var(--color-bg-surface,white)] border border-[var(--color-border-strong,#c9c6d4)] border-dashed content-stretch cursor-pointer flex gap-[12px] items-center overflow-clip p-[14px] relative rounded-[14px] shrink-0 w-full" data-node-id="227:1261" data-name="Upload HSC">
           <div className="bg-[var(--color-bg-muted,#e8e5e2)] content-stretch flex items-center justify-center overflow-clip relative rounded-[12px] shrink-0 size-[40px]" data-node-id="227:1262" data-name="Frame">
             <div className="relative shrink-0 size-[18px]" data-node-id="227:1263" data-name="Icon/download">
-              <img alt="" className="absolute block inset-0 max-w-none size-full" src={imgIconDownload}/>
+              <AppIcon name="download" className="absolute block inset-0 max-w-none size-full" style={{width:"100%",height:"100%"}}/>
             </div>
           </div>
           <div className="[word-break:break-word] content-stretch flex flex-[1_0_0] flex-col gap-px items-start min-w-px overflow-clip relative text-left whitespace-nowrap" data-node-id="227:1265" data-name="Frame">
@@ -170,7 +163,7 @@ export default function AddReferralDocuments() {
         </div>
         <div className="content-stretch flex gap-[8px] items-center overflow-clip relative shrink-0" data-node-id="227:1294" data-name="Add test report">
           <div className="relative shrink-0 size-[16px]" data-node-id="227:1295" data-name="Icon/plus">
-            <img alt="" className="absolute block inset-0 max-w-none size-full" src={imgIconPlus}/>
+            <AppIcon name="plus" className="absolute block inset-0 max-w-none size-full" style={{width:"100%",height:"100%"}}/>
           </div>
           <p className="[word-break:break-word] font-bold leading-[18px] relative shrink-0 text-[13px] text-[color:var(--color-text-brand,#323d86)] whitespace-nowrap" data-node-id="227:1297" data-ui-type="label"><FlowText text="&#xA;            Add test report (optional)&#xA;          "/></p>
         </div>

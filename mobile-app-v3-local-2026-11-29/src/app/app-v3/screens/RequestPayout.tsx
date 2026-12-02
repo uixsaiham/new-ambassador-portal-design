@@ -1,13 +1,9 @@
+import AppIcon from "../../../components/AppIcon";
 import { FlowAmount, FlowText } from "../flow-runtime";
 /* Editable Figma screen. Interaction is supplied by the app-v3 flow shell. */
 const imgWiFi = "/app/v3/assets/f391ffb5-e3b1-4331-a7ce-5ac5d1fa9b9a.svg";
-const imgIconChevronLeft = "/app/v3/assets/9164baec-d780-487d-89ee-d937f0f1a8e1.svg";
-const imgIconPhone = "/app/v3/assets/f4264d26-e9be-400b-95a6-f53f902f74e2.svg";
 const imgEllipse = "/app/v3/assets/32a60470-083b-4acd-9220-0221f0af0cb3.svg";
-const imgIconBank = "/app/v3/assets/ed6eca11-1e8f-4cff-9d75-af9be882680c.svg";
 const imgEllipse1 = "/app/v3/assets/f651eebc-78c7-4f9f-9b16-fde19fc2b3a3.svg";
-const imgIconPlus = "/app/v3/assets/f164f015-8893-48aa-88ff-6150f3b72675.svg";
-const imgIconInfo = "/app/v3/assets/75d68109-4479-4c53-80a5-f62eca592d33.svg";
 type StatusBarProps = {
     className?: string;
     theme?: "Light";
@@ -45,7 +41,7 @@ export default function RequestPayout() {
       <div className="content-stretch flex gap-[10px] items-center overflow-clip px-[20px] py-[8px] relative shrink-0 w-full" data-node-id="210:1053" data-name="Header">
         <button className="border border-[var(--color-border-default,#e5e2eb)] border-solid content-stretch cursor-pointer flex items-center justify-center overflow-clip relative rounded-[20px] shrink-0 size-[40px]" data-node-id="210:1054" data-name="Back">
           <div className="relative shrink-0 size-[20px]" data-node-id="210:1055" data-name="Icon/chevron-left">
-            <img alt="" className="absolute block inset-0 max-w-none size-full" src={imgIconChevronLeft}/>
+            <AppIcon name="chevron-left" className="absolute block inset-0 max-w-none size-full" style={{width:"100%",height:"100%"}}/>
           </div>
         </button>
         <div className="content-stretch flex flex-[1_0_0] items-start justify-center min-w-px overflow-clip relative" data-node-id="210:1057" data-name="Frame">
@@ -106,7 +102,7 @@ export default function RequestPayout() {
         <div className="bg-[var(--color-bg-surface,white)] border-[1.5px] border-[var(--color-border-brand,#3e4a9c)] border-solid content-stretch flex gap-[12px] items-center overflow-clip pl-[14px] pr-[16px] py-[12px] relative rounded-[16px] shrink-0 w-full" data-node-id="210:1078" data-name="Method · bKash · 01712-•••678" data-ui-surface="card">
           <div className="bg-[var(--color-bg-bkash,#e2136e)] content-stretch flex items-center justify-center overflow-clip relative rounded-[12px] shrink-0 size-[36px]" data-node-id="210:1079" data-name="Frame">
             <div className="relative shrink-0 size-[16px]" data-node-id="210:1080" data-name="Icon/phone">
-              <img alt="" className="absolute block inset-0 max-w-none size-full" src={imgIconPhone}/>
+              <AppIcon name="phone" className="absolute block inset-0 max-w-none size-full" style={{width:"100%",height:"100%"}}/>
             </div>
           </div>
           <div className="[word-break:break-word] content-stretch flex flex-[1_0_0] flex-col gap-px items-start min-w-px overflow-clip relative whitespace-nowrap" data-node-id="210:1083" data-name="Frame">
@@ -120,7 +116,7 @@ export default function RequestPayout() {
         <div className="bg-[var(--color-bg-surface,white)] border border-[var(--color-border-default,#e5e2eb)] border-solid content-stretch flex gap-[12px] items-center overflow-clip pl-[14px] pr-[16px] py-[12px] relative rounded-[16px] shrink-0 w-full" data-node-id="210:1087" data-name="Method · Dutch-Bangla Bank ••••4821" data-ui-surface="card">
           <div className="bg-[var(--color-bg-muted,#e8e5e2)] content-stretch flex items-center justify-center overflow-clip relative rounded-[12px] shrink-0 size-[36px]" data-node-id="210:1088" data-name="Frame">
             <div className="relative shrink-0 size-[16px]" data-node-id="210:1089" data-name="Icon/bank">
-              <img alt="" className="absolute block inset-0 max-w-none size-full" src={imgIconBank}/>
+              <AppIcon name="building-columns" className="absolute block inset-0 max-w-none size-full" style={{width:"100%",height:"100%"}}/>
             </div>
           </div>
           <div className="[word-break:break-word] content-stretch flex flex-[1_0_0] flex-col gap-px items-start min-w-px overflow-clip relative whitespace-nowrap" data-node-id="210:1092" data-name="Frame">
@@ -133,7 +129,7 @@ export default function RequestPayout() {
         </div>
         <a className="content-stretch cursor-pointer flex gap-[8px] items-center overflow-clip pt-[6px] relative shrink-0" data-node-id="210:1096" data-name="Add payout account">
           <div className="relative shrink-0 size-[16px]" data-node-id="210:1097" data-name="Icon/plus">
-            <img alt="" className="absolute block inset-0 max-w-none size-full" src={imgIconPlus}/>
+            <AppIcon name="plus" className="absolute block inset-0 max-w-none size-full" style={{width:"100%",height:"100%"}}/>
           </div>
           <p className="[word-break:break-word] font-bold leading-[18px] relative shrink-0 text-[13px] text-[color:var(--color-text-brand,#323d86)] text-left whitespace-nowrap" data-node-id="210:1099" data-ui-type="label"><FlowText text="&#xA;            Add bKash or bank account&#xA;          "/></p>
         </a>
@@ -142,7 +138,7 @@ export default function RequestPayout() {
       <div className="content-stretch flex flex-col gap-[14px] items-start overflow-clip pb-[40px] px-[20px] relative shrink-0 w-full" data-node-id="210:1101" data-name="CTA">
         <div className="bg-[var(--color-bg-muted,#e8e5e2)] content-stretch flex gap-[10px] items-start overflow-clip px-[14px] py-[12px] relative rounded-[14px] shrink-0 w-full" data-node-id="210:1102" data-name="Frame">
           <div className="relative shrink-0 size-[16px]" data-node-id="210:1103" data-name="Icon/info">
-            <img alt="" className="absolute block inset-0 max-w-none size-full" src={imgIconInfo}/>
+            <AppIcon name="circle-info" className="absolute block inset-0 max-w-none size-full" style={{width:"100%",height:"100%"}}/>
           </div>
           <p className="[word-break:break-word] flex-[1_0_0] font-normal leading-[17px] min-w-px relative text-[12px] text-[color:var(--color-text-secondary,#6b6882)]" data-node-id="210:1106" data-ui-type="caption"><FlowText text="&#xA;            Our finance team reviews each request and sends the money manually, usually within 2 working days.&#xA;          "/></p>
         </div>

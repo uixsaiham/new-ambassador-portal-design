@@ -1,28 +1,14 @@
+import AppIcon from "../../../components/AppIcon";
 import { FlowText } from "../flow-runtime";
 /* Editable Figma screen. Interaction is supplied by the app-v3 flow shell. */
-const imgIconChevronRight = "/app/v3/assets/ee8bba62-6699-4d17-970a-1bdfc3cae73c.svg";
 const imgWiFi = "/app/v3/assets/1fc269d9-e6ab-4efd-8b69-188712aacba4.svg";
-const imgIconEdit = "/app/v3/assets/eb4a5c4d-3ecd-4241-87a9-349a5d11cfa1.svg";
-const imgIconUser = "/app/v3/assets/448d0a1d-9be4-4bf9-86eb-4fb66bc60e4c.svg";
-const imgIconWallet = "/app/v3/assets/991e105c-9746-482d-9dac-49f080b8dbd4.svg";
-const imgIconGlobe = "/app/v3/assets/52940aed-ed44-41b4-b067-12f092efa6ce.svg";
 const imgIconFaceId = "/app/v3/assets/77cead56-f6a3-464e-a500-f2261d1fea2f.svg";
 const imgToggle = "/app/v3/assets/7d822b30-9943-4170-8235-9dd112511fcf.svg";
-const imgIconShieldCheck = "/app/v3/assets/d616cd10-ebce-43a7-a088-49d2be234bcd.svg";
-const imgIconBell = "/app/v3/assets/858e414a-cd72-4c89-a6b7-048fa099ede4.svg";
-const imgIconHelp = "/app/v3/assets/c59c21df-c974-4c55-b721-baa8fced865b.svg";
-const imgIconInfo = "/app/v3/assets/6c93aa4d-26c5-4922-882d-46895e26eff5.svg";
-const imgIconLogout = "/app/v3/assets/00ad6d33-a4bd-4e7a-b66a-c6daa2ce092e.svg";
-const imgIconHome = "/app/v3/assets/c31b6f4f-dcf6-4d05-a17f-21ba84cd0fec.svg";
-const imgIconReferrals = "/app/v3/assets/0533df20-01c5-4f25-b4d9-42a4d18ae6d4.svg";
-const imgIconPlus = "/app/v3/assets/67ef24b2-e57c-414d-8d43-165d5e99ff0c.svg";
-const imgIconWallet1 = "/app/v3/assets/b35c163b-c122-42fd-bdfc-cedee388122f.svg";
-const imgIconProfile = "/app/v3/assets/2c9ed5a7-e305-475a-94ff-43c29a3bbacf.svg";
 function IconChevronRight({ className }: {
     className?: string;
 }) {
     return (<div className={className || "relative size-[24px]"} data-node-id="4:65" data-name="Icon/chevron-right">
-      <img alt="" className="absolute block inset-0 max-w-none size-full" src={imgIconChevronRight}/>
+      <AppIcon name="chevron-right" className="absolute block inset-0 max-w-none size-full" style={{width:"100%",height:"100%"}}/>
     </div>);
 }
 type StatusBarProps = {
@@ -63,7 +49,7 @@ export default function Profile() {
         <p className="[word-break:break-word] flex-[1_0_0] font-extrabold leading-[36px] min-w-px relative text-[30px] text-[color:var(--color-text-primary,#1a1832)] tracking-[-0.75px]" data-node-id="185:1022" data-ui-type="display"><FlowText text="&#xA;          Profile&#xA;        "/></p>
         <div className="border border-[var(--color-border-default,#e5e2eb)] border-solid content-stretch flex items-center justify-center overflow-clip relative rounded-[20px] shrink-0 size-[40px]" data-node-id="185:1023" data-name="Edit profile">
           <div className="relative shrink-0 size-[20px]" data-node-id="185:1024" data-name="Icon/edit">
-            <img alt="" className="absolute block inset-0 max-w-none size-full" src={imgIconEdit}/>
+            <AppIcon name="pen" className="absolute block inset-0 max-w-none size-full" style={{width:"100%",height:"100%"}}/>
           </div>
         </div>
       </div>
@@ -107,7 +93,7 @@ export default function Profile() {
         <div className="h-[4px] relative shrink-0 w-[10px]" data-node-id="185:1049" data-name="Gap"/>
         <div className="content-stretch flex gap-[14px] items-center overflow-clip py-[14px] relative shrink-0 w-full" data-node-id="185:1050" data-name="Row / Personal details">
           <div className="relative shrink-0 size-[20px]" data-node-id="185:1051" data-name="Icon/user">
-            <img alt="" className="absolute block inset-0 max-w-none size-full" src={imgIconUser}/>
+            <AppIcon name="user" className="absolute block inset-0 max-w-none size-full" style={{width:"100%",height:"100%"}}/>
           </div>
           <p className="[word-break:break-word] flex-[1_0_0] font-semibold leading-[21px] min-w-px relative text-[14px] text-[color:var(--color-text-primary,#1a1832)]" data-node-id="185:1054" data-ui-type="body-strong"><FlowText text="&#xA;            Personal details&#xA;          "/></p>
           <IconChevronRight className="relative shrink-0 size-[16px]"/>
@@ -115,7 +101,7 @@ export default function Profile() {
         <div className="bg-[var(--color-border-default,#e5e2eb)] h-px relative shrink-0 w-full" data-node-id="185:1057" data-name="Hairline"/>
         <a className="content-stretch cursor-pointer flex gap-[14px] items-center overflow-clip py-[14px] relative shrink-0 w-full" data-node-id="185:1058" data-name="Row / Payout methods">
           <div className="relative shrink-0 size-[20px]" data-node-id="185:1059" data-name="Icon/wallet">
-            <img alt="" className="absolute block inset-0 max-w-none size-full" src={imgIconWallet}/>
+            <AppIcon name="wallet" className="absolute block inset-0 max-w-none size-full" style={{width:"100%",height:"100%"}}/>
           </div>
           <p className="[word-break:break-word] flex-[1_0_0] font-semibold leading-[21px] min-w-px relative text-[14px] text-[color:var(--color-text-primary,#1a1832)] text-left" data-node-id="185:1063" data-ui-type="body-strong"><FlowText text="&#xA;            Payout methods&#xA;          "/></p>
           <p className="[word-break:break-word] font-normal leading-[21px] relative shrink-0 text-[14px] text-[color:var(--color-text-tertiary,#9895aa)] text-left whitespace-nowrap" data-node-id="185:1064" data-ui-type="body"><FlowText text="&#xA;            bKash&#xA;          "/></p>
@@ -124,7 +110,7 @@ export default function Profile() {
         <div className="bg-[var(--color-border-default,#e5e2eb)] h-px relative shrink-0 w-full" data-node-id="185:1067" data-name="Hairline"/>
         <div className="content-stretch flex gap-[14px] items-center overflow-clip py-[14px] relative shrink-0 w-full" data-node-id="185:1068" data-name="Row / Language">
           <div className="relative shrink-0 size-[20px]" data-node-id="185:1069" data-name="Icon/globe">
-            <img alt="" className="absolute block inset-0 max-w-none size-full" src={imgIconGlobe}/>
+            <AppIcon name="globe" className="absolute block inset-0 max-w-none size-full" style={{width:"100%",height:"100%"}}/>
           </div>
           <p className="[word-break:break-word] flex-[1_0_0] font-semibold leading-[21px] min-w-px relative text-[14px] text-[color:var(--color-text-primary,#1a1832)]" data-node-id="185:1072" data-ui-type="body-strong"><FlowText text="&#xA;            Language&#xA;          "/></p>
           <p className="[word-break:break-word] font-normal leading-[21px] relative shrink-0 text-[14px] text-[color:var(--color-text-tertiary,#9895aa)] whitespace-nowrap" data-node-id="185:1073" data-ui-type="body"><FlowText text="&#xA;            English&#xA;          "/></p>
@@ -146,7 +132,7 @@ export default function Profile() {
         <div className="bg-[var(--color-border-default,#e5e2eb)] h-px relative shrink-0 w-full" data-node-id="185:1092" data-name="Hairline"/>
         <div className="content-stretch flex gap-[14px] items-center overflow-clip py-[14px] relative shrink-0 w-full" data-node-id="185:1093" data-name="Row / Confirm payouts with Face ID">
           <div className="relative shrink-0 size-[20px]" data-node-id="185:1094" data-name="Icon/shield-check">
-            <img alt="" className="absolute block inset-0 max-w-none size-full" src={imgIconShieldCheck}/>
+            <AppIcon name="shield-halved" className="absolute block inset-0 max-w-none size-full" style={{width:"100%",height:"100%"}}/>
           </div>
           <p className="[word-break:break-word] flex-[1_0_0] font-semibold leading-[21px] min-w-px relative text-[14px] text-[color:var(--color-text-primary,#1a1832)]" data-node-id="185:1097" data-ui-type="body-strong"><FlowText text="&#xA;            Confirm payout requests with Face ID&#xA;          "/></p>
           <div className="h-[28px] relative shrink-0 w-[46px]" data-node-id="185:1098" data-name="Toggle">
@@ -156,7 +142,7 @@ export default function Profile() {
         <div className="bg-[var(--color-border-default,#e5e2eb)] h-px relative shrink-0 w-full" data-node-id="185:1100" data-name="Hairline"/>
         <div className="content-stretch flex gap-[14px] items-center overflow-clip py-[14px] relative shrink-0 w-full" data-node-id="185:1101" data-name="Row / Push notifications">
           <div className="relative shrink-0 size-[20px]" data-node-id="185:1102" data-name="Icon/bell">
-            <img alt="" className="absolute block inset-0 max-w-none size-full" src={imgIconBell}/>
+            <AppIcon name="bell" className="absolute block inset-0 max-w-none size-full" style={{width:"100%",height:"100%"}}/>
           </div>
           <p className="[word-break:break-word] flex-[1_0_0] font-semibold leading-[21px] min-w-px relative text-[14px] text-[color:var(--color-text-primary,#1a1832)]" data-node-id="185:1105" data-ui-type="body-strong"><FlowText text="&#xA;            Push notifications&#xA;          "/></p>
           <div className="h-[28px] relative shrink-0 w-[46px]" data-node-id="185:1106" data-name="Toggle">
@@ -169,7 +155,7 @@ export default function Profile() {
         <div className="h-[4px] relative shrink-0 w-[10px]" data-node-id="185:1110" data-name="Gap"/>
         <div className="content-stretch flex gap-[14px] items-center overflow-clip py-[14px] relative shrink-0 w-full" data-node-id="185:1111" data-name="Row / Help centre">
           <div className="relative shrink-0 size-[20px]" data-node-id="185:1112" data-name="Icon/help">
-            <img alt="" className="absolute block inset-0 max-w-none size-full" src={imgIconHelp}/>
+            <AppIcon name="circle-question" className="absolute block inset-0 max-w-none size-full" style={{width:"100%",height:"100%"}}/>
           </div>
           <p className="[word-break:break-word] flex-[1_0_0] font-semibold leading-[21px] min-w-px relative text-[14px] text-[color:var(--color-text-primary,#1a1832)]" data-node-id="185:1115" data-ui-type="body-strong"><FlowText text="&#xA;            Help centre&#xA;          "/></p>
           <IconChevronRight className="relative shrink-0 size-[16px]"/>
@@ -177,7 +163,7 @@ export default function Profile() {
         <div className="bg-[var(--color-border-default,#e5e2eb)] h-px relative shrink-0 w-full" data-node-id="185:1118" data-name="Hairline"/>
         <div className="content-stretch flex gap-[14px] items-center overflow-clip py-[14px] relative shrink-0 w-full" data-node-id="185:1119" data-name="Row / Terms & privacy">
           <div className="relative shrink-0 size-[20px]" data-node-id="185:1120" data-name="Icon/info">
-            <img alt="" className="absolute block inset-0 max-w-none size-full" src={imgIconInfo}/>
+            <AppIcon name="circle-info" className="absolute block inset-0 max-w-none size-full" style={{width:"100%",height:"100%"}}/>
           </div>
           <p className="[word-break:break-word] flex-[1_0_0] font-semibold leading-[21px] min-w-px relative text-[14px] text-[color:var(--color-text-primary,#1a1832)]" data-node-id="185:1123" data-ui-type="body-strong"><FlowText text="Terms & privacy"/></p>
           <IconChevronRight className="relative shrink-0 size-[16px]"/>
@@ -187,7 +173,7 @@ export default function Profile() {
         <div className="bg-[var(--color-border-default,#e5e2eb)] h-px relative shrink-0 w-full" data-node-id="185:1127" data-name="Hairline"/>
         <div className="content-stretch flex gap-[14px] items-center overflow-clip py-[16px] relative shrink-0 w-full" data-node-id="185:1128" data-name="Log out">
           <div className="relative shrink-0 size-[20px]" data-node-id="185:1129" data-name="Icon/logout">
-            <img alt="" className="absolute block inset-0 max-w-none size-full" src={imgIconLogout}/>
+            <AppIcon name="right-from-bracket" className="absolute block inset-0 max-w-none size-full" style={{width:"100%",height:"100%"}}/>
           </div>
           <p className="[word-break:break-word] font-semibold leading-[21px] relative shrink-0 text-[14px] text-[color:var(--color-text-danger,#c62828)] text-left whitespace-nowrap" data-node-id="185:1131" data-ui-type="body-strong"><FlowText text="&#xA;            Log out&#xA;          "/></p>
         </div>
@@ -198,20 +184,20 @@ export default function Profile() {
         <div className="absolute backdrop-blur-[12px] bg-[var(--surface\/glass,rgba(255,255,255,0.82))] border border-[rgba(255,255,255,0.55)] border-solid content-stretch drop-shadow-[0px_10px_15px_rgba(13,15,38,0.14)] flex items-start left-[20px] p-[6px] rounded-[34px] top-[4px]" data-node-id="I200:7707;194:8122" data-name="Glass Pill">
           <a className="content-stretch cursor-pointer flex flex-col gap-[3px] h-[56px] items-center justify-center overflow-clip relative rounded-[28px] shrink-0 w-[69.6px]" data-node-id="I200:7707;194:8123" data-name="Tab/Home">
             <div className="relative shrink-0 size-[24px]" data-node-id="I200:7707;198:647" data-name="Icon/home">
-              <img alt="" className="absolute block inset-0 max-w-none size-full" src={imgIconHome}/>
+              <AppIcon name="house" className="absolute block inset-0 max-w-none size-full" style={{width:"100%",height:"100%"}}/>
             </div>
             <p className="[word-break:break-word] font-medium leading-[12px] relative shrink-0 text-[#4a4d66] text-[11px] text-left whitespace-nowrap" data-node-id="I200:7707;194:8125" data-ui-type="caption"><FlowText text="&#xA;              Home&#xA;            "/></p>
           </a>
           <a className="content-stretch cursor-pointer flex flex-col gap-[3px] h-[56px] items-center justify-center overflow-clip relative rounded-[28px] shrink-0 w-[69.6px]" data-node-id="I200:7707;194:8126" data-name="Tab/Referrals">
             <div className="relative shrink-0 size-[24px]" data-node-id="I200:7707;198:649" data-name="Icon/referrals">
-              <img alt="" className="absolute block inset-0 max-w-none size-full" src={imgIconReferrals}/>
+              <AppIcon name="user-group" className="absolute block inset-0 max-w-none size-full" style={{width:"100%",height:"100%"}}/>
             </div>
             <p className="[word-break:break-word] font-medium leading-[12px] relative shrink-0 text-[#4a4d66] text-[11px] text-left whitespace-nowrap" data-node-id="I200:7707;194:8128" data-ui-type="caption"><FlowText text="&#xA;              Referrals&#xA;            "/></p>
           </a>
           <div className="content-stretch flex flex-col gap-[8px] h-[56px] items-center justify-center relative shrink-0 w-[69.6px]" data-node-id="I200:7707;215:10260" data-name="Tab/Refer">
             <div className="-translate-x-1/2 absolute border-4 border-solid border-white content-stretch flex items-center justify-center left-1/2 overflow-clip rounded-[30px] shadow-[0px_8px_18px_0px_rgba(235,110,41,0.4)] size-[60px] top-[-34px]" data-node-id="I200:7707;215:10261" style={{ backgroundImage: "linear-gradient(135deg, rgb(250, 148, 77) 0%, rgb(227, 92, 26) 71.429%)" }} data-name="Refer button">
               <div className="relative shrink-0 size-[28px]" data-node-id="I200:7707;215:10262" data-name="Icon/plus">
-                <img alt="" className="absolute block inset-0 max-w-none size-full" src={imgIconPlus}/>
+                <AppIcon name="plus" className="absolute block inset-0 max-w-none size-full" style={{width:"100%",height:"100%"}}/>
               </div>
             </div>
             <div className="relative shrink-0 size-[24px]" data-node-id="I200:7707;215:10263" data-name="Icon slot"/>
@@ -219,13 +205,13 @@ export default function Profile() {
           </div>
           <a className="content-stretch cursor-pointer flex flex-col gap-[3px] h-[56px] items-center justify-center overflow-clip relative rounded-[28px] shrink-0 w-[69.6px]" data-node-id="I200:7707;194:8129" data-name="Tab/Wallet">
             <div className="relative shrink-0 size-[24px]" data-node-id="I200:7707;198:654" data-name="Icon/wallet">
-              <img alt="" className="absolute block inset-0 max-w-none size-full" src={imgIconWallet1}/>
+              <AppIcon name="wallet" className="absolute block inset-0 max-w-none size-full" style={{width:"100%",height:"100%"}}/>
             </div>
             <p className="[word-break:break-word] font-medium leading-[12px] relative shrink-0 text-[#4a4d66] text-[11px] text-left whitespace-nowrap" data-node-id="I200:7707;194:8131" data-ui-type="caption"><FlowText text="&#xA;              Wallet&#xA;            "/></p>
           </a>
           <div className="bg-[#dbdded] content-stretch flex flex-col gap-[3px] h-[56px] items-center justify-center overflow-clip relative rounded-[28px] shrink-0 w-[69.6px]" data-node-id="I200:7707;194:8132" data-name="Tab/Profile">
             <div className="relative shrink-0 size-[24px]" data-node-id="I200:7707;198:658" data-name="Icon/profile">
-              <img alt="" className="absolute block inset-0 max-w-none size-full" src={imgIconProfile}/>
+              <AppIcon name="user" className="absolute block inset-0 max-w-none size-full" style={{width:"100%",height:"100%"}}/>
             </div>
             <p className="[word-break:break-word] font-bold leading-[12px] relative shrink-0 text-[#283270] text-[11px] tracking-[0.1px] whitespace-nowrap" data-node-id="I200:7707;194:8134" data-ui-type="caption"><FlowText text="&#xA;              Profile&#xA;            "/></p>
           </div>

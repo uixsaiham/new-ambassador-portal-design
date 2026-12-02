@@ -1,9 +1,7 @@
+import AppIcon from "../../../components/AppIcon";
 import { FlowText } from "../flow-runtime";
 /* Editable Figma screen. Interaction is supplied by the app-v3 flow shell. */
 const imgWiFi = "/app/v3/assets/7195b726-8271-4e84-9fb1-c16053c31645.svg";
-const imgIconX = "/app/v3/assets/7d136515-0b5b-4c2c-aa05-394e04c65cb6.svg";
-const imgIconClock = "/app/v3/assets/ff069d57-67d1-4757-992c-fad634b9e275.svg";
-const imgIconCheck = "/app/v3/assets/362a4aaf-20fb-46d4-8dda-46cdc404959f.svg";
 const imgFrame1 = "/app/v3/assets/64b73a63-6b32-4a20-881f-1b956084b0d5.svg";
 type StatusBarProps = {
     className?: string;
@@ -42,7 +40,7 @@ export default function RequestUnderReview() {
       <div className="content-stretch flex gap-[10px] items-center overflow-clip px-[20px] py-[8px] relative shrink-0 w-full" data-node-id="210:1285" data-name="Header">
         <a className="border border-[var(--color-border-default,#e5e2eb)] border-solid content-stretch cursor-pointer flex items-center justify-center overflow-clip relative rounded-[20px] shrink-0 size-[40px]" data-node-id="210:1286" data-name="Close">
           <div className="relative shrink-0 size-[20px]" data-node-id="210:1287" data-name="Icon/x">
-            <img alt="" className="absolute block inset-0 max-w-none size-full" src={imgIconX}/>
+            <AppIcon name="xmark" className="absolute block inset-0 max-w-none size-full" style={{width:"100%",height:"100%"}}/>
           </div>
         </a>
         <div className="content-stretch flex flex-[1_0_0] items-start justify-center min-w-px overflow-clip relative" data-node-id="210:1289" data-name="Frame">
@@ -53,7 +51,7 @@ export default function RequestUnderReview() {
       <a className="content-stretch cursor-pointer flex flex-col gap-[8px] items-center overflow-clip px-[20px] py-[22px] relative shrink-0 w-full" data-node-id="210:1292" data-name="Status">
         <div className="bg-[var(--color-bg-accent-soft,#fef2ea)] content-stretch flex items-center justify-center overflow-clip relative rounded-[34px] shadow-[0px_0px_0px_12px_rgba(234,109,40,0.14)] shrink-0 size-[68px]" data-node-id="210:1293" data-name="Frame">
           <div className="relative shrink-0 size-[30px]" data-node-id="210:1294" data-name="Icon/clock">
-            <img alt="" className="absolute block inset-0 max-w-none size-full" src={imgIconClock}/>
+            <AppIcon name="clock" className="absolute block inset-0 max-w-none size-full" style={{width:"100%",height:"100%"}}/>
           </div>
         </div>
         <div className="h-[4px] relative shrink-0 w-[10px]" data-node-id="210:1297" data-name="Gap"/>
@@ -72,7 +70,7 @@ export default function RequestUnderReview() {
           <div className="content-stretch flex flex-col items-center overflow-clip relative self-stretch shrink-0" data-node-id="210:1304" data-name="Frame">
             <div className="bg-[var(--color-icon-success,#15803d)] content-stretch flex items-center justify-center overflow-clip relative rounded-[11px] shrink-0 size-[22px]" data-node-id="210:1305" data-name="Frame">
               <div className="relative shrink-0 size-[12px]" data-node-id="210:1306" data-name="Icon/check">
-                <img alt="" className="absolute block inset-0 max-w-none size-full" src={imgIconCheck}/>
+                <AppIcon name="check" className="absolute block inset-0 max-w-none size-full" style={{width:"100%",height:"100%"}}/>
               </div>
             </div>
             <div className="bg-[var(--color-border-default,#e5e2eb)] flex-[1_0_0] min-h-px relative w-[2px]" data-node-id="210:1308" data-name="Rectangle"/>

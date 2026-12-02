@@ -99,13 +99,6 @@
 /* Pill shape for the share sheet Copy action. */
 .mobile-ui [data-name="Button · Copy"]{border-radius:999px}
 
-/* One rounded arrow silhouette for all directional navigation icons. */
-.mobile-ui :is([data-name^="Icon/arrow-"],[data-name^="Icon/chevron-"],[data-brand-arrow]){display:inline-block;position:relative;width:20px;height:20px;flex-shrink:0;color:inherit}
-.mobile-ui :is([data-name^="Icon/arrow-"],[data-name^="Icon/chevron-"])>img{visibility:hidden}
-.mobile-ui :is([data-name^="Icon/arrow-"],[data-name^="Icon/chevron-"],[data-brand-arrow])::after{content:"";position:absolute;inset:0;background:currentColor;mask:url('/app/v3/brand-arrow.svg') center/contain no-repeat}
-.mobile-ui :is([data-name="Icon/arrow-left"],[data-name="Icon/chevron-left"])::after{transform:rotate(180deg)}
-.mobile-ui :is([data-name="Icon/arrow-down"],[data-name="Icon/chevron-down"])::after{transform:rotate(90deg)}
-.mobile-ui :is([data-name="Icon/arrow-up"],[data-name="Icon/chevron-up"])::after{transform:rotate(-90deg)}
 .mobile-ui :is(button,[data-ui-button],[data-name^="Button · "]){border-radius:999px!important}
 
 /* Shared action heights, including authentication and modal actions. */
@@ -189,3 +182,175 @@
 .mobile-ui [data-auth-mode] :is(div,span):has(>input):focus-within{border-color:#9A9FBC!important;box-shadow:none!important;outline:none!important}
 .mobile-ui :is(input:not([type=checkbox]):not([type=radio]),select,textarea):focus{border-color:#9A9FBC;box-shadow:none!important;outline:none!important}
 .mobile-ui div:has(>[data-flow-input]){border-width:1px!important}
+
+/* Campaign sharing: full backdrop and readable campaign context. */
+.mobile-ui [data-flow-screen=ShareSheet] [data-name=Dim]{border-radius:0!important;inset:0;width:100%;height:100%}
+.mobile-ui [data-flow-screen=ShareSheet] [data-node-id="179:779"]{inset:0;width:100%;height:100%}
+.mobile-ui [data-flow-screen=ShareSheet] [data-name=Sheet]{top:auto;bottom:0;width:100%;max-height:calc(100% - 70px);overflow-y:auto;overscroll-behavior:contain;padding-bottom:44px}
+.mobile-ui [data-flow-screen=ShareSheet] [data-node-id="179:802"]{align-items:flex-start;gap:12px;overflow:visible}
+.mobile-ui [data-flow-screen=ShareSheet] [data-node-id="179:803"]{min-width:0;white-space:normal;overflow:visible}
+.mobile-ui [data-flow-screen=ShareSheet] [data-node-id="179:805"]{width:100%;white-space:normal;overflow-wrap:anywhere;flex-shrink:1}
+.mobile-ui [data-flow-screen=ShareSheet] [data-name=Close]{flex-shrink:0}
+
+/* Editable share message with a visible character budget. */
+.mobile-ui [data-flow-screen=ShareSheet] [data-name=Message]{padding:0;overflow:visible;border:0;background:transparent}
+.mobile-ui .campaign-message-editor{width:100%;padding:16px;border:1px solid var(--ui-brand,#283270);border-radius:16px;background:var(--ui-surface,#fff);box-sizing:border-box}
+.mobile-ui .campaign-message-editor:focus-within{outline:2px solid #c9cde6;outline-offset:2px}
+.mobile-ui .campaign-message-editor textarea{display:block;box-sizing:border-box;width:100%;min-height:144px;padding:0;border:0;outline:0;resize:none;background:transparent;color:var(--ui-text,#1a1832);font:inherit;font-size:14px;line-height:22px}
+.mobile-ui .campaign-message-footer{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:12px;color:var(--color-text-tertiary,#9895aa);font-size:12px;line-height:18px}
+.mobile-ui .campaign-message-footer label{display:flex;align-items:center;cursor:text;color:var(--color-text-secondary,#6b6882)}
+
+.mobile-ui [data-flow-screen=ShareSheet] [data-name=Language]{display:none}
+
+/* News, events and private ambassador incentives. */
+.mobile-ui .opportunity-detail{background:var(--ui-page,#faf8f6);min-height:100%;width:100%;padding-bottom:110px;color:var(--ui-text,#1a1832)}
+.mobile-ui .opportunity-hero{height:290px;position:relative;flex-shrink:0}
+.mobile-ui .opportunity-hero>img{height:100%;width:100%;object-fit:cover}
+.mobile-ui .opportunity-nav{position:absolute;inset:66px 20px auto;display:flex;justify-content:space-between}
+.mobile-ui .opportunity-nav button{width:44px;height:44px;background:white;border:1px solid #e5e2eb;color:#283270;font-size:22px}
+.mobile-ui .opportunity-badge{position:absolute;left:20px;bottom:20px;border-radius:999px;background:white;color:#283270;padding:7px 12px;font-size:12px}
+.mobile-ui .opportunity-body{padding:24px 20px;display:flex;flex-direction:column;gap:24px}
+.mobile-ui .opportunity-tabs{display:flex;background:#e8e5e2;border-radius:999px;padding:4px;gap:4px}
+.mobile-ui .opportunity-tabs button{flex:1;min-height:40px;font-size:13px;font-weight:600;color:#6b6882;background:transparent;border:0}
+.mobile-ui .opportunity-tabs button[aria-pressed=true]{background:#283270;color:white}
+.mobile-ui .opportunity-eyebrow{font-size:11px;line-height:16px;letter-spacing:.6px;font-weight:600;color:#6b6882}
+.mobile-ui .opportunity-body h1{font-size:26px;line-height:32px;letter-spacing:-.65px;font-weight:800;margin:8px 0 12px}
+.mobile-ui .opportunity-body h2{font-size:18px;line-height:26px;font-weight:700;margin:8px 0 12px}
+.mobile-ui .opportunity-body p,.mobile-ui .opportunity-body li,.mobile-ui .opportunity-body blockquote{font-size:14px;line-height:22px}
+.mobile-ui .opportunity-body header>p:last-child{color:#6b6882}
+.mobile-ui .opportunity-facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;padding-bottom:24px;border-bottom:1px solid #e5e2eb}
+.mobile-ui .opportunity-facts dt{font-size:12px;color:#9895aa;margin-bottom:4px}
+.mobile-ui .opportunity-facts dd{font-size:13px;line-height:20px;font-weight:600;overflow-wrap:anywhere}
+.mobile-ui .opportunity-section ul{list-style:none;padding:0;display:flex;flex-direction:column;gap:12px}
+.mobile-ui .opportunity-section li{display:flex;gap:10px}
+.mobile-ui .opportunity-section li>span{color:#283270}
+.mobile-ui .ambassador-reward{padding:20px;border:1px solid #d9dcec;border-radius:20px;background:#f0f1f8}
+.mobile-ui .ambassador-reward .opportunity-eyebrow{display:flex;justify-content:space-between;align-items:center;color:#283270}
+.mobile-ui .ambassador-reward .opportunity-eyebrow>span{background:white;padding:4px 8px;border-radius:999px;font-size:10px}
+.mobile-ui .reward-total{margin:20px 0;display:flex;flex-direction:column;gap:4px}
+.mobile-ui .reward-total strong{font-size:30px;font-weight:800;color:#283270}
+.mobile-ui .reward-total span,.mobile-ui .reward-progress-label,.mobile-ui .reward-milestones{font-size:12px;line-height:20px}
+.mobile-ui .reward-progress-label,.mobile-ui .reward-milestones{display:flex;justify-content:space-between;gap:12px}
+.mobile-ui .reward-progress-label{flex-wrap:wrap}
+.mobile-ui .ambassador-reward progress{display:block;width:100%;height:8px;margin:10px 0;accent-color:#283270;border:0;border-radius:999px;overflow:hidden}
+.mobile-ui .reward-milestones{margin-top:16px}
+.mobile-ui .reward-milestones b{font-size:17px;color:#283270}
+.mobile-ui .reward-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:20px 0;padding:16px 0;border-block:1px solid #d9dcec}
+.mobile-ui .reward-stats span{font-size:11px;line-height:17px;display:flex;flex-direction:column;gap:4px}
+.mobile-ui .reward-stats b{font-size:20px}
+.mobile-ui .ambassador-reward .reward-note{font-size:12px;line-height:19px;color:#6b6882;margin-top:12px}
+.mobile-ui .opportunity-section blockquote{border-left:3px solid #f46b22;padding-left:14px;margin:12px 0}
+.mobile-ui .opportunity-copy{background:transparent;color:#283270;border:0;padding:8px 0;font-size:13px;font-weight:600}
+.mobile-ui .opportunity-cta{position:sticky;bottom:0;display:flex;flex-direction:column;gap:10px;padding:16px 20px 32px;background:#faf8f6;border-top:1px solid #e5e2eb;margin-bottom:-110px}
+.mobile-ui .opportunity-cta>span{font-size:12px;color:#6b6882;text-align:center}
+
+.mobile-ui .opportunity-list-tabs{width:100%;padding:16px 20px 24px}
+.mobile-ui [data-content-kind]:not([data-content-kind=campaign])>[data-name=Sub],.mobile-ui [data-content-kind]:not([data-content-kind=campaign])>[data-name=Filters],.mobile-ui [data-content-kind]:not([data-content-kind=campaign])>[data-name="Closing soon"],.mobile-ui [data-content-kind]:not([data-content-kind=campaign])>[data-name="More"]{display:none}
+.mobile-ui .opportunity-list{width:100%;padding:0 20px 24px}
+.mobile-ui .opportunity-list>p{font-size:14px;line-height:22px;color:#6b6882;margin-bottom:20px}
+.mobile-ui button.opportunity-list-card{width:100%;text-align:left;background:white;border:1px solid #e5e2eb;border-radius:20px!important;padding:20px;color:#1a1832}
+.mobile-ui .opportunity-list-card h2{font-size:20px;line-height:28px;font-weight:700;margin:8px 0}
+.mobile-ui .opportunity-list-card p{font-size:13px;line-height:21px;color:#6b6882}
+.mobile-ui .opportunity-list-reward{display:flex;flex-direction:column;gap:6px;background:#f0f1f8;border-radius:12px;padding:14px;margin-top:16px;font-size:12px;line-height:19px;color:#283270}
+.mobile-ui .opportunity-list-link{display:block;margin-top:20px;font-size:13px;font-weight:600;color:#283270}
+
+.mobile-ui article.opportunity-list-card{padding:20px;margin-bottom:20px;border:1px solid #e5e2eb;border-radius:20px;background:#fff}
+.mobile-ui .event-list-image{width:100%;height:auto;max-height:200px;object-fit:contain;margin-bottom:16px;border-radius:12px;background:#f0f1f8}
+.mobile-ui .opportunity-detail:has(.event-sessions) .opportunity-hero>img{object-fit:contain;background:#e8e5e2}
+.mobile-ui .event-sessions>div:not(.event-destinations){padding:16px;margin-bottom:12px;border:1px solid #e5e2eb;border-radius:16px;background:white}
+.mobile-ui .event-sessions h3{font-size:14px;font-weight:700;margin-bottom:8px}
+.mobile-ui .event-sessions p{margin:6px 0;color:#6b6882}
+.mobile-ui .event-destinations{display:flex;flex-wrap:wrap;gap:8px}
+.mobile-ui .event-destinations span{padding:6px 10px;border-radius:999px;background:#e6e8f4;color:#283270;font-size:12px}
+.mobile-ui .event-sessions a{font-size:13px;color:#283270;text-decoration:underline}
+.mobile-ui .opportunity-detail:has(.event-sessions) .opportunity-facts{grid-template-columns:1fr}
+
+.mobile-ui .event-details-button{height:48px!important;min-height:48px!important;width:100%;max-width:100%;margin:20px 0 0;gap:8px;border:1px solid var(--ui-accent,#f46b22);text-align:center}
+
+.mobile-ui .events-news-page{padding-top:70px;background:var(--ui-page);min-height:100%;width:100%}
+.mobile-ui .events-news-header{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:0 20px 24px}
+.mobile-ui .events-news-header h1{font-size:28px;line-height:36px;font-weight:800;letter-spacing:-.7px}
+.mobile-ui .events-news-header button{display:grid;place-items:center;width:44px;height:44px;flex-shrink:0;background:transparent;border:1px solid #e5e2eb;color:#283270}
+
+.mobile-ui .events-news-filters{display:flex;gap:8px;width:100%;padding:0 20px 20px;overflow-x:auto;scrollbar-width:none}
+.mobile-ui .events-news-filters button{flex:1;flex-shrink:0;min-height:40px;min-width:fit-content;padding:8px 14px;border:1px solid #e5e2eb;background:transparent;color:#6b6882;font-size:13px;line-height:20px;font-weight:600;white-space:nowrap}
+.mobile-ui .events-news-filters button[aria-pressed=true]{background:#283270;border-color:#283270;color:white}
+.mobile-ui .events-news-empty{padding:28px 20px;text-align:center;border:1px solid #e5e2eb;border-radius:20px;background:white}
+.mobile-ui .events-news-empty>.app-icon{font-size:28px;color:#283270;margin-bottom:12px}
+.mobile-ui .events-news-empty h2{font-size:18px;line-height:26px;font-weight:700;margin-bottom:8px}
+.mobile-ui .events-news-empty p{font-size:14px;line-height:22px;color:#6b6882;margin-bottom:20px}
+.mobile-ui .events-news-empty button{margin-inline:auto}
+
+/* Share destinations: equal columns and legible Hugeicons on brand circles. */
+.mobile-ui [data-flow-screen=ShareSheet] [data-name=Channels]{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;overflow:visible}
+.mobile-ui [data-flow-screen=ShareSheet] [data-name^="Channel · "]{width:100%;min-width:0;overflow:visible;align-items:center}
+.mobile-ui [data-flow-screen=ShareSheet] [data-name=Channels] [data-name^="Icon/"]{width:24px;height:24px;color:var(--ui-text,#1a1832)}
+.mobile-ui [data-flow-screen=ShareSheet] [data-name=Channels] .app-icon{font-size:24px;line-height:1;vertical-align:0}
+.mobile-ui [data-flow-screen=ShareSheet] [data-name=Channels] .app-icon svg{display:block;width:24px;height:24px}
+.mobile-ui [data-flow-screen=ShareSheet] [data-name="Channel · WhatsApp"] [data-name^="Icon/"],.mobile-ui [data-flow-screen=ShareSheet] [data-name="Channel · Messenger"] [data-name^="Icon/"]{color:#fff}
+
+.mobile-ui .opportunity-cta [data-ui-button="primary"]{width:100%;height:48px!important;min-height:48px!important;display:flex;align-items:center;justify-content:center;gap:8px;padding:0 20px}
+.mobile-ui .opportunity-cta [data-ui-button="primary"] .app-icon{font-size:20px;line-height:1;vertical-align:0}
+.mobile-ui .opportunity-cta [data-ui-button="primary"] .app-icon svg{display:block;width:20px;height:20px}
+
+/* One copy control treatment, with transient success feedback. */
+.mobile-ui .copy-feedback{display:inline-flex;align-items:center;justify-content:center;gap:8px;white-space:nowrap;color:inherit;line-height:20px}
+.mobile-ui .copy-feedback .app-icon{width:20px;height:20px;font-size:20px;line-height:1;vertical-align:0;flex-shrink:0}
+.mobile-ui .copy-feedback .app-icon svg{display:block;width:20px;height:20px}
+.mobile-ui :is(.copy-action,[data-copy-action=true]){display:flex;align-items:center;justify-content:center;gap:8px;height:48px!important;min-height:48px!important;padding:0 16px!important;flex-shrink:0}
+.mobile-ui .opportunity-copy.copy-action{margin-top:16px;border:1px solid #c9cde6}
+
+/* New referrals: readable card content without the global pill-button radius. */
+.mobile-ui .flow-new-referrals{padding:24px 20px 0}
+.mobile-ui .flow-new-referrals h2{margin-bottom:12px}
+.mobile-ui .flow-referral-row{display:grid;grid-template-columns:40px minmax(0,1fr) 20px;align-items:start;gap:12px;width:100%;padding:16px;margin:0 0 12px;background:#fff;border:1px solid var(--ui-border,#e5e2eb);border-radius:16px!important;text-align:left}
+.mobile-ui .flow-referral-avatar{width:40px;height:40px;margin-top:2px}
+.mobile-ui .flow-referral-content{min-width:0}
+.mobile-ui .flow-referral-row strong{font-size:14px;line-height:20px;font-weight:600;overflow-wrap:anywhere}
+.mobile-ui .flow-referral-row small{font-size:12px;line-height:18px;white-space:normal;overflow:visible;text-overflow:clip;overflow-wrap:anywhere;color:var(--ui-secondary,#6b6882)}
+.mobile-ui .flow-referral-course{margin-top:3px}
+.mobile-ui .flow-referral-meta{display:flex;align-items:center;flex-wrap:wrap;gap:6px 8px;margin-top:10px}
+.mobile-ui .flow-referral-status{padding:3px 8px;border-radius:999px;background:#e6e8f4;color:#283270;font-size:11px;line-height:16px;font-weight:600}
+.mobile-ui .flow-mini-progress{width:100%;max-width:160px;margin-top:12px;gap:4px}
+.mobile-ui .flow-mini-progress i{height:4px}
+.mobile-ui .flow-referral-arrow{font-size:20px;color:#283270;margin-top:10px}
+
+/* Single-step introduction form, adapted to the mobile canvas. */
+.mobile-ui .refer-form-screen{padding-top:54px;padding-bottom:36px;background:#fff;min-height:100%;width:100%}
+.mobile-ui .refer-form-header{position:relative;display:flex;align-items:flex-start;gap:14px;padding:24px 44px 24px 20px;background:linear-gradient(115deg,#f7f5fb,#fffaf5);border-bottom:1px solid #e5e2eb}
+.mobile-ui .refer-form-symbol{display:grid;place-items:center;flex-shrink:0;width:44px;height:44px;border:1px solid #ded9ef;border-radius:10px;background:#fff;color:#747ab6;font-size:23px}
+.mobile-ui .refer-form-header h1{font-size:24px;line-height:30px;font-weight:800;letter-spacing:-.7px;color:#2b2b43}
+.mobile-ui .refer-form-header p{margin-top:6px;font-size:13px;line-height:20px;color:#93899f}
+.mobile-ui .refer-form-close{position:absolute;right:10px;top:18px;display:grid;place-items:center;width:32px;height:32px;border:0;background:transparent;color:#a499b0;font-size:18px}
+.mobile-ui .refer-form{display:grid;grid-template-columns:minmax(0,1fr);gap:20px;padding:24px 20px 32px}
+.mobile-ui .refer-form-field{display:block;min-width:0;color:#777087;font-size:13px;line-height:20px;font-weight:600}
+.mobile-ui .refer-required{color:#f46b22}
+.mobile-ui .refer-form-field input,.mobile-ui .refer-form-field select{display:block;width:100%;height:48px;box-sizing:border-box;margin-top:8px;padding:0 14px;border:1px solid #ded9ed;border-radius:10px;background:white;color:#2b2b43;font-family:inherit;font-size:14px;font-weight:400;outline:none}
+.mobile-ui .refer-form-field input::placeholder{color:#a69bb5;opacity:1}
+.mobile-ui .refer-form-field input:focus,.mobile-ui .refer-form-field select:focus{border-color:#747ab6;box-shadow:0 0 0 3px #747ab61a}
+.mobile-ui .refer-counsellor-select{display:block;position:relative}
+.mobile-ui .refer-counsellor-select select{appearance:none;padding-right:40px}
+.mobile-ui .refer-counsellor-select>.app-icon{position:absolute;right:14px;top:16px;color:#93899f;pointer-events:none}
+.mobile-ui .refer-form-consent{display:flex;align-items:flex-start;gap:12px;padding:16px;border:1px solid #eeebf4;border-radius:12px;background:#faf9fc;font-size:12px;line-height:21px;color:#93899f}
+.mobile-ui .refer-form-consent input{appearance:auto;width:18px;height:18px;flex-shrink:0;margin-top:2px;accent-color:#283270;cursor:pointer}
+.mobile-ui .refer-form-consent a{color:#5964a6;font-weight:600;text-decoration:none}
+.mobile-ui .refer-form-consent a:hover{text-decoration:underline}
+.mobile-ui .refer-form-footer{border-top:1px solid #eeebf4;padding-top:20px}
+.mobile-ui .refer-form-footer>p{display:flex;align-items:center;gap:8px;margin-bottom:16px;color:#a398b0;font-size:11px;line-height:18px}
+.mobile-ui .refer-form-footer>div{display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px}
+.mobile-ui .refer-form-footer [data-ui-button]{height:48px!important;min-height:48px!important;display:flex;align-items:center;justify-content:center;gap:10px;padding-inline:16px}
+.mobile-ui .refer-form-footer [data-ui-button] .app-icon{font-size:18px}
+
+.mobile-ui .referral-documents-action{width:100%;padding:20px}.mobile-ui .referral-documents-action button{width:100%;display:flex;align-items:center;justify-content:center;gap:8px;height:48px!important;min-height:48px!important}
+
+.mobile-ui .refer-form-footer [data-ui-button="secondary"]{background:#fff;border:1px solid #ded9ed;color:#93899f}
+
+.mobile-ui .refer-counsellor-select{margin-top:8px}
+.mobile-ui .refer-counsellor-select select{margin-top:0;background-image:none!important}
+.mobile-ui .refer-counsellor-select>.app-icon{top:50%;right:16px;transform:translateY(-50%);width:18px;height:18px;font-size:18px;line-height:1}
+.mobile-ui .refer-counsellor-select>.app-icon svg{display:block;width:18px;height:18px}
+
+.mobile-ui .refer-phone-control{display:flex;align-items:center;gap:12px;height:48px;margin-top:8px;padding:0 14px;border:1px solid #ded9ed;border-radius:12px;background:#fff}
+.mobile-ui .refer-phone-prefix{flex-shrink:0;padding-right:12px;border-right:1px solid #e5e2eb;color:#2b2b43;font-size:14px;line-height:22px;font-weight:500}
+.mobile-ui .refer-phone-control input{flex:1;min-width:0;width:100%;height:100%;margin:0;padding:0;border:0;border-radius:0;background:transparent;box-shadow:none!important}
+.mobile-ui .refer-phone-control:focus-within{border-color:#747ab6;box-shadow:0 0 0 3px #747ab61a}

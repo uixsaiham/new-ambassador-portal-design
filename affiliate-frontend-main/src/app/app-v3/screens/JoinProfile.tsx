@@ -1,15 +1,13 @@
+import AppIcon from "../../../components/AppIcon";
 import { FlowText } from "../flow-runtime";
 import { FlowInput } from "../flow-runtime";
 /* Editable Figma screen. Interaction is supplied by the app-v3 flow shell. */
-const imgIconChevronDown = "/app/v3/assets/1abfc24f-b175-4d01-a28d-a041171e1422.svg";
 const imgWiFi = "/app/v3/assets/23cf1798-b9cc-4892-8a34-36c6048fd9ad.svg";
-const imgIconChevronLeft = "/app/v3/assets/4ee97bbe-a1bc-4f1e-8e0c-10d91bf829ce.svg";
-const imgIconCheck = "/app/v3/assets/358fd961-eb05-4942-b879-658dcfbdfe14.svg";
 function IconChevronDown({ className }: {
     className?: string;
 }) {
     return (<div className={className || "relative size-[24px]"} data-node-id="4:71" data-name="Icon/chevron-down">
-      <img alt="" className="absolute block inset-0 max-w-none size-full" src={imgIconChevronDown}/>
+      <AppIcon name="chevron-down" className="absolute block inset-0 max-w-none size-full" style={{width:"100%",height:"100%"}}/>
     </div>);
 }
 type StatusBarProps = {
@@ -49,7 +47,7 @@ export default function JoinAboutYou() {
       <div className="content-stretch flex gap-[10px] items-center overflow-clip px-[20px] py-[8px] relative shrink-0 w-full" data-node-id="177:441" data-name="Header">
         <button className="border border-[var(--color-border-default,#e5e2eb)] border-solid content-stretch cursor-pointer flex items-center justify-center overflow-clip relative rounded-[20px] shrink-0 size-[40px]" data-node-id="177:442" data-name="Back">
           <div className="relative shrink-0 size-[20px]" data-node-id="177:443" data-name="Icon/chevron-left">
-            <img alt="" className="absolute block inset-0 max-w-none size-full" src={imgIconChevronLeft}/>
+            <AppIcon name="chevron-left" className="absolute block inset-0 max-w-none size-full" style={{width:"100%",height:"100%"}}/>
           </div>
         </button>
         <div className="flex-[1_0_0] h-[100px] min-w-px relative" data-node-id="177:445" data-name="Frame"/>
@@ -103,7 +101,7 @@ export default function JoinAboutYou() {
         <div className="content-stretch flex gap-[12px] items-start overflow-clip relative shrink-0 w-full" data-node-id="177:483" data-name="Frame">
           <div className="bg-[var(--color-bg-brand,#283270)] content-stretch flex items-center justify-center overflow-clip relative rounded-[7px] shrink-0 size-[22px]" data-node-id="177:484" data-name="Frame">
             <div className="relative shrink-0 size-[14px]" data-node-id="177:485" data-name="Icon/check">
-              <img alt="" className="absolute block inset-0 max-w-none size-full" src={imgIconCheck}/>
+              <AppIcon name="check" className="absolute block inset-0 max-w-none size-full" style={{width:"100%",height:"100%"}}/>
             </div>
           </div>
           <p className="[word-break:break-word] flex-[1_0_0] font-medium leading-[0] min-w-px relative text-[13px] text-[color:var(--color-text-secondary,#6b6882)]" data-node-id="177:487" data-ui-type="label">

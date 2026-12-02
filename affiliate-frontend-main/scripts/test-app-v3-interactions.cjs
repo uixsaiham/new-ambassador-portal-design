@@ -53,8 +53,8 @@ test('email signup requires contact details, email proof, password and explicit 
  await click('button:Create account');await expectScreen('Home');assert.ok(host.textContent.includes('Sadia'));assert.equal(saved().authenticated,'yes');assert.equal(saved().credentialsEmail,'sadia@example.com');assert.ok(saved().passwordHash);assert.equal(saved().password,undefined);assert.equal(saved().otp,undefined);
  await mount('SignIn',true);await textInput('Email or mobile number','SADIA@example.com');await textInput('Password','NewLocalPass123');await click('button:Sign in');await expectScreen('FaceUnlock');await click('unlock');await expectScreen('Home');
 });
-test('adding a referral requires documents, stores the new row, and credits verification once',async()=>{
- await mount('AddReferral');await textInput('Friend’s full name','Rahim Islam');await textInput('Mobile number','01812345678');await click('button:Continue');await expectScreen('ReferralDocuments');await click('button:Submit referral');assert.ok(host.querySelector('[role=alert]'));
+test('single-step referral saves immediately and document verification credits once',async()=>{
+ await mount('AddReferral');await textInput('Full name','Rahim Islam');await textInput('Email address','rahim@example.com');await textInput('Phone number','01812345678');await click('consent:friend');await click('button:Submit referral');await expectScreen('Referrals');assert.equal(saved().available,'2100');const submitted=JSON.parse(saved().newReferrals)[0];await click('referral:'+submitted.id);await click('go:ReferralDocuments');await expectScreen('ReferralDocuments');await click('button:Submit referral');assert.ok(host.querySelector('[role=alert]'));
  await buttonText('Use sample document');await expectScreen('ReferralTestType');await click('test:IELTS');await expectScreen('ReferralDocuments');await click('button:Submit referral');await expectScreen('VerificationChecklist');await textInput('Yearly budget','৳18–22 lakh per year');await click('button:Submit for verification');await expectScreen('VerificationReview');await buttonText('Preview verified');await expectScreen('VerificationApproved');assert.equal(saved().available,'2400');await click('button:View wallet');await expectScreen('Wallet');await go('Referrals');assert.ok(host.textContent.includes('Rahim Islam'));const record=JSON.parse(saved().newReferrals)[0];await click('referral:'+record.id);await expectScreen('ReferralDetail');assert.ok(host.textContent.includes('Rahim Islam'));assert.equal(saved().available,'2400');
 });
 test('payout submission, cancellation, finance approval, and receipt viewing preserve the ledger',async()=>{
@@ -63,7 +63,7 @@ test('payout submission, cancellation, finance approval, and receipt viewing pre
  await go('Notifications');await click('notification:৳1,500');await expectScreen('PayoutPaid');assert.equal(saved().available,'600');assert.equal(saved().paid,'3000');
 });
 test('search/filter states, clipboard, file removal, notifications, and support controls respond',async()=>{
- await mount('Campaigns');await click('filter:Canada');assert.equal(action('filter:Canada').getAttribute('aria-pressed'),'true');assert.ok(host.querySelector('[data-name="Campaign / WESTMOOR BUSINESS SCHOOL · UK"]').hidden);await click('search');await textInput('Search this screen','no such university');await buttonText('Done');assert.ok(host.textContent.includes('No results match'));
+ await mount('Campaigns');await click('search');await textInput('Search this screen','no such university');await buttonText('Done');assert.ok(host.textContent.includes('No results match'));
  await go('Home');await click('copy:referral');assert.equal(clipboard,'http://localhost:3000/r/NUSR814');await click('qr:referral');assert.ok(host.querySelector('[role=dialog] img'));await buttonText('Done');await go('Notifications');await click('read-notifications');assert.equal(saved().notificationsRead,'yes');await go('Profile');await click('support:help');await textInput('Subject','Testing help');await textInput('Message','Please explain this local demo.');await buttonText('Save support request');assert.equal(JSON.parse(saved().supportRequests).length,1);
 });
 test('document slots accept local files, preview them, and remove them without uploading',async()=>{
@@ -80,8 +80,15 @@ test('email password reset verifies the registered email and signs in with the n
  await mount('SignIn',true);await textInput('Password','NewLocalPass123');await click('button:Sign in');await expectScreen('FaceUnlock');await click('unlock');await expectScreen('Home');
 });
 
-test('campaign selection changes the detail screen and QR/share copy uses the selected campaign',async()=>{
- await mount('Campaigns');await click('campaign:WESTMOOR BUSINESS SCHOOL · UK');await expectScreen('CampaignDetail');assert.ok(host.textContent.includes('January MBA — no GMAT required'));await click('button:Share campaign');await expectScreen('ShareSheet');await click('button:Copy');assert.equal(clipboard,'https://va.link/nusrat24/wm');await click('message-language:en');await textInput('Campaign message','A local edited campaign message.');await click('share:More');assert.ok(clipboard.includes('A local edited campaign message.'));
+test('the combined feed has no campaign tabs and shares the selected event',async()=>{
+ await mount('Campaigns');assert.ok(host.textContent.includes('Events & News'));
+ assert.equal(host.querySelector('[aria-label="Content type"]'),null);
+ assert.ok(!host.textContent.includes('WESTMOOR'));
+ await React.act(async()=>host.querySelector('[data-event-card="expo-2026"] button').click());
+ await expectScreen('CampaignDetail');assert.ok(host.textContent.includes('Multi Destination Education Expo'));
+ await click('button:Share details');await expectScreen('ShareSheet');await click('button:Copy');
+ assert.equal(clipboard,'https://bheuni.io/event-details/bhe-uni-multi-destination-education-expo-2026');
+ await textInput('Share message','A local edited event message.');await click('share:More');assert.ok(clipboard.includes('A local edited event message.'));
 });
 
 test('Google signup skips code verification, requires a contact number and explicit policy consent',async()=>{
@@ -112,23 +119,137 @@ test('verification checklist follows document, confirmation and study-plan state
  assert.equal(saved().verificationStatus,'review');
 });
 
-test('new referral intake, campaign, consent and validation work and persist',async()=>{
- await mount('AddReferral');
- await textInput('Friend’s full name','');await click('button:Continue');assert.equal(current(),'AddReferral');assert.ok(host.querySelector('[role=alert]'));
- await textInput('Friend’s full name','Farah Ahmed');await textInput('Mobile number','123');await click('button:Continue');assert.equal(current(),'AddReferral');
- await textInput('Mobile number','01812345678');await textInput('Campaign','January MBA · Westmoor');
- await buttonText('Jan 2028');assert.equal(saved().intake,'Jan 2028');
- await buttonText('Not sure');assert.equal(saved().intake,'Not sure');
- await buttonText('Sep 2027');assert.equal(saved().intake,'Sep 2027');
- await click('consent:friend');await click('button:Continue');assert.equal(current(),'AddReferral');assert.equal(action('consent:friend').getAttribute('aria-checked'),'false');
- await click('consent:friend');await mount('AddReferral',true);assert.equal(saved().campaign,'January MBA · Westmoor');assert.equal(saved().friendName,'Farah Ahmed');
- await click('button:Continue');await expectScreen('ReferralDocuments');
- await buttonText('Use sample document');await expectScreen('ReferralTestType');await click('test:IELTS');await expectScreen('ReferralDocuments');await click('button:Submit referral');await expectScreen('VerificationChecklist');
- const record=JSON.parse(saved().newReferrals)[0];assert.equal(record.name,'Farah Ahmed');assert.equal(record.course,'January MBA · Westmoor');assert.equal(record.intake,'Sep 2027');assert.equal(record.consentAccepted,true);
+test('single-step referral validates required contact fields and preserves optional course and consent',async()=>{
+ await mount('AddReferral');assert.equal(action('button:Submit referral').disabled,true);
+ assert.equal(host.querySelector('input[type="checkbox"]').checked,false);
+ await textInput('Full name','Farah Ahmed');await textInput('Email address','invalid');await textInput('Phone number','01812345678');await click('consent:friend');
+ assert.equal(action('button:Submit referral').disabled,true);
+ await textInput('Email address','farah@example.com');await textInput('Phone number','123');assert.equal(action('button:Submit referral').disabled,true);
+ await textInput('Phone number','+8801812345678');await textInput('Course / education interest','BSc Computer Science');assert.equal(action('button:Submit referral').disabled,false);
+ await click('consent:friend');assert.equal(action('button:Submit referral').disabled,true);await click('consent:friend');
+ await mount('AddReferral',true);assert.equal(saved().friendCourse,'BSc Computer Science');
+ await click('button:Submit referral');await expectScreen('Referrals');
+ const record=JSON.parse(saved().newReferrals)[0];assert.equal(record.name,'Farah Ahmed');assert.equal(record.email,'farah@example.com');assert.equal(record.mobile,'+8801812345678');assert.equal(record.course,'BSc Computer Science');assert.equal(record.consentAccepted,true);assert.equal(saved().available,'2100');
 });
 
 test('Home uses saved referrals for the overview and the recent-row destination',async()=>{
- await mount('AddReferral');await textInput('Friend’s full name','Maliha Akter');await textInput('Mobile number','01812345678');await click('button:Continue');await buttonText('Use sample document');await click('test:IELTS');await click('button:Submit referral');await expectScreen('VerificationChecklist');
+ await mount('AddReferral');await textInput('Full name','Maliha Akter');await textInput('Email address','maliha@example.com');await textInput('Phone number','01812345678');await click('consent:friend');await click('button:Submit referral');await expectScreen('Referrals');
  const record=JSON.parse(saved().newReferrals)[0];await go('Home');assert.ok(host.textContent.includes('Maliha Akter'));
  const homeTotal=host.querySelector('[data-name=Pipeline]');assert.ok(homeTotal.textContent.includes('8'));await click('referral:'+record.id);await expectScreen('ReferralDetail');assert.ok(host.textContent.includes('Maliha Akter'));
+});
+
+
+test('event attendance rewards stay private while event and news sharing use public details',async()=>{
+ await mount('Campaigns');
+
+ await React.act(async()=>host.querySelector('[data-event-card="expo-2026"] button').click());
+ assert.ok(host.textContent.includes('24 / 30 verified attendees'));
+ assert.ok(host.textContent.includes('৳4,000'));
+ await click('copy:message');
+ assert.ok(clipboard.includes('education expo'));
+ assert.ok(!/৳|reward|verified attendee|target/i.test(clipboard));
+ await click('button:Share details');await expectScreen('ShareSheet');
+ await click('button:Copy');assert.ok(clipboard.endsWith('/bhe-uni-multi-destination-education-expo-2026'));
+ await click('share:More');assert.ok(clipboard.includes('10 October 2026'));
+ assert.ok(!/৳|reward|verified attendee|target/i.test(clipboard));
+ await mount('Campaigns');
+ await React.act(async()=>{host.querySelector('[data-event-card="webinar-open-day-2026"] button').click();});
+ await expectScreen('CampaignDetail');
+ assert.ok(host.textContent.includes('15 November 2026'));
+ assert.ok(host.textContent.includes('21 November 2026'));
+ assert.ok(host.textContent.includes('Facebook Live'));
+ assert.ok(host.textContent.includes('Past event'));
+ await click('copy:message');assert.ok(clipboard.includes('15 November'));
+ assert.ok(clipboard.includes('21 November'));
+ assert.ok(clipboard.includes('bhe-uni-s-live-webinar-and-application-open-day'));
+ assert.ok(!/৳|reward|verified attendee|target/i.test(clipboard));
+ await mount('Campaigns');await React.act(async()=>host.querySelector('[data-event-card="award-2023"] button').click());
+ assert.equal(host.querySelector('[aria-label="Private ambassador rewards"]'),null);
+ await click('copy:message');assert.ok(clipboard.includes('Diversity Award'));
+ assert.ok(!/৳|reward/i.test(clipboard));
+});
+
+
+test('all 18 published events open their own details and share the matching public URL',async()=>{
+ const archive=require('../src/app/app-v3/event-archive.json');
+ assert.equal(archive.length,18);assert.equal(new Set(archive.map(event=>event.url)).size,18);
+ for(const event of archive){
+  await mount('Campaigns');
+  assert.equal(host.querySelectorAll('[data-event-card]').length,18);
+  await React.act(async()=>host.querySelector(`[data-event-card="${event.id}"] button`).click());
+  await expectScreen('CampaignDetail');
+  assert.equal(host.querySelector('.opportunity-body h1').textContent,event.title);
+  assert.ok(host.textContent.includes(event.date));
+  await click('copy:message');assert.ok(clipboard.endsWith(event.url));
+  assert.ok(!/৳|ambassador|reward|verified attendee|target/i.test(clipboard));
+  assert.ok(require('fs').existsSync(require('path').join(__dirname,'../public',event.image)));
+ }
+});
+
+
+test('Events & News filters show only matching updates and an honest upcoming empty state',async()=>{
+ await mount('Campaigns');
+ const filters=()=>host.querySelector('[aria-label="Events and news filters"]');
+ const choose=async label=>React.act(async()=>[...filters().querySelectorAll('button')].find(button=>button.textContent===label).click());
+ const cards=()=>[...host.querySelectorAll('[data-event-card]')];
+ assert.equal(cards().length,18);
+ await choose('Expo');assert.ok(cards().length>0);assert.ok(cards().every(card=>/expo|fair/i.test(card.querySelector('h2').textContent)));
+ await choose('Events');assert.ok(cards().length>0);assert.ok(cards().every(card=>!(/expo|fair/i.test(card.querySelector('h2').textContent))));assert.ok(cards().every(card=>card.textContent.includes('PAST EVENT')));
+ await choose('Upcoming');assert.equal(cards().length,0);assert.ok(host.textContent.includes('No upcoming events yet'));
+ await buttonText('View all updates');assert.equal(cards().length,18);assert.equal(filters().querySelector('[aria-pressed="true"]').textContent,'All');
+});
+
+
+test('copy controls show shared success for 20 seconds, restart on repeat, and avoid false success',async()=>{
+ const originalTimer=win.setTimeout.bind(win),originalClear=win.clearTimeout.bind(win),originalWrite=win.navigator.clipboard.writeText;
+ const timers=[],cleared=[];
+ win.setTimeout=(callback,delay,...args)=>{const handle=originalTimer(callback,delay,...args);if(delay===20000)timers.push({callback,handle});return handle;};
+ win.clearTimeout=handle=>{cleared.push(handle);originalClear(handle);};
+ try{
+  for(const [screen,actionName,kind] of [['Home','copy:referral','referral'],['CampaignDetail','copy:message','message'],['ShareSheet','button:Copy','event'],['PayoutPaid','copy:transaction','transaction'],['OnboardingLink','copy:referral','referral']]){
+   await mount(screen);await click(actionName);
+   const feedback=()=>host.querySelector(`[data-copy-kind="${kind}"]`);
+   assert.equal(feedback().dataset.copied,'true');assert.ok(feedback().textContent.includes('Copied'));assert.ok(feedback().querySelector('svg'));
+   const first=timers.at(-1);assert.ok(first);
+   await click(actionName);assert.ok(cleared.includes(first.handle));assert.notEqual(timers.at(-1).handle,first.handle);
+   assert.equal(feedback().dataset.copied,'true');
+   const latest=timers.at(-1);originalClear(latest.handle);await React.act(async()=>latest.callback());
+   assert.equal(feedback().dataset.copied,'false');assert.ok(!feedback().textContent.includes('Copied'));
+  }
+  await mount('ShareSheet');win.navigator.clipboard.writeText=async()=>{throw new Error('Clipboard unavailable');};
+  await click('button:Copy');assert.equal(host.querySelector('[data-copy-kind="event"]').dataset.copied,'false');assert.ok(host.textContent.includes('Select and copy'));
+ }finally{win.setTimeout=originalTimer;win.clearTimeout=originalClear;win.navigator.clipboard.writeText=originalWrite;timers.forEach(timer=>originalClear(timer.handle));}
+});
+
+
+test('every mobile screen uses one fixed home indicator outside the scrolling viewport',async()=>{
+ const catalog=require('../src/app/app-v3/catalog.json');
+ for(const screen of catalog.filter(screen=>screen.width<600)){
+  await mount(screen.component);
+  const indicators=host.querySelectorAll('[data-system-home-indicator]');assert.equal(indicators.length,1,screen.component);
+  assert.equal(host.querySelector('.viewport').contains(indicators[0]),false,screen.component);
+  assert.ok(parseFloat(indicators[0].style.width)>0);assert.ok(parseFloat(indicators[0].style.height)>0);
+  assert.equal(indicators[0].getAttribute('aria-hidden'),'true');
+ }
+});
+
+
+test('referral form stores the chosen counsellor, permits optional course omission, and cancel creates no record',async()=>{
+ const originalFetch=globalThis.fetch;
+ globalThis.fetch=async()=>({ok:true,json:async()=>[{id:'advisor-1',name:'BHE Advisor'}]});
+ try{
+  await mount('AddReferral');await textInput('Full name','Nusrat Friend');await textInput('Email address','friend@example.com');await textInput('Phone number','01712345678');await textInput('Counsellor','advisor-1');await click('consent:friend');
+  await click('button:Submit referral');await expectScreen('Referrals');
+  const record=JSON.parse(saved().newReferrals)[0];assert.equal(record.counsellorId,'advisor-1');assert.equal(record.counsellorName,'BHE Advisor');assert.equal(record.course,'Study abroad guidance');
+  await mount('AddReferral');await textInput('Full name','Cancel This');await buttonText('Cancel');await expectScreen('Referrals');assert.equal(JSON.parse(saved().newReferrals||'[]').length,0);
+ }finally{globalThis.fetch=originalFetch;}
+});
+
+
+test('referral phone uses a fixed Bangladesh prefix and groups local or pasted international numbers',async()=>{
+ await mount('AddReferral');
+ const input=()=>host.querySelector('input[aria-label="Phone number"]');
+ assert.equal(host.querySelector('#referral-phone-prefix').textContent,'+880');assert.equal(input().placeholder,'1712 345 678');
+ for(const value of ['01712345678','1712345678','+8801712345678']){await textInput('Phone number',value);assert.equal(input().value,'1712 345 678');assert.equal(saved().friendMobile,'+8801712345678');}
+ await textInput('Phone number','');assert.equal(input().value,'');assert.equal(saved().friendMobile,'');assert.equal(action('button:Submit referral').disabled,true);
 });

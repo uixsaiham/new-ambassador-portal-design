@@ -1,18 +1,12 @@
+import AppIcon from "../../../components/AppIcon";
 import { FlowText } from "../flow-runtime";
 /* Editable Figma screen. Interaction is supplied by the app-v3 flow shell. */
-const imgIconUser = "/app/v3/assets/613fa52e-7fa5-4e06-93d8-805e0bdf1eed.svg";
 const imgWiFi = "/app/v3/assets/d7725df8-5464-4c58-a2b1-19e65b7a6e00.svg";
-const imgIconX = "/app/v3/assets/92d7986e-38bc-4865-818e-89d46d4a8a6f.svg";
-const imgIconAlert = "/app/v3/assets/fde7c46c-174b-4f56-ad0a-a6261bb6f44d.svg";
-const imgIconCheck = "/app/v3/assets/e52f680f-f30a-4197-b11e-4384af3e477e.svg";
-const imgIconX1 = "/app/v3/assets/7472a713-7464-4546-a33a-c9a4b4911ae6.svg";
-const imgIconBank = "/app/v3/assets/530ac4f8-d955-43ea-bed4-4f071c58850f.svg";
-const imgIconPhone = "/app/v3/assets/17769f41-3cf9-4bfc-a495-5be75b70691c.svg";
 function IconUser({ className }: {
     className?: string;
 }) {
     return (<div className={className || "relative size-[24px]"} data-node-id="4:25" data-name="Icon/user">
-      <img alt="" className="absolute block inset-0 max-w-none size-full" src={imgIconUser}/>
+      <AppIcon name="user" className="absolute block inset-0 max-w-none size-full" style={{width:"100%",height:"100%"}}/>
     </div>);
 }
 type StatusBarProps = {
@@ -52,7 +46,7 @@ export default function RequestDeclined() {
       <div className="content-stretch flex gap-[10px] items-center overflow-clip px-[20px] py-[8px] relative shrink-0 w-full" data-node-id="210:1462" data-name="Header">
         <a className="border border-[var(--color-border-default,#e5e2eb)] border-solid content-stretch cursor-pointer flex items-center justify-center overflow-clip relative rounded-[20px] shrink-0 size-[40px]" data-node-id="210:1463" data-name="Close">
           <div className="relative shrink-0 size-[20px]" data-node-id="210:1464" data-name="Icon/x">
-            <img alt="" className="absolute block inset-0 max-w-none size-full" src={imgIconX}/>
+            <AppIcon name="xmark" className="absolute block inset-0 max-w-none size-full" style={{width:"100%",height:"100%"}}/>
           </div>
         </a>
         <div className="content-stretch flex flex-[1_0_0] items-start justify-center min-w-px overflow-clip relative" data-node-id="210:1466" data-name="Frame">
@@ -63,7 +57,7 @@ export default function RequestDeclined() {
       <div className="content-stretch flex flex-col gap-[8px] items-center overflow-clip px-[20px] py-[22px] relative shrink-0 w-full" data-node-id="210:1469" data-name="Status">
         <div className="bg-[var(--color-bg-danger,#fdecec)] content-stretch flex items-center justify-center overflow-clip relative rounded-[34px] shrink-0 size-[68px]" data-node-id="210:1470" data-name="Frame">
           <div className="relative shrink-0 size-[30px]" data-node-id="210:1471" data-name="Icon/alert">
-            <img alt="" className="absolute block inset-0 max-w-none size-full" src={imgIconAlert}/>
+            <AppIcon name="triangle-exclamation" className="absolute block inset-0 max-w-none size-full" style={{width:"100%",height:"100%"}}/>
           </div>
         </div>
         <div className="h-[4px] relative shrink-0 w-[10px]" data-node-id="210:1474" data-name="Gap"/>
@@ -82,7 +76,7 @@ export default function RequestDeclined() {
           <div className="content-stretch flex flex-col items-center overflow-clip relative self-stretch shrink-0" data-node-id="210:1481" data-name="Frame">
             <div className="bg-[var(--color-icon-success,#15803d)] content-stretch flex items-center justify-center overflow-clip relative rounded-[11px] shrink-0 size-[22px]" data-node-id="210:1482" data-name="Frame">
               <div className="relative shrink-0 size-[12px]" data-node-id="210:1483" data-name="Icon/check">
-                <img alt="" className="absolute block inset-0 max-w-none size-full" src={imgIconCheck}/>
+                <AppIcon name="check" className="absolute block inset-0 max-w-none size-full" style={{width:"100%",height:"100%"}}/>
               </div>
             </div>
             <div className="bg-[var(--color-icon-success,#15803d)] flex-[1_0_0] min-h-px relative w-[2px]" data-node-id="210:1485" data-name="Rectangle"/>
@@ -98,7 +92,7 @@ export default function RequestDeclined() {
           <div className="content-stretch flex flex-col items-center overflow-clip relative self-stretch shrink-0" data-node-id="210:1491" data-name="Frame">
             <div className="bg-[var(--color-icon-danger,#c62828)] content-stretch flex items-center justify-center overflow-clip relative rounded-[11px] shrink-0 size-[22px]" data-node-id="210:1492" data-name="Frame">
               <div className="relative shrink-0 size-[12px]" data-node-id="210:1493" data-name="Icon/x">
-                <img alt="" className="absolute block inset-0 max-w-none size-full" src={imgIconX1}/>
+                <AppIcon name="xmark" className="absolute block inset-0 max-w-none size-full" style={{width:"100%",height:"100%"}}/>
               </div>
             </div>
           </div>
@@ -120,13 +114,13 @@ export default function RequestDeclined() {
       <div className="content-stretch cursor-pointer flex flex-col gap-[8px] items-start overflow-clip pb-[40px] px-[20px] relative shrink-0 w-full" data-node-id="210:1507" data-name="CTA">
         <a className="bg-[var(--color-bg-brand,#283270)] content-stretch flex gap-[8px] items-center justify-center overflow-clip px-[22px] py-[17px] relative rounded-[999px] shrink-0 w-full" data-node-id="210:1508" data-name="Button · Update bank account" data-ui-button="primary">
           <div className="relative shrink-0 size-[18px]" data-node-id="210:1509" data-name="Icon/bank">
-            <img alt="" className="absolute block inset-0 max-w-none size-full" src={imgIconBank}/>
+            <AppIcon name="building-columns" className="absolute block inset-0 max-w-none size-full" style={{width:"100%",height:"100%"}}/>
           </div>
           <p className="[word-break:break-word] font-bold leading-[20px] relative shrink-0 text-[15px] text-[color:var(--color-text-inverse,white)] text-left whitespace-nowrap" data-node-id="210:1512" data-ui-type="body-strong"><FlowText text="&#xA;            Update bank account&#xA;          "/></p>
         </a>
         <a className="border border-[var(--color-border-strong,#c9c6d4)] border-solid content-stretch flex gap-[8px] items-center justify-center overflow-clip px-[22px] py-[17px] relative rounded-[999px] shrink-0 w-full" data-node-id="210:1513" data-name="Button · Send to bKash instead" data-ui-button="primary">
           <div className="relative shrink-0 size-[18px]" data-node-id="210:1514" data-name="Icon/phone">
-            <img alt="" className="absolute block inset-0 max-w-none size-full" src={imgIconPhone}/>
+            <AppIcon name="phone" className="absolute block inset-0 max-w-none size-full" style={{width:"100%",height:"100%"}}/>
           </div>
           <p className="[word-break:break-word] font-bold leading-[20px] relative shrink-0 text-[15px] text-[color:var(--color-text-primary,#1a1832)] text-left whitespace-nowrap" data-node-id="210:1517" data-ui-type="body-strong"><FlowText text="&#xA;            Send to bKash instead&#xA;          "/></p>
         </a>

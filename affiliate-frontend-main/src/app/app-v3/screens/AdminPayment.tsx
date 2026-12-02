@@ -1,63 +1,44 @@
+import AppIcon from "../../../components/AppIcon";
 import BheLogo from "../BheLogo";
 import { FlowInput } from "../flow-runtime";
 import { FlowText } from "../flow-runtime";
 /* Editable Figma screen. Interaction is supplied by the app-v3 flow shell. */
-const imgIconBell = "/app/v3/assets/e179bcab-65cd-4ea4-adc7-13b3502a1993.svg";
-const imgIconCalendar = "/app/v3/assets/440bc0b9-9766-4285-87ee-58378cceb14d.svg";
-const imgIconChevronDown = "/app/v3/assets/9a67177c-b86b-4942-af7e-72b0338a1e1b.svg";
-const imgIconShieldCheck = "/app/v3/assets/1143788e-632b-4e72-825b-71c4e48aad65.svg";
-const imgIconSearch = "/app/v3/assets/0952ed82-0fb0-4b5d-8cc9-0df77eef0cd0.svg";
-const imgIconHome = "/app/v3/assets/e076ac92-a4c7-4eac-a684-df85f4a4bac9.svg";
-const imgIconShieldCheck1 = "/app/v3/assets/62beff94-3ec8-4b20-9fac-4d528928e58c.svg";
-const imgIconWallet = "/app/v3/assets/b7fbe6e0-4a3f-4ced-ab19-a9be4c6b73ed.svg";
-const imgIconUsers = "/app/v3/assets/a0306c37-ff96-4f20-8d15-156030d227ff.svg";
-const imgIconMegaphone = "/app/v3/assets/8aa55b7b-4200-423b-98aa-d9276decc74c.svg";
-const imgIconSettings = "/app/v3/assets/ac3392fb-88d3-4851-ad98-923864b86c5c.svg";
-const imgIconBell1 = "/app/v3/assets/ca393b79-1cff-4fbc-b41a-5ccc51a17435.svg";
-const imgIconPhone = "/app/v3/assets/bb45262e-5fe0-4ed8-8311-3538492b355c.svg";
 const imgEllipse = "/app/v3/assets/c463ae80-d26d-4e91-9dfa-d29f05823d32.svg";
-const imgIconBank = "/app/v3/assets/2c4e5124-8c1b-4a52-b837-c2bdf0661937.svg";
 const imgEllipse1 = "/app/v3/assets/50c32894-4749-4144-b40d-9fe63a6067ff.svg";
 const imgEllipse2 = "/app/v3/assets/599b8a13-0e6b-410e-85cb-fa4d91ca45e8.svg";
-const imgIconCheck = "/app/v3/assets/91290a79-c533-4a0b-a6f6-f858b823ef3b.svg";
-const imgIconCheck1 = "/app/v3/assets/969178c2-b3ca-4667-b7a1-b7d839899311.svg";
-const imgIconX = "/app/v3/assets/57ab7c73-6761-4c99-a66f-cd109f3e2917.svg";
-const imgIconPhone1 = "/app/v3/assets/0b8be7eb-e906-4835-8d93-7af593cc2c69.svg";
-const imgIconCopy = "/app/v3/assets/23cd3535-4394-43b8-a1d4-de548c585183.svg";
-const imgIconFileAlert = "/app/v3/assets/0883638e-6323-4a3b-98c0-6334e2e25c10.svg";
 function IconBell({ className }: {
     className?: string;
 }) {
     return (<div className={className || "relative size-[24px]"} data-node-id="4:29" data-name="Icon/bell">
-      <img alt="" className="absolute block inset-0 max-w-none size-full" src={imgIconBell}/>
+      <AppIcon name="bell" className="absolute block inset-0 max-w-none size-full" style={{width:"100%",height:"100%"}}/>
     </div>);
 }
 function IconCalendar({ className }: {
     className?: string;
 }) {
     return (<div className={className || "relative size-[24px]"} data-node-id="4:87" data-name="Icon/calendar">
-      <img alt="" className="absolute block inset-0 max-w-none size-full" src={imgIconCalendar}/>
+      <AppIcon name="calendar" className="absolute block inset-0 max-w-none size-full" style={{width:"100%",height:"100%"}}/>
     </div>);
 }
 function IconChevronDown({ className }: {
     className?: string;
 }) {
     return (<div className={className || "relative size-[24px]"} data-node-id="4:71" data-name="Icon/chevron-down">
-      <img alt="" className="absolute block inset-0 max-w-none size-full" src={imgIconChevronDown}/>
+      <AppIcon name="chevron-down" className="absolute block inset-0 max-w-none size-full" style={{width:"100%",height:"100%"}}/>
     </div>);
 }
 function IconShieldCheck({ className }: {
     className?: string;
 }) {
     return (<div className={className || "relative size-[24px]"} data-node-id="28:358" data-name="Icon/shield-check">
-      <img alt="" className="absolute block inset-0 max-w-none size-full" src={imgIconShieldCheck}/>
+      <AppIcon name="shield-halved" className="absolute block inset-0 max-w-none size-full" style={{width:"100%",height:"100%"}}/>
     </div>);
 }
 function IconSearch({ className }: {
     className?: string;
 }) {
     return (<div className={className || "relative size-[24px]"} data-node-id="4:33" data-name="Icon/search">
-      <img alt="" className="absolute block inset-0 max-w-none size-full" src={imgIconSearch}/>
+      <AppIcon name="magnifying-glass" className="absolute block inset-0 max-w-none size-full" style={{width:"100%",height:"100%"}}/>
     </div>);
 }
 type LogoProps = {
@@ -78,13 +59,13 @@ export default function AdminMarkAsPaid() {
         </div>
         <div className="content-stretch flex gap-[12px] items-center overflow-clip pl-[12px] pr-[10px] py-[11px] relative rounded-[12px] shrink-0 w-full" data-node-id="213:1634" data-name="Nav · Overview">
           <div className="relative shrink-0 size-[18px]" data-node-id="213:1635" data-name="Icon/home">
-            <img alt="" className="absolute block inset-0 max-w-none size-full" src={imgIconHome}/>
+            <AppIcon name="house" className="absolute block inset-0 max-w-none size-full" style={{width:"100%",height:"100%"}}/>
           </div>
           <p className="[word-break:break-word] flex-[1_0_0] font-semibold leading-[21px] min-w-px relative text-[#bfc7eb] text-[14px]" data-node-id="213:1637"><FlowText text="&#xA;            Overview&#xA;          "/></p>
         </div>
         <div className="content-stretch flex gap-[12px] items-center overflow-clip pl-[12px] pr-[10px] py-[11px] relative rounded-[12px] shrink-0 w-full" data-node-id="213:1638" data-name="Nav · Lead verification">
           <div className="relative shrink-0 size-[18px]" data-node-id="213:1639" data-name="Icon/shield-check">
-            <img alt="" className="absolute block inset-0 max-w-none size-full" src={imgIconShieldCheck1}/>
+            <AppIcon name="shield-halved" className="absolute block inset-0 max-w-none size-full" style={{width:"100%",height:"100%"}}/>
           </div>
           <p className="[word-break:break-word] flex-[1_0_0] font-semibold leading-[21px] min-w-px relative text-[#bfc7eb] text-[14px]" data-node-id="213:1642"><FlowText text="&#xA;            Lead verification&#xA;          "/></p>
           <div className="bg-[var(--color-bg-accent,#ea6d28)] content-stretch flex items-start overflow-clip px-[8px] py-[2px] relative rounded-[999px] shrink-0" data-node-id="213:1643" data-name="Frame">
@@ -95,7 +76,7 @@ export default function AdminMarkAsPaid() {
         </div>
         <div className="bg-[rgba(255,255,255,0.14)] content-stretch flex gap-[12px] items-center overflow-clip pl-[12px] pr-[10px] py-[11px] relative rounded-[12px] shrink-0 w-full" data-node-id="213:1645" data-name="Nav · Payout requests">
           <div className="relative shrink-0 size-[18px]" data-node-id="213:1646" data-name="Icon/wallet">
-            <img alt="" className="absolute block inset-0 max-w-none size-full" src={imgIconWallet}/>
+            <AppIcon name="wallet" className="absolute block inset-0 max-w-none size-full" style={{width:"100%",height:"100%"}}/>
           </div>
           <p className="[word-break:break-word] flex-[1_0_0] font-semibold leading-[21px] min-w-px relative text-[14px] text-white" data-node-id="213:1650"><FlowText text="&#xA;            Payout requests&#xA;          "/></p>
           <div className="bg-[var(--color-bg-accent,#ea6d28)] content-stretch flex items-start overflow-clip px-[8px] py-[2px] relative rounded-[999px] shrink-0" data-node-id="213:1651" data-name="Frame">
@@ -106,20 +87,20 @@ export default function AdminMarkAsPaid() {
         </div>
         <div className="content-stretch flex gap-[12px] items-center overflow-clip pl-[12px] pr-[10px] py-[11px] relative rounded-[12px] shrink-0 w-full" data-node-id="213:1653" data-name="Nav · Ambassadors">
           <div className="relative shrink-0 size-[18px]" data-node-id="213:1654" data-name="Icon/users">
-            <img alt="" className="absolute block inset-0 max-w-none size-full" src={imgIconUsers}/>
+            <AppIcon name="users" className="absolute block inset-0 max-w-none size-full" style={{width:"100%",height:"100%"}}/>
           </div>
           <p className="[word-break:break-word] flex-[1_0_0] font-semibold leading-[21px] min-w-px relative text-[#bfc7eb] text-[14px]" data-node-id="213:1659"><FlowText text="&#xA;            Ambassadors&#xA;          "/></p>
         </div>
         <div className="content-stretch flex gap-[12px] items-center overflow-clip pl-[12px] pr-[10px] py-[11px] relative rounded-[12px] shrink-0 w-full" data-node-id="213:1660" data-name="Nav · Campaigns">
           <div className="relative shrink-0 size-[18px]" data-node-id="213:1661" data-name="Icon/megaphone">
-            <img alt="" className="absolute block inset-0 max-w-none size-full" src={imgIconMegaphone}/>
+            <AppIcon name="bullhorn" className="absolute block inset-0 max-w-none size-full" style={{width:"100%",height:"100%"}}/>
           </div>
           <p className="[word-break:break-word] flex-[1_0_0] font-semibold leading-[21px] min-w-px relative text-[#bfc7eb] text-[14px]" data-node-id="213:1665"><FlowText text="&#xA;            Campaigns&#xA;          "/></p>
         </div>
         <div className="content-stretch flex gap-[12px] items-center overflow-clip pl-[12px] pr-[10px] py-[11px] relative rounded-[12px] shrink-0 w-full" data-node-id="213:1666" data-name="Nav · Settings">
           <div className="relative shrink-0 size-[18px]" data-node-id="213:1667" data-name="Icon/settings">
             <div className="absolute inset-[-0.69%]">
-              <img alt="" className="block max-w-none size-full" src={imgIconSettings}/>
+              <AppIcon name="gear" className="block max-w-none size-full" style={{width:"100%",height:"100%"}}/>
             </div>
           </div>
           <p className="[word-break:break-word] flex-[1_0_0] font-semibold leading-[21px] min-w-px relative text-[#bfc7eb] text-[14px]" data-node-id="213:1670"><FlowText text="&#xA;            Settings&#xA;          "/></p>
@@ -147,7 +128,7 @@ export default function AdminMarkAsPaid() {
           </div>
           <div className="bg-[var(--color-bg-surface,white)] border border-[var(--color-border-default,#e5e2eb)] border-solid content-stretch flex items-center justify-center overflow-clip relative rounded-[12px] shrink-0 size-[44px]" data-node-id="213:1688" data-name="Frame">
             <div className="relative shrink-0 size-[18px]" data-node-id="213:1689" data-name="Icon/bell">
-              <img alt="" className="absolute block inset-0 max-w-none size-full" src={imgIconBell1}/>
+              <AppIcon name="bell" className="absolute block inset-0 max-w-none size-full" style={{width:"100%",height:"100%"}}/>
             </div>
           </div>
         </div>
@@ -249,7 +230,7 @@ export default function AdminMarkAsPaid() {
                   <div className="content-stretch flex gap-[8px] items-center overflow-clip relative shrink-0" data-node-id="213:1742" data-name="Frame">
                     <div className="bg-[var(--color-bg-bkash,#e2136e)] content-stretch flex items-center justify-center overflow-clip relative rounded-[7px] shrink-0 size-[26px]" data-node-id="213:1743" data-name="Frame">
                       <div className="relative shrink-0 size-[13px]" data-node-id="213:1744" data-name="Icon/phone">
-                        <img alt="" className="absolute block inset-0 max-w-none size-full" src={imgIconPhone}/>
+                        <AppIcon name="phone" className="absolute block inset-0 max-w-none size-full" style={{width:"100%",height:"100%"}}/>
                       </div>
                     </div>
                     <div className="[word-break:break-word] content-stretch flex flex-col items-start overflow-clip relative shrink-0 whitespace-nowrap" data-node-id="213:1747" data-name="Frame">
@@ -289,7 +270,7 @@ export default function AdminMarkAsPaid() {
                   <div className="content-stretch flex gap-[8px] items-center overflow-clip relative shrink-0" data-node-id="213:1763" data-name="Frame">
                     <div className="bg-[var(--color-bg-muted,#e8e5e2)] content-stretch flex items-center justify-center overflow-clip relative rounded-[7px] shrink-0 size-[26px]" data-node-id="213:1764" data-name="Frame">
                       <div className="relative shrink-0 size-[13px]" data-node-id="213:1765" data-name="Icon/bank">
-                        <img alt="" className="absolute block inset-0 max-w-none size-full" src={imgIconBank}/>
+                        <AppIcon name="building-columns" className="absolute block inset-0 max-w-none size-full" style={{width:"100%",height:"100%"}}/>
                       </div>
                     </div>
                     <div className="[word-break:break-word] content-stretch flex flex-col items-start overflow-clip relative shrink-0 whitespace-nowrap" data-node-id="213:1768" data-name="Frame">
@@ -327,7 +308,7 @@ export default function AdminMarkAsPaid() {
                   <div className="content-stretch flex gap-[8px] items-center overflow-clip relative shrink-0" data-node-id="213:1784" data-name="Frame">
                     <div className="bg-[var(--color-bg-muted,#e8e5e2)] content-stretch flex items-center justify-center overflow-clip relative rounded-[7px] shrink-0 size-[26px]" data-node-id="213:1785" data-name="Frame">
                       <div className="relative shrink-0 size-[13px]" data-node-id="213:1786" data-name="Icon/bank">
-                        <img alt="" className="absolute block inset-0 max-w-none size-full" src={imgIconBank}/>
+                        <AppIcon name="building-columns" className="absolute block inset-0 max-w-none size-full" style={{width:"100%",height:"100%"}}/>
                       </div>
                     </div>
                     <div className="[word-break:break-word] content-stretch flex flex-col items-start overflow-clip relative shrink-0 whitespace-nowrap" data-node-id="213:1789" data-name="Frame">
@@ -365,7 +346,7 @@ export default function AdminMarkAsPaid() {
                   <div className="content-stretch flex gap-[8px] items-center overflow-clip relative shrink-0" data-node-id="213:1805" data-name="Frame">
                     <div className="bg-[var(--color-bg-bkash,#e2136e)] content-stretch flex items-center justify-center overflow-clip relative rounded-[7px] shrink-0 size-[26px]" data-node-id="213:1806" data-name="Frame">
                       <div className="relative shrink-0 size-[13px]" data-node-id="213:1807" data-name="Icon/phone">
-                        <img alt="" className="absolute block inset-0 max-w-none size-full" src={imgIconPhone}/>
+                        <AppIcon name="phone" className="absolute block inset-0 max-w-none size-full" style={{width:"100%",height:"100%"}}/>
                       </div>
                     </div>
                     <div className="[word-break:break-word] content-stretch flex flex-col items-start overflow-clip relative shrink-0 whitespace-nowrap" data-node-id="213:1810" data-name="Frame">
@@ -405,7 +386,7 @@ export default function AdminMarkAsPaid() {
                   <div className="content-stretch flex gap-[8px] items-center overflow-clip relative shrink-0" data-node-id="213:1826" data-name="Frame">
                     <div className="bg-[var(--color-bg-bkash,#e2136e)] content-stretch flex items-center justify-center overflow-clip relative rounded-[7px] shrink-0 size-[26px]" data-node-id="213:1827" data-name="Frame">
                       <div className="relative shrink-0 size-[13px]" data-node-id="213:1828" data-name="Icon/phone">
-                        <img alt="" className="absolute block inset-0 max-w-none size-full" src={imgIconPhone}/>
+                        <AppIcon name="phone" className="absolute block inset-0 max-w-none size-full" style={{width:"100%",height:"100%"}}/>
                       </div>
                     </div>
                     <div className="[word-break:break-word] content-stretch flex flex-col items-start overflow-clip relative shrink-0 whitespace-nowrap" data-node-id="213:1831" data-name="Frame">
@@ -461,7 +442,7 @@ export default function AdminMarkAsPaid() {
                 <span className="leading-[21px] text-[14px]">2,100</span>
               </p>
               <div className="relative shrink-0 size-[15px]" data-node-id="213:1854" data-name="Icon/check">
-                <img alt="" className="absolute block inset-0 max-w-none size-full" src={imgIconCheck}/>
+                <AppIcon name="check" className="absolute block inset-0 max-w-none size-full" style={{width:"100%",height:"100%"}}/>
               </div>
             </div>
             <div className="[word-break:break-word] border-[var(--color-border-default,#e5e2eb)] border-solid border-t content-stretch flex gap-[8px] items-center leading-[21px] overflow-clip py-[10px] relative shrink-0 text-[14px] w-full" data-node-id="213:1856" data-name="Frame">
@@ -478,14 +459,14 @@ export default function AdminMarkAsPaid() {
               <p className="[word-break:break-word] flex-[1_0_0] font-normal leading-[21px] min-w-px relative text-[14px] text-[color:var(--color-text-secondary,#6b6882)]" data-node-id="213:1863"><FlowText text="&#xA;                Name on account&#xA;              "/></p>
               <p className="[word-break:break-word] font-semibold leading-[21px] relative shrink-0 text-[14px] text-[color:var(--color-text-primary,#1a1832)] whitespace-nowrap" data-node-id="213:1864"><FlowText text="&#xA;                Nusrat Jahan&#xA;              " amount/></p>
               <div className="relative shrink-0 size-[15px]" data-node-id="213:1865" data-name="Icon/check">
-                <img alt="" className="absolute block inset-0 max-w-none size-full" src={imgIconCheck}/>
+                <AppIcon name="check" className="absolute block inset-0 max-w-none size-full" style={{width:"100%",height:"100%"}}/>
               </div>
             </div>
             <div className="border-[var(--color-border-default,#e5e2eb)] border-solid border-t content-stretch flex gap-[8px] items-center overflow-clip py-[10px] relative shrink-0 w-full" data-node-id="213:1867" data-name="Frame">
               <p className="[word-break:break-word] flex-[1_0_0] font-normal leading-[21px] min-w-px relative text-[14px] text-[color:var(--color-text-secondary,#6b6882)]" data-node-id="213:1868"><FlowText text="&#xA;                Matches NID&#xA;              "/></p>
               <p className="[word-break:break-word] font-semibold leading-[21px] relative shrink-0 text-[14px] text-[color:var(--color-text-primary,#1a1832)] whitespace-nowrap" data-node-id="213:1869"><FlowText text="&#xA;                Yes&#xA;              "/></p>
               <div className="relative shrink-0 size-[15px]" data-node-id="213:1870" data-name="Icon/check">
-                <img alt="" className="absolute block inset-0 max-w-none size-full" src={imgIconCheck}/>
+                <AppIcon name="check" className="absolute block inset-0 max-w-none size-full" style={{width:"100%",height:"100%"}}/>
               </div>
             </div>
             <div className="[word-break:break-word] border-[var(--color-border-default,#e5e2eb)] border-solid border-t content-stretch flex gap-[8px] items-center overflow-clip py-[10px] relative shrink-0 w-full" data-node-id="213:1872" data-name="Frame">
@@ -501,7 +482,7 @@ export default function AdminMarkAsPaid() {
             <div className="content-stretch flex items-start overflow-clip relative shrink-0 w-full" data-node-id="213:1876" data-name="Frame">
               <div className="bg-[var(--color-icon-success,#15803d)] content-stretch flex flex-[1_0_0] gap-[8px] items-center justify-center min-w-px overflow-clip px-[18px] py-[12px] relative rounded-[12px]" data-node-id="213:1877" data-name="Button · Mark as paid">
                 <div className="relative shrink-0 size-[16px]" data-node-id="213:1878" data-name="Icon/check">
-                  <img alt="" className="absolute block inset-0 max-w-none size-full" src={imgIconCheck1}/>
+                  <AppIcon name="check" className="absolute block inset-0 max-w-none size-full" style={{width:"100%",height:"100%"}}/>
                 </div>
                 <p className="[word-break:break-word] font-bold leading-[18px] relative shrink-0 text-[13px] text-[color:var(--color-text-inverse,white)] whitespace-nowrap" data-node-id="213:1880"><FlowText text="&#xA;                  Mark as paid&#xA;                "/></p>
               </div>
@@ -523,13 +504,13 @@ export default function AdminMarkAsPaid() {
             </p>
           </div>
           <div className="relative shrink-0 size-[20px]" data-node-id="213:1887" data-name="Icon/x">
-            <img alt="" className="absolute block inset-0 max-w-none size-full" src={imgIconX}/>
+            <AppIcon name="xmark" className="absolute block inset-0 max-w-none size-full" style={{width:"100%",height:"100%"}}/>
           </div>
         </div>
         <div className="bg-[var(--color-bg-subtle,#f3f0ec)] content-stretch flex gap-[12px] items-center overflow-clip px-[14px] py-[12px] relative rounded-[14px] shrink-0 w-full" data-node-id="213:1889" data-name="Frame">
           <div className="bg-[var(--color-bg-bkash,#e2136e)] content-stretch flex items-center justify-center overflow-clip relative rounded-[10px] shrink-0 size-[36px]" data-node-id="213:1890" data-name="Frame">
             <div className="relative shrink-0 size-[16px]" data-node-id="213:1891" data-name="Icon/phone">
-              <img alt="" className="absolute block inset-0 max-w-none size-full" src={imgIconPhone1}/>
+              <AppIcon name="phone" className="absolute block inset-0 max-w-none size-full" style={{width:"100%",height:"100%"}}/>
             </div>
           </div>
           <div className="[word-break:break-word] content-stretch flex flex-[1_0_0] flex-col items-start min-w-px overflow-clip relative whitespace-nowrap" data-node-id="213:1894" data-name="Frame">
@@ -537,7 +518,7 @@ export default function AdminMarkAsPaid() {
             <p className="font-normal leading-[17px] relative shrink-0 text-[12px] text-[color:var(--color-text-tertiary,#9895aa)]" data-node-id="213:1896"><FlowText text="&#xA;              Nusrat Jahan · personal account&#xA;            " amount/></p>
           </div>
           <div className="relative shrink-0 size-[16px]" data-node-id="213:1897" data-name="Icon/copy">
-            <img alt="" className="absolute block inset-0 max-w-none size-full" src={imgIconCopy}/>
+            <AppIcon name="copy" className="absolute block inset-0 max-w-none size-full" style={{width:"100%",height:"100%"}}/>
           </div>
         </div>
         <div className="content-stretch flex gap-[12px] items-start overflow-clip relative shrink-0 w-full" data-node-id="213:1900" data-name="Frame">
@@ -576,7 +557,7 @@ export default function AdminMarkAsPaid() {
           <div className="border border-[var(--color-border-default,#e5e2eb)] border-dashed content-stretch flex gap-[12px] items-center overflow-clip pl-[12px] pr-[14px] py-[10px] relative rounded-[12px] shrink-0 w-full" data-node-id="213:1928" data-name="Frame">
             <div className="bg-[var(--color-bg-brand-tint,#e6e8f4)] content-stretch flex h-[44px] items-center justify-center overflow-clip relative rounded-[6px] shrink-0 w-[36px]" data-node-id="213:1929" data-name="Frame">
               <div className="relative shrink-0 size-[16px]" data-node-id="213:1930" data-name="Icon/file-alert">
-                <img alt="" className="absolute block inset-0 max-w-none size-full" src={imgIconFileAlert}/>
+                <AppIcon name="file-circle-exclamation" className="absolute block inset-0 max-w-none size-full" style={{width:"100%",height:"100%"}}/>
               </div>
             </div>
             <div className="[word-break:break-word] content-stretch flex flex-[1_0_0] flex-col items-start min-w-px overflow-clip relative whitespace-nowrap" data-node-id="213:1933" data-name="Frame">
@@ -602,7 +583,7 @@ export default function AdminMarkAsPaid() {
           </a>
           <a className="bg-[var(--color-icon-success,#15803d)] content-stretch cursor-pointer flex gap-[8px] items-center justify-center overflow-clip px-[18px] py-[12px] relative rounded-[12px] shrink-0" data-node-id="213:1949" data-name="Button · Confirm payment sent">
             <div className="relative shrink-0 size-[16px]" data-node-id="213:1950" data-name="Icon/check">
-              <img alt="" className="absolute block inset-0 max-w-none size-full" src={imgIconCheck1}/>
+              <AppIcon name="check" className="absolute block inset-0 max-w-none size-full" style={{width:"100%",height:"100%"}}/>
             </div>
             <p className="[word-break:break-word] font-bold leading-[18px] relative shrink-0 text-[13px] text-[color:var(--color-text-inverse,white)] text-left whitespace-nowrap" data-node-id="213:1952"><FlowText text="&#xA;              Confirm payment sent&#xA;            "/></p>
           </a>

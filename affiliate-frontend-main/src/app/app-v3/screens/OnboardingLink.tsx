@@ -1,12 +1,10 @@
+import AppIcon from "../../../components/AppIcon";
 import BheLogo from "../BheLogo";
-import { FlowText } from "../flow-runtime";
+import { FlowCopyContent, FlowText } from "../flow-runtime";
 /* Editable Figma screen. Interaction is supplied by the app-v3 flow shell. */
 const imgWiFi = "/app/v3/assets/4a5171f4-e35b-4974-8041-b1a5bc49d60c.svg";
 const imgGlow = "/app/v3/assets/1e045e42-15ad-4df7-a2f7-b9ae7452260d.svg";
 const imgEllipse = "/app/v3/assets/331167ed-5122-4202-8972-28e78c5bd513.svg";
-const imgIconAward = "/app/v3/assets/3968d951-f450-459c-985b-21ac070f2ff1.svg";
-const imgIconLink = "/app/v3/assets/7cd8bec2-e87f-4981-9a94-6909479ae36d.svg";
-const imgIconQr = "/app/v3/assets/5e48ba2c-f778-487b-a5e5-8562fa077888.svg";
 const imgEllipse1 = "/app/v3/assets/f1c347b3-ec37-4374-9bb0-f023a6dd62a7.svg";
 const imgIcon = "/app/v3/assets/d86dfff2-0278-45fc-bd9f-b27620063948.svg";
 type LanguageSwitchProps = {
@@ -119,7 +117,7 @@ export default function OnboardingYourLink() {
                 <p className="[word-break:break-word] flex-[1_0_0] font-semibold leading-[14px] min-w-px opacity-90 relative text-[11px] text-white tracking-[0.6px] uppercase" data-node-id="177:68" data-ui-type="overline"><FlowText text="&#xA;                  AMBASSADOR PASS&#xA;                "/></p>
                 <div className="bg-[rgba(255,255,255,0.22)] content-stretch flex gap-[4px] items-center overflow-clip pl-[8px] pr-[10px] py-[4px] relative rounded-[999px] shrink-0" data-node-id="177:69" data-name="Frame">
                   <div className="relative shrink-0 size-[12px]" data-node-id="177:70" data-name="Icon/award">
-                    <img alt="" className="absolute block inset-0 max-w-none size-full" src={imgIconAward}/>
+                    <AppIcon name="award" className="absolute block inset-0 max-w-none size-full" style={{width:"100%",height:"100%"}}/>
                   </div>
                   <p className="[word-break:break-word] font-normal leading-[17px] relative shrink-0 text-[12px] text-white whitespace-nowrap" data-node-id="177:71" data-ui-type="caption"><FlowText text="&#xA;                    Bronze&#xA;                  "/></p>
                 </div>
@@ -131,13 +129,13 @@ export default function OnboardingYourLink() {
               <div className="content-stretch flex gap-[8px] items-center overflow-clip relative shrink-0 w-full" data-node-id="177:76" data-name="Frame">
                 <div className="bg-[rgba(26,31,77,0.28)] content-stretch flex flex-[1_0_0] gap-[6px] items-center min-w-px overflow-clip pl-[10px] pr-[12px] py-[8px] relative rounded-[12px]" data-node-id="177:77" data-name="Frame">
                   <div className="relative shrink-0 size-[14px]" data-node-id="177:78" data-name="Icon/link">
-                    <img alt="" className="absolute block inset-0 max-w-none size-full" src={imgIconLink}/>
+                    <AppIcon name="link" className="absolute block inset-0 max-w-none size-full" style={{width:"100%",height:"100%"}}/>
                   </div>
                   <p className="[word-break:break-word] font-medium leading-[18px] relative shrink-0 text-[13px] text-white whitespace-nowrap" data-node-id="177:79" data-ui-type="label"><FlowText text="&#xA;                    va.link/nusrat24&#xA;                  "/></p>
                 </div>
                 <div className="bg-white content-stretch flex items-start overflow-clip p-[7px] relative rounded-[10px] shrink-0" data-node-id="177:80" data-name="Frame">
                   <div className="relative shrink-0 size-[18px]" data-node-id="177:81" data-name="Icon/qr">
-                    <img alt="" className="absolute block inset-0 max-w-none size-full" src={imgIconQr}/>
+                    <AppIcon name="qrcode" className="absolute block inset-0 max-w-none size-full" style={{width:"100%",height:"100%"}}/>
                   </div>
                 </div>
               </div>
@@ -145,11 +143,8 @@ export default function OnboardingYourLink() {
             </div>
           </div>
         </div>
-        <div className="absolute bg-[var(--color-bg-surface,white)] content-stretch flex gap-[6px] items-center left-[124.5px] overflow-clip pl-[12px] pr-[14px] py-[8px] rounded-[999px] shadow-[0px_10px_24px_0px_rgba(8,10,38,0.25)] top-[450px]" data-node-id="177:83" data-name="Chip · tap to share">
-          <div className="relative shrink-0 size-[8px]" data-node-id="177:84" data-name="Ellipse">
-            <img alt="" className="absolute block inset-0 max-w-none size-full" src={imgEllipse1}/>
-          </div>
-          <p className="[word-break:break-word] font-medium leading-[18px] relative shrink-0 text-[13px] text-[color:var(--color-text-primary,#1a1832)] whitespace-nowrap" data-node-id="177:85" data-ui-type="label"><FlowText text="&#xA;            Your link is ready&#xA;          "/></p>
+        <div className="absolute bg-[var(--color-bg-surface,white)] content-stretch flex gap-[6px] items-center left-[124.5px] overflow-clip pl-[12px] pr-[14px] py-[8px] rounded-[999px] shadow-[0px_10px_24px_0px_rgba(8,10,38,0.25)] top-[450px]" data-node-id="177:83" data-name="Chip · tap to share" data-copy-action="true">
+          <FlowCopyContent kind="referral" label="Copy link"/>
         </div>
       </div>
       <StatusBar className="absolute content-stretch flex h-[54px] items-center left-0 pt-[2px] px-[16px] right-0 top-0"/>

@@ -1,22 +1,20 @@
+import AppIcon from "../../../components/AppIcon";
 import { FlowText } from "../flow-runtime";
 import { FlowInput } from "../flow-runtime";
 /* Editable Figma screen. Interaction is supplied by the app-v3 flow shell. */
-const imgIconShieldCheck = "/app/v3/assets/26862698-c5fc-41ca-99be-59c1dffd2df0.svg";
-const imgIconChevronDown = "/app/v3/assets/9c1eecf5-3afa-4f1e-8fea-393fefa23eb8.svg";
 const imgWiFi = "/app/v3/assets/aeb1f12c-fe9c-4585-a8e0-13e27df3badc.svg";
-const imgIconChevronLeft = "/app/v3/assets/74547159-aa04-4382-9209-c50d698778d8.svg";
 function IconShieldCheck({ className }: {
     className?: string;
 }) {
     return (<div className={className || "relative size-[24px]"} data-node-id="28:358" data-name="Icon/shield-check">
-      <img alt="" className="absolute block inset-0 max-w-none size-full" src={imgIconShieldCheck}/>
+      <AppIcon name="shield-halved" className="absolute block inset-0 max-w-none size-full" style={{width:"100%",height:"100%"}}/>
     </div>);
 }
 function IconChevronDown({ className }: {
     className?: string;
 }) {
     return (<div className={className || "relative size-[24px]"} data-node-id="4:71" data-name="Icon/chevron-down">
-      <img alt="" className="absolute block inset-0 max-w-none size-full" src={imgIconChevronDown}/>
+      <AppIcon name="chevron-down" className="absolute block inset-0 max-w-none size-full" style={{width:"100%",height:"100%"}}/>
     </div>);
 }
 type StatusBarProps = {
@@ -56,7 +54,7 @@ export default function AddPayoutAccount() {
       <div className="content-stretch flex gap-[10px] items-center overflow-clip px-[20px] py-[8px] relative shrink-0 w-full" data-node-id="210:1129" data-name="Header">
         <button className="border border-[var(--color-border-default,#e5e2eb)] border-solid content-stretch cursor-pointer flex items-center justify-center overflow-clip relative rounded-[20px] shrink-0 size-[40px]" data-node-id="210:1130" data-name="Back">
           <div className="relative shrink-0 size-[20px]" data-node-id="210:1131" data-name="Icon/chevron-left">
-            <img alt="" className="absolute block inset-0 max-w-none size-full" src={imgIconChevronLeft}/>
+            <AppIcon name="chevron-left" className="absolute block inset-0 max-w-none size-full" style={{width:"100%",height:"100%"}}/>
           </div>
         </button>
         <div className="content-stretch flex flex-[1_0_0] items-start justify-center min-w-px overflow-clip relative" data-node-id="210:1133" data-name="Frame">

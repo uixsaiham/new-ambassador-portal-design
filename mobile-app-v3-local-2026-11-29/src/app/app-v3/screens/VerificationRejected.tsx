@@ -1,18 +1,12 @@
+import AppIcon from "../../../components/AppIcon";
 import { FlowText } from "../flow-runtime";
 /* Editable Figma screen. Interaction is supplied by the app-v3 flow shell. */
-const imgIconEye = "/app/v3/assets/0ca0bc35-9be1-4871-b39c-8849be645672.svg";
 const imgWiFi = "/app/v3/assets/0674505a-c8cb-4d21-944a-f6cfa1e4f2bc.svg";
-const imgIconX = "/app/v3/assets/97dcddf7-cb7a-47bb-80f6-fb0c145e0165.svg";
-const imgIconAlert = "/app/v3/assets/18778e83-dd59-46de-9a9d-2e9d65fd4374.svg";
-const imgIconX1 = "/app/v3/assets/84cc244e-5469-4e16-b1b7-b963dc78e39b.svg";
-const imgIconFileAlert = "/app/v3/assets/77ac520a-0a47-410d-8e7d-48b760654f5f.svg";
-const imgIconRefresh = "/app/v3/assets/432c9564-3505-4d24-8a5c-91dbb848cac6.svg";
-const imgIconInfo = "/app/v3/assets/72c3849b-8c28-423f-9f1b-17fc40b1b040.svg";
 function IconEye({ className }: {
     className?: string;
 }) {
     return (<div className={className || "relative size-[24px]"} data-node-id="4:127" data-name="Icon/eye">
-      <img alt="" className="absolute block inset-0 max-w-none size-full" src={imgIconEye}/>
+      <AppIcon name="eye" className="absolute block inset-0 max-w-none size-full" style={{width:"100%",height:"100%"}}/>
     </div>);
 }
 type StatusBarProps = {
@@ -52,7 +46,7 @@ export default function VerifyLeadNotVerified() {
       <div className="content-stretch flex gap-[10px] items-center overflow-clip px-[20px] py-[8px] relative shrink-0 w-full" data-node-id="207:1246" data-name="Header">
         <a className="border border-[var(--color-border-default,#e5e2eb)] border-solid content-stretch cursor-pointer flex items-center justify-center overflow-clip relative rounded-[20px] shrink-0 size-[40px]" data-node-id="207:1247" data-name="Close">
           <div className="relative shrink-0 size-[20px]" data-node-id="207:1248" data-name="Icon/x">
-            <img alt="" className="absolute block inset-0 max-w-none size-full" src={imgIconX}/>
+            <AppIcon name="xmark" className="absolute block inset-0 max-w-none size-full" style={{width:"100%",height:"100%"}}/>
           </div>
         </a>
         <div className="content-stretch flex flex-[1_0_0] items-start justify-center min-w-px overflow-clip relative" data-node-id="207:1250" data-name="Frame">
@@ -63,7 +57,7 @@ export default function VerifyLeadNotVerified() {
       <div className="content-stretch flex flex-col gap-[10px] items-center overflow-clip pb-[26px] pt-[28px] px-[20px] relative shrink-0 w-full" data-node-id="207:1253" data-name="Status">
         <div className="bg-[var(--color-bg-danger,#fdecec)] content-stretch flex items-center justify-center overflow-clip relative rounded-[36px] shrink-0 size-[72px]" data-node-id="207:1254" data-name="Frame">
           <div className="relative shrink-0 size-[32px]" data-node-id="207:1255" data-name="Icon/alert">
-            <img alt="" className="absolute block inset-0 max-w-none size-full" src={imgIconAlert}/>
+            <AppIcon name="triangle-exclamation" className="absolute block inset-0 max-w-none size-full" style={{width:"100%",height:"100%"}}/>
           </div>
         </div>
         <div className="h-[6px] relative shrink-0 w-[10px]" data-node-id="207:1258" data-name="Gap"/>
@@ -81,7 +75,7 @@ export default function VerifyLeadNotVerified() {
           <div className="content-stretch flex gap-[10px] items-center overflow-clip relative shrink-0" data-node-id="207:1268" data-name="Frame">
             <div className="bg-[var(--color-icon-danger,#c62828)] content-stretch flex items-center justify-center overflow-clip relative rounded-[12px] shrink-0 size-[24px]" data-node-id="207:1269" data-name="Frame">
               <div className="relative shrink-0 size-[13px]" data-node-id="207:1270" data-name="Icon/x">
-                <img alt="" className="absolute block inset-0 max-w-none size-full" src={imgIconX1}/>
+                <AppIcon name="xmark" className="absolute block inset-0 max-w-none size-full" style={{width:"100%",height:"100%"}}/>
               </div>
             </div>
             <p className="[word-break:break-word] font-semibold leading-[21px] relative shrink-0 text-[14px] text-[color:var(--color-text-primary,#1a1832)] whitespace-nowrap" data-node-id="207:1272" data-ui-type="body-strong"><FlowText text="&#xA;              Passport photo is blurry&#xA;            "/></p>
@@ -90,7 +84,7 @@ export default function VerifyLeadNotVerified() {
           <div className="bg-[var(--color-bg-surface,white)] border border-[var(--color-border-danger,#c62828)] border-solid content-stretch flex gap-[10px] items-center overflow-clip pl-[10px] pr-[12px] py-[8px] relative rounded-[12px] shrink-0 w-full" data-node-id="207:1274" data-name="File · Passport_Arif.jpg">
             <div className="bg-[var(--color-bg-danger,#fdecec)] content-stretch flex items-center justify-center overflow-clip relative rounded-[12px] shrink-0 size-[30px]" data-node-id="207:1275" data-name="Frame">
               <div className="relative shrink-0 size-[14px]" data-node-id="207:1276" data-name="Icon/file-alert">
-                <img alt="" className="absolute block inset-0 max-w-none size-full" src={imgIconFileAlert}/>
+                <AppIcon name="file-circle-exclamation" className="absolute block inset-0 max-w-none size-full" style={{width:"100%",height:"100%"}}/>
               </div>
             </div>
             <div className="[word-break:break-word] content-stretch flex flex-[1_0_0] flex-col items-start min-w-px overflow-clip relative whitespace-nowrap" data-node-id="207:1279" data-name="Frame">
@@ -104,7 +98,7 @@ export default function VerifyLeadNotVerified() {
           <div className="content-stretch flex gap-[10px] items-center overflow-clip relative shrink-0" data-node-id="207:1286" data-name="Frame">
             <div className="bg-[var(--color-icon-danger,#c62828)] content-stretch flex items-center justify-center overflow-clip relative rounded-[12px] shrink-0 size-[24px]" data-node-id="207:1287" data-name="Frame">
               <div className="relative shrink-0 size-[13px]" data-node-id="207:1288" data-name="Icon/x">
-                <img alt="" className="absolute block inset-0 max-w-none size-full" src={imgIconX1}/>
+                <AppIcon name="xmark" className="absolute block inset-0 max-w-none size-full" style={{width:"100%",height:"100%"}}/>
               </div>
             </div>
             <p className="[word-break:break-word] font-semibold leading-[21px] relative shrink-0 text-[14px] text-[color:var(--color-text-primary,#1a1832)] whitespace-nowrap" data-node-id="207:1290" data-ui-type="body-strong"><FlowText text="&#xA;              Name doesn’t match&#xA;            "/></p>
@@ -113,7 +107,7 @@ export default function VerifyLeadNotVerified() {
           <div className="bg-[var(--color-bg-surface,white)] border border-[var(--color-border-danger,#c62828)] border-solid content-stretch flex gap-[10px] items-center overflow-clip pl-[10px] pr-[12px] py-[8px] relative rounded-[12px] shrink-0 w-full" data-node-id="207:1292" data-name="File · HSC_Transcript_Arif.pdf">
             <div className="bg-[var(--color-bg-danger,#fdecec)] content-stretch flex items-center justify-center overflow-clip relative rounded-[12px] shrink-0 size-[30px]" data-node-id="207:1293" data-name="Frame">
               <div className="relative shrink-0 size-[14px]" data-node-id="207:1294" data-name="Icon/file-alert">
-                <img alt="" className="absolute block inset-0 max-w-none size-full" src={imgIconFileAlert}/>
+                <AppIcon name="file-circle-exclamation" className="absolute block inset-0 max-w-none size-full" style={{width:"100%",height:"100%"}}/>
               </div>
             </div>
             <div className="[word-break:break-word] content-stretch flex flex-[1_0_0] flex-col items-start min-w-px overflow-clip relative whitespace-nowrap" data-node-id="207:1297" data-name="Frame">
@@ -128,13 +122,13 @@ export default function VerifyLeadNotVerified() {
       <div className="content-stretch flex flex-col gap-[10px] items-start overflow-clip pb-[40px] px-[20px] relative shrink-0 w-full" data-node-id="207:1304" data-name="CTA">
         <a className="bg-[var(--color-bg-brand,#283270)] content-stretch cursor-pointer flex gap-[8px] items-center justify-center overflow-clip px-[22px] py-[17px] relative rounded-[999px] shrink-0 w-full" data-node-id="207:1305" data-name="Button · Fix and resubmit" data-ui-button="primary">
           <div className="relative shrink-0 size-[18px]" data-node-id="207:1306" data-name="Icon/refresh">
-            <img alt="" className="absolute block inset-0 max-w-none size-full" src={imgIconRefresh}/>
+            <AppIcon name="rotate" className="absolute block inset-0 max-w-none size-full" style={{width:"100%",height:"100%"}}/>
           </div>
           <p className="[word-break:break-word] font-bold leading-[20px] relative shrink-0 text-[15px] text-[color:var(--color-text-inverse,white)] text-left whitespace-nowrap" data-node-id="207:1309" data-ui-type="body-strong"><FlowText text="&#xA;            Fix and resubmit&#xA;          "/></p>
         </a>
         <div className="content-stretch flex gap-[8px] items-center justify-center overflow-clip px-[22px] py-[17px] relative rounded-[999px] shrink-0 w-full" data-node-id="207:1310" data-name="Button · Ask the advisor" data-ui-button="text">
           <div className="relative shrink-0 size-[18px]" data-node-id="207:1311" data-name="Icon/info">
-            <img alt="" className="absolute block inset-0 max-w-none size-full" src={imgIconInfo}/>
+            <AppIcon name="circle-info" className="absolute block inset-0 max-w-none size-full" style={{width:"100%",height:"100%"}}/>
           </div>
           <p className="[word-break:break-word] font-bold leading-[20px] relative shrink-0 text-[15px] text-[color:var(--color-text-brand,#323d86)] whitespace-nowrap" data-node-id="207:1314" data-ui-type="body-strong"><FlowText text="&#xA;            Ask the advisor&#xA;          "/></p>
         </div>

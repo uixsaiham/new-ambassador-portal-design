@@ -1,7 +1,7 @@
 import s from "./workspace.module.css";
 
-export default function MobileStatusBar({ scale, dark = false }: { scale: number; dark?: boolean }) {
-  return <div className={s.sharedStatusBar} style={{ zoom: scale, backgroundColor: dark ? "#2a3374" : "#faf8f6", color: dark ? "#fff" : "#0a0a0f" }}>
+export default function MobileStatusBar({ scale, dark = false, transparent = false }: { scale: number; dark?: boolean; transparent?: boolean }) {
+  return <div className={s.sharedStatusBar} style={{ zoom: scale, backgroundColor: transparent ? "transparent" : dark ? "#2a3374" : "#faf8f6", color: dark ? "#fff" : "#0a0a0f" }}>
     <span className={s.statusTime}>9:41</span>
     <span className={s.dynamicIsland} />
     <span className={s.statusIndicators}>

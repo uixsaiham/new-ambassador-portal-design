@@ -1,16 +1,13 @@
+import AppIcon from "../../../components/AppIcon";
 import { FlowText } from "../flow-runtime";
 import { FlowInput } from "../flow-runtime";
 /* Editable Figma screen. Interaction is supplied by the app-v3 flow shell. */
-const imgIconLock = "/app/v3/assets/c05de1e3-d052-4343-9b9c-82dc1034712f.svg";
 const imgWiFi = "/app/v3/assets/87bb2131-3515-415a-a4ca-a08fcc2ca623.svg";
-const imgIconChevronLeft = "/app/v3/assets/6234003c-3ace-41e0-beca-285ee0beffd0.svg";
-const imgIconArrowRight = "/app/v3/assets/f5e49aae-d75b-4014-985f-44a672cff6b6.svg";
-const imgIconX = "/app/v3/assets/ab3bf093-6825-4739-bdf9-022e4eb59ab9.svg";
 function IconLock({ className }: {
     className?: string;
 }) {
     return (<div className={className || "relative size-[24px]"} data-node-id="4:123" data-name="Icon/lock">
-      <img alt="" className="absolute block inset-0 max-w-none size-full" src={imgIconLock}/>
+      <AppIcon name="lock" className="absolute block inset-0 max-w-none size-full" style={{width:"100%",height:"100%"}}/>
     </div>);
 }
 type StatusBarProps = {
@@ -50,7 +47,7 @@ export default function JoinMobileNumber() {
       <div className="content-stretch flex gap-[10px] items-center overflow-clip px-[20px] py-[8px] relative shrink-0 w-full" data-node-id="177:255" data-name="Header">
         <button className="border border-[var(--color-border-default,#e5e2eb)] border-solid content-stretch cursor-pointer flex items-center justify-center overflow-clip relative rounded-[20px] shrink-0 size-[40px]" data-node-id="177:256" data-name="Back">
           <div className="relative shrink-0 size-[20px]" data-node-id="177:257" data-name="Icon/chevron-left">
-            <img alt="" className="absolute block inset-0 max-w-none size-full" src={imgIconChevronLeft}/>
+            <AppIcon name="chevron-left" className="absolute block inset-0 max-w-none size-full" style={{width:"100%",height:"100%"}}/>
           </div>
         </button>
         <div className="flex-[1_0_0] h-[100px] min-w-px relative" data-node-id="177:259" data-name="Frame"/>
@@ -89,7 +86,7 @@ export default function JoinMobileNumber() {
         <a className="bg-[var(--color-bg-brand,#283270)] content-stretch cursor-pointer flex gap-[8px] items-center justify-center overflow-clip px-[22px] py-[17px] relative rounded-[999px] shrink-0 w-full" data-node-id="177:285" data-name="Button · Send code" data-ui-button="primary">
           <p className="[word-break:break-word] font-bold leading-[20px] relative shrink-0 text-[15px] text-[color:var(--color-text-inverse,white)] text-left whitespace-nowrap" data-node-id="177:286" data-ui-type="body-strong"><FlowText text="&#xA;            Send code&#xA;          "/></p>
           <div className="relative shrink-0 size-[18px]" data-node-id="177:287" data-name="Icon/arrow-right">
-            <img alt="" className="absolute block inset-0 max-w-none size-full" src={imgIconArrowRight}/>
+            <AppIcon name="arrow-right" className="absolute block inset-0 max-w-none size-full" style={{width:"100%",height:"100%"}}/>
           </div>
         </a>
       </div>
@@ -162,7 +159,7 @@ export default function JoinMobileNumber() {
           </div>
           <div className="content-stretch flex flex-[1_0_0] flex-col h-[46px] items-center justify-center min-w-px overflow-clip relative rounded-[6px]" data-node-id="177:323" data-name="Frame">
             <div className="relative shrink-0 size-[22px]" data-node-id="177:324" data-name="Icon/x">
-              <img alt="" className="absolute block inset-0 max-w-none size-full" src={imgIconX}/>
+              <AppIcon name="xmark" className="absolute block inset-0 max-w-none size-full" style={{width:"100%",height:"100%"}}/>
             </div>
           </div>
         </div>

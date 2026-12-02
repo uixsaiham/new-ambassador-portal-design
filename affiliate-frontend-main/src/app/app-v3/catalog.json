@@ -82,7 +82,7 @@
   },
   {
     "id": "179:421",
-    "name": "Campaigns",
+    "name": "Events & News",
     "width": 390,
     "height": 1246,
     "key": "screen9",
@@ -91,7 +91,7 @@
   },
   {
     "id": "179:653",
-    "name": "Campaign detail",
+    "name": "Event & news details",
     "width": 390,
     "height": 1169,
     "key": "screen10",

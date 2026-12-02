@@ -1,9 +1,7 @@
+import AppIcon from "../../../components/AppIcon";
 import { FlowText } from "../flow-runtime";
 /* Editable Figma screen. Interaction is supplied by the app-v3 flow shell. */
 const imgWiFi = "/app/v3/assets/ca236e11-ff0a-4fa7-8b7c-d618c3a24188.svg";
-const imgIconX = "/app/v3/assets/0fb867ae-ac6c-4b36-ab43-3e2fddeab9e0.svg";
-const imgIconClock = "/app/v3/assets/d13f6b5b-3738-4874-a2ed-12d503c69dac.svg";
-const imgIconCheck = "/app/v3/assets/c358aa88-2a6b-48f3-a7be-bf485306ab88.svg";
 type StatusBarProps = {
     className?: string;
     theme?: "Light";
@@ -41,7 +39,7 @@ export default function VerifyLeadInReview() {
       <div className="content-stretch flex gap-[10px] items-center overflow-clip px-[20px] py-[8px] relative shrink-0 w-full" data-node-id="207:1118" data-name="Header">
         <a className="border border-[var(--color-border-default,#e5e2eb)] border-solid content-stretch cursor-pointer flex items-center justify-center overflow-clip relative rounded-[20px] shrink-0 size-[40px]" data-node-id="207:1119" data-name="Close">
           <div className="relative shrink-0 size-[20px]" data-node-id="207:1120" data-name="Icon/x">
-            <img alt="" className="absolute block inset-0 max-w-none size-full" src={imgIconX}/>
+            <AppIcon name="xmark" className="absolute block inset-0 max-w-none size-full" style={{width:"100%",height:"100%"}}/>
           </div>
         </a>
         <div className="content-stretch flex flex-[1_0_0] items-start justify-center min-w-px overflow-clip relative" data-node-id="207:1122" data-name="Frame">
@@ -52,7 +50,7 @@ export default function VerifyLeadInReview() {
       <a className="content-stretch cursor-pointer flex flex-col gap-[10px] items-center overflow-clip pb-[26px] pt-[28px] px-[20px] relative shrink-0 w-full" data-node-id="207:1125" data-name="Status">
         <div className="bg-[var(--color-bg-accent-soft,#fef2ea)] content-stretch flex items-center justify-center overflow-clip relative rounded-[36px] shadow-[0px_0px_0px_12px_rgba(234,109,40,0.14)] shrink-0 size-[72px]" data-node-id="207:1126" data-name="Frame">
           <div className="relative shrink-0 size-[32px]" data-node-id="207:1127" data-name="Icon/clock">
-            <img alt="" className="absolute block inset-0 max-w-none size-full" src={imgIconClock}/>
+            <AppIcon name="clock" className="absolute block inset-0 max-w-none size-full" style={{width:"100%",height:"100%"}}/>
           </div>
         </div>
         <div className="h-[6px] relative shrink-0 w-[10px]" data-node-id="207:1130" data-name="Gap"/>
@@ -66,7 +64,7 @@ export default function VerifyLeadInReview() {
           <div className="content-stretch flex flex-col items-center overflow-clip relative self-stretch shrink-0" data-node-id="207:1137" data-name="Frame">
             <div className="bg-[var(--color-icon-success,#15803d)] content-stretch flex items-center justify-center overflow-clip relative rounded-[11px] shrink-0 size-[22px]" data-node-id="207:1138" data-name="Frame">
               <div className="relative shrink-0 size-[12px]" data-node-id="207:1139" data-name="Icon/check">
-                <img alt="" className="absolute block inset-0 max-w-none size-full" src={imgIconCheck}/>
+                <AppIcon name="check" className="absolute block inset-0 max-w-none size-full" style={{width:"100%",height:"100%"}}/>
               </div>
             </div>
             <div className="bg-[var(--color-icon-success,#15803d)] flex-[1_0_0] min-h-px relative w-[2px]" data-node-id="207:1141" data-name="Rectangle"/>

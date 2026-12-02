@@ -1,22 +1,20 @@
+import AppIcon from "../../../components/AppIcon";
 import { FlowText } from "../flow-runtime";
 import { FlowInput } from "../flow-runtime";
 /* Editable Figma screen. Interaction is supplied by the app-v3 flow shell. */
-const imgIconEye = "/app/v3/assets/9b519c7c-1d0d-4191-aef0-12dad5b4d794.svg";
-const imgIconLock = "/app/v3/assets/c780db5d-b6f1-4261-bac1-38483cee8b59.svg";
 const imgWiFi = "/app/v3/assets/3af26eaa-21ff-4089-8d0a-c36e35899450.svg";
-const imgIconChevronLeft = "/app/v3/assets/def8463b-412f-4800-a692-0b4d76269929.svg";
 function IconEye({ className }: {
     className?: string;
 }) {
     return (<div className={className || "relative size-[24px]"} data-node-id="4:127" data-name="Icon/eye">
-      <img alt="" className="absolute block inset-0 max-w-none size-full" src={imgIconEye}/>
+      <AppIcon name="eye" className="absolute block inset-0 max-w-none size-full" style={{width:"100%",height:"100%"}}/>
     </div>);
 }
 function IconLock({ className }: {
     className?: string;
 }) {
     return (<div className={className || "relative size-[24px]"} data-node-id="4:123" data-name="Icon/lock">
-      <img alt="" className="absolute block inset-0 max-w-none size-full" src={imgIconLock}/>
+      <AppIcon name="lock" className="absolute block inset-0 max-w-none size-full" style={{width:"100%",height:"100%"}}/>
     </div>);
 }
 type StatusBarProps = {
@@ -56,7 +54,7 @@ export default function SignIn() {
       <div className="content-stretch flex gap-[10px] items-center overflow-clip px-[20px] py-[8px] relative shrink-0 w-full" data-node-id="177:560" data-name="Header">
         <button className="border border-[var(--color-border-default,#e5e2eb)] border-solid content-stretch cursor-pointer flex items-center justify-center overflow-clip relative rounded-[20px] shrink-0 size-[40px]" data-node-id="177:561" data-name="Back">
           <div className="relative shrink-0 size-[20px]" data-node-id="177:562" data-name="Icon/chevron-left">
-            <img alt="" className="absolute block inset-0 max-w-none size-full" src={imgIconChevronLeft}/>
+            <AppIcon name="chevron-left" className="absolute block inset-0 max-w-none size-full" style={{width:"100%",height:"100%"}}/>
           </div>
         </button>
         <div className="flex-[1_0_0] h-[100px] min-w-px relative" data-node-id="177:564" data-name="Frame"/>
