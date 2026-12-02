@@ -1,3 +1,4 @@
+import BackButton from "../BackButton";
 import AppIcon from "../../../components/AppIcon";
 import { FlowText } from "../flow-runtime";
 /* Editable Figma screen. Interaction is supplied by the app-v3 flow shell. */
@@ -38,11 +39,7 @@ export default function Notifications() {
     return (<div className="bg-[var(--color-bg-page,#faf8f6)] content-stretch flex flex-col items-start pb-[48px] relative size-full" data-node-id="185:858" data-name="Notifications">
       <StatusBar className="content-stretch flex h-[54px] items-center pt-[2px] px-[16px] relative shrink-0 w-full"/>
       <div className="content-stretch flex gap-[10px] items-center overflow-clip px-[20px] py-[8px] relative shrink-0 w-full" data-node-id="185:877" data-name="Header">
-        <button className="border border-[var(--color-border-default,#e5e2eb)] border-solid content-stretch cursor-pointer flex items-center justify-center overflow-clip relative rounded-[20px] shrink-0 size-[40px]" data-node-id="185:878" data-name="Back">
-          <div className="relative shrink-0 size-[20px]" data-node-id="185:879" data-name="Icon/chevron-left">
-            <AppIcon name="chevron-left" className="absolute block inset-0 max-w-none size-full" style={{width:"100%",height:"100%"}}/>
-          </div>
-        </button>
+        <BackButton className="border border-[var(--color-border-default,#e5e2eb)] border-solid content-stretch cursor-pointer flex items-center justify-center overflow-clip relative rounded-[20px] shrink-0 size-[40px]" data-node-id="185:878" data-name="Back"/>
         <div className="flex-[1_0_0] h-px min-w-px relative" data-node-id="185:881" data-name="Frame"/>
         <p className="[word-break:break-word] font-bold leading-[18px] relative shrink-0 text-[13px] text-[color:var(--color-text-brand,#323d86)] whitespace-nowrap" data-node-id="185:882" data-ui-type="label"><FlowText text="&#xA;          Mark all read&#xA;        "/></p>
       </div>

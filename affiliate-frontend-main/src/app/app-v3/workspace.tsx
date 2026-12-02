@@ -110,13 +110,6 @@ export default function AppV3Workspace(){
     }
     if(kind==="preview-file"){node.dataset.flowFile=value;node.dataset.fileAvailable=String(Boolean(data[value]));}
    });
-   if(active==="ReferralDetail"){
-    const stage=Math.max(0,["Enquired","Potential","Applied","Offer","Enrolled"].indexOf(data.selectedStage||"Applied"));
-    ["182:905","182:913","182:921","182:927","182:933"].forEach((id,index)=>{const dot=root.querySelector<HTMLElement>(`[data-node-id="${id}"]`);if(!dot)return;dot.style.background=index<stage?"#283270":index===stage?"#ea6d28":"#faf8f6";dot.style.border=index>stage?"1.5px solid #c9c6d4":"0";dot.style.boxShadow=index===stage?"0 0 0 5px #ea6d2840":"none";dot.querySelectorAll<HTMLElement>("img").forEach(img=>img.style.visibility=index<stage?"visible":"hidden");});
-    ["182:909","182:917","182:923","182:929","182:934"].forEach((id,index)=>{const label=root.querySelector<HTMLElement>(`[data-node-id="${id}"]`);if(label){label.style.color=index===stage?"#ea6d28":index<stage?"#1a1832":"#9895aa";label.style.fontWeight=index===stage?"700":"400";}});
-    ["182:908","182:912","182:916","182:920","182:922","182:926","182:928","182:932"].forEach((id,index)=>{const line=root.querySelector<HTMLElement>(`[data-node-id="${id}"]`);if(line)line.style.background=stage>Math.floor(index/2)?"#283270":"#e5e2eb";});
-    const waiting=root.querySelector<HTMLElement>('[data-name="Waiting on Rafiul"]');if(waiting)waiting.hidden=!data.selectedNeeds;
-   }
    root.querySelectorAll<HTMLElement>('[data-name^="Notif · "]').forEach(node=>{const action=bindings[active]?.[node.dataset.nodeId||""]||"";node.dataset.read=data.notificationsRead==="yes"||data[`read_${action.slice(13)}`]==="yes"?"yes":"no";});
   };
   bind();const observer=new MutationObserver(bind);observer.observe(root,{childList:true,subtree:true});return()=>observer.disconnect();

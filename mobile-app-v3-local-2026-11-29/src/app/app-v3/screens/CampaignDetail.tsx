@@ -1,5 +1,6 @@
 "use client";
 import { selectedEvent, isNewsItem } from "../event-data";
+import BackButton from "../BackButton";
 import AppIcon from "../../../components/AppIcon";
 import { useFlowData, defaultShareMessage, FlowCopyContent } from "../flow-runtime";
 
@@ -13,7 +14,7 @@ export default function CampaignDetail(){
  return <div className="opportunity-detail" data-name="Event and news details" data-node-id="179:653">
   <div className="opportunity-hero" data-name="Hero">
    <img src={eventInfo.image} alt="Students exploring study opportunities"/>
-   <div className="opportunity-nav"><button type="button" data-node-id="179:675" data-name="Back" aria-label="Back to events and news"><AppIcon name="arrow-left"/></button><button type="button" data-node-id="179:679" data-name="Share" aria-label="Share details"><AppIcon name="share-nodes"/></button></div>
+   <div className="opportunity-nav"><BackButton type="button" data-node-id="179:675" data-name="Back" aria-label="Back to events and news"/><button type="button" data-node-id="179:679" data-name="Share" aria-label="Share details"><AppIcon name="share-nodes"/></button></div>
    <span className="opportunity-badge">{event?"Past event":"News"}</span>
   </div>
   <div className="opportunity-body">

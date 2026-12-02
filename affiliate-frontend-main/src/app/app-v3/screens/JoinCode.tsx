@@ -1,3 +1,4 @@
+import BackButton from "../BackButton";
 import AppIcon from "../../../components/AppIcon";
 import { FlowText } from "../flow-runtime";
 import { FlowOtp } from "../flow-runtime";
@@ -39,11 +40,7 @@ export default function JoinVerifyCode() {
     return (<div className="bg-[var(--color-bg-page,#faf8f6)] content-stretch flex flex-col items-start relative size-full" data-node-id="177:327" data-name="Join · Verify code">
       <StatusBar className="content-stretch flex h-[54px] items-center pt-[2px] px-[16px] relative shrink-0 w-full"/>
       <div className="content-stretch flex gap-[10px] items-center overflow-clip px-[20px] py-[8px] relative shrink-0 w-full" data-node-id="177:346" data-name="Header">
-        <button className="border border-[var(--color-border-default,#e5e2eb)] border-solid content-stretch cursor-pointer flex items-center justify-center overflow-clip relative rounded-[20px] shrink-0 size-[40px]" data-node-id="177:347" data-name="Back">
-          <div className="relative shrink-0 size-[20px]" data-node-id="177:348" data-name="Icon/chevron-left">
-            <AppIcon name="chevron-left" className="absolute block inset-0 max-w-none size-full" style={{width:"100%",height:"100%"}}/>
-          </div>
-        </button>
+        <BackButton className="border border-[var(--color-border-default,#e5e2eb)] border-solid content-stretch cursor-pointer flex items-center justify-center overflow-clip relative rounded-[20px] shrink-0 size-[40px]" data-node-id="177:347" data-name="Back"/>
         <div className="flex-[1_0_0] h-[100px] min-w-px relative" data-node-id="177:350" data-name="Frame"/>
       </div>
       <div className="content-stretch flex flex-col gap-[10px] items-start overflow-clip pt-[12px] px-[20px] relative shrink-0 w-full" data-node-id="177:351" data-name="Title">

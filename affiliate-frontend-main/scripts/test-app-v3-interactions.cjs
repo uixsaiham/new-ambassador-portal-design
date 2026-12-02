@@ -253,3 +253,19 @@ test('referral phone uses a fixed Bangladesh prefix and groups local or pasted i
  for(const value of ['01712345678','1712345678','+8801712345678']){await textInput('Phone number',value);assert.equal(input().value,'1712 345 678');assert.equal(saved().friendMobile,'+8801712345678');}
  await textInput('Phone number','');assert.equal(input().value,'');assert.equal(saved().friendMobile,'');assert.equal(action('button:Submit referral').disabled,true);
 });
+
+
+test('referral detail separates profile and actions and shows only recorded earned rewards',async()=>{
+ await mount('Referrals');
+ const record={id:'local-detail-check',name:'Tanvir Ahmed Chowdhury',mobile:'+8801712345678',email:'tanvir@example.com',course:'BSc Computer Science and Artificial Intelligence',stage:'Enquired',needs:'Advisor verification',createdAt:'2026-12-02T06:00:00Z'};
+ const state={...saved(),newReferrals:JSON.stringify([record]),selectedReferral:record.id,selectedName:record.name,selectedStage:record.stage,selectedNeeds:record.needs,creditedReferrals:'[]'};
+ win.localStorage.setItem('varsity-app-v3-local-demo',JSON.stringify(state));await mount('ReferralDetail',true);
+ assert.equal(host.querySelector('.referral-identity h2').textContent,record.name);
+ assert.ok(host.querySelector('.referral-identity').textContent.includes(record.course));
+ assert.equal(host.querySelector('.referral-stage-tracker [aria-current="step"]').textContent,'Enquired');
+ assert.equal(host.querySelector('.referral-reward-earned strong').textContent,'৳0');
+ assert.equal(action('go:ReferralDocuments').closest('.referral-identity'),null);
+ assert.ok(host.textContent.includes('2 Dec 2026'));assert.ok(!host.textContent.includes('25,300'));assert.ok(!host.textContent.includes(record.email));
+ win.localStorage.setItem('varsity-app-v3-local-demo',JSON.stringify({...state,selectedStage:'Potential',selectedNeeds:'',creditedReferrals:JSON.stringify([record.id])}));
+ await mount('ReferralDetail',true);assert.equal(host.querySelector('.referral-reward-earned strong').textContent,'৳300');assert.equal(host.querySelector('.referral-stage-tracker [aria-current="step"]').textContent,'Potential');assert.ok(host.textContent.includes('No outstanding requests'));assert.equal(action('button:Remind on WhatsApp').disabled,true);
+});

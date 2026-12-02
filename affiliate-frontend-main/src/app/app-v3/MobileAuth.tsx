@@ -1,6 +1,7 @@
 "use client";
 import { useEffect, useState } from "react";
 import Link from "next/link";
+import BackButton from "./BackButton";
 import BheLogo from "./BheLogo";
 import { FlowOtp } from "./flow-runtime";
 import { validContactPhone, validEmail } from "./auth-model";
@@ -31,7 +32,7 @@ export default function MobileAuth({ screen, data, onChange, onAction }: Props) 
   const label = signin ? "Sign In" : verify ? reset ? "Verify reset code" : "Verify email" : profile ? editing ? "Save changes" : "Create account" : reset ? "Send reset code" : "Continue";
   return <div className={s.screen} data-auth-mode={signin ? "signin" : "signup"} data-name="Mobile authentication">
     <div className={s.statusSpace} />
-    <header className={s.header}><button type="button" onClick={() => onAction(profile ? editing ? "go:Profile" : "change-mobile" : verify ? "change-mobile" : "back")} aria-label="Go back"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m14 6-6 6 6 6" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" /></svg></button><BheLogo variant="light" width={112} /></header>
+    <header className={s.header}><BackButton onClick={() => onAction(profile ? editing ? "go:Profile" : "change-mobile" : verify ? "change-mobile" : "back")} aria-label="Go back"/><BheLogo variant="light" width={112} /></header>
     <h1 data-ui-type="display">{title}</h1><p className={s.subtitle} data-ui-type="body">{subtitle}</p>
     {!signin && !reset && !editing && <ol className={s.progress} aria-label="Registration progress">{["Phone", "Verify", "Profile"].map((step, index) => <li key={step} aria-current={index === (entry ? 0 : verify ? 1 : 2) ? "step" : undefined}><b>{index + 1}</b><span>{step}</span>{index < 2 && <i data-brand-arrow aria-hidden="true" />}</li>)}</ol>}
     {entry && !reset && <aside className={s.previewNotice}>Test preview: no email is sent. Use code <strong>123456</strong> to explore.<br />Use dummy details and a test password.</aside>}
