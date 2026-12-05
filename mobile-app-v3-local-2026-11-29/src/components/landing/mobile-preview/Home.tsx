@@ -1,6 +1,8 @@
 "use client";
+import AppIcon from "../../AppIcon";
 import { useEffect, useRef, useState } from "react";
-import { FlowCopyContent } from "../../../app/app-v3/flow-runtime";
+import { events } from "../../../app/app-v3/event-data";
+import { FlowCopyContent, useFlowData } from "../../../app/app-v3/flow-runtime";
 import { seedReferrals, type ReferralRecord } from "../../../app/app-v3/demo-model";
 import s from "./home-refresh.module.css";
 // Mobile app design adapted from the supplied Figma file.
@@ -54,12 +56,14 @@ function StatusBar({ className, theme = "Light" }: StatusBarProps) {
     </div>);
 }
 function HomeIcon({name,size=20}:{name:"arrow"|"bell"|"wallet"|"check"|"cap"|"link"|"copy"|"qr"|"share"|"document"|"chat"|"people"|"shield";size?:number}){
- const paths={arrow:<path d="M5 12h14m-6-7 7 7-7 7"/>,bell:<><path d="M5 9a7 7 0 0 1 14 0v5l2 3H3l2-3V9ZM9 21h6"/></>,wallet:<><rect x="3" y="5" width="18" height="15" rx="3"/><path d="M3 8h18m-5 5h5m-5 0v3h5M6 5V3h12"/></>,check:<path d="m5 12 4 4L19 6"/>,cap:<path d="m2 9 10-5 10 5-10 5L2 9Zm4 2v6c4 3 8 3 12 0v-6M22 9v7"/>,link:<><path d="m9 15 6-6m-7 8-1 1a4 4 0 0 1-6-6l4-4a4 4 0 0 1 6 0m2 1 1-1a4 4 0 0 1 6 6l-4 4a4 4 0 0 1-6 0"/></>,copy:<><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M5 16H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2"/></>,qr:<><path d="M3 3h6v6H3zM15 3h6v6h-6zM3 15h6v6H3zM15 15h3v3h3v3h-6v-6Zm6-3v3M12 3v3M12 12h3M3 12h3M12 18v3"/></>,share:<><circle cx="18" cy="5" r="3"/><circle cx="5" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8 11 7-4M8 13l7 4"/></>,document:<><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9l-6-6Zm0 0v6h6M8 13h8M8 17h5"/></>,chat:<path d="M21 11a8 8 0 0 1-8 8H7l-4 3V7a4 4 0 0 1 4-4h10a4 4 0 0 1 4 4v4ZM7 8h10M7 12h6"/>,people:<><circle cx="9" cy="7" r="3"/><path d="M2 21v-3a7 7 0 0 1 14 0v3M16 4a3 3 0 0 1 0 6m3 5a5 5 0 0 1 3 5"/></>,shield:<><path d="m12 3 8 3v6c0 5-8 9-8 9s-8-4-8-9V6l8-3Z"/><path d="m8 12 3 3 5-6"/></>};
- return <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">{paths[name]}</svg>;
+ const names={arrow:"arrow-right",bell:"bell",wallet:"wallet",check:"check",cap:"graduation-cap",link:"link",copy:"copy",qr:"qrcode",share:"share-nodes",document:"file-lines",chat:"comment-dots",people:"user-group",shield:"shield-halved"};
+ return <AppIcon name={names[name]} style={{fontSize:size,width:size,height:size}}/>;
 }
 export default function Home({ name = "Nusrat", available = 2100, pending = 25600, paid = 1500, records = seedReferrals, referralUrl = "", preview = true, t = (text: string) => text }: {
     name?: string; available?: number; pending?: number; paid?: number; records?: ReferralRecord[]; referralUrl?: string; preview?: boolean; t?: (text: string) => string;
 } = {}) {
+    const { data } = useFlowData();
+    const alternateLanguage = data.language === "bn" ? "en" : "bn";
     const host=useRef<HTMLDivElement>(null);
     const [clock,setClock]=useState<Date|null>(null);
     const [origin,setOrigin]=useState("");
@@ -85,15 +89,19 @@ export default function Home({ name = "Nusrat", available = 2100, pending = 2560
     return (<div ref={host} className={s.home} data-node-id="179:223" data-name="Home">
       <StatusBar className="content-stretch flex h-[54px] items-center pt-[2px] px-[16px] relative shrink-0 w-full"/>
       <header className={s.header} data-node-id="179:225" data-home-reveal>
-        <div className={s.welcome}><span className={s.profileAvatar}>{fullName.split(/\s+/).map(part=>part[0]).slice(0,2).join("")}</span><div><p className={s.date}>{date||t("Your ambassador space")}</p><h1>{greeting}, <span>{fullName.split(" ")[0]}.</span></h1></div></div>
-        <div className={s.headerActions}><button className={s.language} data-node-id="179:230" aria-label="Choose language">বাংলা</button><button className={s.notification} data-node-id="179:232" aria-label={t("Notifications")}><HomeIcon name="bell"/></button></div>
+        <div className={s.welcome}><span className={s.profileAvatar}><img src="/avatar1.png" alt={t("Profile photo")} width={40} height={40}/></span><div><p className={s.date}>{date||t("Your ambassador space")}</p><h1>{greeting}, <span>{fullName.split(" ")[0]}.</span></h1></div></div>
+        <div className={s.headerActions}><button type="button" className={s.language} data-node-id="179:230" lang={alternateLanguage} aria-label={alternateLanguage === "en" ? "Choose language: English" : "ভাষা নির্বাচন করুন: বাংলা"}>{alternateLanguage === "en" ? "English" : "বাংলা"}</button><button className={s.notification} data-node-id="179:232" aria-label={t("Notifications")}><HomeIcon name="bell"/></button></div>
       </header>
       {preview&&<p className={s.preview}>{t("Preview account")}<span>·</span>{t("Your saved demo activity")}</p>}
       <section className={s.wallet} data-name="Balance" data-node-id="179:235" data-home-reveal aria-label={t("Your wallet")}>
-        <div className={s.walletArt} aria-hidden="true"><svg viewBox="0 0 200 200"><circle cx="100" cy="100" r="75"/><circle cx="100" cy="100" r="95"/><g><circle cx="100" cy="25" r="4"/><path d="M100 5a95 95 0 0 1 83 49"/></g></svg><span>৳</span></div>
-        <div className={s.walletTop}><span><HomeIcon name="wallet" size={16}/>{t("YOUR REWARDS")}</span><span className={s.currency}>BDT</span></div>
+        <div className={s.walletLight}>
+        <img className={s.walletCelebration} src="/app/v3/student-celebration-cutout.png" alt="" aria-hidden="true"/>
+
+        <div className={s.walletTop}><span><HomeIcon name="wallet" size={16}/>{t("YOUR REWARDS")}</span></div>
         <p className={s.balanceLabel}>{t("Available to withdraw")}</p>
         <div className={s.balanceRow}><strong className={s.amount}><span data-ui-currency>৳</span>{available.toLocaleString("en-US")}</strong><button data-node-id="179:239" data-name="Withdraw" data-ui-button="primary" className={s.payout}>{t("Request payout")}<HomeIcon name="arrow" size={16}/></button></div>
+        </div>
+        <div className={s.walletArt} aria-hidden="true"><svg viewBox="0 0 200 200"><circle cx="100" cy="100" r="75"/><circle cx="100" cy="100" r="95"/><g><circle cx="100" cy="25" r="4"/><path d="M100 5a95 95 0 0 1 83 49"/></g></svg><span>৳</span></div>
         <div className={s.walletStats}><div><span className={s.reviewMark}/><span>{t("In review")}<strong><span data-ui-currency>৳</span>{pending.toLocaleString("en-US")}</strong></span></div><div><HomeIcon name="check" size={16}/><span>{t("Paid out")}<strong><span data-ui-currency>৳</span>{paid.toLocaleString("en-US")}</strong></span></div></div>
         <p className={s.walletNote}>{t("Rewards become available after approval.")}</p>
       </section>
@@ -114,7 +122,7 @@ export default function Home({ name = "Nusrat", available = 2100, pending = 2560
         <div className={s.recent} data-name="Recent">{recent.map((record,index)=><button key={record.id} data-node-id={["179:325","179:337","179:349"][index]} data-flow-action={`referral:${record.id}`} data-name={`Row / ${record.name}`} className={s.referralRow}><span className={s.rowAvatar}>{record.name.split(/\s+/).map(word=>word[0]).slice(0,2).join("")}</span><span className={s.rowName}><strong>{record.name}</strong><small>{record.course}</small></span><span className={s.rowStage} data-stage={record.stage}>{t(record.stage)}</span><HomeIcon name="arrow" size={14}/></button>)}</div>
         {!total&&<p className={s.empty}>{t("Your first introduction could open a new door. Tap Refer to get started.")}</p>}
       </section>
-      <section className={s.campaign} data-home-reveal><div className={s.sectionHeading}><h2>{t("Something worth sharing")}</h2><button data-node-id="179:374" className={s.seeAll}>{t("Events & News")}<HomeIcon name="arrow" size={16}/></button></div><div className={s.campaignCard}><button className={s.campaignOpen} data-node-id="179:375" data-name="Events and news preview"><span className={s.campaignLabel}>{t("BHE UNI EVENTS & NEWS")}<HomeIcon name="cap" size={20}/></span><strong>{t("Discover what’s happening.")}</strong><p>{t("Explore our education events, university updates and community stories.")}</p></button><div className={s.campaignFooter}><span>{t("Stay connected with BHE UNI")}</span><button data-node-id="179:384" aria-label={t("Share event or news")}><HomeIcon name="share" size={18}/></button></div></div></section>
+      <section className={s.campaign} data-home-reveal><div className={s.sectionHeading}><h2>{t("Something worth sharing")}</h2></div><div className={s.campaignCard}><button className={s.campaignOpen} data-node-id="179:375" data-name="Events and news preview"><span className={s.eventArtwork} aria-hidden="true">{events.slice(0,3).map((item,index)=><span key={item.id} className={s.eventArtworkFrame} data-position={index}><img src={item.image} alt=""/></span>)}</span><strong>{t("Discover what’s happening.")}</strong><p>{t("Explore our education events, university updates and community stories.")}</p></button></div><button type="button" data-node-id="179:374" className={s.eventsButton}>{t("Events & News")}<HomeIcon name="arrow" size={18}/></button></section>
       <p className={s.bottomNote}><HomeIcon name="shield" size={14}/>{t("Every introduction matters. Every reward is reviewed.")}</p>
       <div className="absolute bottom-0 h-[90px] left-0 right-0" data-node-id="200:7579" data-name="Tab Bar">
         <div className="absolute backdrop-blur-[12px] bg-[var(--surface\/glass,rgba(255,255,255,0.82))] border border-[rgba(255,255,255,0.55)] border-solid content-stretch drop-shadow-[0px_10px_15px_rgba(13,15,38,0.14)] flex items-start left-[20px] p-[6px] rounded-[34px] top-[4px]" data-node-id="I200:7579;194:8080" data-name="Glass Pill">

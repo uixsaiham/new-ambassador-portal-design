@@ -32,16 +32,16 @@
  .tools{display:none}
  .stage{height:100dvh;flex:none;padding:0;gap:0;overflow:auto}
  .screenLabel{display:none}
- .device:not(.desktop){width:min(100vw,calc(100dvh*390/844));height:100dvh;max-width:100%;border-radius:0;box-shadow:none}
+ .device:not(.desktop){width:100%;height:100dvh;max-width:100%;border-radius:0;box-shadow:none}
  .desktop{height:100dvh;min-height:0;border-radius:0;box-shadow:none}
  .sampleButton,.stateActions{margin:12px}
 }
 
 @media(prefers-reduced-motion:reduce){.canvas[data-flow-screen=Splash] [data-name="Progress stroke"]{stroke-dashoffset:0}}
 .dialogField{display:flex;flex-direction:column;gap:6px;margin:16px 0 0;font-size:12px;color:#6b6882}.dialogField textarea{width:100%;resize:vertical;border:1px solid #ddd8e8;border-radius:10px;padding:12px;color:#1a1832;background:#fff;font:inherit;line-height:1.7}.dialogField input{margin:0}.dialogChoices{display:flex;flex-direction:column;gap:9px;margin-top:18px}.dialogChoices button,.dialogChoices a,.secondaryButton{display:block;width:100%;padding:12px 14px;border:1px solid #ddd8e8;border-radius:10px;background:#fff;color:#283270;font:inherit;font-size:12px;line-height:1.6;cursor:pointer;text-align:left;text-decoration:none}.dialogChoices button[aria-pressed=true]{border-color:#283270;background:#eeeff8}.dialogChoices small{display:block;color:#9895aa;font-size:11px}.dialogChoices label{display:flex;align-items:center;gap:10px;padding:10px 0;font-size:12px}.dialogChoices input[type=checkbox]{width:18px;height:18px;margin:0}.secondaryButton{margin-top:12px}.dialogStats{margin:18px 0;font-size:12px}.dialogStats>div{display:flex;justify-content:space-between;gap:15px;padding:10px 0;border-bottom:1px solid #e5e2eb}.dialogStats dt{text-transform:capitalize;color:#9895aa}.dialogStats dd{font-weight:650;text-align:right;color:#1a1832}.filePreview{display:block;width:100%;max-height:380px;min-height:200px;object-fit:contain;margin-top:15px}.sampleDocument{border:1px solid #ddd8e8;border-radius:14px;padding:20px;background:#fff;margin-top:16px;font-size:13px}.sampleDocument strong{overflow-wrap:anywhere}.messageHistory{max-height:220px;overflow:auto;margin-top:15px}.messageHistory p{padding:10px 14px;border-radius:14px;background:#eeeff8}.messageHistory strong,.messageHistory small{display:block;font-size:10px}.messageHistory strong{color:#283270}.messageHistory small{color:#9895aa;margin-top:5px}.emptyResults{font-size:13px;color:#8a8298;padding:20px 24px;text-align:center;position:absolute;top:180px;left:16px;right:16px;background:#faf8f6}.toast{z-index:100}
-.canvas [data-flow-action][role=button],.canvas [role=switch],.canvas [role=checkbox]{cursor:pointer}.canvas [data-flow-action][data-selected=false]{box-shadow:none}.canvas [data-name=Toggle][data-checked=false]{opacity:.45}.canvas [data-name=Toggle][data-checked=false]>div:first-child{background:#c9c6d4}.canvas [role=checkbox][aria-checked=false]{background:#faf8f6!important;border:1px solid #c9c6d4}.canvas [role=checkbox][aria-checked=false] img{visibility:hidden}.canvas [data-file-available=false] p.font-normal{display:none}.canvas [data-file-available=false] [data-flow-action^="remove-file"]{display:none}.canvas [data-name^="Notif · "][data-read=yes] [class~="size-[6px]"]{opacity:0}.canvas[data-notifications-read=yes] [data-name=Notifications] img{clip-path:polygon(0 0,70% 0,70% 20%,100% 20%,100% 100%,0 100%)}
+.canvas [data-flow-action][role=button],.canvas [role=switch],.canvas [role=checkbox]{cursor:pointer}.canvas [data-flow-action][data-selected=false]{box-shadow:none}.canvas [data-name=Toggle][data-checked=false]{opacity:.45}.canvas [data-name=Toggle][data-checked=false]>div:first-child{background:#c9c6d4}.canvas [role=checkbox][aria-checked=false]{background:#faf8f6!important;border:1px solid #c9c6d4}.canvas [role=checkbox][aria-checked=false] img{visibility:hidden}.canvas [data-file-available=false] p.font-normal{display:none}.canvas [data-file-available=false] [data-flow-action^="remove-file"]{display:none}.canvas [data-name^="Notif · "][data-read=yes] [class~="size-[6px]"]{opacity:0}
 
-/* System status chrome stays anchored to the device, outside its scroll area. */
+/* Keep the mobile system status bar above scrolling screens and dialogs. */
 .fixedStatusBar{position:absolute;top:0;left:0;right:0;z-index:120;pointer-events:none;overflow:hidden}
 
 .sharedStatusBar{box-sizing:border-box;width:390px;height:54px;display:flex;align-items:center;padding:2px 24px 0;background:#faf8f6;color:#0a0a0f;font-family:var(--font-jakarta),Arial,sans-serif;flex-shrink:0}
@@ -163,3 +163,11 @@ to{opacity:1;transform:translate3d(0,0,0) scale(1)}
 
 /* Shared iPhone home indicator lives outside every screen scroll area. */
 .fixedHomeIndicator{position:absolute;left:50%;transform:translateX(-50%);border-radius:999px;z-index:130;pointer-events:none}
+
+/* Keep dialogs below the system bar, with room to scroll on short screens. */
+.overlay{padding:calc(54px + 16px) 20px 24px;align-items:center}
+.dialog{max-height:100%;overscroll-behavior:contain;scrollbar-width:thin}
+.closeDialog{display:grid;place-items:center;min-width:44px;min-height:44px;top:8px;right:8px}
+.toast{max-height:calc(100% - 180px);overflow-y:auto;overflow-wrap:anywhere}
+.toast button{min-width:32px;min-height:32px;top:4px;right:4px}
+@media(max-width:720px){.stage{width:100%;background:#faf8f6}.viewport{overflow-x:hidden}}

@@ -70,7 +70,7 @@ test('document slots accept local files, preview them, and remove them without u
  await mount('ReferralDocuments');await click('remove-file:auto');assert.equal(saved().ssc,'');await click('preview-file:ssc');const input=host.querySelector('input[type=file]');const transfer=new win.DataTransfer();transfer.items.add(new win.File(['local preview'],'ssc-photo.png',{type:'image/png'}));await React.act(async()=>{Object.defineProperty(input,'files',{configurable:true,value:transfer.files});input.dispatchEvent(new win.Event('change',{bubbles:true}));});await flush();assert.equal(saved().ssc,'ssc-photo.png');await click('preview-file:ssc');assert.ok(host.querySelector('[role=dialog] img[src^="blob:"]'));await buttonText('Done');await click('remove-file:auto');assert.equal(saved().ssc,'');
 });
 test('reminders and advisor messages save locally and WhatsApp opens a composer without sending',async()=>{
- await mount('Referrals');await click('button:Remind');await textInput('Message','Please send the outstanding certificate.');await buttonText('Open WhatsApp composer');assert.ok(opened.at(-1)[0].startsWith('https://wa.me/?text='));await buttonText('Save reminder');assert.equal(JSON.parse(saved().messages)[0].text,'Please send the outstanding certificate.');await click('referral:Tasnia Rahman');await expectScreen('ReferralDetail');assert.ok(host.textContent.includes('Tasnia Rahman'));await click('advisor');await textInput('Message','Can you explain the offer?');await buttonText('Save message');assert.equal(JSON.parse(saved().messages).length,2);assert.ok(host.querySelector('[role=dialog]').textContent.includes('Can you explain the offer?'));
+ await mount('Referrals');await click('button:Remind');await textInput('Message','Please send the outstanding certificate.');await buttonText('Open WhatsApp');assert.ok(opened.at(-1)[0].startsWith('https://wa.me/?text='));await buttonText('Save reminder');assert.equal(JSON.parse(saved().messages)[0].text,'Please send the outstanding certificate.');await click('referral:Tasnia Rahman');await expectScreen('ReferralDetail');assert.ok(host.textContent.includes('Tasnia Rahman'));await click('advisor');await textInput('Message','Can you explain the offer?');await buttonText('Save message');assert.equal(JSON.parse(saved().messages).length,2);assert.ok(host.querySelector('[role=dialog]').textContent.includes('Can you explain the offer?'));
 });
 test('email password reset verifies the registered email and signs in with the new hashed credential',async()=>{
  await mount('SignIn');await textInput('Password','wrong');await click('button:Sign in');assert.ok(host.querySelector('[role=alert]'));await buttonText('Forgot?');await expectScreen('JoinMobile');
@@ -206,7 +206,7 @@ test('copy controls show shared success for 20 seconds, restart on repeat, and a
  win.setTimeout=(callback,delay,...args)=>{const handle=originalTimer(callback,delay,...args);if(delay===20000)timers.push({callback,handle});return handle;};
  win.clearTimeout=handle=>{cleared.push(handle);originalClear(handle);};
  try{
-  for(const [screen,actionName,kind] of [['Home','copy:referral','referral'],['CampaignDetail','copy:message','message'],['ShareSheet','button:Copy','event'],['PayoutPaid','copy:transaction','transaction'],['OnboardingLink','copy:referral','referral']]){
+  for(const [screen,actionName,kind] of [['Home','copy:referral','referral'],['CampaignDetail','copy:message','message'],['ShareSheet','button:Copy','event'],['PayoutPaid','copy:transaction','transaction']]){
    await mount(screen);await click(actionName);
    const feedback=()=>host.querySelector(`[data-copy-kind="${kind}"]`);
    assert.equal(feedback().dataset.copied,'true');assert.ok(feedback().textContent.includes('Copied'));assert.ok(feedback().querySelector('svg'));
@@ -268,4 +268,75 @@ test('referral detail separates profile and actions and shows only recorded earn
  assert.ok(host.textContent.includes('2 Dec 2026'));assert.ok(!host.textContent.includes('25,300'));assert.ok(!host.textContent.includes(record.email));
  win.localStorage.setItem('varsity-app-v3-local-demo',JSON.stringify({...state,selectedStage:'Potential',selectedNeeds:'',creditedReferrals:JSON.stringify([record.id])}));
  await mount('ReferralDetail',true);assert.equal(host.querySelector('.referral-reward-earned strong').textContent,'৳300');assert.equal(host.querySelector('.referral-stage-tracker [aria-current="step"]').textContent,'Potential');assert.ok(host.textContent.includes('No outstanding requests'));assert.equal(action('button:Remind on WhatsApp').disabled,true);
+});
+
+
+test('onboarding has no copy control and both home indicators contrast with the light footer',async()=>{
+ for(const screen of ['OnboardingLink','OnboardingRewards']){
+  await mount(screen);assert.equal(action('copy:referral'),undefined);
+  assert.equal(host.querySelector('[data-system-home-indicator]').style.backgroundColor,'#1a1832');
+ }
+});
+test('payout account drafts survive method switches and saved numbers appear in confirmation',async()=>{
+ await mount('PayoutAccount');await textInput('Account number','123456789012');
+ await click('account-type:bKash');await textInput('bKash mobile number','01812345678');
+ await click('account-type:Bank account');assert.equal(host.querySelector('[data-flow-input="account_number"]').value,'123456789012');
+ await click('account-type:bKash');assert.equal(host.querySelector('[data-flow-input="account_number"]').value,'1812 345 678');
+ await click('button:Save account');await expectScreen('RequestPayout');assert.ok(host.textContent.includes('+880 1812 345 678'));
+ await click('amount:1000');await click('button:Continue');await expectScreen('ReviewPayout');assert.ok(host.textContent.includes('+880 1812 345 678'));assert.equal(saved().bkashNumber,'01812345678');
+});
+test('manual payout amounts clear the All preset and the review follows the edited draft',async()=>{
+ await mount('RequestPayout');await click('amount:all');assert.equal(action('amount:all').dataset.selected,'true');
+ await textInput('Payout amount','1,000');assert.equal(saved().amountPreset,'');assert.equal(action('amount:all').dataset.selected,'false');
+ await click('button:Continue');await expectScreen('ReviewPayout');assert.ok(host.querySelector('[data-ui-type="amount"]').textContent.includes('1,000'));
+});
+test('notification categories match their rows and hide empty date groups',async()=>{
+ await mount('Notifications');await click('filter:Campaigns');
+ const visible=[...host.querySelectorAll('[data-name^="Notif · "]')].filter(row=>!row.hidden);
+ assert.equal(visible.length,1);assert.equal(visible[0].dataset.category,'campaigns');assert.equal(host.querySelector('[data-name="Today"]').hidden,true);
+ await click('filter:Referrals');assert.equal([...host.querySelectorAll('[data-name^="Notif · "]')].filter(row=>!row.hidden).length,4);
+ await click('filter:All');assert.equal(host.querySelector('[data-name="Today"]').hidden,false);
+ await click('read-notifications');await go('Home');await click('go:Notifications');assert.equal(saved().notificationsRead,'yes');
+});
+
+
+test('switching payout drafts without saving does not replace saved account numbers',async()=>{
+ await mount('PayoutAccount');await click('account-type:bKash');await textInput('bKash mobile number','01812345678');await click('button:Save account');
+ await click('go:PayoutAccount');await textInput('bKash mobile number','01912345678');await click('account-type:Bank account');
+ assert.equal(saved().bkashNumber,'01812345678');await go('RequestPayout');assert.ok(host.textContent.includes('+880 1812 345 678'));assert.ok(!host.textContent.includes('+880 1912 345 678'));
+});
+test('notification milestones open the matching referral or profile',async()=>{
+ await mount('Notifications');await click('notification:+৳500');await expectScreen('ReferralDetail');assert.equal(saved().selectedReferral,'sadia');
+ await go('Notifications');await click('notification:9 more');await expectScreen('Profile');
+});
+
+
+test('saved verification updates appear in referral rows, filters, and profile totals',async()=>{
+ await mount('Referrals');const {updateLedger,snapshot}=require('../src/app/app-v3/demo-model.ts');
+ win.localStorage.setItem('varsity-app-v3-local-demo',snapshot(updateLedger({...saved(),selectedReferral:'arif'},'verify')));
+ await mount('Referrals',true);const row=host.querySelector('[data-name="Row / Arif Hossain"]');
+ assert.equal(row.dataset.stage,'Potential');assert.equal(row.dataset.needs,'');assert.ok(!row.textContent.includes('Add documents'));
+ await click('filter:Needs you');assert.equal(row.hidden,true);
+ await go('Profile');assert.equal(host.querySelector('[data-node-id="185:1037"]').textContent.trim(),'7');assert.ok(host.querySelector('[data-node-id="185:1041"]').textContent.includes('3,900'));
+});
+test('historical payout reference copy stays independent from the latest payment',async()=>{
+ await mount('PayoutPaid');win.localStorage.setItem('varsity-app-v3-local-demo',JSON.stringify({...saved(),receiptMode:'historical',paymentReference:'LATEST-REFERENCE',payoutId:'REQ-10600',requestAmount:'2000',requestMethod:'Bank'}));
+ await mount('PayoutPaid',true);await click('copy:transaction');assert.equal(clipboard,'9KX4A2B7QH');
+ assert.ok(host.textContent.includes('1,500'));assert.ok(!host.querySelector('[data-flow-screen]').textContent.includes('REQ-10600'));
+});
+
+
+test('signup, profile, and bKash use one grouped number format with one country prefix',async()=>{
+ for(const screen of ['JoinMobile','JoinProfile']){
+  await mount(screen);
+  for(const value of ['01712345678','1712345678','+8801712345678','+880 1712 345 678','008801712345678']){
+   const input=await textInput('Mobile number',value);assert.equal(input.value,'1712 345 678');assert.equal(saved().mobile,'+8801712345678');
+   assert.equal(input.parentElement.textContent.trim(),'+880');
+  }
+  await textInput('Mobile number','');assert.equal(saved().mobile,'');
+ }
+ await mount('PayoutAccount');await click('account-type:bKash');
+ for(const value of ['01712345678','+8801712345678','+880 1712 345 678']){
+  const input=await textInput('bKash mobile number',value);assert.equal(input.value,'1712 345 678');assert.equal(saved().account_number,'01712345678');assert.equal(input.parentElement.textContent.trim(),'+880');
+ }
 });

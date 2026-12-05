@@ -10,7 +10,19 @@ export const seedReferrals:ReferralRecord[]=[
  {id:"nabila",name:"Nabila Chowdhury",mobile:"",course:"MSc Finance · Northbridge",stage:"Enrolled",needs:"Verifying enrolment",createdAt:"2026-09-01"},
 ];
 export function parseRecords(data:DemoData):ReferralRecord[]{try{const value=JSON.parse(data.newReferrals??"[]");return Array.isArray(value)?value.filter(record=>record&&typeof record.id==="string"&&typeof record.name==="string"&&typeof record.stage==="string"):[];}catch{return [];}}
-export function allReferrals(data:DemoData){return [...parseRecords(data),...seedReferrals];}
+export function allReferrals(data:DemoData){
+ let updates:Record<string,Partial<ReferralRecord>>={};try{const parsed=JSON.parse(data.referralUpdates||"{}");if(parsed&&typeof parsed==="object"&&!Array.isArray(parsed))updates=parsed;}catch{}
+ return [...parseRecords(data),...seedReferrals].map(record=>({...record,...updates[record.id],id:record.id}));
+}
+function updateReferral(data:DemoData,id:string,patch:Partial<ReferralRecord>){
+ let updates:Record<string,Partial<ReferralRecord>>={};try{const parsed=JSON.parse(data.referralUpdates||"{}");if(parsed&&typeof parsed==="object"&&!Array.isArray(parsed))updates=parsed;}catch{}
+ return JSON.stringify({...updates,[id]:{...updates[id],...patch}});
+}
+export function payoutDetails(data:DemoData){
+ const summary=data.activeScreen==="ReviewPayout"||data.activeScreen==="RequestPayout";
+ const historical=data.receiptMode==="historical"&&!summary;
+ return {amount:historical?1500:Number(summary?data.amount||2000:data.requestAmount||data.amount||2000),method:historical?"bKash":summary?(data.method||"bKash"):(data.requestMethod||data.method||"bKash"),id:historical?"REQ-10582":summary?`REQ-${Number(data.requestSequence||10581)+1}`:data.payoutId||"REQ-10582",reference:historical?"9KX4A2B7QH":data.paymentReference||"9KX4A2B7QH"};
+}
 export function selectReferral(data:DemoData,nameOrId:string):DemoData {const record=allReferrals(data).find(record=>record.id===nameOrId||record.name===nameOrId)??seedReferrals[0];return {...data,selectedReferral:record.id,selectedName:record.name,selectedCourse:record.course,selectedStage:record.stage,selectedNeeds:record.needs};}
 export function addReferral(data:DemoData,now=new Date()):DemoData {const records=parseRecords(data);const id=`local-${now.getTime()}-${records.length}`;const record:ReferralRecord={id,name:data.friendName.trim(),mobile:data.friendMobile,email:data.friendEmail?.trim(),counsellorId:data.referralCounsellorId||undefined,counsellorName:data.referralCounsellorName||undefined,consentAccepted:data.consent==="yes",course:data.friendCourse?.trim()||"Study abroad guidance",stage:"Enquired",needs:"Advisor verification",createdAt:now.toISOString()};return selectReferral({...data,newReferrals:JSON.stringify([...records,record]),lastSubmittedReferral:id},id);}
 export const balances=(data:DemoData)=>({available:Number(data.available??2100),pending:Number(data.pending??25600),paid:Number(data.paid??1500)});
@@ -18,17 +30,18 @@ export function validateAmount(data:DemoData){const amount=Number(data.amount);i
 export type LedgerAction="request"|"approve"|"paid"|"decline"|"cancel"|"verify"|"reject-lead";
 export function updateLedger(data:DemoData,action:LedgerAction):DemoData {
  const values=balances(data);const held=Number(data.heldAmount||0);let next={...data};
- if(action==="request") {const error=validateAmount(data);if(error)throw new Error(error);const amount=Number(data.amount);next={...next,available:String(values.available-amount),pending:String(values.pending+amount),requestAmount:String(amount),heldAmount:String(amount),payoutStatus:"review",requestSequence:String(Number(data.requestSequence||10581)+1),payoutId:`REQ-${Number(data.requestSequence||10581)+1}`,requestMethod:data.method||"bKash",requestCreatedAt:new Date().toISOString(),receiptMode:"current"};}
- if(action==="approve"&&["review","approved"].includes(data.payoutStatus))next.payoutStatus="approved";
+ if(action==="request") {const error=validateAmount(data);if(error)throw new Error(error);const amount=Number(data.amount);next={...next,available:String(values.available-amount),pending:String(values.pending+amount),requestAmount:String(amount),heldAmount:String(amount),payoutStatus:"review",requestSequence:String(Number(data.requestSequence||10581)+1),payoutId:`REQ-${Number(data.requestSequence||10581)+1}`,requestMethod:data.method||"bKash",approvedAt:"",paidAt:"",declinedAt:"",requestCreatedAt:new Date().toISOString(),receiptMode:"current"};}
+ if(action==="approve"&&["review","approved"].includes(data.payoutStatus))next={...next,payoutStatus:"approved",approvedAt:data.approvedAt||new Date().toISOString()};
  if(action==="paid"&&held>0&&["review","approved"].includes(data.payoutStatus))next={...next,pending:String(values.pending-held),paid:String(values.paid+held),heldAmount:"0",payoutStatus:"paid",paidAt:new Date().toISOString()};
- if((action==="decline"||action==="cancel")&&held>0&&["review","approved"].includes(data.payoutStatus))next={...next,available:String(values.available+held),pending:String(values.pending-held),heldAmount:"0",payoutStatus:action==="cancel"?"cancelled":"declined"};
+ if((action==="decline"||action==="cancel")&&held>0&&["review","approved"].includes(data.payoutStatus))next={...next,available:String(values.available+held),pending:String(values.pending-held),heldAmount:"0",payoutStatus:action==="cancel"?"cancelled":"declined",declinedAt:new Date().toISOString()};
  if(action==="verify"){
   const key=data.selectedReferral||"arif";let credited:string[]=[];try{credited=JSON.parse(data.creditedReferrals||"[]");}catch{}
   if(!credited.includes(key)){next.available=String(values.available+300);next.earnings=String(Number(data.earnings||3600)+300);next.creditedReferrals=JSON.stringify([...credited,key]);}
+  next.referralUpdates=updateReferral(data,key,{stage:"Potential",needs:""});
   next.verificationStatus="verified";next.selectedStage="Potential";next.selectedNeeds="";next.leadVerified="yes";
   next.newReferrals=JSON.stringify(parseRecords(data).map(record=>record.id===key?{...record,stage:"Potential",needs:""}:record));
  }
- if(action==="reject-lead"){next.verificationStatus="corrections";next.selectedNeeds=next.verificationReason||"Correct the documents and resubmit.";}
+ if(action==="reject-lead"){next.verificationStatus="corrections";next.selectedNeeds=next.verificationReason||"Correct the documents and resubmit.";next.referralUpdates=updateReferral(data,data.selectedReferral||"arif",{needs:next.selectedNeeds});}
  return next;
 }
 export function validMobile(value:string){return /^(?:0?1)[3-9]\d{8}$/.test(value.replace(/\D/g,""));}

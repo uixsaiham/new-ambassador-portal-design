@@ -1,5 +1,5 @@
 import AppIcon from "../../../components/AppIcon";
-import { FlowText } from "../flow-runtime";
+import { FlowText, FlowProfileCount, FlowProfileEarnings } from "../flow-runtime";
 /* Editable Figma screen. Interaction is supplied by the app-v3 flow shell. */
 const imgWiFi = "/app/v3/assets/1fc269d9-e6ab-4efd-8b69-188712aacba4.svg";
 const imgIconFaceId = "/app/v3/assets/77cead56-f6a3-464e-a500-f2261d1fea2f.svg";
@@ -43,7 +43,7 @@ function StatusBar({ className, theme = "Light" }: StatusBarProps) {
     </div>);
 }
 export default function Profile() {
-    return (<div className="bg-[var(--color-bg-page,#faf8f6)] content-stretch flex flex-col items-start pb-[120px] relative size-full" data-node-id="185:1002" data-name="Profile">
+    return (<div className="profile-page bg-[var(--color-bg-page,#faf8f6)] content-stretch flex flex-col items-start pb-[120px] relative size-full" data-node-id="185:1002" data-name="Profile">
       <StatusBar className="content-stretch flex h-[54px] items-center pt-[2px] px-[16px] relative shrink-0 w-full"/>
       <div className="content-stretch flex gap-[10px] items-center overflow-clip px-[20px] py-[8px] relative shrink-0 w-full" data-node-id="185:1021" data-name="Header">
         <p className="[word-break:break-word] flex-[1_0_0] font-extrabold leading-[36px] min-w-px relative text-[30px] text-[color:var(--color-text-primary,#1a1832)] tracking-[-0.75px]" data-node-id="185:1022" data-ui-type="display"><FlowText text="&#xA;          Profile&#xA;        "/></p>
@@ -56,7 +56,7 @@ export default function Profile() {
       <div className="content-stretch flex flex-col gap-[18px] items-start overflow-clip pb-[24px] pt-[20px] px-[20px] relative shrink-0 w-full" data-node-id="185:1027" data-name="Identity">
         <div className="content-stretch flex gap-[16px] items-center overflow-clip relative shrink-0 w-full" data-node-id="185:1028" data-name="Frame">
           <div className="bg-[var(--color-bg-brand,#283270)] content-stretch flex items-center justify-center overflow-clip relative rounded-[32px] shrink-0 size-[64px]" data-node-id="185:1029" data-name="Frame">
-            <p className="[word-break:break-word] font-bold leading-[24px] relative shrink-0 text-[17px] text-[color:var(--color-text-inverse,white)] tracking-[-0.1px] whitespace-nowrap" data-node-id="185:1030" data-ui-type="h3"><FlowText text="&#xA;              NJ&#xA;            "/></p>
+            <img src="/avatar1.png" alt="Profile photo" width={64} height={64} data-node-id="185:1030"/>
           </div>
           <div className="[word-break:break-word] content-stretch flex flex-[1_0_0] flex-col gap-[2px] items-start min-w-px overflow-clip relative" data-node-id="185:1031" data-name="Frame">
             <p className="font-extrabold leading-[28px] relative shrink-0 text-[22px] text-[color:var(--color-text-primary,#1a1832)] tracking-[-0.33px] whitespace-nowrap" data-node-id="185:1032" data-ui-type="h2"><FlowText text="&#xA;              Nusrat Jahan&#xA;            "/></p>
@@ -67,7 +67,7 @@ export default function Profile() {
         <div className="border-[var(--color-border-default,#e5e2eb)] border-b border-solid border-t content-stretch flex items-start overflow-clip py-[16px] relative shrink-0 w-full" data-node-id="185:1035" data-name="Stats">
           <div className="[word-break:break-word] content-stretch flex flex-[1_0_0] flex-col gap-[2px] items-start min-w-px overflow-clip relative whitespace-nowrap" data-node-id="185:1036" data-name="Frame">
             <p className="font-extrabold leading-[24px] relative shrink-0 text-[17px] text-[color:var(--color-text-primary,#1a1832)] tracking-[-0.1px]" data-node-id="185:1037" data-ui-type="h3">
-              9
+              <FlowProfileCount/>
             </p>
             <p className="font-normal leading-[17px] relative shrink-0 text-[12px] text-[color:var(--color-text-tertiary,#9895aa)]" data-node-id="185:1038" data-ui-type="caption"><FlowText text="&#xA;              referrals&#xA;            "/></p>
           </div>
@@ -77,7 +77,7 @@ export default function Profile() {
               <span className="font-bold leading-[24px]" style={{ fontVariationSettings: '"wdth" 100' }} data-ui-currency>
                 ৳
               </span>
-              <span className="leading-[24px]">3,600</span>
+              <span className="leading-[24px]"><FlowProfileEarnings/></span>
             </p>
             <p className="font-normal leading-[17px] relative shrink-0 text-[12px] text-[color:var(--color-text-tertiary,#9895aa)]" data-node-id="185:1042" data-ui-type="caption"><FlowText text="&#xA;              earned&#xA;            "/></p>
           </div>
@@ -178,7 +178,7 @@ export default function Profile() {
           <p className="[word-break:break-word] font-semibold leading-[21px] relative shrink-0 text-[14px] text-[color:var(--color-text-danger,#c62828)] text-left whitespace-nowrap" data-node-id="185:1131" data-ui-type="body-strong"><FlowText text="&#xA;            Log out&#xA;          "/></p>
         </div>
         <div className="h-[8px] relative shrink-0 w-[10px]" data-node-id="185:1132" data-name="Gap"/>
-        <p className="[word-break:break-word] font-normal leading-[17px] relative shrink-0 text-[12px] text-[color:var(--color-text-tertiary,#9895aa)] text-left whitespace-nowrap" data-node-id="185:1133" data-ui-type="caption"><FlowText text="&#xA;          BHE Uni Ambassadors 2.0 · Made in Dhaka&#xA;        "/></p>
+        <p className="[word-break:break-word] font-normal leading-[17px] relative shrink-0 text-[12px] text-[color:var(--color-text-tertiary,#9895aa)] text-left whitespace-nowrap" data-node-id="185:1133" data-ui-type="caption"><FlowText text="&#xA;          BHE Uni Ambassadors 2.0&#xA;        "/></p>
       </a>
       <div className="absolute bottom-0 h-[90px] left-0 right-0" data-node-id="200:7707" data-name="Tab Bar">
         <div className="absolute backdrop-blur-[12px] bg-[var(--surface\/glass,rgba(255,255,255,0.82))] border border-[rgba(255,255,255,0.55)] border-solid content-stretch drop-shadow-[0px_10px_15px_rgba(13,15,38,0.14)] flex items-start left-[20px] p-[6px] rounded-[34px] top-[4px]" data-node-id="I200:7707;194:8122" data-name="Glass Pill">

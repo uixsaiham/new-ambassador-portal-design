@@ -1,7 +1,7 @@
 export const DEMO_EMAIL_CODE = "123456";
 export const emailKey = (value: string) => value.trim().toLowerCase();
 export const validEmail = (value: string) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value.trim());
-export const phoneKey = (value: string) => value.replace(/\D/g, "").replace(/^880/, "").replace(/^0/, "");
+export const phoneKey = (value: string) => value.replace(/\D/g, "").replace(/^(?:00880|880)/, "").replace(/^0/, "");
 export const validContactPhone = (value: string) => /^1[3-9]\d{8}$/.test(phoneKey(value));
 export type EmailChallenge = { email: string; purpose: "register" | "reset"; expiresAt: number; resendAt: number; attempts: number; consumed: boolean };
 export function emailChallenge(email: string, purpose: EmailChallenge["purpose"], now: number): EmailChallenge {

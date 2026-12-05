@@ -99,7 +99,7 @@
 /* Pill shape for the share sheet Copy action. */
 .mobile-ui [data-name="Button · Copy"]{border-radius:999px}
 
-.mobile-ui :is(button,[data-ui-button],[data-name^="Button · "]){border-radius:999px!important}
+.mobile-ui :is([data-ui-button],[data-name^="Button · "]){border-radius:999px!important}
 
 /* Shared action heights, including authentication and modal actions. */
 .mobile-ui [data-ui-button="primary"]{height:40px!important;min-height:40px!important;padding-block:0!important;display:flex;align-items:center;justify-content:center}
@@ -186,6 +186,8 @@
 /* Campaign sharing: full backdrop and readable campaign context. */
 .mobile-ui [data-flow-screen=ShareSheet] [data-name=Dim]{border-radius:0!important;inset:0;width:100%;height:100%}
 .mobile-ui [data-flow-screen=ShareSheet] [data-node-id="179:779"]{inset:0;width:100%;height:100%}
+.mobile-ui .share-details-background{padding-top:0}
+.mobile-ui .share-details-background .opportunity-cta{display:none}
 .mobile-ui [data-flow-screen=ShareSheet] [data-name=Sheet]{top:auto;bottom:0;width:100%;max-height:calc(100% - 70px);overflow-y:auto;overscroll-behavior:contain;padding-bottom:44px}
 .mobile-ui [data-flow-screen=ShareSheet] [data-node-id="179:802"]{align-items:flex-start;gap:12px;overflow:visible}
 .mobile-ui [data-flow-screen=ShareSheet] [data-node-id="179:803"]{min-width:0;white-space:normal;overflow:visible}
@@ -273,7 +275,7 @@
 .mobile-ui .events-news-header button{display:grid;place-items:center;width:44px;height:44px;flex-shrink:0;background:transparent;border:1px solid #e5e2eb;color:#283270}
 
 .mobile-ui .events-news-filters{display:flex;gap:8px;width:100%;padding:0 20px 20px;overflow-x:auto;scrollbar-width:none}
-.mobile-ui .events-news-filters button{flex:1;flex-shrink:0;min-height:40px;min-width:fit-content;padding:8px 14px;border:1px solid #e5e2eb;background:transparent;color:#6b6882;font-size:13px;line-height:20px;font-weight:600;white-space:nowrap}
+.mobile-ui .events-news-filters button{border-radius:999px;flex:1;flex-shrink:0;min-height:40px;min-width:fit-content;padding:8px 14px;border:1px solid #e5e2eb;background:transparent;color:#6b6882;font-size:13px;line-height:20px;font-weight:600;white-space:nowrap}
 .mobile-ui .events-news-filters button[aria-pressed=true]{background:#283270;border-color:#283270;color:white}
 .mobile-ui .events-news-empty{padding:28px 20px;text-align:center;border:1px solid #e5e2eb;border-radius:20px;background:white}
 .mobile-ui .events-news-empty>.app-icon{font-size:28px;color:#283270;margin-bottom:12px}
@@ -417,3 +419,284 @@
 .mobile-ui button.mobile-back-button .app-icon{display:inline-flex;width:20px;height:20px;font-size:20px;line-height:1;vertical-align:0;margin:0}
 .mobile-ui button.mobile-back-button svg{display:block;width:20px!important;height:20px!important;flex-shrink:0}
 .mobile-ui button.mobile-back-button:focus-visible{outline:2px solid #ea6d28;outline-offset:3px}
+
+/* Controls remain readable and operable with a keyboard and enlarged text. */
+.mobile-ui [data-ui-button]:is([data-ui-button="primary"],[data-ui-button="secondary"]){height:auto!important;min-height:48px!important;padding-block:12px!important}
+.mobile-ui [data-ui-button="primary"]:is([class~="w-full"],[data-auth-submit]),
+.mobile-ui :is([data-name="CTA"],[data-name="Sticky CTA"],[data-name="Bottom"],[data-name="Footer"]) [data-ui-button]:not([data-ui-button="text"]){height:auto!important;min-height:56px!important}
+.mobile-ui :is(input,select,textarea):focus-visible{outline:2px solid var(--ui-brand)!important;outline-offset:3px!important}
+.mobile-ui div>[data-flow-input]:focus-visible,
+.mobile-ui [data-auth-mode] :is(div,span)>input:focus-visible{outline:2px solid var(--ui-brand)!important;outline-offset:3px!important}
+.mobile-ui [data-auth-mode] ol li{min-width:0;gap:6px}
+.mobile-ui [data-auth-mode] ol li b{flex-shrink:0}
+.mobile-ui [data-auth-mode] ol li i{margin-right:6px}
+.mobile-ui [data-auth-mode] input::placeholder{color:#77718a}
+.mobile-ui [data-auth-mode] form>label{color:var(--ui-secondary)}
+.mobile-ui [data-auth-mode] form>label>input,
+.mobile-ui [data-auth-mode] form>label>select,
+.mobile-ui [data-auth-mode] form>label>span>input{font-size:16px!important}
+.mobile-ui [data-auth-mode] form>label>span:has(>input)>button{min-width:44px;min-height:44px;flex-shrink:0}
+@media(prefers-reduced-motion:reduce){.mobile-ui *,.mobile-ui *::before,.mobile-ui *::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+/* System-wide mobile button shape: pills for actions, circles for square icon controls. */
+.mobile-ui :is(button,[role="button"],[data-ui-button],[data-name^="Button · "]){border-radius:999px!important}
+.mobile-ui input:is([type="button"],[type="submit"],[type="reset"]){border-radius:999px!important}
+
+/* Content containers keep 16px corners even when the whole row is clickable. */
+.mobile-ui [data-mobile-canvas] :is(.flow-referral-row,[data-referral-row],.opportunity-list-card,.events-news-empty,[data-ui-surface="card"],[data-name^="File · "],[data-name^="Method · "],[data-name^="Notif · "],[data-name^="Campaign /"],[data-name="Receipt"],[data-name="Statement"],[data-name="Next unlock"],.ambassador-reward,.referral-identity,.referral-next-step,.referral-reward-card){border-radius:16px!important}
+
+/* Filter chips stay on one swipeable row without shrinking or clipping options. */
+.mobile-ui :is([data-name="Filters"],.events-news-filters,.opportunity-tabs){display:flex;flex-wrap:nowrap;max-width:100%;min-width:0;overflow-x:auto!important;overflow-y:hidden!important;overscroll-behavior-x:contain;scrollbar-width:none;scroll-padding-inline:20px;-webkit-overflow-scrolling:touch}
+.mobile-ui :is([data-name="Filters"],.events-news-filters,.opportunity-tabs)::-webkit-scrollbar{display:none}
+.mobile-ui :is([data-name="Filters"],.events-news-filters,.opportunity-tabs)>*{flex:0 0 auto!important;white-space:nowrap}
+
+/* Reminder sharing uses a short label and a stable trailing arrow. */
+.mobile-ui [role="dialog"] button[data-whatsapp-action]{display:flex;align-items:center;justify-content:center;gap:12px;min-height:56px!important;padding:12px 20px!important;text-align:center}
+.mobile-ui [data-whatsapp-action]>span{white-space:nowrap}
+.mobile-ui [data-whatsapp-action]>svg{flex-shrink:0}
+
+/* Reminder actions use the requested 48px control height. */
+.mobile-ui [role="dialog"] button:is([data-button-size="48"],[data-whatsapp-action]){height:48px!important;min-height:48px!important;padding-block:0!important;--button-arrow-size:16px}
+
+/* Compact list content wraps naturally instead of clipping beside trailing actions. */
+.mobile-ui :is([data-name^="Row /"],[data-name^="Notif · "]){min-width:0;overflow:visible;align-items:flex-start;gap:12px}
+.mobile-ui :is([data-name^="Row /"],[data-name^="Notif · "])>div:nth-child(2){min-width:0;flex:1 1 0%;overflow:visible}
+.mobile-ui :is([data-name^="Row /"],[data-name^="Notif · "])>div:nth-child(2)>p{width:100%;min-width:0;max-width:100%;white-space:normal;overflow:visible;text-overflow:clip;overflow-wrap:anywhere;height:auto}
+/* Progress and its status have separate lines so long requirements remain readable. */
+.mobile-ui [data-name^="Row /"]>div:nth-child(2)>div:has(>[data-name="Stage"]){display:flex;flex-direction:column;align-items:flex-start;gap:8px;width:100%;min-width:0;overflow:visible;padding-top:8px;flex-shrink:1}
+.mobile-ui [data-name^="Row /"] [data-name="Stage"]{flex-shrink:0;max-width:100%;overflow:visible}
+.mobile-ui [data-name^="Row /"] [data-name="Stage"]+p{width:100%;min-width:0;white-space:normal;overflow-wrap:anywhere;line-height:18px;flex-shrink:1}
+.mobile-ui [data-name^="Row /"]>[data-ui-button]{align-self:flex-start;gap:6px;padding:8px 10px;min-height:40px;white-space:nowrap}
+.mobile-ui [data-name^="Row /"]>div:last-child:not(:nth-child(2)){flex-shrink:0;max-width:90px}
+.mobile-ui [data-name^="Row /"]>div:last-child:not(:nth-child(2))>p{white-space:normal;text-align:right;overflow-wrap:anywhere}
+
+/* Constrain strips to the canvas; retain native horizontal touch gestures. */
+.mobile-ui [data-mobile-canvas] :is([data-name="Filters"],.events-news-filters,.opportunity-tabs){width:100%;box-sizing:border-box;flex-shrink:0;touch-action:pan-x pan-y;scroll-padding-inline:20px}
+.mobile-ui [data-mobile-canvas] :is([data-name="Filters"],.events-news-filters,.opportunity-tabs)>*{max-width:none;scroll-margin-inline:4px}
+
+/* Payment method selection indicator. */
+.mobile-ui .payout-method-radio{display:block;box-sizing:border-box;width:20px;height:20px;flex:0 0 20px;border:1px solid #c9c6d4;border-radius:50%;background:#fff}
+.mobile-ui [data-selected="true"]>.payout-method-radio{border:6px solid #283270}
+
+.mobile-ui [data-name="Request payout"] [data-ui-type="amount"]{font-size:32px}
+
+/* Keep phone icons legible on every bKash badge. */
+.mobile-ui [class*="--color-bg-bkash"] [data-name="Icon/phone"]{color:#fff}
+.mobile-ui [class*="--color-bg-bkash"] [data-name="Icon/phone"] .app-icon,.mobile-ui [class*="--color-bg-bkash"] [data-name="Icon/phone"] svg{color:#fff!important}
+.mobile-ui [class*="--color-bg-bkash"] [data-name="Icon/phone"] img{filter:brightness(0) invert(1)}
+
+/* Payout confirmation: readable status and an aligned, unclipped timeline. */
+.mobile-ui .payout-review-page{gap:0}
+.mobile-ui .payout-review-page [data-name="Header"]{flex-shrink:0}
+.mobile-ui .payout-review-page [data-name="Status"]{padding:28px 20px 24px;gap:12px;overflow:visible;cursor:default}
+.mobile-ui .payout-review-page [data-node-id="210:1293"]{width:72px;height:72px;border-radius:50%;background:#fff0e5;box-shadow:0 0 0 10px #ea6d2812;margin:10px 0 12px;color:#ea6d28}
+.mobile-ui .payout-review-page [data-name="Icon/clock"]{width:30px;height:30px}
+.mobile-ui .payout-review-page .app-icon svg{display:block;width:100%;height:100%}
+.mobile-ui .payout-review-page [data-node-id="210:1297"]{display:none}
+.mobile-ui .payout-review-page [data-node-id="210:1298"]{font-size:24px;line-height:30px;letter-spacing:-.6px;min-width:0;width:100%;margin:0}
+.mobile-ui .payout-review-page [data-node-id="210:1299"]{margin:0;line-height:22px}
+.mobile-ui .payout-review-page [data-name="Tracker"]{padding:0 20px;overflow:visible;cursor:default}
+.mobile-ui .payout-review-page [data-node-id="210:1301"]{width:100%}
+.mobile-ui .payout-review-page :is([data-node-id="210:1303"],[data-node-id="210:1313"],[data-node-id="210:1322"],[data-node-id="210:1330"]){gap:12px;overflow:visible}
+.mobile-ui .payout-review-page :is([data-node-id="210:1304"],[data-node-id="210:1314"],[data-node-id="210:1323"],[data-node-id="210:1331"]){width:24px;flex:0 0 24px;overflow:visible}
+.mobile-ui .payout-review-page :is([data-node-id="210:1305"],[data-node-id="215:8941"],[data-node-id="210:1324"],[data-node-id="210:1332"]){width:22px;height:22px;min-height:22px;border-radius:50%;flex-shrink:0}
+.mobile-ui .payout-review-page [data-node-id="210:1305"]{color:white;background:#15803d}
+.mobile-ui .payout-review-page [data-node-id="215:8941"]{background:#ea6d28;border:5px solid #ffdac2;box-sizing:border-box}
+.mobile-ui .payout-review-page [data-node-id="215:8941"] img{display:none}
+.mobile-ui .payout-review-page :is([data-node-id="210:1309"],[data-node-id="210:1317"],[data-node-id="210:1326"],[data-node-id="210:1333"]){overflow:visible;padding-bottom:24px;gap:5px;min-width:0}
+.mobile-ui .payout-review-page :is([data-node-id="210:1310"],[data-node-id="210:1318"],[data-node-id="210:1327"],[data-node-id="210:1334"]){display:flex;flex-wrap:wrap;gap:4px 12px;align-items:center;overflow:visible}
+.mobile-ui .payout-review-page [data-name="Tracker"] p{margin:0;white-space:normal;overflow-wrap:normal}
+.mobile-ui .payout-review-page :is([data-node-id="210:1311"],[data-node-id="210:1319"],[data-node-id="210:1328"],[data-node-id="210:1335"]){flex:1 0 auto;line-height:22px}
+.mobile-ui .payout-review-page [data-node-id="210:1334"]{flex-direction:column;align-items:flex-start}
+.mobile-ui .payout-review-page :is([data-node-id="210:1312"],[data-node-id="210:1320"],[data-node-id="210:1336"]){font-size:11px;line-height:18px;max-width:100%}
+.mobile-ui .payout-review-page [data-name="CTA"]{padding:24px 20px 32px;gap:8px;overflow:visible}
+.mobile-ui .payout-review-page [data-node-id="210:1341"]{background:#283270;color:white;border-color:#283270}
+.mobile-ui .payout-review-page [data-node-id="210:1341"] p{color:inherit}
+.mobile-ui .payout-review-page [data-node-id="210:1343"]{background:transparent;color:#b42318}
+.mobile-ui .payout-review-page [data-node-id="210:1343"] p{color:inherit}
+
+/* Completed payout: clear confirmation, timeline, and receipt actions. */
+.mobile-ui .payout-paid-page{gap:0}
+.mobile-ui .payout-paid-page .app-icon svg{display:block;width:100%;height:100%}
+.mobile-ui .payout-paid-page [data-name="Status"]{padding:24px 20px;gap:12px;overflow:visible}
+.mobile-ui .payout-paid-page [data-node-id="210:1373"]{width:72px;height:72px;flex:0 0 72px;border-radius:50%;background:#e8f6ee;color:#15803d;margin:4px 0 8px}
+.mobile-ui .payout-paid-page [data-node-id="210:1374"]{width:32px;height:32px}
+.mobile-ui .payout-paid-page [data-node-id="210:1376"]{display:none}
+.mobile-ui .payout-paid-page :is([data-node-id="210:1377"],[data-node-id="210:1378"]){width:100%;min-width:0;margin:0;white-space:normal;overflow-wrap:normal}
+.mobile-ui .payout-paid-page [data-node-id="210:1377"]{font-size:24px;line-height:32px;letter-spacing:-.6px}
+.mobile-ui .payout-paid-page [data-node-id="210:1377"] span{line-height:inherit!important}
+.mobile-ui .payout-paid-page [data-node-id="210:1378"]{font-size:14px;line-height:22px;text-wrap:pretty}
+.mobile-ui .payout-paid-page [data-name="Tracker"]{padding:0 20px;overflow:visible}
+.mobile-ui .payout-paid-page [data-name="Tracker"] p{margin:0;white-space:normal;overflow-wrap:anywhere}
+.mobile-ui .payout-paid-page :is([data-node-id="210:1382"],[data-node-id="210:1392"],[data-node-id="210:1403"]){gap:12px;overflow:visible}
+.mobile-ui .payout-paid-page :is([data-node-id="210:1383"],[data-node-id="210:1393"],[data-node-id="210:1404"]){width:24px;flex:0 0 24px;overflow:visible}
+.mobile-ui .payout-paid-page :is([data-node-id="210:1384"],[data-node-id="210:1394"],[data-node-id="210:1405"]){width:22px;height:22px;flex:0 0 22px;border-radius:50%;color:#fff;background:#15803d}
+.mobile-ui .payout-paid-page :is([data-node-id="210:1388"],[data-node-id="210:1398"],[data-node-id="210:1408"]){min-width:0;gap:4px;overflow:visible;padding-bottom:24px}
+.mobile-ui .payout-paid-page :is([data-node-id="210:1389"],[data-node-id="210:1399"],[data-node-id="210:1409"]){display:flex;align-items:center;flex-wrap:wrap;gap:4px 12px;overflow:visible}
+.mobile-ui .payout-paid-page :is([data-node-id="210:1390"],[data-node-id="210:1400"],[data-node-id="210:1410"]){line-height:22px;flex:1 0 auto}
+.mobile-ui .payout-paid-page :is([data-node-id="210:1391"],[data-node-id="210:1401"],[data-node-id="210:1411"]){font-size:11px;line-height:18px}
+.mobile-ui .payout-paid-page [data-node-id="210:1413"]{display:none}
+.mobile-ui .payout-paid-page [data-node-id="210:1415"]{display:grid;grid-template-columns:1fr auto;gap:8px 12px;overflow:visible;padding:16px 0}
+.mobile-ui .payout-paid-page [data-node-id="210:1416"]{font-size:12px;line-height:18px}
+.mobile-ui .payout-paid-page [data-node-id="210:1417"]{grid-column:1;grid-row:2;letter-spacing:.4px;font-size:14px;line-height:22px;min-width:0}
+.mobile-ui .payout-paid-page [data-node-id="210:1418"]{grid-column:2;grid-row:1 / 3;align-self:center;min-height:44px;padding:10px 14px}
+.mobile-ui .payout-paid-page .copy-feedback{display:inline-flex;align-items:center;gap:8px}
+.mobile-ui .payout-paid-page .copy-feedback .app-icon{width:18px;height:18px}
+.mobile-ui .payout-paid-page [data-name="Receipt"]{margin-top:16px;padding:14px;gap:12px;border-radius:16px;min-height:76px;overflow:visible}
+.mobile-ui .payout-paid-page [data-node-id="210:1423"]{width:40px;height:40px;border-radius:12px;color:#283270}
+.mobile-ui .payout-paid-page [data-node-id="210:1424"]{width:20px;height:20px}
+.mobile-ui .payout-paid-page [data-node-id="210:1427"]{gap:4px;white-space:normal;overflow:visible}
+.mobile-ui .payout-paid-page [data-name="Icon/eye"]{width:20px;height:20px;color:#283270}
+.mobile-ui .payout-paid-page [data-name="CTA"]{padding:24px 20px 32px;gap:8px;overflow:visible}
+.mobile-ui .payout-paid-page [data-node-id="210:1435"]{background:#283270;color:#fff;border-color:#283270}
+.mobile-ui .payout-paid-page [data-node-id="210:1435"] p{color:inherit}
+.mobile-ui .payout-paid-page [data-node-id="210:1437"]{background:transparent;color:#283270;gap:8px}
+.mobile-ui .payout-paid-page [data-node-id="210:1438"]{width:20px;height:20px}
+
+/* Compact paid confirmation header. */
+.mobile-ui .payout-paid-page [data-name="Status"]{padding:12px 20px 16px;gap:8px}
+.mobile-ui .payout-paid-page [data-node-id="210:1373"]{width:64px;height:64px;flex-basis:64px;margin:0 0 4px}
+
+/* Declined payout: compact alert, readable reason, and one primary action. */
+.mobile-ui .payout-declined-page{gap:0}
+.mobile-ui .payout-declined-page .app-icon svg{display:block;width:100%;height:100%}
+.mobile-ui .payout-declined-page [data-name="Status"]{padding:12px 20px 20px;gap:8px;overflow:visible}
+.mobile-ui .payout-declined-page [data-node-id="210:1470"]{width:64px;height:64px;flex:0 0 64px;border-radius:50%;background:#fdecec;color:#b42318;margin:0 0 8px}
+.mobile-ui .payout-declined-page [data-node-id="210:1471"]{width:30px;height:30px}
+.mobile-ui .payout-declined-page [data-node-id="210:1474"]{display:none}
+.mobile-ui .payout-declined-page [data-node-id="210:1475"]{width:100%;min-width:0;font-size:24px;line-height:30px;letter-spacing:-.6px;margin:0;text-wrap:balance}
+.mobile-ui .payout-declined-page [data-node-id="210:1476"]{margin:0;line-height:22px}
+.mobile-ui .payout-declined-page [data-name="Tracker"]{padding:0 20px;overflow:visible}
+.mobile-ui .payout-declined-page [data-name="Tracker"] p{margin:0;white-space:normal;overflow-wrap:normal}
+.mobile-ui .payout-declined-page :is([data-node-id="210:1480"],[data-node-id="210:1490"]){gap:12px;overflow:visible}
+.mobile-ui .payout-declined-page :is([data-node-id="210:1481"],[data-node-id="210:1491"]){width:24px;flex:0 0 24px;overflow:visible}
+.mobile-ui .payout-declined-page :is([data-node-id="210:1482"],[data-node-id="210:1492"]){width:22px;height:22px;flex:0 0 22px;border-radius:50%;color:white}
+.mobile-ui .payout-declined-page [data-node-id="210:1482"]{background:#15803d}
+.mobile-ui .payout-declined-page [data-node-id="210:1492"]{background:#b42318}
+.mobile-ui .payout-declined-page [data-node-id="210:1485"]{background:#ded9e8}
+.mobile-ui .payout-declined-page [data-node-id="210:1486"]{padding-bottom:24px;overflow:visible}
+.mobile-ui .payout-declined-page [data-node-id="210:1495"]{gap:10px;overflow:visible}
+.mobile-ui .payout-declined-page :is([data-node-id="210:1487"],[data-node-id="210:1496"]){display:flex;align-items:center;flex-wrap:wrap;gap:4px 12px;overflow:visible}
+.mobile-ui .payout-declined-page :is([data-node-id="210:1488"],[data-node-id="210:1497"]){flex:1 0 auto;line-height:22px}
+.mobile-ui .payout-declined-page :is([data-node-id="210:1489"],[data-node-id="210:1498"]){font-size:11px;line-height:18px}
+.mobile-ui .payout-declined-page [data-node-id="210:1499"]{padding:12px 14px;border:1px solid #f5d8d5;border-radius:12px;background:#fff3f1;font-size:13px;line-height:20px;color:#7a332b}
+.mobile-ui .payout-declined-page [data-node-id="210:1501"]{align-items:center;gap:8px;padding:4px 0 0 36px;overflow:visible}
+.mobile-ui .payout-declined-page [data-node-id="210:1501"]>[data-name="Icon/user"]{width:16px;height:16px;color:#6b6882}
+.mobile-ui .payout-declined-page [data-node-id="210:1505"]{flex:1;min-width:0;font-size:12px;line-height:18px}
+.mobile-ui .payout-declined-page [data-name="CTA"]{padding:24px 20px 32px;gap:12px;overflow:visible}
+.mobile-ui .payout-declined-page [data-node-id="210:1508"]{color:white}
+.mobile-ui .payout-declined-page [data-node-id="210:1513"]{background:#e7e9f5;color:#283270;border:1px solid #cbd0eb}
+.mobile-ui .payout-declined-page [data-node-id="210:1513"] p{color:inherit}
+.mobile-ui .payout-declined-page [data-name="CTA"] [data-name^="Icon/"]{width:20px;height:20px;color:inherit}
+
+/* Notifications: readable rows, visible categories, and safe scroll ending. */
+.mobile-ui .notifications-page{height:auto;min-height:100%;padding-bottom:64px}
+.mobile-ui .notifications-page p{margin:0}
+.mobile-ui .notifications-page [data-name="Title"]{padding:8px 20px 16px}
+.mobile-ui .notifications-page [data-node-id="185:884"]{font-size:26px;line-height:34px;letter-spacing:-.6px}
+.mobile-ui .notifications-page [data-node-id="185:882"]{display:flex;align-items:center;min-height:44px;padding:0 2px;color:#283270;font-size:13px}
+.mobile-ui [data-mobile-canvas] .notifications-page [data-name="Filters"]{display:flex;flex-wrap:nowrap;gap:8px;padding:0 20px 4px;overflow-x:auto!important;overflow-y:hidden!important;white-space:nowrap;scrollbar-width:none;overscroll-behavior-x:contain;scroll-padding-inline:20px;-webkit-overflow-scrolling:touch}
+.mobile-ui .notifications-page [data-name="Filters"]>div{display:flex;flex:0 0 auto;align-items:center;justify-content:center;min-height:40px;padding:8px 12px;border:1px solid #ded9e8;border-radius:999px;gap:6px}
+.mobile-ui .notifications-page [data-name="Filters"]>div p{font-size:12px;line-height:18px;white-space:nowrap}
+.mobile-ui .notifications-page [data-name="Filters"]>[data-selected="true"]{background:#283270!important;border-color:#283270;color:white}
+.mobile-ui .notifications-page :is([data-name="Today"],[data-name="Yesterday"],[data-name="Earlier"]){padding:20px 20px 0;overflow:visible}
+.mobile-ui .notifications-page [data-name^="Notif · "]{display:grid;grid-template-columns:40px minmax(0,1fr) 56px;column-gap:12px;align-items:start;padding:16px 0;overflow:visible}
+.mobile-ui .notifications-page [data-name^="Notif · "]>div:first-child{width:40px;height:40px;border-radius:12px;display:flex;align-items:center;justify-content:center;color:#283270}
+.mobile-ui .notifications-page [data-name^="Notif · "]>div:first-child>[data-name^="Icon/"]{width:20px;height:20px}
+.mobile-ui .notifications-page .app-icon svg{display:block;width:100%;height:100%}
+.mobile-ui .notifications-page [data-name^="Notif · "]>div:nth-child(2){min-width:0;width:100%;gap:5px;overflow:visible;white-space:normal}
+.mobile-ui .notifications-page [data-name^="Notif · "]>div:nth-child(2)>p{width:100%;min-width:0;white-space:normal;overflow-wrap:anywhere}
+.mobile-ui .notifications-page [data-name^="Notif · "]>div:nth-child(2)>p:first-child{font-size:14px;line-height:22px}
+.mobile-ui .notifications-page [data-name^="Notif · "]>div:nth-child(2)>p:first-child span{line-height:22px}
+.mobile-ui .notifications-page [data-name^="Notif · "] [data-ui-type="caption"]{font-size:12px;line-height:18px}
+.mobile-ui .notifications-page [data-name^="Notif · "]>div:last-child{width:56px;gap:10px;align-items:flex-end;overflow:visible}
+.mobile-ui .notifications-page [data-name^="Notif · "]>div:last-child p{font-size:11px;line-height:18px;white-space:nowrap}
+.mobile-ui .notifications-page [data-name="Ellipse"]{width:7px;height:7px;border-radius:50%;background:#ea6d28}
+.mobile-ui .notifications-page [data-name="Ellipse"] img{display:none}
+.mobile-ui .notifications-page [data-name^="Notif · "][data-read="yes"] [data-name="Ellipse"]{visibility:hidden}
+.mobile-ui .notifications-page [data-node-id="185:924"]{min-height:36px;padding:6px 10px;border:1px solid #cbd0eb;border-radius:999px;color:#283270;gap:6px;max-width:100%;white-space:normal}
+.mobile-ui .notifications-page [data-node-id="185:924"] .app-icon{width:16px;height:16px}
+
+/* Profile: readable identity, consistent settings, and room above navigation. */
+.mobile-ui .profile-page{height:auto;min-height:100%;padding-bottom:144px}
+.mobile-ui .profile-page p{margin:0}
+.mobile-ui .profile-page [data-name="Header"]{padding:8px 20px 12px}
+.mobile-ui .profile-page [data-name="Header"]>[data-ui-type="display"]{font-size:28px;line-height:36px;letter-spacing:-.6px}
+.mobile-ui .profile-page [data-name="Edit profile"]{width:40px;height:40px;flex:0 0 40px;color:#283270}
+.mobile-ui .profile-page .app-icon svg{display:block;width:100%;height:100%}
+.mobile-ui .profile-page [data-name="Identity"]{padding:12px 20px 20px;gap:20px;overflow:visible}
+.mobile-ui .profile-page [data-node-id="185:1028"]{gap:14px;overflow:visible}
+.mobile-ui .profile-page [data-node-id="185:1029"]{width:64px;height:64px;flex:0 0 64px;border-radius:50%;overflow:hidden}
+.mobile-ui .profile-page [data-node-id="185:1029"] img{display:block;width:100%;height:100%;object-fit:cover;object-position:center 35%}
+.mobile-ui .profile-page [data-node-id="185:1031"]{gap:4px;overflow:visible;min-width:0}
+.mobile-ui .profile-page [data-node-id="185:1032"]{font-size:20px;line-height:26px;white-space:normal;overflow-wrap:anywhere}
+.mobile-ui .profile-page [data-node-id="185:1033"]{width:100%;min-width:0;font-size:13px;line-height:20px;white-space:normal}
+.mobile-ui .profile-page [data-node-id="185:1034"]{font-size:11px;line-height:17px;white-space:normal}
+.mobile-ui .profile-page [data-name="Stats"]{background:#fff;border:1px solid var(--color-border-default,#e5e2eb);border-radius:12px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));padding:16px;overflow:visible}
+.mobile-ui .profile-page [data-name="Stats"]>[data-name="Rectangle"]{display:none}
+.mobile-ui .profile-page [data-name="Stats"]>div:not([data-name="Rectangle"]){gap:4px;min-width:0;overflow:visible;white-space:normal;padding:0 12px;border-left:1px solid #e5e2eb}
+.mobile-ui .profile-page [data-name="Stats"]>div:first-child{padding-left:0;border:0}
+.mobile-ui .profile-page [data-name="Stats"] [data-ui-type="h3"]{font-size:17px;line-height:24px;white-space:normal}
+.mobile-ui .profile-page [data-name="Stats"] [data-ui-type="caption"]{font-size:11px;line-height:17px}
+.mobile-ui .profile-page :is([data-name="Account"],[data-name="Security"],[data-name="Support"]){padding:8px 20px 16px;overflow:visible}
+.mobile-ui .profile-page [data-ui-type="overline"]{font-size:11px;line-height:16px;letter-spacing:.7px;color:#77748e;margin-bottom:6px}
+.mobile-ui .profile-page [data-name^="Row /"]{min-height:56px;padding:12px 0;gap:12px;overflow:visible;align-items:center}
+.mobile-ui .profile-page [data-name^="Row /"]>[data-name^="Icon/"]{width:20px;height:20px;flex:0 0 20px;color:#283270}
+.mobile-ui .profile-page [data-name^="Row /"]>[data-name="Icon/chevron-right"]{width:16px;height:16px;flex-basis:16px;color:#79758e}
+.mobile-ui .profile-page [data-name^="Row /"]>[data-ui-type="body-strong"]{font-size:14px;line-height:21px;font-weight:600;white-space:normal;overflow-wrap:normal;min-width:0}
+.mobile-ui .profile-page [data-name^="Row /"]>[data-ui-type="body"]{font-size:13px;line-height:20px}
+.mobile-ui .profile-page [data-name="Toggle"]{width:46px;height:28px;flex:0 0 46px;margin-left:4px}
+.mobile-ui .profile-page [data-node-id="185:1126"]{padding:0 20px;overflow:visible}
+.mobile-ui .profile-page [data-node-id="185:1128"]{min-height:56px;gap:12px;color:#b42318}
+.mobile-ui .profile-page [data-node-id="185:1129"]{width:20px;height:20px}
+.mobile-ui .profile-page [data-node-id="185:1133"]{width:100%;white-space:normal;font-size:11px;line-height:18px;padding-top:4px}
+
+/* White wallet glyph on the onboarding bKash badge. */
+.mobile-ui [data-node-id="177:170"]{color:#fff}
+.mobile-ui [data-node-id="177:171"] .app-icon,.mobile-ui [data-node-id="177:171"] svg{color:#fff!important}
+.mobile-ui [data-node-id="177:171"] svg{display:block;width:18px;height:18px;stroke:#fff!important}
+.mobile-ui [data-node-id="177:171"] svg [stroke]{stroke:#fff!important}
+
+/* Shared mobile polish: glyphs fill their intended icon frames. */
+.mobile-ui [data-name^="Icon/"]>.app-icon svg{display:block;width:100%;height:100%}
+.mobile-ui [class*="--color-bg-bkash"] [data-name^="Icon/"] .app-icon,.mobile-ui [class*="--color-bg-bkash"] [data-name^="Icon/"] svg{color:#fff!important}
+.mobile-ui [class*="--color-bg-bkash"] [data-name^="Icon/"] img{filter:brightness(0) invert(1)}
+.mobile-ui [data-flow-screen="ReviewPayout"][data-method="Bank"] [data-node-id="210:1216"]{background:#283270}
+.mobile-ui :is(.profile-page,.notifications-page){padding-bottom:144px}
+.mobile-ui [data-flow-action]:focus-visible{outline:2px solid #ea6d28;outline-offset:3px}
+.mobile-ui [data-flow-screen="RequestPayout"] [data-name="Ellipse"]{box-sizing:border-box}
+.mobile-ui [data-flow-screen="RequestPayout"] [data-ui-type="amount"]{max-width:100%;min-width:0}
+.mobile-ui [data-flow-screen="RequestPayout"] [data-ui-type="amount"] input{min-width:0;padding:0;border-radius:0}
+
+.mobile-ui [data-mobile-canvas][data-has-tabs=true]>.profile-page{padding-bottom:144px}
+.mobile-ui .notifications-page{padding-bottom:64px}
+.mobile-ui [data-flow-screen="Referrals"] [data-name^="Row /"][data-needs=""] [data-name="Button · Remind"]{display:none}
+.mobile-ui [data-flow-screen="Referrals"] [data-name^="Row /"] [data-name="Stage"]>div{background:#e8e5e2}
+.mobile-ui [data-flow-screen="Referrals"] [data-stage="Enquired"] [data-name="Stage"]>div:first-child,
+.mobile-ui [data-flow-screen="Referrals"] [data-stage="Potential"] [data-name="Stage"]>div:nth-child(-n+2),
+.mobile-ui [data-flow-screen="Referrals"] [data-stage="Applied"] [data-name="Stage"]>div:nth-child(-n+3),
+.mobile-ui [data-flow-screen="Referrals"] [data-stage="Offer"] [data-name="Stage"]>div:nth-child(-n+4),
+.mobile-ui [data-flow-screen="Referrals"] [data-stage="Enrolled"] [data-name="Stage"]>div{background:#283270}
+
+/* Phone fields use a fixed country prefix and the same 4–3–3 grouping. */
+.mobile-ui .mobile-phone-control{display:flex;align-items:center;gap:12px;width:100%;min-width:0;height:100%;font-size:14px;line-height:22px}
+.mobile-ui .mobile-phone-prefix{flex:0 0 auto;padding-right:12px;border-right:1px solid #e5e2eb;color:#283270;font-weight:500}
+.mobile-ui .mobile-phone-control input{flex:1;min-width:0;width:100%;padding:0;border:0!important;border-radius:0;background:transparent;box-shadow:none!important}
+
+/* Longer international numbers can wrap instead of being clipped. */
+.mobile-ui :is([data-node-id="183:723"],[data-node-id="183:724"],[data-node-id="210:1083"],[data-node-id="210:1084"]){max-width:100%;white-space:normal;overflow:visible;overflow-wrap:normal}
+
+/* Separate referral cards, matching the profile stats surface. */
+.mobile-ui [data-mobile-canvas][data-flow-screen=Referrals] :is([data-name^="Row /"],.flow-referral-row){background:#fff;border:1px solid var(--color-border-default,#e5e2eb);border-radius:12px!important;padding:16px;margin-bottom:12px;box-sizing:border-box}
+.mobile-ui [data-flow-screen=Referrals] [data-name="Referrals"] [data-name="Hairline"]{display:none}
+
+/* The rewards photo panel begins flush with the card top. */
+.mobile-ui [data-mobile-canvas]>[data-name="Home"]>[data-name="Balance"]{padding-top:0}
+
+/* Keep the payout destination badge and glyph centered without clipping. */
+.mobile-ui [data-flow-screen="ReviewPayout"] [data-node-id="210:1215"]{padding:6px 12px 6px 6px;gap:8px;min-height:40px;max-width:100%;overflow:visible}
+.mobile-ui [data-flow-screen="ReviewPayout"] [data-node-id="210:1216"]{display:flex;align-items:center;justify-content:center;width:26px;height:26px;flex:0 0 26px;border-radius:50%}
+.mobile-ui [data-flow-screen="ReviewPayout"] [data-node-id="210:1217"]{display:flex;align-items:center;justify-content:center;width:14px;height:14px;flex:0 0 14px;line-height:1}
+.mobile-ui [data-flow-screen="ReviewPayout"] [data-node-id="210:1217"] .app-icon{font-size:14px;vertical-align:0}
+.mobile-ui [data-flow-screen="ReviewPayout"] [data-node-id="210:1217"] svg{display:block;width:14px;height:14px}
+.mobile-ui [data-flow-screen="ReviewPayout"] [data-node-id="210:1220"]{font-size:13px;line-height:20px;white-space:normal;min-width:0;flex-shrink:1}

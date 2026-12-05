@@ -3,8 +3,6 @@ import AppIcon from "../../../components/AppIcon";
 import { FlowAmount, FlowText } from "../flow-runtime";
 /* Editable Figma screen. Interaction is supplied by the app-v3 flow shell. */
 const imgWiFi = "/app/v3/assets/f391ffb5-e3b1-4331-a7ce-5ac5d1fa9b9a.svg";
-const imgEllipse = "/app/v3/assets/32a60470-083b-4acd-9220-0221f0af0cb3.svg";
-const imgEllipse1 = "/app/v3/assets/f651eebc-78c7-4f9f-9b16-fde19fc2b3a3.svg";
 type StatusBarProps = {
     className?: string;
     theme?: "Light";
@@ -50,7 +48,6 @@ export default function RequestPayout() {
         <p className="[word-break:break-word] font-medium leading-[18px] relative shrink-0 text-[13px] text-[color:var(--color-text-secondary,#6b6882)] whitespace-nowrap" data-node-id="210:1061" data-ui-type="label"><FlowText text="&#xA;          Amount&#xA;        "/></p>
         <div className="content-stretch flex gap-[2px] items-center overflow-clip relative shrink-0" data-node-id="210:1062" data-name="Frame">
           <FlowAmount className="[word-break:break-word] font-extrabold leading-[0] relative shrink-0 text-[56px] text-[color:var(--color-text-primary,#1a1832)] tracking-[-2.24px] whitespace-nowrap"/>
-          <div className="bg-[var(--color-bg-accent,#ea6d28)] h-[46px] relative shrink-0 w-[3px]" data-node-id="210:1064" data-name="Rectangle"/>
         </div>
         <p className="[word-break:break-word] font-normal leading-[21px] relative shrink-0 text-[14px] text-[color:var(--color-text-tertiary,#9895aa)] text-center" data-node-id="210:1065" data-ui-type="body">
           <span className="leading-[21px] text-[14px]"><FlowText text="of "/></span>
@@ -99,16 +96,14 @@ export default function RequestPayout() {
         <div className="bg-[var(--color-bg-surface,white)] border-[1.5px] border-[var(--color-border-brand,#3e4a9c)] border-solid content-stretch flex gap-[12px] items-center overflow-clip pl-[14px] pr-[16px] py-[12px] relative rounded-[16px] shrink-0 w-full" data-node-id="210:1078" data-name="Method · bKash · 01712-•••678" data-ui-surface="card">
           <div className="bg-[var(--color-bg-bkash,#e2136e)] content-stretch flex items-center justify-center overflow-clip relative rounded-[12px] shrink-0 size-[36px]" data-node-id="210:1079" data-name="Frame">
             <div className="relative shrink-0 size-[16px]" data-node-id="210:1080" data-name="Icon/phone">
-              <AppIcon name="phone" className="absolute block inset-0 max-w-none size-full" style={{width:"100%",height:"100%"}}/>
+              <AppIcon name="phone" className="absolute block inset-0 max-w-none size-full" style={{width:"100%",height:"100%",color:"#fff"}}/>
             </div>
           </div>
           <div className="[word-break:break-word] content-stretch flex flex-[1_0_0] flex-col gap-px items-start min-w-px overflow-clip relative whitespace-nowrap" data-node-id="210:1083" data-name="Frame">
             <p className="font-semibold leading-[21px] relative shrink-0 text-[14px] text-[color:var(--color-text-primary,#1a1832)]" data-node-id="210:1084" data-ui-type="body-strong"><FlowText text="&#xA;              bKash · 01712-•••678&#xA;            "/></p>
             <p className="font-normal leading-[17px] relative shrink-0 text-[12px] text-[color:var(--color-text-tertiary,#9895aa)]" data-node-id="210:1085" data-ui-type="caption"><FlowText text="&#xA;              Personal · Nusrat Jahan&#xA;            " amount/></p>
           </div>
-          <div className="relative shrink-0 size-[20px]" data-node-id="210:1086" data-name="Ellipse">
-            <img alt="" className="absolute block inset-0 max-w-none size-full" src={imgEllipse}/>
-          </div>
+          <span className="payout-method-radio" data-node-id="210:1086" data-name="Ellipse" aria-hidden="true"/>
         </div>
         <div className="bg-[var(--color-bg-surface,white)] border border-[var(--color-border-default,#e5e2eb)] border-solid content-stretch flex gap-[12px] items-center overflow-clip pl-[14px] pr-[16px] py-[12px] relative rounded-[16px] shrink-0 w-full" data-node-id="210:1087" data-name="Method · Dutch-Bangla Bank ••••4821" data-ui-surface="card">
           <div className="bg-[var(--color-bg-muted,#e8e5e2)] content-stretch flex items-center justify-center overflow-clip relative rounded-[12px] shrink-0 size-[36px]" data-node-id="210:1088" data-name="Frame">
@@ -120,9 +115,7 @@ export default function RequestPayout() {
             <p className="font-semibold leading-[21px] relative shrink-0 text-[14px] text-[color:var(--color-text-primary,#1a1832)]" data-node-id="210:1093" data-ui-type="body-strong"><FlowText text="&#xA;              Dutch-Bangla Bank ••••4821&#xA;            "/></p>
             <p className="font-normal leading-[17px] relative shrink-0 text-[12px] text-[color:var(--color-text-tertiary,#9895aa)]" data-node-id="210:1094" data-ui-type="caption"><FlowText text="&#xA;              Dhanmondi branch · Nusrat Jahan&#xA;            " amount/></p>
           </div>
-          <div className="relative shrink-0 size-[20px]" data-node-id="210:1095" data-name="Ellipse">
-            <img alt="" className="absolute block inset-0 max-w-none size-full" src={imgEllipse1}/>
-          </div>
+          <span className="payout-method-radio" data-node-id="210:1095" data-name="Ellipse" aria-hidden="true"/>
         </div>
         <a className="content-stretch cursor-pointer flex gap-[8px] items-center overflow-clip pt-[6px] relative shrink-0" data-node-id="210:1096" data-name="Add payout account">
           <div className="relative shrink-0 size-[16px]" data-node-id="210:1097" data-name="Icon/plus">

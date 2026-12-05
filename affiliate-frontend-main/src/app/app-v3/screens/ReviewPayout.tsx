@@ -1,6 +1,6 @@
 import BackButton from "../BackButton";
 import AppIcon from "../../../components/AppIcon";
-import { FlowText } from "../flow-runtime";
+import { FlowText, FlowPayoutAccount, FlowPayoutMethodIcon } from "../flow-runtime";
 /* Editable Figma screen. Interaction is supplied by the app-v3 flow shell. */
 const imgWiFi = "/app/v3/assets/c793c41f-2f11-49f6-bf29-71a9b3317208.svg";
 const imgIconFaceId = "/app/v3/assets/58f2345f-cff7-49bd-a621-bb45fec20eb4.svg";
@@ -63,7 +63,7 @@ export default function ReviewRequest() {
         <div className="border border-[var(--color-border-default,#e5e2eb)] border-solid content-stretch flex gap-[8px] items-center overflow-clip pl-[6px] pr-[14px] py-[6px] relative rounded-[999px] shrink-0" data-node-id="210:1215" data-name="Frame">
           <div className="bg-[var(--color-bg-bkash,#e2136e)] content-stretch flex items-center justify-center overflow-clip relative rounded-[12px] shrink-0 size-[26px]" data-node-id="210:1216" data-name="Frame">
             <div className="relative shrink-0 size-[12px]" data-node-id="210:1217" data-name="Icon/phone">
-              <AppIcon name="phone" className="absolute block inset-0 max-w-none size-full" style={{width:"100%",height:"100%"}}/>
+              <FlowPayoutMethodIcon/>
             </div>
           </div>
           <p className="[word-break:break-word] font-semibold leading-[18px] relative shrink-0 text-[13px] text-[color:var(--color-text-primary,#1a1832)] whitespace-nowrap" data-node-id="210:1220" data-ui-type="label"><FlowText text="&#xA;            bKash · Nusrat Jahan&#xA;          " amount/></p>
@@ -74,7 +74,7 @@ export default function ReviewRequest() {
         <div className="[word-break:break-word] content-stretch flex gap-[8px] items-center leading-[21px] overflow-clip py-[12px] relative shrink-0 text-[14px] w-full" data-node-id="210:1223" data-name="Frame">
           <p className="flex-[1_0_0] font-normal min-w-px relative text-[color:var(--color-text-secondary,#6b6882)]" data-node-id="210:1224"><FlowText text="&#xA;            Account&#xA;          "/></p>
           <p className="font-semibold relative shrink-0 text-[color:var(--color-text-primary,#1a1832)] whitespace-nowrap" data-node-id="210:1225">
-            01712-•••678
+            <FlowPayoutAccount/>
           </p>
         </div>
         <div className="bg-[var(--color-border-default,#e5e2eb)] h-px relative shrink-0 w-full" data-node-id="210:1226" data-name="Hairline"/>

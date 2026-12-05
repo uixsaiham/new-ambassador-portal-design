@@ -101,7 +101,6 @@ export default function AddPayoutAccount() {
           <p className="[word-break:break-word] font-medium leading-[18px] relative shrink-0 text-[13px] text-[color:var(--color-text-secondary,#6b6882)] whitespace-nowrap" data-node-id="210:1166" data-ui-type="label"><FlowText text="&#xA;            Account number&#xA;          "/></p>
           <div className="bg-[var(--color-bg-surface,white)] border-[1.5px] border-[var(--color-border-brand,#3e4a9c)] border-solid content-stretch flex gap-[10px] h-[50px] items-center overflow-clip pl-[16px] pr-[14px] relative rounded-[14px] shrink-0 w-full" data-node-id="210:1167" data-name="Frame">
             <FlowInput field="account_number" label="Account number" initial="107 151 0004821" className="[word-break:break-word] font-medium leading-[21px] relative shrink-0 text-[14px] text-[color:var(--color-text-primary,#1a1832)] whitespace-nowrap"/>
-            <div className="bg-[var(--color-bg-accent,#ea6d28)] h-[20px] relative shrink-0 w-[2px]" data-node-id="210:1169" data-name="Rectangle"/>
             <div className="flex-[1_0_0] h-px min-w-px relative" data-node-id="210:1170" data-name="Frame"/>
           </div>
         </div>

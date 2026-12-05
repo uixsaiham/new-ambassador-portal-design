@@ -41,7 +41,7 @@ function StatusBar({ className, theme = "Light" }: StatusBarProps) {
     </div>);
 }
 export default function RequestDeclined() {
-    return (<div className="bg-[var(--color-bg-page,#faf8f6)] content-stretch flex flex-col items-start relative size-full" data-node-id="210:1443" data-name="Request · Declined">
+    return (<div className="payout-declined-page bg-[var(--color-bg-page,#faf8f6)] content-stretch flex flex-col items-start relative size-full" data-node-id="210:1443" data-name="Request · Declined">
       <StatusBar className="content-stretch flex h-[54px] items-center pt-[2px] px-[16px] relative shrink-0 w-full"/>
       <div className="content-stretch flex gap-[10px] items-center overflow-clip px-[20px] py-[8px] relative shrink-0 w-full" data-node-id="210:1462" data-name="Header">
         <a className="border border-[var(--color-border-default,#e5e2eb)] border-solid content-stretch cursor-pointer flex items-center justify-center overflow-clip relative rounded-[20px] shrink-0 size-[40px]" data-node-id="210:1463" data-name="Close">
@@ -118,7 +118,7 @@ export default function RequestDeclined() {
           </div>
           <p className="[word-break:break-word] font-bold leading-[20px] relative shrink-0 text-[15px] text-[color:var(--color-text-inverse,white)] text-left whitespace-nowrap" data-node-id="210:1512" data-ui-type="body-strong"><FlowText text="&#xA;            Update bank account&#xA;          "/></p>
         </a>
-        <a className="border border-[var(--color-border-strong,#c9c6d4)] border-solid content-stretch flex gap-[8px] items-center justify-center overflow-clip px-[22px] py-[17px] relative rounded-[999px] shrink-0 w-full" data-node-id="210:1513" data-name="Button · Send to bKash instead" data-ui-button="primary">
+        <a className="border border-[var(--color-border-strong,#c9c6d4)] border-solid content-stretch flex gap-[8px] items-center justify-center overflow-clip px-[22px] py-[17px] relative rounded-[999px] shrink-0 w-full" data-node-id="210:1513" data-name="Button · Send to bKash instead" data-ui-button="secondary">
           <div className="relative shrink-0 size-[18px]" data-node-id="210:1514" data-name="Icon/phone">
             <AppIcon name="phone" className="absolute block inset-0 max-w-none size-full" style={{width:"100%",height:"100%"}}/>
           </div>

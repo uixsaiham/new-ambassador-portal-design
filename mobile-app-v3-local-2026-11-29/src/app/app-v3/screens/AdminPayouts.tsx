@@ -207,7 +207,7 @@ export default function AdminPayoutRequests() {
                     <div className="[word-break:break-word] content-stretch flex flex-col items-start overflow-clip relative shrink-0 whitespace-nowrap" data-node-id="213:1483" data-name="Frame">
                       <p className="font-semibold leading-[18px] relative shrink-0 text-[13px] text-[color:var(--color-text-primary,#1a1832)]" data-node-id="213:1484"><FlowText text="&#xA;                        bKash&#xA;                      "/></p>
                       <p className="font-normal leading-[17px] relative shrink-0 text-[12px] text-[color:var(--color-text-tertiary,#9895aa)]" data-node-id="213:1485">
-                        01712-345678
+                        <FlowText text="01712-345678"/>
                       </p>
                     </div>
                   </div>
@@ -323,7 +323,7 @@ export default function AdminPayoutRequests() {
                     <div className="[word-break:break-word] content-stretch flex flex-col items-start overflow-clip relative shrink-0 whitespace-nowrap" data-node-id="213:1546" data-name="Frame">
                       <p className="font-semibold leading-[18px] relative shrink-0 text-[13px] text-[color:var(--color-text-primary,#1a1832)]" data-node-id="213:1547"><FlowText text="&#xA;                        bKash&#xA;                      "/></p>
                       <p className="font-normal leading-[17px] relative shrink-0 text-[12px] text-[color:var(--color-text-tertiary,#9895aa)]" data-node-id="213:1548">
-                        01819-•••552
+                        <FlowText text="01819-•••552"/>
                       </p>
                     </div>
                   </div>
@@ -363,7 +363,7 @@ export default function AdminPayoutRequests() {
                     <div className="[word-break:break-word] content-stretch flex flex-col items-start overflow-clip relative shrink-0 whitespace-nowrap" data-node-id="213:1567" data-name="Frame">
                       <p className="font-semibold leading-[18px] relative shrink-0 text-[13px] text-[color:var(--color-text-primary,#1a1832)]" data-node-id="213:1568"><FlowText text="&#xA;                        bKash&#xA;                      "/></p>
                       <p className="font-normal leading-[17px] relative shrink-0 text-[12px] text-[color:var(--color-text-tertiary,#9895aa)]" data-node-id="213:1569">
-                        01521-•••903
+                        <FlowText text="01521-•••903"/>
                       </p>
                     </div>
                   </div>
@@ -423,7 +423,7 @@ export default function AdminPayoutRequests() {
             <div className="[word-break:break-word] border-[var(--color-border-default,#e5e2eb)] border-solid border-t content-stretch flex gap-[8px] items-center leading-[21px] overflow-clip py-[10px] relative shrink-0 text-[14px] w-full" data-node-id="213:1595" data-name="Frame">
               <p className="flex-[1_0_0] font-normal min-w-px relative text-[color:var(--color-text-secondary,#6b6882)]" data-node-id="213:1596"><FlowText text="&#xA;                Account&#xA;              "/></p>
               <p className="font-semibold relative shrink-0 text-[color:var(--color-text-primary,#1a1832)] whitespace-nowrap" data-node-id="213:1597">
-                01712-345678
+                <FlowText text="01712-345678"/>
               </p>
             </div>
             <div className="border-[var(--color-border-default,#e5e2eb)] border-solid border-t content-stretch flex gap-[8px] items-center overflow-clip py-[10px] relative shrink-0 w-full" data-node-id="213:1598" data-name="Frame">

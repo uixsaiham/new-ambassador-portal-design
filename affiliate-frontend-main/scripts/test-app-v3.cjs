@@ -92,3 +92,32 @@ test('Home derives totals and stages from records and handles an empty account',
  const empty=renderToStaticMarkup(React.createElement(Home,{records:[],available:0,pending:0,paid:0}));
  assert.ok(empty.includes("caught up"));assert.ok(empty.includes('Your first introduction'));assert.ok(!empty.includes('referral:Rafiul'));
 });
+
+
+test('verified sample referrals keep their status after selection changes and reload',()=>{
+ const {updateLedger,selectReferral,snapshot,safeStoredData,allReferrals}=require('../src/app/app-v3/demo-model.ts');
+ let data=updateLedger({available:'2100',pending:'0',paid:'0',selectedReferral:'arif'},'verify');
+ data=selectReferral(data,'rafiul');data=selectReferral(safeStoredData(snapshot(data)),'arif');
+ assert.equal(data.selectedStage,'Potential');assert.equal(data.selectedNeeds,'');assert.equal(allReferrals(data).find(record=>record.id==='arif').stage,'Potential');
+ const corrected=updateLedger({...data,verificationReason:'Replace the transcript'},'reject-lead');
+ assert.equal(selectReferral(corrected,'arif').selectedNeeds,'Replace the transcript');
+});
+test('new payout summaries use the draft while historical receipts keep their own identity',()=>{
+ const {payoutDetails}=require('../src/app/app-v3/demo-model.ts');
+ const data={amount:'1000',requestAmount:'2000',method:'Bank',requestMethod:'bKash',payoutId:'REQ-10583',requestSequence:'10583',paymentReference:'NEW-REFERENCE',receiptMode:'historical'};
+ const draft=payoutDetails({...data,activeScreen:'ReviewPayout'});
+ assert.equal(draft.amount,1000);assert.equal(draft.method,'Bank');assert.equal(draft.id,'REQ-10584');
+ const old=payoutDetails({...data,activeScreen:'PayoutPaid'});
+ assert.equal(old.amount,1500);assert.equal(old.method,'bKash');assert.equal(old.id,'REQ-10582');assert.equal(old.reference,'9KX4A2B7QH');
+});
+
+
+test('phone formatting groups local, international and masked numbers consistently',()=>{
+ const {formatPhone,formatPhoneNational,formatPhoneText,phoneInputValue}=require('../src/app/app-v3/phone-format.ts');
+ for(const value of ['01712345678','1712345678','+8801712345678','+880 1712 345 678','008801712345678']){
+  assert.equal(formatPhoneNational(value),'1712 345 678');assert.equal(formatPhone(value),'+880 1712 345 678');assert.equal(phoneInputValue(value),'+8801712345678');
+ }
+ assert.equal(formatPhone(''),'');assert.equal(formatPhoneText('bKash · 01712-•••678'),'bKash · +880 1712 ••• 678');
+ assert.equal(formatPhoneText('Call +880 1819 224 466'),'Call +880 1819 224 466');assert.equal(formatPhoneText('01712-345678'),'+880 1712 345 678');
+ assert.equal(formatPhoneText('REQ-10582 · ৳1,500'),'REQ-10582 · ৳1,500');
+});

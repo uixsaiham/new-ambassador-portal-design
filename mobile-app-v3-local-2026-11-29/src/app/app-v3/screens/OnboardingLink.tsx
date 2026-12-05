@@ -1,6 +1,6 @@
 import AppIcon from "../../../components/AppIcon";
 import BheLogo from "../BheLogo";
-import { FlowCopyContent, FlowText } from "../flow-runtime";
+import { FlowText } from "../flow-runtime";
 /* Editable Figma screen. Interaction is supplied by the app-v3 flow shell. */
 const imgWiFi = "/app/v3/assets/4a5171f4-e35b-4974-8041-b1a5bc49d60c.svg";
 const imgGlow = "/app/v3/assets/1e045e42-15ad-4df7-a2f7-b9ae7452260d.svg";
@@ -143,9 +143,7 @@ export default function OnboardingYourLink() {
             </div>
           </div>
         </div>
-        <div className="absolute bg-[var(--color-bg-surface,white)] content-stretch flex gap-[6px] items-center left-[124.5px] overflow-clip pl-[12px] pr-[14px] py-[8px] rounded-[999px] shadow-[0px_10px_24px_0px_rgba(8,10,38,0.25)] top-[450px]" data-node-id="177:83" data-name="Chip · tap to share" data-copy-action="true">
-          <FlowCopyContent kind="referral" label="Copy link"/>
-        </div>
+
       </div>
       <StatusBar className="absolute content-stretch flex h-[54px] items-center left-0 pt-[2px] px-[16px] right-0 top-0"/>
       <div className="absolute content-stretch flex gap-[10px] h-[40px] items-center left-[24px] overflow-clip top-[62px] w-[342px]" data-node-id="177:87" data-name="Top">

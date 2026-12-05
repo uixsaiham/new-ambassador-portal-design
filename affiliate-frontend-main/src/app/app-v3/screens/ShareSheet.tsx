@@ -1,3 +1,4 @@
+import CampaignDetail from "./CampaignDetail";
 import { selectedEvent, isNewsItem } from "../event-data";
 import AppIcon from "../../../components/AppIcon";
 import { FlowText } from "../flow-runtime";
@@ -53,8 +54,8 @@ function StatusBar({ className, theme = "Dark" }: StatusBarProps) {
 export default function ShareSheet() {
     const { data } = useFlowData();
     return (<div className="bg-[var(--color-bg-page,#faf8f6)] relative size-full" data-node-id="179:778" data-name="Share sheet">
-      <div className="absolute h-[844px] left-0 top-0 w-[390px]" data-node-id="179:779" data-name="Rectangle">
-        <img alt="" className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={selectedEvent(data).image}/>
+      <div className="share-details-background absolute inset-0 overflow-hidden pointer-events-none" data-node-id="179:779" data-name="Event details background" inert aria-hidden="true">
+        <CampaignDetail />
       </div>
       <StatusBar className="absolute content-stretch flex h-[54px] items-center left-0 pt-[2px] px-[16px] top-0 w-[390px]"/>
       <button className="absolute bg-[rgba(15,18,41,0.55)] block cursor-pointer h-[844px] left-0 top-0 w-[390px]" data-node-id="179:798" data-name="Dim"/>

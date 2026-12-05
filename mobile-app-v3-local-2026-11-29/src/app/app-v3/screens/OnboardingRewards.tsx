@@ -108,7 +108,7 @@ export default function OnboardingEveryStepPays() {
         <div className="absolute bg-white content-stretch flex gap-[12px] items-center left-[30px] overflow-clip pl-[14px] pr-[16px] py-[12px] rounded-[20px] shadow-[0px_20px_40px_0px_rgba(8,10,38,0.35)] top-[324px] w-[330px]" data-node-id="177:169" data-name="Notif · ৳1,500 sent to bKash" data-ui-surface="card">
           <div className="bg-[var(--color-bg-bkash,#e2136e)] content-stretch flex items-start overflow-clip p-[9px] relative rounded-[12px] shrink-0" data-node-id="177:170" data-name="Frame">
             <div className="relative shrink-0 size-[18px]" data-node-id="177:171" data-name="Icon/wallet">
-              <AppIcon name="wallet" className="absolute block inset-0 max-w-none size-full" style={{width:"100%",height:"100%"}}/>
+              <AppIcon name="wallet" className="absolute block inset-0 max-w-none size-full" style={{width:"100%",height:"100%",color:"#fff"}}/>
             </div>
           </div>
           <div className="[word-break:break-word] content-stretch flex flex-[1_0_0] flex-col gap-px items-start min-w-px overflow-clip relative whitespace-nowrap" data-node-id="177:172" data-name="Frame">

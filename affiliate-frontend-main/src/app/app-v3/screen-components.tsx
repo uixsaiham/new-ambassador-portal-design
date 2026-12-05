@@ -7,10 +7,11 @@ import { translate } from "./demo-i18n";
 import { allReferrals, balances } from "./demo-model";
 import MobileWallet from "@/components/landing/mobile-preview/Wallet";
 import { useFlowData } from "./flow-runtime";
+import { formatPhoneText } from "./phone-format";
 import type { ComponentType } from "react";
 function HomeScreen(){const{data}=useFlowData();const records=allReferrals(data).map(record=>record.id===data.selectedReferral?{...record,stage:data.selectedStage||record.stage,needs:data.selectedNeeds??record.needs}:record);return <MobileHome name={data.profileName} {...balances(data)} records={records} t={text=>translate(text,data.language)}/>;}
-function WalletScreen(){const{data}=useFlowData();return <MobileWallet {...balances(data)} t={text=>translate(text,data.language)}/>;}
-function ReferralsScreen(){const{data}=useFlowData();return <MobileReferrals t={text=>translate(text,data.language)} additionalReferrals={<NewReferralRows/>}/>;}
+function WalletScreen(){const{data}=useFlowData();return <MobileWallet {...balances(data)} t={text=>translate(formatPhoneText(text.replace("01712-•••678",data.bkashNumber||"01712-•••678")),data.language)}/>;}
+function ReferralsScreen(){const{data}=useFlowData();return <MobileReferrals pending={balances(data).pending} records={allReferrals(data)} t={text=>translate(text,data.language)} additionalReferrals={<NewReferralRows/>}/>;}
 export const screenComponents:Record<string,ComponentType>={
   Splash:dynamic(()=>import("./screens/Splash")),
   OnboardingLink:dynamic(()=>import("./screens/OnboardingLink")),

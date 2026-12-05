@@ -14,7 +14,7 @@ import controlBindings from "./control-bindings.json";
 import { screenComponents } from "./screen-components";
 import { buttonRoutes, defaultBack, groups, tabs } from "./flow";
 import { FlowProvider, initialData, defaultShareMessage } from "./flow-runtime";
-import { addReferral, allReferrals, balances, parseRecords, selectReferral, safeStoredData, snapshot, updateLedger, validMobile, validateAccount, validateAmount, walletCsv, currentTime, passwordRecord, passwordMatches, type DemoData, type LedgerAction } from "./demo-model";
+import { addReferral, allReferrals, balances, parseRecords, selectReferral, safeStoredData, snapshot, payoutDetails, updateLedger, validMobile, validateAccount, validateAmount, walletCsv, currentTime, passwordRecord, passwordMatches, type DemoData, type LedgerAction } from "./demo-model";
 import { publicEventUrl, selectedEvent } from "./event-data";
 import { DemoDialogPanel, type DemoDialog } from "./demo-dialog";
 import s from "./workspace.module.css";
@@ -50,6 +50,7 @@ export default function AppV3Workspace(){
  const [filter,setFilter]=useState("All");const [search,setSearch]=useState("");
  const [noResults,setNoResults]=useState(false);const [scale,setScale]=useState(1);const [resetNonce,setResetNonce]=useState(0);
  const [uploadFor,setUploadFor]=useState("hsc");
+ const [canvasViewportHeight,setCanvasViewportHeight]=useState(844);
  const viewport=useRef<HTMLDivElement>(null);const device=useRef<HTMLDivElement>(null);const canvas=useRef<HTMLDivElement>(null);const fileInput=useRef<HTMLInputElement>(null);
  const history=useRef<string[]>([]);const currentScreen=useRef("Splash");const lastInput=useRef<HTMLInputElement|null>(null);
  const fileStore=useRef(new Map<string,{file:File;url:string}>());
@@ -71,7 +72,7 @@ export default function AppV3Workspace(){
   const name=new URLSearchParams(window.location.search).get("screen");const next=name&&Object.hasOwn(screenComponents,name)?name:"Splash";
   let stored:DemoData={};try{stored=safeStoredData(localStorage.getItem(storageKey));}catch{}
   commit({...freshData(),...stored,activeScreen:next});currentScreen.current=next;setActive(next);window.history.replaceState({appV3:true,screen:next},"",next==="Splash"?"/app-v3":`/app-v3?screen=${next}`);setStorageReady(true);
-  const pop=(event:PopStateEvent)=>{const next=event.state?.screen??new URLSearchParams(window.location.search).get("screen");if(next&&Object.hasOwn(screenComponents,next)){history.current.pop();currentScreen.current=next;commit(current=>({...current,activeScreen:next}));setActive(next);setError("");setDialog(null);setFilter("All");setSearch("");viewport.current?.scrollTo({top:0});}};
+  const pop=(event:PopStateEvent)=>{const next=event.state?.screen??new URLSearchParams(window.location.search).get("screen");if(next&&Object.hasOwn(screenComponents,next)){history.current.pop();currentScreen.current=next;commit(current=>({...current,activeScreen:next}));setActive(next);setError("");setDialog(null);setFilter("All");setSearch("");setNoResults(false);setNotice("");viewport.current?.scrollTo({top:0});}};
   window.addEventListener("popstate",pop);return()=>window.removeEventListener("popstate",pop);
  },[commit]);
  useEffect(()=>{if(storageReady)try{localStorage.setItem(storageKey,snapshot(data));}catch{}},[data,storageReady]);
@@ -91,8 +92,37 @@ export default function AppV3Workspace(){
   observer.observe(chart);
   return()=>observer.disconnect();
  },[active,resetNonce]);
+ // Filter strips support touch swipes, trackpads, mouse wheels and keyboard focus.
+ useEffect(()=>{
+  const strips=Array.from(canvas.current?.querySelectorAll<HTMLElement>('[data-name="Filters"],.events-news-filters,.opportunity-tabs')??[]);
+  const cleanup=strips.map(strip=>{
+   const wheel=(event:WheelEvent)=>{
+    if(event.ctrlKey||Math.abs(event.deltaX)>Math.abs(event.deltaY)||strip.scrollWidth<=strip.clientWidth)return;
+    const delta=event.deltaY*(event.deltaMode===1?16:event.deltaMode===2?strip.clientWidth:1);
+    const next=Math.max(0,Math.min(strip.scrollWidth-strip.clientWidth,strip.scrollLeft+delta));
+    if(next===strip.scrollLeft)return;
+    event.preventDefault();strip.scrollLeft=next;
+   };
+   const focus=(event:FocusEvent)=>{const item=event.target as HTMLElement;item.scrollIntoView?.({block:"nearest",inline:"nearest"});};
+   strip.addEventListener("wheel",wheel,{passive:false});strip.addEventListener("focusin",focus);
+   return()=>{strip.removeEventListener("wheel",wheel);strip.removeEventListener("focusin",focus);};
+  });
+  return()=>cleanup.forEach(dispose=>dispose());
+ },[active,resetNonce]);
  useEffect(()=>{if(!notice)return;const timer=window.setTimeout(()=>setNotice(""),4000);return()=>window.clearTimeout(timer);},[notice]);
- useLayoutEffect(()=>{if(!device.current)return;const measure=()=>{if(device.current)setScale(Math.min(1,device.current.clientWidth/entry.width,admin?1:device.current.clientHeight/844));};measure();const observer=new ResizeObserver(measure);observer.observe(device.current);return()=>observer.disconnect();},[entry.width,admin]);
+ useLayoutEffect(()=>{
+  if(!device.current)return;
+  const measure=()=>{
+   const frame=device.current;if(!frame||!frame.clientWidth||!frame.clientHeight)return;
+   // Phones fill the available width; short viewports scroll instead of shrinking the UI.
+   const phone=!admin&&window.matchMedia("(max-width:720px)").matches;
+   const nextScale=phone?frame.clientWidth/entry.width:Math.min(1,frame.clientWidth/entry.width,admin?1:frame.clientHeight/844);
+   setScale(nextScale);setCanvasViewportHeight(frame.clientHeight/nextScale);
+  };
+  measure();const observer=new ResizeObserver(measure);observer.observe(device.current);
+  window.addEventListener("resize",measure);
+  return()=>{observer.disconnect();window.removeEventListener("resize",measure);};
+ },[entry.width,admin]);
  useEffect(()=>{
   const root=canvas.current;if(!root)return;
   const bind=()=>{
@@ -100,11 +130,11 @@ export default function AppV3Workspace(){
     if(!["INPUT","SELECT","TEXTAREA","BUTTON"].includes(node.tagName)){node.tabIndex=0;node.setAttribute("role",action.startsWith("setting:")?"switch":action.startsWith("evidence:")||action.startsWith("consent:")?"checkbox":"button");}
     if(!node.getAttribute("aria-label"))node.setAttribute("aria-label",normalized(node.textContent||node.dataset.name||action));
     const [kind,...rest]=action.split(":");const value=rest.join(":");
-    if(["setting","evidence","consent"].includes(kind)){const key=kind==="evidence"?`evidence_${value}`:kind==="consent"?(value==="friend"?"consent":"terms"):value;const checked=data[key]!=="no";node.setAttribute("aria-checked",String(checked));node.dataset.checked=String(checked);}
+    if(["setting","evidence","consent"].includes(kind)){const key=kind==="evidence"?`evidence_${value}`:kind==="consent"?(value==="friend"?"consent":"terms"):value;const checked=data[key]!=="no";node.setAttribute("aria-checked",String(checked));node.dataset.checked=String(checked);if(kind==="setting")node.setAttribute("aria-label",normalized(node.closest('[data-name^="Row /"]')?.textContent||value));}
     if(["filter","admin-filter","method","amount","account-type","message-language","language"].includes(kind)&&value!=="choose"){
      const selected=kind==="filter"||kind==="admin-filter"?filter===value:kind==="method"?data.method===value:kind==="amount"?(value==="all"?data.amountPreset==="all":data.amount===value):kind==="account-type"?data.accountType===value:kind==="message-language"?(data.messageLanguage||"bn")===value:data.language===value;
      node.dataset.selected=String(selected);node.setAttribute("aria-pressed",String(selected));
-     if(kind==="filter"||kind==="amount"){node.style.background=selected?"#1a1832":"transparent";node.querySelectorAll<HTMLElement>('p').forEach(text=>text.style.color=selected?"white":"#6b6882");}
+     if(kind==="filter"||kind==="amount"){node.style.background=selected?(kind==="amount"?"var(--ui-brand, #283270)":"#1a1832"):"transparent";node.querySelectorAll<HTMLElement>('p').forEach(text=>text.style.color=selected?"white":"#6b6882");}
      if(["account-type","message-language","language"].includes(kind)){node.style.background=selected?"#283270":"transparent";node.querySelectorAll<HTMLElement>("p").forEach(text=>text.style.color=selected?"white":"#6b6882");}
      if(kind==="method"){node.style.borderColor=selected?"#283270":"#e5e2eb";const radio=node.lastElementChild as HTMLElement|null;if(radio){radio.style.borderColor=selected?"#283270":"#c9c6d4";radio.style.borderWidth=selected?"6px":"1px";}}
     }
@@ -121,17 +151,17 @@ export default function AppV3Workspace(){
    const text=(row.textContent??"").toLowerCase();const group=filter.toLowerCase();let visible=!search||text.includes(search.toLowerCase());
    if(group!=="all"&&!(active==="Campaigns")){
     if(["uk","canada","australia"].includes(group))visible&&=(row.dataset.name??"").toLowerCase().includes(group);
-    else if(group==="enrolled")visible&&=row.dataset.stage==="Enrolled"||/enrol|nabila/.test(text);
-    else if(group==="needs you")visible&&=Boolean(row.dataset.needs)||/rafiul|documents|ielts/.test(text);
+    else if(group==="enrolled")visible&&=row.dataset.stage?row.dataset.stage==="Enrolled":/enrol|nabila/.test(text);
+    else if(group==="needs you")visible&&=row.hasAttribute("data-needs")?Boolean(row.dataset.needs):/rafiul|documents|ielts/.test(text);
     else if(group==="in progress")visible&&=row.dataset.stage?row.dataset.stage!=="Enrolled":!/nabila|rafiul/.test(text);
-    else if(group==="money")visible&&=/৳|bkash/.test(text);
-    else if(group==="referrals")visible&&=/rafiul|tasnia|arif/.test(text);
-    else if(group==="campaigns")visible&&=/event|news/.test(text);
+    else if(group==="money")visible&&=active==="Notifications"?row.dataset.category==="money":/৳|bkash/.test(text);
+    else if(group==="referrals")visible&&=active==="Notifications"?row.dataset.category==="referrals":/rafiul|tasnia|arif/.test(text);
+    else if(group==="campaigns")visible&&=active==="Notifications"?row.dataset.category==="campaigns":/event|news/.test(text);
     else if(group==="closing soon")visible&&=/westmoor|kingsbridge|mapleton/i.test(row.dataset.name??"");
     else if(active.startsWith("Admin")){const index=(row.dataset.name??"").split("·")[1]?.trim()??"0";const statuses=jsonMap(dataRef.current[active==="AdminVerification"?"adminLeadStatuses":"adminPayoutStatuses"]);const status=statuses[index]||(index==="0"?(active==="AdminVerification"?dataRef.current.verificationStatus:dataRef.current.payoutStatus):"")||(active==="AdminVerification"?"pending":"review");const wanted=/approv/.test(group)?"approved":/paid/.test(group)?"paid":/declin/.test(group)?"declined":/resubmission/.test(group)?"corrections":/verified/.test(group)?"verified":/eligible/.test(group)?"ineligible":active==="AdminVerification"?"pending":"review";visible&&=status===wanted;}
    }
    row.hidden=!visible;if(visible)count++;
-  });setNoResults(rows.length>0&&count===0);};
+  });if(active==="Notifications")root.querySelectorAll<HTMLElement>('[data-name="Today"],[data-name="Yesterday"],[data-name="Earlier"]').forEach(section=>{section.hidden=![...section.querySelectorAll<HTMLElement>('[data-name^="Notif · "]')].some(row=>!row.hidden);});setNoResults(rows.length>0&&count===0);};
   apply();const observer=new MutationObserver(apply);observer.observe(root,{childList:true,subtree:true});return()=>observer.disconnect();
  },[active,filter,search,data.contentKind,data.newReferrals,data.adminLeadStatuses,data.adminPayoutStatuses,data.payoutStatus,data.verificationStatus]);
  const referralUrl=()=>`${window.location.origin}/r/NUSR814`;
@@ -214,14 +244,14 @@ export default function AppV3Workspace(){
   if(active==="RequestPayout"){const issue=validateAmount(current);if(issue){setError(issue);return;}}
   if(active==="PayoutAccount"){
    const issue=validateAccount(current);if(issue){setError(issue);return;}
-   commit(value=>({...value,method:value.accountType==="bKash"?"bKash":"Bank",[value.accountType==="bKash"?"bkashNumber":"bankAccountNumber"]:value.account_number,accountSaved:"yes"}));go("RequestPayout");setNotice("Payout account saved");return;
+   commit(value=>{const next={...value,method:value.accountType==="bKash"?"bKash":"Bank",[value.accountType==="bKash"?"bkashNumber":"bankAccountNumber"]:value.account_number,accountSaved:"yes"};delete next.bkashDraft;delete next.bankDraft;return next;});go("RequestPayout");setNotice("Payout account saved");return;
   }
   if(active==="ReviewPayout"){
    if(!applyLedger("request"))return;
    if(current.payoutFaceId!=="no"){commit(value=>({...value,unlockDestination:"PayoutReview"}));go("FaceUnlock");return;}
   }
   if(button==="Cancel request"){openDialog({kind:"confirm-cancel",title:"Cancel this request?",body:"The held amount will return to your available local demo balance."});return;}
-  if(button==="Update bank account"){commit(value=>({...value,accountType:"Bank account",account_number:value.bankAccountNumber||value.account_number}));go("PayoutAccount");return;}
+  if(button==="Update bank account"){commit(value=>({...value,accountType:"Bank account",account_number:value.bankAccountNumber||"107 151 0004821"}));go("PayoutAccount");return;}
   if(button==="Send to bKash instead"){commit(value=>({...value,method:"bKash"}));go("RequestPayout");return;}
   if(button==="Not eligible"){setValue("decisionReason","Passport photo is blurry. Please replace it and resubmit.");openDialog({kind:"reject-lead",title:"Request document corrections"});return;}
   if(button==="Verify as potential · ৳300"){
@@ -283,7 +313,7 @@ export default function AppV3Workspace(){
   if(kind==="language"){if(value==="choose"){openDialog({kind:"language",title:"Language"});return;}setValue("language",value);closeDialog();return;}
   if(kind==="message-language"){setValue("messageLanguage",value);return;}
   if(kind==="edit-message"){canvas.current?.querySelector("textarea")?.focus();return;}
-  if(kind==="copy"){void copy(value==="transaction"?current.paymentReference||"9KX4A2B7QH":value==="campaign"?campaignUrl():value==="message"?`${active==="CampaignDetail"?defaultShareMessage(current,current.language==="bn"?"bn":"en"):currentMessage()}\n${campaignUrl()}`:referralUrl(),value==="transaction"?"Transaction reference copied":"Copied",value==="campaign"?"event":value);return;}
+  if(kind==="copy"){void copy(value==="transaction"?payoutDetails(current).reference:value==="campaign"?campaignUrl():value==="message"?`${active==="CampaignDetail"?defaultShareMessage(current,current.language==="bn"?"bn":"en"):currentMessage()}\n${campaignUrl()}`:referralUrl(),value==="transaction"?"Transaction reference copied":"Copied",value==="campaign"?"event":value);return;}
   if(kind==="qr"){void showQr(value==="campaign");return;}
   if(kind==="share"){
    if(value==="QR code"){void showQr(true);return;}
@@ -296,13 +326,13 @@ export default function AppV3Workspace(){
 
   if(kind==="referral"){const next=selectReferral(current,value);commit(next);go(next.selectedReferral==="arif"&&next.selectedStage==="Enquired"?"VerificationChecklist":"ReferralDetail");return;}
   if(kind==="reminder"){reminder(value||current.selectedName);return;}
-  if(kind==="notification"){commit(data=>({...data,[`read_${value}`]:"yes"}));if(value.includes("1,500")){commit(data=>({...data,receiptMode:"historical"}));go("PayoutPaid");}else if(value.includes("BHE UNI event recap")){commit(data=>({...data,contentKind:"event",eventId:"webinar-open-day-2026"}));go("CampaignDetail");}else if(value.includes("Arif")){commit(data=>selectReferral(data,"arif"));go("VerificationChecklist");}else {commit(data=>selectReferral(data,value.includes("Tasnia")?"tasnia":"rafiul"));go("ReferralDetail");}return;}
+  if(kind==="notification"){commit(data=>({...data,[`read_${value}`]:"yes"}));if(value.includes("1,500")){commit(data=>({...data,receiptMode:"historical"}));go("PayoutPaid");}else if(value.includes("BHE UNI event recap")){commit(data=>({...data,contentKind:"event",eventId:"webinar-open-day-2026"}));go("CampaignDetail");}else if(value.includes("9 more")){go("Profile");}else if(value.includes("+৳500")){commit(data=>selectReferral(data,"sadia"));go("ReferralDetail");}else if(value.includes("Arif")){commit(data=>selectReferral(data,"arif"));go("VerificationChecklist");}else {commit(data=>selectReferral(data,value.includes("Tasnia")?"tasnia":"rafiul"));go("ReferralDetail");}return;}
   if(kind==="read-notifications"){setValue("notificationsRead","yes");setNotice("All notifications marked as read");return;}
   if(kind==="amount"){setValue("amount",value==="all"?String(balances(current).available):value);setValue("amountPreset",value);return;}
   if(kind==="method"){setValue("method",value);return;}
-  if(kind==="account-type"){commit(data=>({...data,accountType:value,account_number:value==="bKash"?(data.bkashNumber||`0${data.mobile.replace(/\D/g,"").replace(/^0/,"")}`):(data.bankAccountNumber||"107 151 0004821")}));return;}
+  if(kind==="account-type"){commit(data=>({...data,[data.accountType==="bKash"?"bkashDraft":"bankDraft"]:data.account_number,accountType:value,account_number:value==="bKash"?(data.bkashDraft??data.bkashNumber??(phoneKey(data.mobile)?`0${phoneKey(data.mobile)}`:"")):(data.bankDraft??data.bankAccountNumber??"107 151 0004821")}));return;}
   if(kind==="account-list"){openDialog({kind:"accounts",title:"Payout methods"});return;}
-  if(kind==="edit-account"){commit(data=>({...data,accountType:value,account_number:value==="bKash"?(data.bkashNumber||"01712345678"):(data.bankAccountNumber||"107 151 0004821")}));go("PayoutAccount");return;}
+  if(kind==="edit-account"){commit(data=>({...data,bkashDraft:data.bkashNumber||"01712345678",bankDraft:data.bankAccountNumber||"107 151 0004821",accountType:value,account_number:value==="bKash"?(data.bkashNumber||"01712345678"):(data.bankAccountNumber||"107 151 0004821")}));go("PayoutAccount");return;}
   if(kind==="upload"){pickFile(value);return;}
   if(kind==="upload-source"){pickFile("current",value);return;}
   if(kind==="replace"){pickFile(value);return;}
@@ -367,10 +397,10 @@ export default function AppV3Workspace(){
  const restart=()=>{history.current=[];for(const item of fileStore.current.values())URL.revokeObjectURL(item.url);fileStore.current.clear();commit(freshData());currentScreen.current="Splash";setActive("Splash");setResetNonce(value=>value+1);setError("");setDialog(null);window.history.replaceState({appV3:true,screen:"Splash"},"","/app-v3");};
  return <FlowProvider data={{...data,copy_referral:copiedActions.referral?"yes":"",copy_event:copiedActions.event?"yes":"",copy_message:copiedActions.message?"yes":"",copy_transaction:copiedActions.transaction?"yes":""}} setValue={setValue}><main className={s.workspace}>
   <aside className={s.tools}>
-   <Link className={s.back} href="/"><BrandArrow direction="left" /> Landing page</Link><p className={s.eyebrow}>BHE UNI AMBASSADORS</p><h1>App v3 <span>· 2027</span></h1><p className={s.intro}>Complete local prototype · 32 screens</p>
+   <Link className={s.back} href="/"><BrandArrow direction="left" /> Landing page</Link><p className={s.eyebrow}>BHE UNI AMBASSADORS</p><h1>App v3 <span>· 2027</span></h1><p className={s.intro}>Complete local prototype · {catalog.length} screens</p>
    <div className={s.workspaceActions}><button onClick={back}><BrandArrow direction="left" /> Back</button><button onClick={restart}>Restart from Splash</button></div>
    <nav className={s.screenList} aria-label="Browse every Figma screen">{groups.map(group=><details key={group.label} open={group.screens.includes(active)}><summary>{group.label}<span>{group.screens.length}</span></summary>{group.screens.map(name=><button key={name} onClick={()=>go(name)} aria-current={active===name?"page":undefined}>{catalog.find(screen=>screen.component===name)?.name}</button>)}</details>)}</nav>
-   <div className={s.notes}><strong>{admin?"Desktop admin":"390 px · Mobile"} · Local demo</strong><p>Sample data from Figma. OTP: <b>482712</b>. Face ID is simulated. Files stay local; no payments or messages are sent.</p>{fileScreens.has(active)&&<button className={s.sampleButton} onClick={useSampleFile}>Use sample document</button>}
+   <div className={s.notes}><strong>{admin?"Desktop admin":"390 px · Mobile"} · Local demo</strong><p>Sample data from Figma. Email code: <b>{DEMO_EMAIL_CODE}</b>. Face ID is simulated. Files stay local; no payments or messages are sent.</p>{fileScreens.has(active)&&<button className={s.sampleButton} onClick={useSampleFile}>Use sample document</button>}
    {active==="VerificationReview"&&<div className={s.scenarios}><strong>Advisor outcome</strong><button onClick={()=>{applyLedger("verify");go("VerificationApproved");}}>Verified</button><button onClick={()=>{applyLedger("reject-lead");go("VerificationRejected");}}>Needs corrections</button></div>}
    {active==="PayoutReview"&&<div className={s.scenarios}><strong>Finance outcome</strong><button onClick={()=>{if(ensureRequest()&&applyLedger("paid"))go("PayoutPaid");}}>Paid</button><button onClick={()=>{applyLedger("decline");go("PayoutDeclined");}}>Declined</button></div>}
    <a href={`https://www.figma.com/design/UXEDWVcg0IipuScodm25lK?node-id=${entry.id.replace(":","-")}`} target="_blank" rel="noreferrer">Open this screen in Figma <BrandArrow /></a></div>
@@ -380,11 +410,11 @@ export default function AppV3Workspace(){
    <div ref={device} className={`${s.device} ${admin?s.desktop:"mobile-ui"}`} lang={data.language==="bn"?"bn":"en"}>
     {!admin&&<div ref={statusHost} className={s.fixedStatusBar} aria-hidden="true"><MobileStatusBar scale={scale} transparent={active==="ShareSheet"} dark={["Splash","OnboardingLink","OnboardingRewards","ShareSheet"].includes(active)}/></div>}
     <div ref={viewport} className={s.viewport} tabIndex={0} aria-label={`Scroll the ${entry.name} screen`}>
-     <div key={`${active}-${resetNonce}`} ref={canvas} data-mobile-canvas={!admin || undefined} className={s.canvas} data-flow-screen={active} data-has-tabs={tabScreens.has(active)} data-otp-ready={data.otp.replace(/\s/g,"").length===6} data-ready={Boolean(data.hsc)} data-budget={Boolean(data.budget)} data-consent={data.consent} data-terms={data.terms} data-method={data.method} data-language={data.language} data-account-type={data.accountType} data-notifications-read={data.notificationsRead} style={{width:entry.width,height:Math.max(844,entry.height),zoom:scale,marginInline:"auto"}} onClick={handleClick} onFocusCapture={event=>{const target=event.target as HTMLInputElement;if(target.tagName==="INPUT")lastInput.current=target;}} onKeyDown={event=>{if(["Enter"," "].includes(event.key)&&["button","switch","checkbox"].includes((event.target as HTMLElement).getAttribute("role")||"")){event.preventDefault();(event.target as HTMLElement).click();}}}>{["JoinMobile","JoinCode","JoinProfile","SignIn"].includes(active)?<MobileAuth screen={active} data={data} onChange={setValue} onAction={execute}/>:<ScreenComponent/>}</div>
+     <div key={`${active}-${resetNonce}`} ref={canvas} data-mobile-canvas={!admin || undefined} className={s.canvas} data-flow-screen={active} data-has-tabs={tabScreens.has(active)} data-otp-ready={data.otp.replace(/\s/g,"").length===6} data-ready={Boolean(data.hsc)} data-budget={Boolean(data.budget)} data-consent={data.consent} data-terms={data.terms} data-method={data.method} data-language={data.language} data-account-type={data.accountType} data-notifications-read={data.notificationsRead} style={{width:entry.width,height:Math.max(844,entry.height,admin?0:canvasViewportHeight),zoom:scale,marginInline:"auto"}} onClick={handleClick} onFocusCapture={event=>{const target=event.target as HTMLInputElement;if(target.tagName==="INPUT")lastInput.current=target;}} onKeyDown={event=>{if(["Enter"," "].includes(event.key)&&["button","switch","checkbox"].includes((event.target as HTMLElement).getAttribute("role")||"")){event.preventDefault();(event.target as HTMLElement).click();}}}>{["JoinMobile","JoinCode","JoinProfile","SignIn"].includes(active)?<MobileAuth screen={active} data={data} onChange={setValue} onAction={execute}/>:<ScreenComponent/>}</div>
      {noResults&&<p className={s.emptyResults} role="status">No results match this search or filter.</p>}
     </div>
     {tabScreens.has(active)&&<div className={s.fixedBottomNav} style={{bottom:24*scale}}><nav className={s.mobileTabs} style={{zoom:scale}} aria-label="App navigation">{Object.entries(tabs).map(([label,target],index)=><button key={label} onClick={()=>execute(`tab:${label}`)} aria-current={activeNames[active]===label?"page":undefined} className={label==="Refer"?s.referTab:undefined}><span><AppIcon name={iconNames[index]} style={{fontSize:label==="Refer"?28:24}}/></span>{label}</button>)}</nav></div>}
-    {!admin&&<div className={s.fixedHomeIndicator} data-system-home-indicator aria-hidden="true" style={{width:134*scale,height:5*scale,bottom:8*scale,backgroundColor:["Splash","OnboardingLink","OnboardingRewards"].includes(active)?"#fff":"#1a1832"}}/>}
+    {!admin&&<div className={s.fixedHomeIndicator} data-system-home-indicator aria-hidden="true" style={{width:134*scale,height:5*scale,bottom:8*scale,backgroundColor:active==="Splash"?"#fff":"#1a1832"}}/>}
     {(error||notice)&&<div className={`${s.toast} ${error?s.error:""}`} role={error?"alert":"status"}>{error||notice}<button onClick={()=>{setError("");setNotice("");}} aria-label="Dismiss notification">×</button></div>}
     {dialog&&<DemoDialogPanel dialog={dialog} data={data} onClose={closeDialog} onSubmit={submitDialog} onAction={execute} onChange={setValue}/>}
    </div>
