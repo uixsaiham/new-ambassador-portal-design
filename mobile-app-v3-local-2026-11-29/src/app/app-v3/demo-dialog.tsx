@@ -37,7 +37,8 @@ export function DemoDialogPanel({dialog,data,onClose,onSubmit,onAction,onChange}
    {kind==="reminder"&&<button data-ui-button="secondary" className={s.secondaryButton} type="button" onClick={()=>onAction("share:reminder-whatsapp")} data-whatsapp-action><span>Open WhatsApp</span><BrandArrow /></button>}
   </form>}
   {kind==="confirm-cancel"&&<button data-ui-button="primary" data-button-size="56" className={s.primaryButton} onClick={onSubmit}>Cancel payout request</button>}
+  {kind==="existing-account"&&<><button type="button" data-ui-button="primary" className={s.primaryButton} onClick={()=>onAction("auth:existing-signin")}>Sign in to my account</button><button type="button" data-ui-button="text" className={s.secondaryButton} onClick={()=>onAction("auth:existing-reset")}>Reset my password</button></>}
   {kind==="confirm-logout"&&<button data-ui-button="primary" data-button-size="56" className={s.primaryButton} onClick={onSubmit}>Log out of local demo</button>}
-  {!formKinds.includes(kind)&&!["confirm-cancel","confirm-logout"].includes(kind)&&<button data-ui-button="primary" data-button-size="56" className={s.primaryButton} onClick={onClose}>Done</button>}
+  {!formKinds.includes(kind)&&!["confirm-cancel","confirm-logout","existing-account"].includes(kind)&&<button data-ui-button="primary" data-button-size="56" className={s.primaryButton} onClick={onClose}>Done</button>}
  </section></div>;
 }

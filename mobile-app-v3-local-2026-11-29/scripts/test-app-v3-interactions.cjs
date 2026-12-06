@@ -362,3 +362,22 @@ test('Profile shows four milestone cards and next-tier progress',async()=>{
  const progress=list.querySelector('[role=progressbar]');assert.match(progress.getAttribute('aria-label'),/Bronze/);assert.match(progress.getAttribute('aria-valuetext'),/6 of 10/);
  assert.match(list.querySelector('[data-tier=platinum]').textContent,/BDT 25,000/);
 });
+
+test('Join the community opens registration after a failed sign-in without validating sign-in again',async()=>{
+ await mount('Splash');await go('SignIn');
+ await textInput('Email or mobile number','new@example.com');await textInput('Password','WrongPass123');
+ await click('button:Sign in');await expectScreen('SignIn');assert.ok(host.querySelector('[role=alert]'));
+ await buttonText('Join the community');await expectScreen('JoinMobile');
+ assert.equal(saved().authIntent,undefined);assert.equal(saved().email,'');assert.equal(saved().mobile,'');assert.equal(saved().terms,'no');
+ assert.equal(host.querySelector('[role=alert]'),null);assert.ok(host.querySelector('[aria-label="Email address"]'));
+});
+
+test('duplicate registration offers sign-in and password recovery without creating another account',async()=>{
+ await mount('Splash');await go('SignIn');await buttonText('Join the community');await expectScreen('JoinMobile');
+ const email=saved().credentialsEmail;
+ await textInput('Email address',email);await textInput('Mobile number','01812345678');await click('button:Send code');
+ assert.ok(host.querySelector('[aria-label="You already have an account"]'));
+ await buttonText('Sign in to my account');await expectScreen('SignIn');assert.equal(host.querySelector('[aria-label="Email or mobile number"]').value,email);
+ await buttonText('Join the community');await textInput('Email address',email);await textInput('Mobile number','01812345678');await click('button:Send code');
+ await buttonText('Reset my password');await expectScreen('JoinMobile');assert.match(host.textContent,/Forgot your password/);assert.equal(host.querySelector('[aria-label="Email address"]').value,email);
+});
