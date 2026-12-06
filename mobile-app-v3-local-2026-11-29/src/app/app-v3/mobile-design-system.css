@@ -700,3 +700,18 @@
 .mobile-ui [data-flow-screen="ReviewPayout"] [data-node-id="210:1217"] .app-icon{font-size:14px;vertical-align:0}
 .mobile-ui [data-flow-screen="ReviewPayout"] [data-node-id="210:1217"] svg{display:block;width:14px;height:14px}
 .mobile-ui [data-flow-screen="ReviewPayout"] [data-node-id="210:1220"]{font-size:13px;line-height:20px;white-space:normal;min-width:0;flex-shrink:1}
+
+/* Review values wrap within a stable label column, including long manual details. */
+.mobile-ui [data-flow-screen="ReviewPayout"]>[data-name="Review request"]{height:auto;min-height:100%;padding-bottom:24px}
+.mobile-ui [data-flow-screen="ReviewPayout"] [data-name="Summary"]{overflow:visible;flex-shrink:0;padding-top:24px;padding-bottom:24px}
+.mobile-ui [data-flow-screen="ReviewPayout"] [data-node-id="210:1214"]{display:flex;align-items:baseline;justify-content:center;line-height:64px;min-height:64px;margin:0}
+.mobile-ui [data-flow-screen="ReviewPayout"] [data-name="Details"]>[data-name="Frame"]{display:grid;grid-template-columns:88px minmax(0,1fr);gap:12px;align-items:start;overflow:visible}
+.mobile-ui [data-flow-screen="ReviewPayout"] [data-name="Details"]>[data-name="Frame"]>p:first-child{min-width:0;white-space:nowrap}
+.mobile-ui [data-flow-screen="ReviewPayout"] [data-name="Details"]>[data-name="Frame"]>p:last-child{min-width:0;max-width:100%;white-space:normal;overflow-wrap:anywhere;text-align:right;line-height:21px}
+.mobile-ui [data-flow-screen="ReviewPayout"][data-method="Manual"] [data-node-id="210:1216"]{background:#283270}
+.mobile-ui [data-flow-screen="ReviewPayout"] [data-name="CTA"]{padding-top:16px;overflow:visible;flex-shrink:0}
+
+/* Center action content consistently across screens and dialogs. */
+.mobile-ui :is([data-ui-button],[data-name^="Button · "]){display:flex!important;align-items:center!important;justify-content:center!important;text-align:center!important;gap:8px}
+.mobile-ui :is([data-ui-button],[data-name^="Button · "])>p{flex:0 1 auto!important;min-width:0;text-align:center!important}
+.mobile-ui [data-terms-link]>[data-brand-arrow-svg]{margin-inline-start:0}

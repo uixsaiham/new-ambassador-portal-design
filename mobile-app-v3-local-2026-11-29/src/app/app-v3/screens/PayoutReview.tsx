@@ -1,3 +1,4 @@
+import { ManualPayoutSummary } from "../ManualPayout";
 import AppIcon from "../../../components/AppIcon";
 import { FlowText } from "../flow-runtime";
 /* Editable Figma screen. Interaction is supplied by the app-v3 flow shell. */
@@ -125,6 +126,7 @@ export default function RequestUnderReview() {
         </div>
         <div className="h-[16px] relative shrink-0 w-[10px]" data-node-id="210:1338" data-name="Gap"/>
       </a>
+      <ManualPayoutSummary/>
       <div className="flex-[1_0_0] min-h-px relative w-[10px]" data-node-id="210:1339" data-name="Spacer"/>
       <div className="content-stretch cursor-pointer flex flex-col gap-[8px] items-start overflow-clip pb-[40px] px-[20px] relative shrink-0 w-full" data-node-id="210:1340" data-name="CTA">
         <a className="border border-[var(--color-border-strong,#c9c6d4)] border-solid content-stretch flex items-center justify-center overflow-clip px-[22px] py-[17px] relative rounded-[999px] shrink-0 w-full" data-node-id="210:1341" data-name="Button · Back to wallet" data-ui-button="secondary">

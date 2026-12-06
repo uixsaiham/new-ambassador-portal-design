@@ -149,3 +149,13 @@
 .home .language{min-width:42px;height:32px;padding:0 9px;display:inline-flex;align-items:center;justify-content:center;white-space:nowrap;line-height:16px;font-size:10px!important;flex-shrink:0}
 
 .home .walletLight .payout{font-size:12px!important}
+
+/* Borderless rewards card. */
+.home .wallet{border:0}
+
+/* Consistent outline icons within the rewards card. */
+.walletStats .rewardReviewIcon{color:#f3c995;margin-top:2px}
+.walletStats .rewardPaidIcon{color:#a5e0cb;margin-top:2px}
+.wallet :global(.app-icon)>svg{display:block}
+
+.profileAvatar{overflow:hidden}

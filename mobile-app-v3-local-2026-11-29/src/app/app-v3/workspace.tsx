@@ -69,7 +69,7 @@ export default function AppV3Workspace(){
  const back=()=>{if(history.current.length){window.history.back();return;}go(defaultBack[active]??"Home");};
  const setValue=useCallback((key:string,value:string)=>{commit(current=>({...current,[key]:value}));setError("");if(key==="search")setSearch(value);if(key==="english"&&currentScreen.current.startsWith("Referral"))go(value==="No"?"ReferralNoTest":"ReferralDocuments");},[commit,go]);
  useEffect(()=>{
-  const name=new URLSearchParams(window.location.search).get("screen");const next=name&&Object.hasOwn(screenComponents,name)?name:"Splash";
+  const next="Splash";
   let stored:DemoData={};try{stored=safeStoredData(localStorage.getItem(storageKey));}catch{}
   commit({...freshData(),...stored,activeScreen:next});currentScreen.current=next;setActive(next);window.history.replaceState({appV3:true,screen:next},"",next==="Splash"?"/app-v3":`/app-v3?screen=${next}`);setStorageReady(true);
   const pop=(event:PopStateEvent)=>{const next=event.state?.screen??new URLSearchParams(window.location.search).get("screen");if(next&&Object.hasOwn(screenComponents,next)){history.current.pop();currentScreen.current=next;commit(current=>({...current,activeScreen:next}));setActive(next);setError("");setDialog(null);setFilter("All");setSearch("");setNoResults(false);setNotice("");viewport.current?.scrollTo({top:0});}};
@@ -248,7 +248,7 @@ export default function AppV3Workspace(){
   }
   if(active==="ReviewPayout"){
    if(!applyLedger("request"))return;
-   if(current.payoutFaceId!=="no"){commit(value=>({...value,unlockDestination:"PayoutReview"}));go("FaceUnlock");return;}
+   if(current.method!=="Manual"&&current.payoutFaceId!=="no"){commit(value=>({...value,unlockDestination:"PayoutReview"}));go("FaceUnlock");return;}
   }
   if(button==="Cancel request"){openDialog({kind:"confirm-cancel",title:"Cancel this request?",body:"The held amount will return to your available local demo balance."});return;}
   if(button==="Update bank account"){commit(value=>({...value,accountType:"Bank account",account_number:value.bankAccountNumber||"107 151 0004821"}));go("PayoutAccount");return;}

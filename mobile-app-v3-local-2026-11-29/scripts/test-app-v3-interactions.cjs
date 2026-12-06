@@ -340,3 +340,25 @@ test('signup, profile, and bKash use one grouped number format with one country 
   const input=await textInput('bKash mobile number',value);assert.equal(input.value,'1712 345 678');assert.equal(saved().account_number,'01712345678');assert.equal(input.parentElement.textContent.trim(),'+880');
  }
 });
+
+ test('manual payout keeps its details through review, submission and cancellation',async()=>{
+ await mount('RequestPayout');
+ await React.act(async()=>host.querySelector('button[aria-pressed]').click());await flush();
+ await click('button:Continue');await expectScreen('RequestPayout');
+ assert.match(host.querySelector('[role=alert]').textContent,/payment method, recipient name/);
+ await textInput('Manual payment method','Nagad');await textInput('Manual recipient name','Nusrat Jahan');await textInput('Manual payment details','01712345678');
+ await click('button:Continue');await expectScreen('ReviewPayout');
+ assert.match(host.querySelector('[aria-label="Manual payout details"]').textContent,/Nagad/);
+ await click('button:Send request');await expectScreen('PayoutReview');
+ assert.equal(saved().paymentReference,'');assert.equal(saved().receipt,'');assert.equal(saved().requestMethod,'Manual');assert.equal(saved().requestManualDetails,'01712345678');assert.equal(saved().available,'100');
+ assert.match(host.querySelector('[aria-label="Manual payout details"]').textContent,/Nagad/);
+ await click('button:Cancel request');await buttonText('Cancel payout request');await expectScreen('Wallet');assert.equal(saved().available,'2100');
+ });
+
+test('Profile shows four milestone cards and next-tier progress',async()=>{
+ await mount('Profile');
+ const list=host.querySelector('[aria-label="All ambassador tiers"]');assert.ok(list);assert.equal(list.querySelectorAll('article').length,4);
+ assert.equal(list.querySelector('[data-tier=standard]'),null);
+ const progress=list.querySelector('[role=progressbar]');assert.match(progress.getAttribute('aria-label'),/Bronze/);assert.match(progress.getAttribute('aria-valuetext'),/6 of 10/);
+ assert.match(list.querySelector('[data-tier=platinum]').textContent,/BDT 25,000/);
+});

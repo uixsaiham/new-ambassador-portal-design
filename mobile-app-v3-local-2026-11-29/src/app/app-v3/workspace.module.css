@@ -171,3 +171,11 @@ to{opacity:1;transform:translate3d(0,0,0) scale(1)}
 .toast{max-height:calc(100% - 180px);overflow-y:auto;overflow-wrap:anywhere}
 .toast button{min-width:32px;min-height:32px;top:4px;right:4px}
 @media(max-width:720px){.stage{width:100%;background:#faf8f6}.viewport{overflow-x:hidden}}
+
+/* Mobile presentation: a centered iPhone against a black canvas. */
+.workspace{display:block;height:100dvh;min-height:100dvh;overflow:hidden;background:#000}
+.workspace .tools,.workspace .screenLabel,.workspace .localHint,.workspace .stage>.sampleButton,.workspace .stage>.stateActions{display:none}
+.workspace .stage{display:flex;align-items:center;justify-content:center;width:100%;height:100dvh;padding:24px 20px;gap:0;overflow:hidden;background:#000;box-sizing:border-box}
+.workspace .device:not(.desktop){width:min(390px,calc((100dvh - 48px) * .462085),calc(100vw - 40px));height:auto;min-height:0;max-width:none;aspect-ratio:390/844;border-radius:44px;border:0;background:#faf8f6;box-shadow:0 0 0 7px #111,0 0 0 8px #808080,0 0 0 10px #171717,0 0 0 11px #4d4d4d;isolation:isolate}
+.workspace .device:not(.desktop)>.viewport{border-radius:44px;overflow-x:hidden}
+.workspace .desktop{height:min(790px,calc(100dvh - 48px));min-height:0}

@@ -121,3 +121,39 @@ test('phone formatting groups local, international and masked numbers consistent
  assert.equal(formatPhoneText('Call +880 1819 224 466'),'Call +880 1819 224 466');assert.equal(formatPhoneText('01712-345678'),'+880 1712 345 678');
  assert.equal(formatPhoneText('REQ-10582 · ৳1,500'),'REQ-10582 · ৳1,500');
 });
+
+test('mobile tiers follow portal thresholds and count only qualified referral stages',()=>{
+ const {mobileTierProgress}=require('../src/app/app-v3/tier-model.ts');
+ const {seedReferrals}=require('../src/app/app-v3/demo-model.ts');
+ const referralUpdates=JSON.stringify(Object.fromEntries(seedReferrals.map(record=>[record.id,{stage:'Enquired'}])));
+ for(const [count,name,remaining] of [[0,'Standard',10],[9,'Standard',1],[10,'Bronze',15],[24,'Bronze',1],[25,'Silver',25],[50,'Gold',50],[100,'Platinum',0],[105,'Platinum',0]]){
+  const newReferrals=JSON.stringify(Array.from({length:count},(_,i)=>({id:'tier-'+i,name:'Test',stage:'Potential'})));
+  const result=mobileTierProgress({referralUpdates,newReferrals});
+  assert.equal(result.current.name,name);assert.equal(result.remaining,remaining);assert.ok(result.percent>=0&&result.percent<=100);
+ }
+});
+
+test('tier stack preserves all four headers when the final card reaches the bottom boundary',()=>{
+ const {tierStackOffsets}=require('../src/app/app-v3/tier-stack.ts');
+ const tops=[0,232,414,596],heights=[220,170,170,170];
+ for(const listTop of [-400,-500,-650]){
+  const offsets=tierStackOffsets(tops,heights,listTop,listTop+766,118);
+  const positions=tops.map((top,index)=>listTop+top+offsets[index]);
+  for(let index=1;index<positions.length;index++)assert.equal(positions[index]-positions[index-1],54);
+  assert.equal(positions[3]+170,listTop+766);
+ }
+ assert.deepEqual(tierStackOffsets(tops,heights,200,966,118),[0,0,0,0]);
+});
+
+test('profile photo rejects unsupported and oversized files and survives local profile storage',async()=>{
+ const {prepareProfilePhoto,ProfileAvatar}=require('../src/app/app-v3/ProfilePhoto.tsx');
+ await assert.rejects(prepareProfilePhoto({type:'application/pdf',size:10}),/JPG, PNG or WebP/);
+ await assert.rejects(prepareProfilePhoto({type:'image/jpeg',size:6*1024*1024}),/smaller than 5 MB/);
+ const {snapshot,safeStoredData}=require('../src/app/app-v3/demo-model.ts');
+ const photo='data:image/jpeg;base64,TEST';const data={...initialData,profilePhoto:photo,profileName:'Saiham Hossain'};
+ assert.equal(safeStoredData(snapshot(data)).profilePhoto,photo);
+ const avatar=renderToStaticMarkup(React.createElement(FlowProvider,{data,setValue:()=>{}},React.createElement(ProfileAvatar)));
+ assert.ok(avatar.includes(photo));
+ const removed=renderToStaticMarkup(React.createElement(FlowProvider,{data:{...data,profilePhoto:''},setValue:()=>{}},React.createElement(ProfileAvatar)));
+ assert.match(removed,/SH/);assert.ok(!removed.includes(photo));
+});

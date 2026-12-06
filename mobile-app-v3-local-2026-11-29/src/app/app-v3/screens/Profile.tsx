@@ -1,3 +1,5 @@
+import { ProfileAvatar } from "../ProfilePhoto";
+import TierCards, { ProfileTierName, ProfileTierProgress } from "../TierCards";
 import AppIcon from "../../../components/AppIcon";
 import { FlowText, FlowProfileCount, FlowProfileEarnings } from "../flow-runtime";
 /* Editable Figma screen. Interaction is supplied by the app-v3 flow shell. */
@@ -56,7 +58,7 @@ export default function Profile() {
       <div className="content-stretch flex flex-col gap-[18px] items-start overflow-clip pb-[24px] pt-[20px] px-[20px] relative shrink-0 w-full" data-node-id="185:1027" data-name="Identity">
         <div className="content-stretch flex gap-[16px] items-center overflow-clip relative shrink-0 w-full" data-node-id="185:1028" data-name="Frame">
           <div className="bg-[var(--color-bg-brand,#283270)] content-stretch flex items-center justify-center overflow-clip relative rounded-[32px] shrink-0 size-[64px]" data-node-id="185:1029" data-name="Frame">
-            <img src="/avatar1.png" alt="Profile photo" width={64} height={64} data-node-id="185:1030"/>
+            <button type="button" data-flow-action="edit-profile" aria-label="Edit profile photo" style={{width:"100%",height:"100%",fontSize:22}}><ProfileAvatar/></button>
           </div>
           <div className="[word-break:break-word] content-stretch flex flex-[1_0_0] flex-col gap-[2px] items-start min-w-px overflow-clip relative" data-node-id="185:1031" data-name="Frame">
             <p className="font-extrabold leading-[28px] relative shrink-0 text-[22px] text-[color:var(--color-text-primary,#1a1832)] tracking-[-0.33px] whitespace-nowrap" data-node-id="185:1032" data-ui-type="h2"><FlowText text="&#xA;              Nusrat Jahan&#xA;            "/></p>
@@ -83,11 +85,12 @@ export default function Profile() {
           </div>
           <div className="bg-[var(--color-border-default,#e5e2eb)] h-[36px] relative shrink-0 w-px" data-node-id="185:1043" data-name="Rectangle"/>
           <div className="[word-break:break-word] content-stretch flex flex-[1_0_0] flex-col gap-[2px] items-start min-w-px overflow-clip pl-[16px] relative whitespace-nowrap" data-node-id="185:1044" data-name="Frame">
-            <p className="font-extrabold leading-[24px] relative shrink-0 text-[17px] text-[color:var(--color-text-primary,#1a1832)] tracking-[-0.1px]" data-node-id="185:1045" data-ui-type="h3"><FlowText text="&#xA;              Bronze&#xA;            "/></p>
-            <p className="font-normal leading-[17px] relative shrink-0 text-[12px] text-[color:var(--color-text-tertiary,#9895aa)]" data-node-id="185:1046" data-ui-type="caption"><FlowText text="&#xA;              6 / 15 to Silver&#xA;            "/></p>
+            <p className="font-extrabold leading-[24px] relative shrink-0 text-[17px] text-[color:var(--color-text-primary,#1a1832)] tracking-[-0.1px]" data-node-id="185:1045" data-ui-type="h3"><ProfileTierName/></p>
+            <p className="font-normal leading-[17px] relative shrink-0 text-[12px] text-[color:var(--color-text-tertiary,#9895aa)]" data-node-id="185:1046" data-ui-type="caption"><ProfileTierProgress/></p>
           </div>
         </div>
       </div>
+      <TierCards/>
       <div className="content-stretch flex flex-col items-start overflow-clip pb-[14px] pt-[10px] px-[20px] relative shrink-0 w-full" data-node-id="185:1047" data-name="Account">
         <p className="[word-break:break-word] font-semibold leading-[14px] relative shrink-0 text-[11px] text-[color:var(--color-text-tertiary,#9895aa)] tracking-[0.6px] uppercase whitespace-nowrap" data-node-id="185:1048" data-ui-type="overline"><FlowText text="&#xA;          ACCOUNT&#xA;        "/></p>
         <div className="h-[4px] relative shrink-0 w-[10px]" data-node-id="185:1049" data-name="Gap"/>
