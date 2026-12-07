@@ -84,7 +84,7 @@ export default function Rewards() {
             <span className="font-[family-name:var(--font-bengali)] leading-[80px]" style={{ fontVariationSettings: '"wdth" 100' }}>
               ৳
             </span>
-            <span className="leading-[80px]" role="img" aria-label="25,000"><span aria-hidden="true" data-reward-count="25000">25,000</span></span>
+            <span className="leading-[80px]" role="img" aria-label="15,000"><span aria-hidden="true" data-reward-count="15000">15,000</span></span>
           </p>
           <p className="[word-break:break-word]  font-medium leading-[24px] min-w-full relative shrink-0 text-[16px] text-[rgba(255,255,255,0.88)] w-[min-content]" data-node-id="295:851">
             when your referred friend enrols at a BHE Uni partner university.
@@ -140,14 +140,14 @@ export default function Rewards() {
           <span className="font-[family-name:var(--font-bengali)] leading-[21px]" style={{ fontVariationSettings: '"wdth" 100' }}>
             ৳
           </span>
-          <span className="leading-[21px]">25,000)</span>
+          <span className="leading-[21px]">15,000)</span>
         </p>
         <p className="[word-break:break-word]  font-extrabold leading-[0] relative shrink-0 text-[#293171] text-[22px] tracking-[-0.22px] whitespace-nowrap" data-node-id="295:872">
           <span className="leading-[31px]">{`= `}</span>
           <span className="font-[family-name:var(--font-bengali)] leading-[31px]" style={{ fontVariationSettings: '"wdth" 100' }}>
             ৳
           </span>
-          <span className="leading-[31px]" role="img" aria-label="26,800"><span aria-hidden="true" data-reward-count="26800">26,800</span></span>
+          <span className="leading-[31px]" role="img" aria-label="16,800"><span aria-hidden="true" data-reward-count="16800">16,800</span></span>
         </p>
       </div>
     </div>

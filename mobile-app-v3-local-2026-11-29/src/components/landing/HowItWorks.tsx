@@ -130,7 +130,7 @@ export default function HowItWorks() {
                 <span className="font-[family-name:var(--font-bengali)] leading-[17px]" style={{ fontVariationSettings: '"wdth" 100' }}>
                   ৳
                 </span>
-                <span className="leading-[17px]">25,000</span>
+                <span className="leading-[17px]">15,000</span>
               </p>
             </div>
           </div>

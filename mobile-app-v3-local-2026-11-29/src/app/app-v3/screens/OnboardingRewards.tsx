@@ -158,7 +158,7 @@ export default function OnboardingEveryStepPays() {
           <span className="leading-[21px]" style={{ fontVariationSettings: '"wdth" 100' }} data-ui-currency>
             ৳
           </span>
-          <span className="leading-[21px]"><FlowText text="25,000 when a friend enrols."/></span>
+          <span className="leading-[21px]"><FlowText text="15,000 when a friend enrols."/></span>
         </p>
         <div className="flex-[1_0_0] min-h-px relative w-[10px]" data-node-id="177:190" data-name="Spacer"/>
         <div className="content-stretch cursor-pointer flex flex-col gap-[8px] items-center overflow-clip relative shrink-0 w-full" data-node-id="177:191" data-name="Actions">

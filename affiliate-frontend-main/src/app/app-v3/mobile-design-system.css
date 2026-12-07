@@ -700,3 +700,10 @@
 .mobile-ui [data-flow-screen="ReviewPayout"] [data-node-id="210:1217"] .app-icon{font-size:14px;vertical-align:0}
 .mobile-ui [data-flow-screen="ReviewPayout"] [data-node-id="210:1217"] svg{display:block;width:14px;height:14px}
 .mobile-ui [data-flow-screen="ReviewPayout"] [data-node-id="210:1220"]{font-size:13px;line-height:20px;white-space:normal;min-width:0;flex-shrink:1}
+
+/* Referral actions share one centered label and icon alignment. */
+.mobile-ui .refer-form-footer>div{align-items:center}
+.mobile-ui .refer-form-footer [data-ui-button]{display:flex!important;align-items:center!important;justify-content:center!important;gap:10px;box-sizing:border-box;height:48px!important;min-height:48px!important;padding:0 16px!important;line-height:20px}
+.mobile-ui .refer-form-footer [data-ui-button]>span{display:block;flex:0 0 auto;margin:0;padding:0;line-height:20px;transform:none}
+.mobile-ui .refer-form-footer [data-ui-button]>.app-icon{position:static;display:flex;align-items:center;justify-content:center;flex:0 0 18px;width:18px;height:18px;inset:auto;margin:0;line-height:1;vertical-align:0;transform:none}
+.mobile-ui .refer-form-footer [data-ui-button]>.app-icon svg{display:block;width:18px;height:18px;vertical-align:0}

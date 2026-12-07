@@ -372,7 +372,7 @@ export default function SettingsPage() {
         </details>
         <div className="settings-milestones"><AmbassadorMilestones /></div>
         <section className="settings-preference"><div><h2>Programme &amp; privacy</h2><p>Review the terms and how we look after your information.</p></div><div className="settings-links"><Link href="/privacy-policy">Privacy policy</Link><Link href="/rewards-terms-and-conditions">Programme terms</Link></div></section>
-        <section className="settings-preference"><div><h2>Sign out</h2><p>See you on your next step.</p></div><button type="button" onClick={logout} className="settings-signout"><AppIcon className="fa-solid fa-arrow-right-from-bracket" aria-hidden="true" /> Sign out</button></section>
+        <section className="settings-preference"><div><h2>Sign out</h2><p>See you on your next step.</p></div><button type="button" onClick={() => logout()} className="settings-signout"><AppIcon className="fa-solid fa-arrow-right-from-bracket" aria-hidden="true" /> Sign out</button></section>
       </div>
     </div>
   );

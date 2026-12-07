@@ -84,7 +84,7 @@ export default function VerifyLeadVerified() {
               <span className="font-bold" style={{ fontVariationSettings: '"wdth" 100' }} data-ui-currency>
                 ৳
               </span>
-              <span><FlowText text="25,000 when Arif enrols"/></span>
+              <span><FlowText text="15,000 when Arif enrols"/></span>
             </p>
             <p className="font-normal leading-[17px] relative shrink-0 text-[12px] text-[color:var(--color-text-secondary,#6b6882)] w-full" data-node-id="207:1212" data-ui-type="caption"><FlowText text="&#xA;              His advisor will call him within 2 working days.&#xA;            "/></p>
           </div>

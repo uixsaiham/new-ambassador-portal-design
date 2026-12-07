@@ -10,7 +10,7 @@ import "./google-phone-dialog.css";
 
 export interface GoogleSignupIdentity { email: string; full_name?: string; verification_token: string }
 
-export default function GooglePhoneDialog({ identity, testMode, onClose }: { identity: GoogleSignupIdentity; testMode: boolean; onClose: () => void }) {
+export default function GooglePhoneDialog({ identity, testMode, onClose, onSignIn }: { identity: GoogleSignupIdentity; testMode: boolean; onClose: () => void; onSignIn?: (token: string) => Promise<void> }) {
   const dialog = useRef<HTMLDialogElement>(null);
   const phoneInput = useRef<HTMLInputElement>(null);
   const codeInput = useRef<HTMLInputElement>(null);
@@ -38,7 +38,7 @@ export default function GooglePhoneDialog({ identity, testMode, onClose }: { ide
 
   const openPortal = async (token: string) => {
     setError(""); setBusy(true);
-    try { await signInWithToken(token); }
+    try { await (onSignIn ?? signInWithToken)(token); }
     catch (error) {
       setError(error instanceof Error ? error.message : "Your number is verified, but we couldn’t open the portal. Please try again.");
       setBusy(false); inFlight.current = false;

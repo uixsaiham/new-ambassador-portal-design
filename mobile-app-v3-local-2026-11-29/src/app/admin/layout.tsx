@@ -171,7 +171,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
             </div>
             <div className="h-4 w-[1px] bg-white/10"></div>
             <button
-              onClick={logout}
+              onClick={() => logout()}
               className="text-slate-400 hover:text-orange-400 text-xs font-bold flex items-center gap-1.5 transition-colors"
             >
               <AppIcon className="fa-solid fa-right-from-bracket"></AppIcon> Log Out

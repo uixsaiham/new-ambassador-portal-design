@@ -7,7 +7,7 @@ import s from "./referral-refresh.module.css";
 const steps = [
   {title:"Make the introduction",icon:"share-nodes",text:"Share your personal referral link or QR code with a friend who is thinking about studying abroad.",label:"Your personal link",value:"bheuni.io/r/YOUR-CODE",benefit:"A simple share. A new possibility."},
   {title:"We take it from here",icon:"user-group",text:"Our counsellors contact your friend, understand their plans and verify their interest. Follow every step in your portal.",label:"When your lead is verified",value:"+ ৳300",benefit:"Your friend gets guidance. You get rewarded."},
-  {title:"Celebrate their next chapter",icon:"graduation-cap",text:"When your friend successfully enrols at a BHE Uni partner university, your enrolment reward unlocks.",label:"Successful enrolment reward",value:"+ ৳25,000",benefit:"A big moment for them. A thank-you for you."},
+  {title:"Celebrate their next chapter",icon:"graduation-cap",text:"When your friend successfully enrols at a BHE Uni partner university, your enrolment reward unlocks.",label:"Successful enrolment reward",value:"+ ৳15,000",benefit:"A big moment for them. A thank-you for you."},
 ];
 export default function ReferralJourney() {
  const [active,setActive]=useState(0);

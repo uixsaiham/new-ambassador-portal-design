@@ -182,7 +182,7 @@ export default function Wallet({ available = 2100, pending = 25600, paid = 1500,
               <span className="font-[family-name:var(--font-bengali)] font-bold leading-[21px]" style={{ fontVariationSettings: '"wdth" 100' }} data-ui-currency>
                 ৳
               </span>
-              <span className="leading-[21px]">25,000</span>
+              <span className="leading-[21px]">15,000</span>
             </p>
             <p className=" font-normal leading-[17px] min-w-full relative shrink-0 text-[12px] text-[color:var(--color-text-secondary,#6b6882)] w-[min-content]" data-node-id="183:715" data-ui-type="caption">{t("\n              When Nabila\u2019s enrolment is verified, usually 5\u20137 days\n            ")}</p>
           </div>

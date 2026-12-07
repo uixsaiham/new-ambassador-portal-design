@@ -6,6 +6,8 @@ for(const extension of ['.ts','.tsx'])require.extensions[extension]=(module,file
 require.extensions['.css']=(module,filename)=>{module.exports={__esModule:true,default:new Proxy({},{get:(_,key)=>String(key)})};};
 let win,React,createRoot,Workspace,root,host,clipboard='',opened=[];const originalLoad=Module._load;
 Module._load=function(request,parent,...args){
+ if(request==='@/context/AuthContext')return {useAuth:()=>({logout:()=>{}})};
+ if(request==='./GoogleSignInDialog')return {__esModule:true,default:({intent,onAuthenticated})=>React.createElement('button',{'data-google-intent':intent,onClick:()=>onAuthenticated({role:'student',full_name:'Google Student',email:'google@example.com',phone:'+8801712345678',referral_code:'GOOGLE123',wallet_balance:450,total_earned:750})},'Complete verified Google sign-in')};
  if(request==='next/dynamic')return {__esModule:true,default:loader=>{const Component=React.lazy(loader);return props=>React.createElement(React.Suspense,{fallback:React.createElement('span',{'data-loading':true},'Loading')},React.createElement(Component,props));}};
  if(request==='next/link')return {__esModule:true,default:({children,...props})=>React.createElement('a',props,children)};
  if(request==='next/image')return {__esModule:true,default:({unoptimized,preload,fill,priority,...props})=>React.createElement('img',props)};
@@ -338,5 +340,16 @@ test('signup, profile, and bKash use one grouped number format with one country 
  await mount('PayoutAccount');await click('account-type:bKash');
  for(const value of ['01712345678','+8801712345678','+880 1712 345 678']){
   const input=await textInput('bKash mobile number',value);assert.equal(input.value,'1712 345 678');assert.equal(saved().account_number,'01712345678');assert.equal(input.parentElement.textContent.trim(),'+880');
+ }
+});
+
+test('Google sign-in and signup finish on mobile Home with verified profile',async()=>{
+ for(const [screen,intent] of [['SignIn','signin'],['JoinMobile','signup']]){
+  await mount();await go(screen);await buttonText('Continue with Google');
+  assert.equal(host.querySelector('[data-google-intent]').dataset.googleIntent,intent);
+  await buttonText('Complete verified Google sign-in');await expectScreen('Home');
+  assert.equal(win.location.pathname,'/app-v3');assert.equal(saved().profileName,'Google Student');
+  assert.equal(saved().email,'google@example.com');assert.equal(saved().authenticated,'yes');
+  assert.equal(saved().available,'450');
  }
 });

@@ -15,7 +15,7 @@ export default function ReferralHero() {
         </div>
         <span className={s.heroRewardPlus} aria-hidden="true"><svg width="14" height="14" viewBox="0 0 16 16" fill="none"><path d="M8 3v10M3 8h10" stroke="currentColor" strokeWidth="2" strokeLinecap="round" /></svg></span>
         <div className={`${s.heroRewardCard} ${s.heroEnrolmentCard}`}>
-          <b>৳25,000<span>BDT</span></b><p>When your friend enrols</p>
+          <b>৳15,000<span>BDT</span></b><p>When your friend enrols</p>
         </div>
       </div>
       <div className={s.heroActions} data-motion-hero-details><Link href="/signup" className={s.primary} data-button-motion="cta">Become an ambassador <AppIcon name="arrow-right" /></Link><a href="#how-it-works" className={s.textLink} data-button-motion="cta">See how it works <AppIcon name="arrow-down-wide-short" /></a></div>

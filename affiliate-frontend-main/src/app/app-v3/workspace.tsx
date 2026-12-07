@@ -1,6 +1,8 @@
 "use client";
 import { verificationChecks } from "./verification-model";
 import BrandArrow from "./BrandArrow";
+import GoogleSignInDialog from "./GoogleSignInDialog";
+import { useAuth, type User } from "@/context/AuthContext";
 import { useCallback, useEffect, useLayoutEffect, useRef, useState, type MouseEvent } from "react";
 import Link from "next/link";
 import { usePinnedStatusBar } from "./use-pinned-status-bar";
@@ -35,6 +37,7 @@ const adminLeadRecords=[{name:"Arif Hossain",ambassador:"Nusrat Jahan",course:"E
 const adminPayoutRecords=[{name:"Nusrat Jahan",id:"REQ-10582",amount:"2000",method:"bKash",check:"Passed"},{name:"Rakib Hasan",id:"REQ-10579",amount:"3300",method:"Bank",check:"Passed"},{name:"Anika Tabassum",id:"REQ-10577",amount:"1200",method:"Bank",check:"Name mismatch"},{name:"Sabbir Rahman",id:"REQ-10574",amount:"4500",method:"bKash",check:"Passed"},{name:"Mahin Chowdhury",id:"REQ-10571",amount:"1800",method:"bKash",check:"Passed"}];
 
 export default function AppV3Workspace(){
+ const { logout } = useAuth();
  const [active,setActive]=useState("Splash");
  const [copiedActions,setCopiedActions]=useState<Record<string,boolean>>({});
  const copyTimers=useRef<Record<string,number>>({});
@@ -66,6 +69,11 @@ export default function AppV3Workspace(){
   currentScreen.current=next;lastInput.current=null;commit(current=>({...current,activeScreen:next,search:""}));setActive(next);
   setError("");setNotice("");setDialog(null);setFilter("All");setSearch("");setNoResults(false);viewport.current?.scrollTo({top:0,behavior:"instant"});
  },[commit]);
+ const completeGoogleSignIn=(user:User)=>{
+  challenge.current=null;authProof.current=null;
+  commit(current=>({...current,profileName:user.full_name,email:user.email||"",mobile:user.phone||"",credentialsEmail:user.email||"",credentialsMobile:phoneKey(user.phone||""),accountAuthMethod:"google",emailVerified:"yes",authenticated:"yes",onboardingComplete:"yes",authIntent:"",password:"",referralCode:user.referral_code,available:String(user.wallet_balance),earnings:String(user.total_earned)}));
+  go(user.role==="admin"?"AdminVerification":"Home");
+ };
  const back=()=>{if(history.current.length){window.history.back();return;}go(defaultBack[active]??"Home");};
  const setValue=useCallback((key:string,value:string)=>{commit(current=>({...current,[key]:value}));setError("");if(key==="search")setSearch(value);if(key==="english"&&currentScreen.current.startsWith("Referral"))go(value==="No"?"ReferralNoTest":"ReferralDocuments");},[commit,go]);
  useEffect(()=>{
@@ -278,7 +286,7 @@ export default function AppV3Workspace(){
    if(value==="google"){
     authProof.current=null;
     commit(data=>({...data,authIntent:active==="SignIn"?"signin":"register",googleName:"",googleEmail:""}));
-    openDialog({kind:"google-identity",title:"Google account · local preview",body:"Google sign-in is simulated in this prototype. Enter a demo Google identity; this does not contact Google."});return;
+    openDialog({kind:"google-signin",title:"Continue with Google"});return;
    }
   }
   if(kind==="button"){
@@ -357,24 +365,13 @@ export default function AppV3Workspace(){
  const submitDialog=async()=>{
   if(!dialog)return;const current=dataRef.current;
   if(dialog.kind==="confirm-cancel"){if(applyLedger("cancel")){go("Wallet");setNotice("Request cancelled. The held amount is available again.");}return;}
-  if(dialog.kind==="confirm-logout"){commit(data=>({...data,authenticated:"no",password:"",authIntent:"signin"}));go("SignIn");return;}
+  if(dialog.kind==="confirm-logout"){logout({redirect:false});commit(data=>({...data,authenticated:"no",password:"",authIntent:"signin"}));go("SignIn");return;}
   if(dialog.kind==="reset-password"){
    if(!authProof.current||authProof.current.method!=="reset"||authProof.current.expiresAt<=currentTime()||authProof.current.email!==emailKey(current.credentialsEmail||initialData.email)){setError("Verify your registered email before resetting the password.");return;}
    if((current.resetPassword||"").length<8||current.resetPassword!==current.resetConfirm){setError("Use at least 8 characters and enter the same password twice.");return;}
    let record;try{record=await passwordRecord(current.resetPassword);}catch{setError("Password reset requires Web Crypto on localhost or HTTPS.");return;}
    authProof.current=null;challenge.current=null;
    commit(data=>({...data,...record,credentialsPassword:"",password:"",resetPassword:"",resetConfirm:"",authenticated:"yes",authIntent:""}));go("Home");setNotice("Password updated. You are signed in.");return;
-  }
-  if(dialog.kind==="google-identity"){
-   if(!validEmail(current.googleEmail||"")||!current.googleName?.trim()){setError("Enter a demo Google full name and valid email address.");return;}
-   const existing=emailKey(current.googleEmail)===emailKey(current.credentialsEmail||initialData.email);
-   if(current.authIntent==="signin"){
-    if(!existing){setError("No local account matches this Google email. Create an account first.");return;}
-    commit(data=>({...data,authenticated:"yes",authIntent:"",googleName:"",googleEmail:""}));go("Home");return;
-   }
-   if(existing){setError("This Google email already has a local account. Sign in instead.");return;}
-   authProof.current={email:emailKey(current.googleEmail),expiresAt:currentTime()+30*60_000,method:"google"};
-   commit(data=>({...data,profileName:data.googleName.trim(),email:emailKey(data.googleEmail),mobile:"",password:"",terms:"no",signupMethod:"google",googleName:"",googleEmail:""}));go("JoinProfile");return;
   }
   if(dialog.kind==="reminder"||dialog.kind==="advisor"){
    if(!current.composeMessage?.trim()){setError("Write a message first.");return;}
@@ -416,7 +413,8 @@ export default function AppV3Workspace(){
     {tabScreens.has(active)&&<div className={s.fixedBottomNav} style={{bottom:24*scale}}><nav className={s.mobileTabs} style={{zoom:scale}} aria-label="App navigation">{Object.entries(tabs).map(([label,target],index)=><button key={label} onClick={()=>execute(`tab:${label}`)} aria-current={activeNames[active]===label?"page":undefined} className={label==="Refer"?s.referTab:undefined}><span><AppIcon name={iconNames[index]} style={{fontSize:label==="Refer"?28:24}}/></span>{label}</button>)}</nav></div>}
     {!admin&&<div className={s.fixedHomeIndicator} data-system-home-indicator aria-hidden="true" style={{width:134*scale,height:5*scale,bottom:8*scale,backgroundColor:active==="Splash"?"#fff":"#1a1832"}}/>}
     {(error||notice)&&<div className={`${s.toast} ${error?s.error:""}`} role={error?"alert":"status"}>{error||notice}<button onClick={()=>{setError("");setNotice("");}} aria-label="Dismiss notification">×</button></div>}
-    {dialog&&<DemoDialogPanel dialog={dialog} data={data} onClose={closeDialog} onSubmit={submitDialog} onAction={execute} onChange={setValue}/>}
+    {dialog?.kind==="google-signin"&&<GoogleSignInDialog onAuthenticated={completeGoogleSignIn} intent={data.authIntent==="signin"?"signin":"signup"} onClose={closeDialog}/>}
+    {dialog&&dialog.kind!=="google-signin"&&<DemoDialogPanel dialog={dialog} data={data} onClose={closeDialog} onSubmit={submitDialog} onAction={execute} onChange={setValue}/>}
    </div>
    {fileScreens.has(active)&&<button className={s.sampleButton} onClick={useSampleFile}>Use sample document</button>}
    {active==="VerificationReview"&&<div className={s.stateActions}><button onClick={()=>{applyLedger("verify");go("VerificationApproved");}}>Preview verified</button><button onClick={()=>{applyLedger("reject-lead");go("VerificationRejected");}}>Preview corrections</button></div>}

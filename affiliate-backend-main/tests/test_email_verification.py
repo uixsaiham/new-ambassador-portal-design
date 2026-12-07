@@ -512,12 +512,12 @@ def test_demo_signup_always_starts_a_new_registration(auth_env, monkeypatch):
     assert "access_token" not in first and "access_token" not in second
 
 
-def test_enrolment_reward_policy_and_installments_use_25000(auth_env, monkeypatch):
+def test_enrolment_reward_policy_and_installments_use_15000(auth_env, monkeypatch):
     from decimal import Decimal
     from app import crud
     client, _, _ = auth_env
-    monkeypatch.setattr(main.settings,"ENROLMENT_REWARD_AMOUNT","25000.00")
+    monkeypatch.setattr(main.settings,"ENROLMENT_REWARD_AMOUNT","15000.00")
     response = client.get("/public/payout-policy")
     assert response.status_code == 200
-    assert response.json()["enrolment_reward"] == 25000
-    assert crud._enrolment_installment_amount() == Decimal("12500.00")
+    assert response.json()["enrolment_reward"] == 15000
+    assert crud._enrolment_installment_amount() == Decimal("7500.00")

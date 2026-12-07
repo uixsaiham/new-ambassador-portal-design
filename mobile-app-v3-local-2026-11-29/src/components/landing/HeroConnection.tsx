@@ -7,7 +7,7 @@ import s from "./hero-connection.module.css";
 const stages = [
   { name: "Share your link", icon: "share-nodes", amount: "Your link", detail: "A friend’s next chapter starts here" },
   { name: "Get verified", icon: "circle-check", amount: "৳300", detail: "per verified lead" },
-  { name: "Celebrate success", icon: "graduation-cap", amount: "৳25,000", detail: "per successful enrolment" },
+  { name: "Celebrate success", icon: "graduation-cap", amount: "৳15,000", detail: "per successful enrolment" },
 ];
 const positions = [s.shareNode, s.verifyNode, s.studyNode];
 

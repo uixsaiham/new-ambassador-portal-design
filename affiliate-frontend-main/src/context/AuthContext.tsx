@@ -61,8 +61,8 @@ interface AuthContextType {
   loading: boolean;
   login: (email: string, password: string) => Promise<void>;
   loginWithGoogle: (credential: string) => Promise<void>;
-  signInWithToken: (token: string) => Promise<void>;
-  logout: () => void;
+  signInWithToken: (token: string, options?: { onAuthenticated?: (user: User) => void }) => Promise<void>;
+  logout: (options?: { redirect?: boolean }) => void;
   updateUser: (updatedUser: User) => void;
   refreshUser: () => Promise<void>;
 }
@@ -187,7 +187,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     }
   };
 
-  const signInWithToken = async (token: string) => {
+  const signInWithToken = async (token: string, options?: { onAuthenticated?: (user: User) => void }) => {
     setLoading(true);
     try {
       setAuthToken(token);
@@ -197,16 +197,18 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
         setAuthToken(token, "bhe_admin_token");
       }
       setUser(userData);
-      router.push(userData.role === "admin" ? "/admin" : emailLinkDestination(window.location.search));
+      if (options?.onAuthenticated) options.onAuthenticated(userData);
+      else router.push(userData.role === "admin" ? "/admin" : emailLinkDestination(window.location.search));
     } catch (error) {
       clearAuthToken();
       throw error;
     } finally { setLoading(false); }
   };
 
-  const logout = () => {
+  const logout = (options?: { redirect?: boolean }) => {
     clearAuthToken();
     setUser(null);
+    if (options?.redirect === false) return;
     if (pathname.startsWith("/admin")) {
       router.push("/admin/login");
     } else {
