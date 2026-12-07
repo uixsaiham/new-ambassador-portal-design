@@ -1,0 +1,7 @@
+.preview{position:fixed;inset:0;background:#faf8f6;color:#1a1832;font-family:var(--font-jakarta),var(--font-bengali),sans-serif;overflow:hidden}
+.status{position:absolute;inset:0 0 auto;z-index:10;height:54px;background:#faf8f6}
+.content{position:absolute;inset:54px 0 0;overflow:auto;scrollbar-width:none;overscroll-behavior:contain}
+.content::-webkit-scrollbar{display:none}
+.content [data-name="Home"]>[data-node-id="109:577"],.content [data-name="Tab Bar"]{display:none}
+.content [data-name="Home"]{padding-top:16px}
+.indicator{position:absolute;width:134px;height:5px;bottom:8px;left:50%;transform:translateX(-50%);background:#1a1832;border-radius:4px;z-index:40}

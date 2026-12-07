@@ -1,7 +1,5 @@
 "use client";
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
-import Image from "next/image";
-import AppIcon from "@/components/AppIcon";
 import s from "./portal-showcase.module.css";
 
 const PORTAL_WIDTH = 1440;
@@ -13,8 +11,20 @@ export default function ProductMockup() {
   const userPaused = useRef(false);
   const container = useRef<HTMLDivElement>(null);
   const frameRef = useRef<HTMLIFrameElement>(null);
+  const [mobileScale, setMobileScale] = useState(1);
+  const phoneDisplayRef = useRef<HTMLDivElement>(null);
   const [display, setDisplay] = useState({ width: PORTAL_WIDTH, height: 929 });
   const portalHeight = PORTAL_WIDTH / 1.55;
+
+  useLayoutEffect(() => {
+    const phone = phoneDisplayRef.current;
+    if (!phone) return;
+    const update = () => setMobileScale(phone.clientWidth / 390);
+    update();
+    const observer = new ResizeObserver(update);
+    observer.observe(phone);
+    return () => observer.disconnect();
+  }, []);
 
   useLayoutEffect(() => {
     if (!container.current) return;
@@ -117,13 +127,8 @@ export default function ProductMockup() {
       <div className={s.shadow} aria-hidden="true" />
     </div>
       <div className={s.phone} aria-label="Mobile ambassador app preview">
-        <div className={s.phoneDisplay}>
-          <div className={s.phoneStatus} aria-hidden="true"><Image src="/app/screens/home.png" alt="" width={1560} height={6212} unoptimized className={s.appImage} /></div>
-          <div className={s.phoneViewport} tabIndex={0} aria-label="Scroll the mobile app home screen">
-            <div className={s.phoneArtwork}><Image src="/app/screens/home.png" alt="BHE Uni mobile app showing Nusrat’s balance, referrals, rewards and university opportunities" width={1560} height={6212} unoptimized className={s.appImage} /></div>
-          </div>
-          <div className={s.phoneTabs} aria-hidden="true">{[["house", "Home"], ["user-group", "Referrals"], ["plus", "Refer"], ["wallet", "Wallet"], ["user", "Profile"]].map(([icon, label], index) => <span key={label} className={index === 0 ? s.currentPhoneTab : index === 2 ? s.phoneRefer : undefined}><AppIcon name={icon} /><small>{label}</small></span>)}</div>
-          <span className={s.phoneIndicator} aria-hidden="true" />
+        <div ref={phoneDisplayRef} className={s.phoneDisplay}>
+          <iframe src="/mobile-home-preview" tabIndex={-1} title="Latest BHE Uni mobile app home screen with sample data" className={s.mobileFrame} style={{ width: 390, height: 844, transform: `scale(${display.width > 0 ? mobileScale : 1})` }} />
         </div>
       </div>
     </div>

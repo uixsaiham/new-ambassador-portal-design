@@ -35,3 +35,5 @@
 
 .scrollReveal{transform-origin:50% 35%;will-change:transform}
 @media(prefers-reduced-motion:reduce){.scrollReveal{transform:none!important;will-change:auto}}
+
+.mobileFrame{position:absolute;top:0;left:0;border:0;transform-origin:top left;background:#faf8f6;pointer-events:none}
