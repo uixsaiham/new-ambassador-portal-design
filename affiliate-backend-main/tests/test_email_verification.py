@@ -404,7 +404,8 @@ def test_signup_without_education_fields(auth_env, monkeypatch, google):
     with sessions() as db:
         user = db.query(models.User).one()
         assert user.university is None and user.department_year is None
-        assert auth._google_profile_complete(user) == google
+        # Any stored contact number completes the profile for Google sign-in.
+        assert auth._google_profile_complete(user)
     if google:
         assert client.post("/auth/google", json={"credential":"test"}).status_code == 200
 
@@ -521,3 +522,65 @@ def test_enrolment_reward_policy_and_installments_use_15000(auth_env, monkeypatc
     assert response.status_code == 200
     assert response.json()["enrolment_reward"] == 15000
     assert crud._enrolment_installment_amount() == Decimal("7500.00")
+
+
+def test_google_profile_collects_phone_without_sms(auth_env, monkeypatch):
+    """Mobile flow: a Google account without a stored phone gives a contact
+    number (no SMS code) and continues; once stored, it is never asked again."""
+    from app.api import auth
+    client, sessions, sent = auth_env
+    monkeypatch.setattr(auth, "_google_identity", lambda credential: {"email":"nosms@example.com","name":"Anik Rahman","email_verified":True})
+    prepared = client.post("/auth/google/prepare", json={"credential":"valid"}).json()
+    assert prepared["needs_profile"] is True
+    token = prepared["verification_token"]
+    # New accounts must accept the policies.
+    assert client.post("/auth/google/profile", json={"verification_token":token, "phone":"01712345678"}).status_code == 400
+    result = client.post("/auth/google/profile", json={"verification_token":token, "phone":"01712345678", "policy_accepted":True,
+                                                         "counsellor_id":"c-1", "counsellor_name":"Counsellor One"})
+    assert result.status_code == 200 and result.json()["access_token"]
+    assert sent == []
+    # Proof is single-use.
+    assert client.post("/auth/google/profile", json={"verification_token":token, "phone":"01712345678", "policy_accepted":True}).status_code == 400
+    returning = client.post("/auth/google/prepare", json={"credential":"valid"}).json()
+    assert returning["needs_profile"] is False and returning["access_token"]
+    assert client.post("/auth/google", json={"credential":"valid"}).status_code == 200
+    with sessions() as db:
+        user = db.query(models.User).one()
+        assert user.phone == "+8801712345678" and user.phone_verified_at is None
+        assert user.full_name == "Anik Rahman" and user.counsellor_id == "c-1"
+        assert user.policy_accepted_at is not None
+
+
+def test_google_existing_account_with_phone_skips_phone_step(auth_env, monkeypatch):
+    from app.api import auth
+    from app.core.security import get_password_hash
+    client, sessions, _ = auth_env
+    monkeypatch.setattr(auth, "_google_identity", lambda credential: {"email":"hasphone@example.com","name":"Has Phone","email_verified":True})
+    with sessions() as db:
+        db.add(models.User(email="hasphone@example.com", full_name="Has Phone", phone="+8801811111111",
+                           password_hash=get_password_hash("OldPassword123"), referral_code="HAS123", role=models.UserRole.student))
+        db.commit()
+    prepared = client.post("/auth/google/prepare", json={"credential":"valid"}).json()
+    assert prepared["needs_profile"] is False and prepared["access_token"]
+
+
+def test_google_profile_existing_account_without_phone_and_duplicates(auth_env, monkeypatch):
+    from app.api import auth
+    from app.core.security import get_password_hash
+    client, sessions, _ = auth_env
+    monkeypatch.setattr(auth, "_google_identity", lambda credential: {"email":"nophone@example.com","name":"No Phone","email_verified":True})
+    with sessions() as db:
+        db.add(models.User(email="nophone@example.com", full_name="Original Name",
+                           password_hash=get_password_hash("OldPassword123"), referral_code="NOP123", role=models.UserRole.student))
+        db.add(models.User(email="other@example.com", full_name="Other", phone="+8801912345678",
+                           password_hash=get_password_hash("OldPassword123"), referral_code="OTH123", role=models.UserRole.student))
+        db.commit()
+    token = client.post("/auth/google/prepare", json={"credential":"valid"}).json()["verification_token"]
+    assert client.post("/auth/google/profile", json={"verification_token":token, "phone":"01912345678"}).status_code == 409
+    # Existing accounts don't need the policy flag here (the in-app gate handles it).
+    result = client.post("/auth/google/profile", json={"verification_token":token, "phone":"01712345678"})
+    assert result.status_code == 200
+    with sessions() as db:
+        user = db.query(models.User).filter(models.User.email == "nophone@example.com").one()
+        assert user.phone == "+8801712345678" and user.full_name == "Original Name"
+        assert db.query(models.User).count() == 2

@@ -474,6 +474,16 @@ class GooglePhoneComplete(BaseModel):
     policy_accepted: bool = False
 
 
+class GoogleProfileComplete(BaseModel):
+    """Finish a Google sign-up/sign-in by storing a contact number (no SMS),
+    as the reference mobile app does."""
+    verification_token: str = Field(min_length=1)
+    phone: str = Field(min_length=1, max_length=50)
+    policy_accepted: bool = False
+    counsellor_id: Optional[str] = Field(default=None, max_length=100)
+    counsellor_name: Optional[str] = Field(default=None, max_length=200)
+
+
 class GoogleDemoRequest(BaseModel):
     intent: Literal["signin", "signup"] = "signin"
     demo_id: Optional[str] = Field(default=None, pattern=r"^[a-f0-9]{32}$")

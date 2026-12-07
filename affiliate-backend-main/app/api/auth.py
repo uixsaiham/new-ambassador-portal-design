@@ -290,7 +290,10 @@ def _google_identity(credential):
 
 
 def _google_profile_complete(user):
-    return bool(user and user.phone and user.phone_verified_at and user.policy_accepted_at)
+    # A stored contact number is enough; it is not SMS-verified (matches the
+    # email signup, where mobile numbers are not verified). Policy acceptance
+    # is enforced by the accept-terms gate after sign-in.
+    return bool(user and (user.phone or "").strip())
 
 
 @router.post("/google/demo")
@@ -414,6 +417,48 @@ def google_complete(data: schemas.GooglePhoneComplete, request: Request, db: Ses
         user = crud.create_simple_ambassador(db, profile, ip=ip, user_agent=request.headers.get("user-agent"), force_student=True)
         user.phone_verified_at = datetime.utcnow()
         db.commit()
+    return {"access_token": create_access_token(subject=user.id, role=user.role.value, token_version=int(user.token_version or 0)), "token_type": "bearer"}
+
+
+@router.post("/google/profile", response_model=schemas.Token)
+def google_profile(data: schemas.GoogleProfileComplete, request: Request, db: Session = Depends(get_db)):
+    """Collect the contact number missing from a Google account (no SMS code)
+    and return a session. Existing ambassadors keep their profile; new ones are
+    created from Google's verified identity."""
+    import secrets
+    from app.core.phone_verification import normalize_phone
+    proof = _google_proof(db, data.verification_token)
+    try:
+        phone = normalize_phone(data.phone)
+    except ValueError as error:
+        raise HTTPException(400, str(error))
+    existing = _user_by_phone(db, phone)
+    if existing and existing.email != proof.email:
+        raise HTTPException(409, "This mobile number is already linked to another account.")
+    user = crud.get_user_by_email(db, email=proof.email)
+    if not user and not data.policy_accepted:
+        raise HTTPException(400, "Please accept the programme terms and privacy policy.")
+    xff = request.headers.get("x-forwarded-for")
+    ip = xff.split(",")[0].strip() if xff else (request.client.host if request.client else None)
+    ua = request.headers.get("user-agent")
+    name = proof.full_name.strip() or proof.email.split("@")[0]
+    db.query(models.GooglePhoneChallenge).filter(models.GooglePhoneChallenge.email == proof.email).delete()
+    db.delete(proof)
+    if user:
+        if not (user.phone or "").strip():
+            user.phone = phone
+        if data.counsellor_id and not user.counsellor_id:
+            user.counsellor_id = data.counsellor_id
+            user.counsellor_name = data.counsellor_name
+        if data.policy_accepted and not user.policy_accepted_at:
+            crud.record_policy_acceptance(db, user, ip=ip, user_agent=ua)
+        db.commit()
+    else:
+        profile = schemas.UserRegisterSimple(email=proof.email, first_name=name.split()[0], last_name=" ".join(name.split()[1:]),
+            phone=phone, password=secrets.token_urlsafe(40), policy_accepted=True,
+            counsellor_id=data.counsellor_id, counsellor_name=data.counsellor_name)
+        db.commit()
+        user = crud.create_simple_ambassador(db, profile, ip=ip, user_agent=ua, force_student=True)
     return {"access_token": create_access_token(subject=user.id, role=user.role.value, token_version=int(user.token_version or 0)), "token_type": "bearer"}
 
 
