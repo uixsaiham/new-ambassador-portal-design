@@ -2,17 +2,16 @@
 import { useEffect, useRef, useState } from "react";
 import AppIcon from "@/components/AppIcon";
 import Image from "next/image";
-import Link from "next/link";
 import s from "./mobile-showcase.module.css";
 
 const views = [
-  {name:"Home",icon:"mobile-screen",title:"Your next move, always with you.",text:"See your balance, share your referral link or QR code, and spot friends who need a little nudge.",short:"Your day, at a glance",image:"/app/screens/home.png",height:6212},
-  {name:"Referrals",icon:"user-group",title:"Keep every friend moving forward.",text:"Track applications by stage, see missing documents, and find the referrals that need your attention.",short:"Every referral, in your pocket",image:"/app/screens/referrals.png",height:4760},
-  {name:"Wallet",icon:"wallet",title:"Every reward. Right at your fingertips.",text:"Follow your earnings, check payout activity, and request your money to bKash or your bank.",short:"Rewards that go with you",image:"/app/screens/wallet.png",height:4552},
+  {name:"Home",icon:"mobile-screen",title:"Your next move, always with you.",text:"See your balance, share your referral link or QR code, and spot friends who need a little nudge.",short:"Your day, at a glance",},
+  {name:"Referrals",icon:"user-group",title:"Keep every friend moving forward.",text:"Track applications by stage, see missing documents, and find the referrals that need your attention.",short:"Every referral, in your pocket",},
+  {name:"Wallet",icon:"wallet",title:"Every reward. Right at your fingertips.",text:"Follow your earnings, check payout activity, and request your money to bKash or your bank.",short:"Rewards that go with you",},
 ];
 
 export default function MobileShowcase(){
- const [active,setActive]=useState(0);const scrollRef=useRef<HTMLDivElement>(null);const screen=views[active];
+ const [active,setActive]=useState(0);const screen=views[active];
  const storyRef=useRef<HTMLDivElement>(null);
  useEffect(()=>{
   const root=storyRef.current;
@@ -37,7 +36,6 @@ export default function MobileShowcase(){
    const index=progress<.52?0:progress<.77?1:2;
    setActive(previous=>{
     if(previous===index)return previous;
-    scrollRef.current?.scrollTo({top:0,behavior:"instant"});
     return index;
    });
   };
@@ -69,7 +67,7 @@ export default function MobileShowcase(){
    const progress=[.4,.64,.89][index];
    window.scrollTo({top:window.scrollY+root.getBoundingClientRect().top+progress*(root.offsetHeight-window.innerHeight),behavior:"smooth"});
   }
-  setActive(index);scrollRef.current?.scrollTo({top:0,behavior:"instant"});
+  setActive(index);
  }
  return <div ref={storyRef} className={s.story} id="mobile-showcase">
  <div className={s.showcase} data-mobile-panel>
@@ -82,18 +80,7 @@ export default function MobileShowcase(){
   </div>
   <div className={s.phoneScene} data-mobile-phone><div className={s.orbit} aria-hidden="true"/><div className={s.phone} id="mobile-design-preview" aria-label={`${views[active].name} mobile app design preview with sample data`}>
     <div className={s.deviceScreen}>
-      <div className={s.statusBar} aria-hidden="true"><Image src={screen.image} alt="" width={1560} height={screen.height} unoptimized className={s.screenImage}/></div>
-      <div className={s.viewport} ref={scrollRef} tabIndex={0} aria-label={`Scroll the ${screen.name} app screen`}>
-        <div className={s.screenLayers} style={{height:(screen.height / 4 - 54 - 120) * (270 / 390)}}>{views.map((view,index)=><div key={view.name} className={s.screenLayer} data-visible={active===index} aria-hidden={active!==index}><div className={s.screenArtwork} style={{height:(view.height / 4 - 54 - 120) * (270 / 390)}}><Image src={view.image} alt={`${view.name} app screen showing sample ambassador data`} width={1560} height={view.height} unoptimized className={s.screenImage}/></div></div>)}</div>
-      </div>
-      <nav className={s.phoneNav} aria-label="Mobile app preview navigation">
-        <button type="button" onClick={()=>select(0)} aria-pressed={active===0} className={active===0?s.selectedTab:""}><Image src="/landing/mobile/77ac01dd-b942-41d3-8721-a74302d24779.svg" alt="" width={19} height={19} unoptimized/><span>Home</span></button>
-        <button type="button" onClick={()=>select(1)} aria-pressed={active===1} className={active===1?s.selectedTab:""}><Image src="/landing/mobile/274771a3-95e9-4a99-a455-4861563017ec.svg" alt="" width={19} height={19} unoptimized/><span>Referrals</span></button>
-        <Link href="/signup" className={s.referTab} aria-label="Sign up to refer a friend"><span className={s.referButton}><AppIcon name="plus"/></span><span>Refer</span></Link>
-        <button type="button" onClick={()=>select(2)} aria-pressed={active===2} className={active===2?s.selectedTab:""}><Image src="/landing/mobile/3edcd4fe-dfc8-41bb-9cd7-ad9549cc4d8c.svg" alt="" width={19} height={19} unoptimized/><span>Wallet</span></button>
-        <Link href="/login" aria-label="Sign in to your profile"><Image src="/landing/mobile/b324d050-5fa5-493f-bef0-8e68ad5389db.svg" alt="" width={19} height={19} unoptimized/><span>Profile</span></Link>
-      </nav>
-      <span className={s.homeIndicator} aria-hidden="true"/>
+      <iframe inert tabIndex={-1} key={screen.name} src={`/mobile-home-preview?screen=${screen.name}`} title={`Latest BHE Uni ${screen.name} mobile screen with sample data`} className={s.currentMobileFrame} />
     </div>
    </div>
   </div>

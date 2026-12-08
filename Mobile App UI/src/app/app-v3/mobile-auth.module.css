@@ -1,0 +1,55 @@
+.screen{width:390px;min-height:844px;background:#faf8f6;padding:0 24px 40px;color:#1a1832;box-sizing:border-box;font-family:var(--font-jakarta),Arial,sans-serif}
+.statusSpace{height:54px}.header{display:flex;justify-content:space-between;align-items:center;padding:18px 0 24px}.header>button{width:34px;height:34px;border:1px solid #e5e2eb;border-radius:50%;background:#fff;font-size:20px;cursor:pointer}
+.progress{padding:0;margin:0 0 26px;display:flex;gap:20px;list-style:none;font-size:10px;color:#9895aa}.progress li{display:flex;align-items:center;gap:6px}.progress li[aria-current]{color:#e56a27;font-weight:700}
+.screen h1{font-size:30px;font-weight:800;line-height:1.14;letter-spacing:-1px;margin:0 0 12px}.subtitle{font-size:13px;line-height:1.8;color:#77718a;margin:0 0 24px}
+.google{display:flex;align-items:center;justify-content:center;gap:12px;width:100%;border:1px solid #e3dfeb;background:#fff;border-radius:12px;padding:14px;font:inherit;font-size:13px;font-weight:600;cursor:pointer}.divider{display:flex;align-items:center;gap:12px;font-size:10px;color:#9895aa;margin:20px 0}.divider:before,.divider:after{content:"";height:1px;flex:1;background:#e5e2eb}
+.field{display:block;font-size:12px;font-weight:600;margin:18px 0 0}.field>input,.field>select{width:100%;display:block;box-sizing:border-box;margin-top:8px;border:1px solid #ded9e7;border-radius:12px;padding:13px 14px;background:#fff;color:#1a1832;font:inherit;font-size:14px}.field>input[readonly]{background:#f0edf4;color:#77718a}.optional,.hint{font-size:10px;font-weight:400;color:#92899c}.required{color:#ea6d28}.hint{line-height:1.7;margin:8px 0}.consent{display:flex;align-items:flex-start;gap:9px;font-size:11px;line-height:1.8;margin-top:22px}.consent>input{margin-top:4px;width:17px;height:17px;flex-shrink:0;accent-color:#ed6a2c}.consent a{color:#ea6d28;text-decoration:underline;text-underline-offset:2px}.primary{display:flex;align-items:center;justify-content:center;width:100%;padding:15px 18px;border:0;border-radius:14px;background:#293171;color:#fff;font:inherit;font-size:14px;font-weight:650;margin-top:24px;cursor:pointer}.primary:disabled{opacity:.4;cursor:not-allowed}.passwordTools{display:flex;align-items:center;justify-content:space-between;margin-top:12px;font-size:10px;gap:8px}.passwordTools label,.showPassword{display:flex;align-items:center;gap:6px}.passwordTools button,.textButton,.switchMode button{border:0;background:none;color:#ea6d28;font:inherit;cursor:pointer;padding:0}.showPassword{font-size:10px;margin:12px 0}.textButton{display:block;margin:14px auto;font-size:14px;font-weight:600;line-height:22px}.textButton:disabled{color:#9895aa;cursor:default}.switchMode{text-align:center;font-size:11px;margin-top:24px}.switchMode button{font-weight:650}.demo{font-size:10px;line-height:1.7;color:#8a8297;text-align:center;margin:20px 0}.verified{font-size:11px;color:#00875c;background:#e5f4eb;padding:12px;border-radius:10px}.screen button:focus-visible{outline:2px solid #283270;outline-offset:3px}
+
+/* Portal signup reference, adapted to the mobile device width. */
+.screen{padding-inline:28px}
+.screen h1{font-size:30px;letter-spacing:-1.25px;font-weight:800}
+.subtitle{color:#91899e;font-size:12px;margin-bottom:28px}
+.progress{width:100%;gap:0;margin:0 0 26px}
+.progress li{flex:1;font-size:10px;gap:7px;color:#aca3be}
+.progress li b{display:grid;place-items:center;width:20px;height:20px;border:1px solid #ded8eb;border-radius:50%;font-weight:400}
+.progress li i{font-style:normal;color:#d8d0e4;margin-left:auto;margin-right:14px}
+.progress li[aria-current]{color:#293171;font-weight:500}
+.progress li[aria-current] b{background:#293171;border-color:#293171;color:white;font-weight:600}
+.previewNotice{padding:14px 12px;border:1px solid #e1dcf3;border-radius:7px;background:#eeebf7;color:#9183ad;font-size:11px;line-height:1.9;margin-bottom:22px}
+.google{border-radius:7px;font-size:12px;padding:12px}
+.divider{font-size:8px;font-weight:600;letter-spacing:.7px;margin:18px 0 22px}
+.field{font-size:11px;color:#91899c;margin-top:20px}.optional{font:inherit}
+.field>select{background:#f0f4f8;border-color:#dce3ed;border-radius:7px;min-height:42px;color:#29334b;font-weight:400;font-size:12px;padding:11px 12px}
+.phoneField,.emailField{display:flex;align-items:center;gap:10px;border:1px solid #e4dfe9;border-radius:8px;background:#fff;min-height:42px;padding:0 12px;margin-top:8px;color:#9183ad}
+.phoneField>span{color:#292c43;border-right:1px solid #e5e2eb;padding-right:10px;font-weight:500;font-size:12px;line-height:1}
+.phoneField>input,.emailField>input{width:100%;min-width:0;flex:1;background:none;border:0;font:inherit;font-size:12px;font-weight:400;color:#292c43;outline:none;padding:12px 0}
+.emailField>svg{flex-shrink:0}
+.phoneField:focus-within,.emailField:focus-within{border-color:#283270;box-shadow:0 0 0 1px #283270}
+.screen input::placeholder{color:#a29ab2;opacity:1}
+.primary{border-radius:7px;justify-content:center;gap:8px;padding:13px 16px;font-size:12px;margin-top:22px}
+.primary:disabled{background:#9c9cb9;opacity:1}
+.switchMode{color:#91899e;font-size:11px;margin-top:28px}.switchMode button{color:#293171}
+
+.switchMode{font-size:14px;line-height:1.7}
+
+/* Sign-in matches the portal reference while keeping mobile sizing. */
+.screen[data-auth-mode=signin] .subtitle{margin-bottom:26px}
+.loginInput{display:flex;align-items:center;gap:11px;margin-top:8px;padding:0 12px;min-height:44px;border:1px solid #dcdceb;border-radius:7px;background:#eaf0ff;color:#9892a7}
+.loginInput>svg{flex-shrink:0}
+.loginInput>input{flex:1;width:100%;min-width:0;padding:12px 0;border:0;background:none;color:#1a1832;font:inherit;font-size:13px;font-weight:400;outline:none}
+.loginInput:focus-within{border-color:#283270;box-shadow:0 0 0 1px #283270}
+.loginInput>button{display:grid;place-items:center;background:none;border:0;padding:4px;color:#91899c;cursor:pointer}
+.passwordLabel{display:flex;align-items:center;justify-content:space-between}
+.passwordLabel>button{border:0;padding:0;background:none;color:#293171;font:inherit;font-size:10px;font-weight:400;cursor:pointer}
+.screen[data-auth-mode=signin] .primary{margin-top:24px;background:#293171}
+.policyLinks{display:flex;justify-content:center;align-items:center;gap:9px;margin-top:20px;font-size:8px;font-weight:600;color:#92899c}
+.policyLinks a{text-decoration:none}.policyLinks a:hover{text-decoration:underline}
+
+.header>button{display:grid;place-items:center;width:38px;height:38px;padding:0;border:1px solid #e5deee;border-radius:50%;background:transparent;color:#292c43}
+
+.policyLinks{font-size:10px;line-height:1.6}
+
+/* Center the brand independently of the back control. */
+.header{display:grid;grid-template-columns:44px minmax(0,1fr) 44px;align-items:center}
+.header>button{grid-column:1;grid-row:1;justify-self:start}
+.header>img{grid-column:2;grid-row:1;justify-self:center;max-width:100%}

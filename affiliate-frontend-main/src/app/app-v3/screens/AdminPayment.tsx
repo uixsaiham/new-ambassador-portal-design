@@ -1,3 +1,4 @@
+import { ManualPayoutSummary } from "../ManualPayout";
 import AppIcon from "../../../components/AppIcon";
 import BheLogo from "../BheLogo";
 import { FlowInput } from "../flow-runtime";
@@ -105,7 +106,7 @@ export default function AdminMarkAsPaid() {
           </div>
           <p className="[word-break:break-word] flex-[1_0_0] font-semibold leading-[21px] min-w-px relative text-[#bfc7eb] text-[14px]" data-node-id="213:1670"><FlowText text="&#xA;            Settings&#xA;          "/></p>
         </div>
-        <div className="flex-[1_0_0] min-h-px relative w-[10px]" data-node-id="213:1671" data-name="Frame"/>
+      <div className="flex-[1_0_0] min-h-px relative w-[10px]" data-node-id="213:1671" data-name="Frame"/>
         <div className="bg-[rgba(255,255,255,0.08)] content-stretch flex gap-[10px] items-center overflow-clip pl-[10px] py-[10px] relative rounded-[12px] shrink-0 w-full" data-node-id="213:1672" data-name="Frame">
           <div className="bg-[var(--color-bg-accent,#ea6d28)] content-stretch flex items-center justify-center overflow-clip relative rounded-[17px] shrink-0 size-[34px]" data-node-id="213:1673" data-name="Frame">
             <p className="[word-break:break-word] font-bold leading-[17px] relative shrink-0 text-[12px] text-white whitespace-nowrap" data-node-id="213:1674"><FlowText text="&#xA;              FA&#xA;            "/></p>
@@ -449,6 +450,7 @@ export default function AdminMarkAsPaid() {
               <p className="flex-[1_0_0] font-normal min-w-px relative text-[color:var(--color-text-secondary,#6b6882)]" data-node-id="213:1857"><FlowText text="&#xA;                Method&#xA;              "/></p>
               <p className="font-semibold relative shrink-0 text-[color:var(--color-text-primary,#1a1832)] whitespace-nowrap" data-node-id="213:1858"><FlowText text="&#xA;                bKash · personal&#xA;              "/></p>
             </div>
+            <ManualPayoutSummary/>
             <div className="[word-break:break-word] border-[var(--color-border-default,#e5e2eb)] border-solid border-t content-stretch flex gap-[8px] items-center leading-[21px] overflow-clip py-[10px] relative shrink-0 text-[14px] w-full" data-node-id="213:1859" data-name="Frame">
               <p className="flex-[1_0_0] font-normal min-w-px relative text-[color:var(--color-text-secondary,#6b6882)]" data-node-id="213:1860"><FlowText text="&#xA;                Account&#xA;              "/></p>
               <p className="font-semibold relative shrink-0 text-[color:var(--color-text-primary,#1a1832)] whitespace-nowrap" data-node-id="213:1861">

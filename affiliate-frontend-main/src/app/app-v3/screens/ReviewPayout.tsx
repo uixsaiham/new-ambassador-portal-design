@@ -1,3 +1,4 @@
+import { ManualPayoutSummary } from "../ManualPayout";
 import BackButton from "../BackButton";
 import AppIcon from "../../../components/AppIcon";
 import { FlowText, FlowPayoutAccount, FlowPayoutMethodIcon } from "../flow-runtime";
@@ -109,6 +110,7 @@ export default function ReviewRequest() {
         </div>
         <div className="bg-[var(--color-border-default,#e5e2eb)] h-px relative shrink-0 w-full" data-node-id="210:1246" data-name="Hairline"/>
       </div>
+      <ManualPayoutSummary/>
       <div className="flex-[1_0_0] min-h-px relative w-[10px]" data-node-id="210:1247" data-name="Spacer"/>
       <div className="content-stretch flex flex-col gap-[12px] items-center overflow-clip pb-[40px] px-[20px] relative shrink-0 w-full" data-node-id="210:1248" data-name="CTA">
         <div className="content-stretch flex gap-[8px] items-start overflow-clip relative shrink-0 w-full" data-node-id="210:1249" data-name="Frame">

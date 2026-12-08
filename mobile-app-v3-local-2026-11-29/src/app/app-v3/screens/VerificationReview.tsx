@@ -74,7 +74,7 @@ export default function VerifyLeadInReview() {
               <p className="flex-[1_0_0] font-semibold leading-[21px] min-w-px relative text-[14px] text-[color:var(--color-text-primary,#1a1832)]" data-node-id="207:1144" data-ui-type="body-strong"><FlowText text="&#xA;                Submitted&#xA;              "/></p>
               <p className="font-normal leading-[17px] relative shrink-0 text-[12px] text-[color:var(--color-text-tertiary,#9895aa)] whitespace-nowrap" data-node-id="207:1145" data-ui-type="caption"><FlowText text="&#xA;                10 Dec, 9:30 AM&#xA;              "/></p>
             </div>
-            <p className="font-normal leading-[17px] relative shrink-0 text-[12px] text-[color:var(--color-text-secondary,#6b6882)] w-full" data-node-id="207:1146" data-ui-type="caption"><FlowText text="&#xA;              5 items: transcript, passport, IELTS, SMS, study plan&#xA;            "/></p>
+            <p className="font-normal leading-[17px] relative shrink-0 text-[12px] text-[color:var(--color-text-secondary,#6b6882)] w-full" data-node-id="207:1146" data-ui-type="caption"><FlowText text="&#xA;              Academic documents, passport, English evidence, confirmation and study plan&#xA;            "/></p>
           </div>
         </div>
         <div className="content-stretch flex gap-[14px] items-start overflow-clip relative shrink-0 w-full" data-node-id="207:1147" data-name="Frame">

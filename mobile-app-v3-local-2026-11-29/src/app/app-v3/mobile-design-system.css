@@ -155,7 +155,8 @@
 .mobile-ui [data-flow-screen=VerificationChecklist] [data-name^="File · "] p{white-space:normal;overflow-wrap:anywhere}
 .mobile-ui [data-verification-done=false]{background:#faf8f6!important;border:1px solid #c9c6d4}
 .mobile-ui [data-verification-done=false] img{visibility:hidden}
-.mobile-ui [data-verification-done=true]{background:#15803d!important;border:0}
+.mobile-ui [data-verification-done=true]{background:#15803d!important;border:0;color:#fff}
+.mobile-ui [data-verification-done=true] [data-name="Icon/check"] .app-icon{color:#fff!important}
 .mobile-ui [data-node-id="207:1011"][data-verification-done=true]::after{content:"✓";display:grid;place-items:center;color:white;height:100%;font-size:16px}
 .mobile-ui [data-ui-button="primary"][aria-disabled=true]{background:#c9c6d4!important;box-shadow:none;cursor:not-allowed}
 
@@ -722,3 +723,25 @@
 .mobile-ui .refer-form-footer [data-ui-button]>span{display:block;flex:0 0 auto;margin:0;padding:0;line-height:20px;transform:none}
 .mobile-ui .refer-form-footer [data-ui-button]>.app-icon{position:static;display:flex;align-items:center;justify-content:center;flex:0 0 18px;width:18px;height:18px;inset:auto;margin:0;line-height:1;vertical-align:0;transform:none}
 .mobile-ui .refer-form-footer [data-ui-button]>.app-icon svg{display:block;width:18px;height:18px;vertical-align:0}
+
+/* Lead review: readable status, unclipped timeline and consistent spacing. */
+.mobile-ui [data-flow-screen=VerificationReview] [data-name=Status]{padding:28px 20px 24px;gap:12px;overflow:visible;cursor:default}
+.mobile-ui [data-flow-screen=VerificationReview] [data-node-id="207:1126"]{width:64px;height:64px;margin:8px 0 12px;border-radius:50%;color:#283270;box-shadow:0 0 0 10px #f8e6dc}
+.mobile-ui [data-flow-screen=VerificationReview] [data-node-id="207:1130"]{display:none}
+.mobile-ui [data-flow-screen=VerificationReview] [data-node-id="207:1131"]{width:100%;min-width:0;font-size:24px!important;line-height:30px!important;white-space:normal}
+.mobile-ui [data-flow-screen=VerificationReview] [data-node-id="207:1132"]{width:100%;min-width:0;white-space:normal;line-height:22px!important}
+.mobile-ui [data-flow-screen=VerificationReview] [data-name=Tracker]{margin:0 20px;width:calc(100% - 40px);padding:20px;background:#fff;border:1px solid #e5e2eb;border-radius:20px;box-sizing:border-box;overflow:visible;cursor:default}
+.mobile-ui [data-flow-screen=VerificationReview] :is([data-node-id="207:1134"],[data-node-id="207:1135"]){display:none}
+.mobile-ui [data-flow-screen=VerificationReview] :is([data-node-id="207:1136"],[data-node-id="207:1147"],[data-node-id="207:1156"]){gap:12px;overflow:visible}
+.mobile-ui [data-flow-screen=VerificationReview] :is([data-node-id="207:1137"],[data-node-id="207:1148"],[data-node-id="207:1157"]){width:24px;flex:0 0 24px;overflow:visible}
+.mobile-ui [data-flow-screen=VerificationReview] :is([data-node-id="207:1138"],[data-node-id="207:1149"],[data-node-id="207:1158"]){width:24px;height:24px;flex:0 0 24px;border-radius:50%;box-sizing:border-box;overflow:visible}
+.mobile-ui [data-flow-screen=VerificationReview] [data-node-id="207:1138"] .app-icon{color:#fff!important}
+.mobile-ui [data-flow-screen=VerificationReview] [data-node-id="207:1149"]{box-shadow:0 0 0 4px #fdf0e7;display:grid;place-items:center}
+.mobile-ui [data-flow-screen=VerificationReview] [data-node-id="207:1149"]::after{content:"";width:8px;height:8px;background:#fff;border-radius:50%}
+.mobile-ui [data-flow-screen=VerificationReview] :is([data-node-id="207:1142"],[data-node-id="207:1151"],[data-node-id="207:1159"]){overflow:visible;gap:6px;min-width:0}
+.mobile-ui [data-flow-screen=VerificationReview] :is([data-node-id="207:1142"],[data-node-id="207:1151"]){padding-bottom:24px}
+.mobile-ui [data-flow-screen=VerificationReview] :is([data-node-id="207:1143"],[data-node-id="207:1152"],[data-node-id="207:1160"]){flex-direction:column;gap:4px;overflow:visible}
+.mobile-ui [data-flow-screen=VerificationReview] [data-name=Tracker] p{white-space:normal;overflow-wrap:anywhere;max-width:100%}
+.mobile-ui [data-flow-screen=VerificationReview] [data-node-id="207:1154"]{background:#fef2ea;color:#a94714!important;padding:3px 8px;border-radius:6px;font-weight:600!important}
+.mobile-ui [data-flow-screen=VerificationReview] [data-node-id="207:1161"]{color:#6b6882}
+.mobile-ui [data-flow-screen=VerificationReview] [data-name=CTA]{padding-top:24px}

@@ -5,3 +5,15 @@
 .content [data-name="Home"]>[data-node-id="109:577"],.content [data-name="Tab Bar"]{display:none}
 .content [data-name="Home"]{padding-top:16px}
 .indicator{position:absolute;width:134px;height:5px;bottom:8px;left:50%;transform:translateX(-50%);background:#1a1832;border-radius:4px;z-index:40}
+
+/* The shared preview pins one status bar and one navigation across all screens. */
+.content>[data-name]>:first-child:not(header){display:none}
+.content [data-name="Home Indicator"]{display:none}
+.content{padding-bottom:110px}
+
+/* Content already starts below the pinned status bar. Avoid a second 54px
+   sticky offset that pushes the heading over the available-balance label. */
+.preview .content>[data-name]>[data-name="Header"]{position:relative;top:0;z-index:1}
+.preview .content [data-name="Statement"]{padding:0;width:40px;height:40px;border-radius:20px}
+.preview .content [data-node-id="183:656"]{overflow:visible;min-height:48px;gap:12px}
+.preview .content [data-node-id="183:658"]{min-height:48px;padding:12px 20px}

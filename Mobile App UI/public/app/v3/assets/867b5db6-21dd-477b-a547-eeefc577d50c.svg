@@ -1,0 +1,21 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="132" height="132" viewBox="0 0 132 132" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Face ID" clip-path="url(#clip0_0_29)">
+<circle id="Ellipse" cx="66" cy="66" r="65" stroke-width="2" stroke="#E5E2EB"/>
+<path id="Ellipse_2" d="M66 1.5C75.3236 1.5 84.5364 3.52135 93.0036 7.42476C101.471 11.3282 108.991 17.0209 115.046 24.1106C121.101 31.2003 125.548 39.5185 128.078 48.4921C130.609 57.4656 131.164 66.8812 129.706 76.09C128.247 85.2988 124.81 94.082 119.63 101.834C114.45 109.587 107.651 116.124 99.7012 120.995C91.7515 125.867 82.8401 128.957 73.5812 130.053C64.3222 131.149 54.9357 130.224 46.0684 127.343" stroke-width="3" stroke-linecap="round" stroke="#EA6D28"/>
+<g id="Icon/face-id">
+<path id="Vector" d="M46.5 55.1667V50.8333C46.5 49.6841 46.9565 48.5819 47.7692 47.7692C48.5819 46.9565 49.6841 46.5 50.8333 46.5H55.1667" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" stroke="#323D86"/>
+<path id="Vector_2" d="M76.8333 46.5H81.1667C82.3159 46.5 83.4181 46.9565 84.2308 47.7692C85.0434 48.5819 85.5 49.6841 85.5 50.8333V55.1667" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" stroke="#323D86"/>
+<path id="Vector_3" d="M85.5 76.8333V81.1667C85.5 82.3159 85.0434 83.4181 84.2308 84.2308C83.4181 85.0434 82.3159 85.5 81.1667 85.5H76.8333" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" stroke="#323D86"/>
+<path id="Vector_4" d="M55.1667 85.5H50.8333C49.6841 85.5 48.5819 85.0434 47.7692 84.2308C46.9565 83.4181 46.5 82.3159 46.5 81.1667V76.8333" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" stroke="#323D86"/>
+<path id="Vector_5" d="M58.4167 73.5833C58.4167 73.5833 61.2333 76.8333 66 76.8333C70.7667 76.8333 73.5833 73.5833 73.5833 73.5833" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" stroke="#323D86"/>
+<path id="Vector_6" d="M59.5 59.5V62.75" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" stroke="#323D86"/>
+<path id="Vector_7" d="M72.5 59.5V62.75" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" stroke="#323D86"/>
+<path id="Vector_8" d="M66 59.5V68.1667H63.8333" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" stroke="#323D86"/>
+</g>
+</g>
+<defs>
+<clipPath id="clip0_0_29">
+<rect width="132" height="132" fill="white"/>
+</clipPath>
+</defs>
+</svg>

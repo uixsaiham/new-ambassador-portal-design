@@ -1,4 +1,5 @@
 "use client";
+import { ProfileAvatar } from "../../../app/app-v3/ProfilePhoto";
 import AppIcon from "../../AppIcon";
 import { useEffect, useRef, useState } from "react";
 import { events } from "../../../app/app-v3/event-data";
@@ -89,20 +90,19 @@ export default function Home({ name = "Nusrat", available = 2100, pending = 2560
     return (<div ref={host} className={s.home} data-node-id="179:223" data-name="Home">
       <StatusBar className="content-stretch flex h-[54px] items-center pt-[2px] px-[16px] relative shrink-0 w-full"/>
       <header className={s.header} data-node-id="179:225" data-home-reveal>
-        <div className={s.welcome}><span className={s.profileAvatar}><img src="/avatar1.png" alt={t("Profile photo")} width={40} height={40}/></span><div><p className={s.date}>{date||t("Your ambassador space")}</p><h1>{greeting}, <span>{fullName.split(" ")[0]}.</span></h1></div></div>
+        <div className={s.welcome}><span className={s.profileAvatar}><ProfileAvatar/></span><div><p className={s.date}>{date||t("Your ambassador space")}</p><h1>{greeting}, <span>{fullName.split(" ")[0]}.</span></h1></div></div>
         <div className={s.headerActions}><button type="button" className={s.language} data-node-id="179:230" lang={alternateLanguage} aria-label={alternateLanguage === "en" ? "Choose language: English" : "ভাষা নির্বাচন করুন: বাংলা"}>{alternateLanguage === "en" ? "English" : "বাংলা"}</button><button className={s.notification} data-node-id="179:232" aria-label={t("Notifications")}><HomeIcon name="bell"/></button></div>
       </header>
-      {preview&&<p className={s.preview}>{t("Preview account")}<span>·</span>{t("Your saved demo activity")}</p>}
       <section className={s.wallet} data-name="Balance" data-node-id="179:235" data-home-reveal aria-label={t("Your wallet")}>
         <div className={s.walletLight}>
         <img className={s.walletCelebration} src="/app/v3/student-celebration-cutout.png" alt="" aria-hidden="true"/>
 
-        <div className={s.walletTop}><span><HomeIcon name="wallet" size={16}/>{t("YOUR REWARDS")}</span></div>
+        <div className={s.walletTop}><span><AppIcon name="gift" style={{fontSize:16}}/>{t("YOUR REWARDS")}</span></div>
         <p className={s.balanceLabel}>{t("Available to withdraw")}</p>
-        <div className={s.balanceRow}><strong className={s.amount}><span data-ui-currency>৳</span>{available.toLocaleString("en-US")}</strong><button data-node-id="179:239" data-name="Withdraw" data-ui-button="primary" className={s.payout}>{t("Request payout")}<HomeIcon name="arrow" size={16}/></button></div>
+        <div className={s.balanceRow}><strong className={s.amount}><span data-ui-currency>৳</span>{available.toLocaleString("en-US")}</strong><button data-node-id="179:239" data-name="Withdraw" data-ui-button="primary" className={s.payout}>{t("Request payout")}<AppIcon name="arrow-up-right-from-square" style={{fontSize:16}}/></button></div>
         </div>
         <div className={s.walletArt} aria-hidden="true"><svg viewBox="0 0 200 200"><circle cx="100" cy="100" r="75"/><circle cx="100" cy="100" r="95"/><g><circle cx="100" cy="25" r="4"/><path d="M100 5a95 95 0 0 1 83 49"/></g></svg><span>৳</span></div>
-        <div className={s.walletStats}><div><span className={s.reviewMark}/><span>{t("In review")}<strong><span data-ui-currency>৳</span>{pending.toLocaleString("en-US")}</strong></span></div><div><HomeIcon name="check" size={16}/><span>{t("Paid out")}<strong><span data-ui-currency>৳</span>{paid.toLocaleString("en-US")}</strong></span></div></div>
+        <div className={s.walletStats}><div><AppIcon name="clock" className={s.rewardReviewIcon} style={{fontSize:16}}/><span>{t("In review")}<strong><span data-ui-currency>৳</span>{pending.toLocaleString("en-US")}</strong></span></div><div><AppIcon name="circle-check" className={s.rewardPaidIcon} style={{fontSize:16}}/><span>{t("Paid out")}<strong><span data-ui-currency>৳</span>{paid.toLocaleString("en-US")}</strong></span></div></div>
         <p className={s.walletNote}>{t("Rewards become available after approval.")}</p>
       </section>
       <section className={s.invitation} data-name="Your link" data-node-id="179:270" data-home-reveal>

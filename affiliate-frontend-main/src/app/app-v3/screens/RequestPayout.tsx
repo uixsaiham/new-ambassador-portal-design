@@ -1,3 +1,4 @@
+import { ManualPayoutOption } from "../ManualPayout";
 import BackButton from "../BackButton";
 import AppIcon from "../../../components/AppIcon";
 import { FlowAmount, FlowText } from "../flow-runtime";
@@ -117,6 +118,7 @@ export default function RequestPayout() {
           </div>
           <span className="payout-method-radio" data-node-id="210:1095" data-name="Ellipse" aria-hidden="true"/>
         </div>
+        <ManualPayoutOption/>
         <a className="content-stretch cursor-pointer flex gap-[8px] items-center overflow-clip pt-[6px] relative shrink-0" data-node-id="210:1096" data-name="Add payout account">
           <div className="relative shrink-0 size-[16px]" data-node-id="210:1097" data-name="Icon/plus">
             <AppIcon name="plus" className="absolute block inset-0 max-w-none size-full" style={{width:"100%",height:"100%"}}/>

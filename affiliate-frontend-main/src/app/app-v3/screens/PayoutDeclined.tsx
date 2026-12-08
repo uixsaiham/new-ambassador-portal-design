@@ -1,3 +1,4 @@
+import { ManualPayoutSummary } from "../ManualPayout";
 import AppIcon from "../../../components/AppIcon";
 import { FlowText } from "../flow-runtime";
 /* Editable Figma screen. Interaction is supplied by the app-v3 flow shell. */
@@ -110,6 +111,7 @@ export default function RequestDeclined() {
           <p className="[word-break:break-word] font-normal leading-[17px] relative shrink-0 text-[12px] text-[color:var(--color-text-tertiary,#9895aa)] whitespace-nowrap" data-node-id="210:1505" data-ui-type="caption"><FlowText text="&#xA;            Reviewed by Farzana Akter, Finance&#xA;          "/></p>
         </div>
       </div>
+      <ManualPayoutSummary/>
       <div className="flex-[1_0_0] min-h-px relative w-[10px]" data-node-id="210:1506" data-name="Spacer"/>
       <div className="content-stretch cursor-pointer flex flex-col gap-[8px] items-start overflow-clip pb-[40px] px-[20px] relative shrink-0 w-full" data-node-id="210:1507" data-name="CTA">
         <a className="bg-[var(--color-bg-brand,#283270)] content-stretch flex gap-[8px] items-center justify-center overflow-clip px-[22px] py-[17px] relative rounded-[999px] shrink-0 w-full" data-node-id="210:1508" data-name="Button · Update bank account" data-ui-button="primary">

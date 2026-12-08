@@ -1,0 +1,747 @@
+@import "./mobile-tokens.css";
+
+/* Shared mobile presentation only. No route, validation, or state changes. */
+.mobile-ui{
+  --color-bg-page:var(--ui-page);--color-bg-surface:var(--ui-surface);--color-bg-subtle:var(--ui-subtle);--color-bg-muted:#E8E5E2;
+  --color-bg-brand:var(--ui-brand);--color-bg-accent:var(--ui-accent);
+  --color-text-accent:var(--ui-accent);
+  --color-text-primary:var(--ui-text);--color-text-secondary:var(--ui-secondary);--color-text-tertiary:var(--ui-muted);--color-text-inverse:#fff;
+  --color-border-default:var(--ui-border);--color-border-strong:#C9C6D4;--color-border-brand:#3E4A9C;
+  font-family:var(--ui-font);color:var(--ui-text);font-size:var(--ui-body-size);line-height:var(--ui-body-line);
+}
+.mobile-ui [data-mobile-canvas]{font-family:var(--ui-font)}
+.mobile-ui :is([data-ui-type="display"],[data-ui-type="h1"],[data-ui-type="h2"],[data-ui-type="h3"],[data-ui-type="body-lg"],[data-ui-type="body"],[data-ui-type="body-strong"]){white-space:normal;overflow-wrap:break-word}
+.mobile-ui [data-ui-type="amount"]{white-space:nowrap;font-variant-numeric:tabular-nums}
+.mobile-ui [data-ui-type="amount"]>span{font-size:inherit;line-height:inherit;font-weight:inherit;letter-spacing:inherit}
+.mobile-ui [data-ui-currency]{font-family:var(--font-bengali),"Noto Sans Bengali",sans-serif!important}
+.mobile-ui [data-ui-type="overline"]{text-transform:uppercase}
+.mobile-ui :lang(bn) [data-ui-type]{letter-spacing:0}
+
+/* Consistent action hierarchy, with accessible targets and a single primary tone. */
+.mobile-ui [data-ui-button]{min-height:48px;box-sizing:border-box;border-radius:var(--ui-radius-control);padding:12px 20px;font-family:var(--ui-font);font-size:var(--ui-button-size);line-height:var(--ui-button-line);font-weight:var(--ui-button-weight);letter-spacing:0;white-space:normal;text-align:center;cursor:pointer}
+.mobile-ui [data-ui-button] p{font:inherit;line-height:inherit;letter-spacing:inherit;color:inherit}
+.mobile-ui [data-ui-button="primary"]{background:var(--ui-accent)!important;background-image:none!important;color:#fff;border-color:var(--ui-accent);box-shadow:0 6px 18px -10px #EA6D2860}
+.mobile-ui [data-ui-button="primary"]:disabled{background:#C9C6D4!important;border-color:#C9C6D4;color:#fff;box-shadow:none;cursor:not-allowed}
+.mobile-ui [data-ui-button="secondary"]{background:#E6E8F4;color:var(--ui-brand);border-color:#C9CDE6;box-shadow:none}
+.mobile-ui [data-ui-button="text"]{min-height:44px;background:transparent;color:var(--ui-brand);border:0;box-shadow:none}
+.mobile-ui [data-ui-button] [data-name^="Icon/"]{width:20px;height:20px;flex-shrink:0}
+.mobile-ui [data-ui-button="primary"] [data-name^="Icon/"] img{filter:brightness(0) invert(1)}
+.mobile-ui :is([data-ui-button="secondary"],[data-ui-button="text"]) [data-name^="Icon/"] img{filter:brightness(0) saturate(100%) invert(18%) sepia(42%) saturate(1650%) hue-rotate(211deg) brightness(93%) contrast(95%)}
+.mobile-ui [data-name="Back"],.mobile-ui [data-name="Close"]{width:44px;height:44px;min-width:44px;min-height:44px;border-radius:50%}
+.mobile-ui [data-ui-button]:focus-visible,.mobile-ui button:focus-visible,.mobile-ui a:focus-visible{outline:2px solid var(--ui-accent);outline-offset:3px}
+
+/* Labels and controls keep the Figma field contract regardless of screen. */
+.mobile-ui [data-name^="Field · "]{gap:8px}
+.mobile-ui [data-name^="Field · "]>div:has([data-flow-input]){min-height:48px;height:48px;border-radius:12px;padding-inline:16px;overflow:visible}
+.mobile-ui [data-flow-input]{font-family:var(--ui-font)!important;font-size:var(--ui-body-size)!important;line-height:var(--ui-body-line)!important;font-weight:400!important;letter-spacing:0!important;min-width:0}
+.mobile-ui input[type="checkbox"]{width:20px;height:20px;flex-shrink:0;accent-color:var(--ui-accent)}
+.mobile-ui .flow-otp input{height:56px;border-radius:12px;font-family:var(--ui-font);font-size:24px;line-height:30px;font-weight:600}
+.mobile-ui [data-name="Consent"]{border-radius:16px;padding:16px;overflow:visible}
+.mobile-ui [data-name^="File · "],.mobile-ui [data-name^="Method · "],.mobile-ui [data-name="Receipt"],.mobile-ui [data-name="Statement"],.mobile-ui [data-name="Next unlock"]{border-radius:20px;padding:20px}
+.mobile-ui [data-name="Dropdown menu"]{border-radius:16px}
+.mobile-ui [data-name="Message"]{border-radius:16px;padding:16px}
+.mobile-ui :is(.flow-new-referrals,.flow-live-timeline){padding-inline:20px;font-family:var(--ui-font)}
+.mobile-ui .flow-new-referrals h2,.mobile-ui .flow-live-timeline h3{font-size:var(--ui-overline-size);line-height:var(--ui-overline-line);font-weight:600;letter-spacing:var(--ui-overline-tracking)}
+.mobile-ui .flow-referral-row{padding-block:16px;min-height:72px;font-size:14px;line-height:var(--ui-body-line)}
+.mobile-ui .flow-referral-row strong{font-size:14px;line-height:var(--ui-body-line);font-weight:600}
+.mobile-ui .flow-referral-row small{font-size:12px;line-height:var(--ui-caption-line);white-space:normal}
+.mobile-ui .flow-row-stage{font-size:12px;line-height:var(--ui-caption-line)}
+.mobile-ui .flow-live-timeline p{font-size:14px;line-height:var(--ui-body-line)}
+.mobile-ui .flow-live-timeline span{font-size:12px;line-height:var(--ui-caption-line)}
+
+/* Portal-aligned authentication uses the same mobile type and field sizes. */
+.mobile-ui [data-auth-mode]{padding-inline:20px;font-family:var(--ui-font)}
+.mobile-ui [data-auth-mode] h1{font-size:var(--ui-display-size);line-height:var(--ui-display-line);font-weight:var(--ui-display-weight);letter-spacing:var(--ui-display-tracking)}
+.mobile-ui [data-auth-mode] form>label,.mobile-ui [data-auth-mode] form>label>span:first-child{font-size:var(--ui-label-size);line-height:var(--ui-label-line);font-weight:500}
+.mobile-ui [data-auth-mode] form>label{margin-top:24px}
+.mobile-ui [data-auth-mode] form>label>input,.mobile-ui [data-auth-mode] form>label>select{min-height:48px;border-radius:12px;font-family:var(--ui-font);font-size:14px;line-height:var(--ui-body-line);padding:12px 16px;color:var(--ui-text)}
+.mobile-ui [data-auth-mode] form>label>span:has(>input){min-height:48px;border-radius:12px;box-sizing:border-box}
+.mobile-ui [data-auth-mode] form>label>span>input{font-size:14px;line-height:var(--ui-body-line);padding-block:12px}
+.mobile-ui [data-auth-mode] form>label svg{width:20px;height:20px}
+.mobile-ui [data-auth-mode] header>button{width:44px;height:44px}
+.mobile-ui [data-auth-mode] aside{padding:16px;border-radius:12px;font-size:var(--ui-caption-size);line-height:var(--ui-caption-line)}
+.mobile-ui [data-auth-mode]>button{min-height:48px;border-radius:12px;font-family:var(--ui-font);font-size:15px;line-height:var(--ui-button-line);font-weight:600}
+.mobile-ui [data-auth-mode] ol{margin-bottom:24px;font-size:13px;line-height:var(--ui-label-line)}
+.mobile-ui [data-auth-mode] ol li{font-size:13px;line-height:var(--ui-label-line)}
+.mobile-ui [data-auth-mode] ol b{width:24px;height:24px}
+.mobile-ui [data-auth-mode] form+p{font-size:14px;line-height:var(--ui-body-line);margin-top:24px}
+.mobile-ui [data-auth-mode]>div:last-child:has(a){font-size:12px;line-height:var(--ui-caption-line);flex-wrap:wrap}
+.mobile-ui [data-auth-mode] form>p{font-size:12px;line-height:var(--ui-caption-line)}
+.mobile-ui [data-auth-mode] form>label:has(>input[type=checkbox]){font-size:12px;line-height:var(--ui-caption-line)}
+
+/* Sheets, confirmations and runtime controls share the same visual language. */
+.mobile-ui [role="dialog"]{font-family:var(--ui-font);padding:24px;border-radius:28px;background:var(--ui-page);box-shadow:0 20px 60px #151A3D26}
+.mobile-ui [role="dialog"] h2{font-size:var(--ui-h2-size);line-height:var(--ui-h2-line);font-weight:600;letter-spacing:var(--ui-h2-tracking)}
+.mobile-ui [role="dialog"] p{font-size:14px;line-height:var(--ui-body-line);color:var(--ui-secondary)}
+.mobile-ui [role="dialog"] label{font-size:13px;line-height:var(--ui-label-line)}
+.mobile-ui [role="dialog"] input:not([type=checkbox]),.mobile-ui [role="dialog"] textarea{font-family:var(--ui-font);font-size:14px;line-height:var(--ui-body-line);min-height:48px;border-radius:12px;padding:12px 16px}
+.mobile-ui [role="dialog"] form>button[type="submit"]{font-size:15px;line-height:var(--ui-button-line);font-weight:600;min-height:48px;border-radius:12px;background:var(--ui-accent);color:white}
+.mobile-ui [role="dialog"] button:not([aria-label="Close dialog"]),.mobile-ui [role="dialog"] a{font-family:var(--ui-font);min-height:44px;font-size:14px;line-height:var(--ui-body-line);border-radius:12px}
+.mobile-ui [role="dialog"] small{font-size:12px;line-height:var(--ui-caption-line)}
+.mobile-ui nav[aria-label="App navigation"] button{font-family:var(--ui-font);font-size:12px;line-height:var(--ui-caption-line)}
+.mobile-ui nav[aria-label="App navigation"] button>span>img{width:22px;height:22px;object-fit:contain}
+.mobile-ui nav[aria-label="App navigation"] button:nth-child(3)>span>img{width:28px;height:28px}
+.mobile-ui nav[aria-label="App navigation"] button:nth-child(3)>span{background:var(--ui-accent);background-image:none}
+.mobile-ui [role="status"],.mobile-ui [role="alert"]{font-family:var(--ui-font);font-size:13px;line-height:var(--ui-label-line)}
+@media(prefers-reduced-motion:reduce){.mobile-ui [data-ui-button],.mobile-ui input,.mobile-ui select{transition:none}}
+
+.mobile-ui [data-ui-surface="card"]{border-radius:var(--ui-radius-card);padding:var(--ui-cardPadding)}
+.mobile-ui [data-name^="Campaign /"]{border-radius:20px}
+.mobile-ui [data-mobile-canvas]>[data-name]{height:auto;min-height:844px}
+.mobile-ui [data-mobile-canvas][data-has-tabs=true]>[data-name]{padding-bottom:112px}
+.mobile-ui [data-mobile-canvas]>[data-name]>[data-name="Header"]{min-height:56px;position:sticky;top:54px;z-index:20;background:var(--ui-page)}
+.mobile-ui [data-mobile-canvas]>[data-name]>:is([data-name="Form"],[data-name="Balance"],[data-name="Send to"],[data-name="Campaigns"],[data-name="Recent updates"]){padding-top:24px}
+.mobile-ui [data-mobile-canvas][data-ready=false] [data-name="Button · Submit referral"],.mobile-ui [data-mobile-canvas][data-budget=false] [data-name="Button · Submit for verification"]{background:#C9C6D4!important;border-color:#C9C6D4;box-shadow:none}
+
+.mobile-ui [data-auth-mode] header>button svg{width:20px;height:20px}
+.mobile-ui [data-auth-mode] form>label>span:has(>input)>span:first-child{font-size:14px;line-height:var(--ui-body-line)}
+
+/* Pill shape for the share sheet Copy action. */
+.mobile-ui [data-name="Button · Copy"]{border-radius:999px}
+
+.mobile-ui :is([data-ui-button],[data-name^="Button · "]){border-radius:999px!important}
+
+/* Shared action heights, including authentication and modal actions. */
+.mobile-ui [data-ui-button="primary"]{height:40px!important;min-height:40px!important;padding-block:0!important;display:flex;align-items:center;justify-content:center}
+.mobile-ui [data-ui-button="secondary"]{height:40px!important;min-height:40px!important;padding-block:0!important;display:flex;align-items:center;justify-content:center}
+.mobile-ui [data-auth-submit]{justify-content:center;gap:10px}
+.mobile-ui [data-auth-submit]>[data-brand-arrow]{position:relative;right:auto;top:auto;transform:none}
+
+/* Arrow sizing follows the action height; larger navigation icons stay 20px. */
+.mobile-ui [data-ui-button]{--button-arrow-size:16px}
+.mobile-ui [data-ui-button][data-button-size="56"]{height:56px!important;min-height:56px!important;--button-arrow-size:20px}
+.mobile-ui [data-ui-button] :is([data-name^="Icon/arrow-"],[data-name^="Icon/chevron-"],[data-brand-arrow],[data-brand-arrow-svg]){width:var(--button-arrow-size)!important;height:var(--button-arrow-size)!important}
+
+.mobile-ui [data-terms-link][data-ui-button]{justify-content:space-between;text-align:left;gap:12px}
+.mobile-ui [data-terms-link]>[data-brand-arrow-svg]{margin-inline-start:auto}
+
+/* Full-width primary actions use the larger size; compact actions retain 40px. */
+.mobile-ui [data-ui-button="primary"]:is([class~="w-full"],[data-auth-submit]){height:56px!important;min-height:56px!important;--button-arrow-size:20px}
+
+/* Field groups keep square outer corners so labels cannot be clipped. */
+.mobile-ui [data-name^="Select · "]{border-radius:0!important;overflow:visible}
+.mobile-ui [data-name^="Select · "]>div:has(select){border-radius:12px!important;min-height:48px;overflow:visible}
+
+/* Dropdowns share the rounded V chevron, independent of navigation arrows. */
+.mobile-ui select{appearance:none!important;background-image:url('/app/v3/dropdown-chevron.svg')!important;background-repeat:no-repeat!important;background-position:right 14px center!important;background-size:16px 16px!important;padding-right:40px!important}
+.mobile-ui :is([data-name="Icon/chevron-down"],[data-name="Icon/arrow-down"])::after{mask-image:url('/app/v3/dropdown-chevron.svg');transform:none}
+.mobile-ui div:has(>select)>:is([data-name="Icon/chevron-down"],[data-name="Icon/arrow-down"]){display:none}
+
+/* Shared dropdown inset: keep text at 16px and the chevron at 16px. */
+.mobile-ui{--ui-dropdown-inset:16px}
+.mobile-ui select{background-position:right var(--ui-dropdown-inset) center!important}
+.mobile-ui div:has(>select[data-flow-input]){padding-left:var(--ui-dropdown-inset)!important;padding-right:0!important;gap:0}
+.mobile-ui div:has(>select[data-flow-input])>select{padding-left:0!important;padding-right:44px!important;box-sizing:border-box}
+.mobile-ui div:has(>select[data-flow-input])>div{display:none}
+.mobile-ui [data-auth-mode] select{padding-left:var(--ui-dropdown-inset)!important;padding-right:44px!important}
+
+/* Apply the approved dropdown treatment to native and custom controls. */
+.mobile-ui select:not([data-flow-input]){padding-left:var(--ui-dropdown-inset)!important;padding-right:44px!important;box-sizing:border-box}
+.mobile-ui :is([data-name="Icon/chevron-down"],[data-name="Icon/arrow-down"]){width:16px!important;height:16px!important;flex:0 0 16px}
+.mobile-ui [class~="rotate-180"]:has(>[data-name="Icon/chevron-down"]){transform:none!important;rotate:0deg!important}
+.mobile-ui [data-name^="Select · "]>div{padding-inline:var(--ui-dropdown-inset)}
+.mobile-ui [data-name^="Select · "]>div:has(>select[data-flow-input]){padding-right:0!important}
+
+/* Verification checklist: readable copy, aligned fields and a natural footer. */
+.mobile-ui [data-flow-screen=VerificationChecklist] [data-node-id="207:918"]{font-size:14px!important;line-height:21px!important;font-weight:400!important;white-space:normal!important;overflow-wrap:anywhere}
+.mobile-ui [data-flow-screen=VerificationChecklist] [data-node-id="207:918"]>span{font-size:inherit!important;line-height:inherit!important}
+.mobile-ui [data-flow-screen=VerificationChecklist] [data-name=Title]{overflow:visible}
+.mobile-ui [data-flow-screen=VerificationChecklist] [data-name="Sticky CTA"]{position:relative;inset:auto;width:100%;margin-top:20px;overflow:visible}
+.mobile-ui [data-flow-screen=VerificationChecklist]>[data-name]{padding-bottom:24px!important;height:auto!important}
+.mobile-ui [data-flow-screen=VerificationChecklist] [data-node-id="207:1038"]{white-space:normal;text-align:center}
+.mobile-ui [data-flow-screen=VerificationChecklist] [data-node-id="207:1015"]{padding-left:0;flex-wrap:wrap}
+.mobile-ui [data-flow-screen=VerificationChecklist] :is([data-node-id="207:1016"],[data-node-id="207:1022"]){min-width:140px}
+.mobile-ui [data-flow-screen=VerificationChecklist] [data-name^="File · "]{padding:14px;border-radius:16px}
+.mobile-ui [data-flow-screen=VerificationChecklist] [data-name^="File · "] p{white-space:normal;overflow-wrap:anywhere}
+.mobile-ui [data-verification-done=false]{background:#faf8f6!important;border:1px solid #c9c6d4}
+.mobile-ui [data-verification-done=false] img{visibility:hidden}
+.mobile-ui [data-verification-done=true]{background:#15803d!important;border:0;color:#fff}
+.mobile-ui [data-verification-done=true] [data-name="Icon/check"] .app-icon{color:#fff!important}
+.mobile-ui [data-node-id="207:1011"][data-verification-done=true]::after{content:"✓";display:grid;place-items:center;color:white;height:100%;font-size:16px}
+.mobile-ui [data-ui-button="primary"][aria-disabled=true]{background:#c9c6d4!important;box-shadow:none;cursor:not-allowed}
+
+/* Full-width bottom actions share the primary action height in every flow. */
+.mobile-ui :is([data-name="CTA"],[data-name="Sticky CTA"],[data-name="Bottom"],[data-name="Footer"]) [data-ui-button]:not([data-ui-button="text"]){height:56px!important;min-height:56px!important;--button-arrow-size:20px}
+
+.mobile-ui [data-flow-screen=AddReferral] [data-node-id="182:841"] button{border:0;font:inherit;cursor:pointer}
+.mobile-ui [data-flow-screen=AddReferral] [data-node-id="182:841"] button[aria-pressed=true] p{color:var(--ui-text)}
+.mobile-ui [data-flow-screen=AddReferral] [data-node-id="182:841"] button[aria-pressed=false] p{color:var(--ui-secondary)}
+.mobile-ui [data-flow-screen=AddReferral] [data-name=Consent][data-checked=false]{opacity:1;background:#faf8f6!important;border:1px solid #c9c6d4}
+.mobile-ui [data-flow-screen=AddReferral] [data-name=Consent][data-checked=false] [data-node-id="182:851"]{background:transparent;border:1px solid #c9c6d4}
+.mobile-ui [data-flow-screen=AddReferral] [data-name=Consent][data-checked=false] img{visibility:hidden}
+
+/* Focus belongs to the whole field, never an inner rectangular outline. */
+.mobile-ui :is(input:not([type=checkbox]):not([type=radio]),select,textarea):focus{outline:none!important;border-color:var(--ui-brand);box-shadow:0 0 0 1px var(--ui-brand)}
+.mobile-ui div:has(>[data-flow-input]):focus-within{border-color:var(--ui-brand)!important;box-shadow:0 0 0 1px var(--ui-brand)}
+.mobile-ui div>[data-flow-input],.mobile-ui div>[data-flow-input]:is(:focus,:focus-visible){border:0!important;box-shadow:none!important;outline:0!important;outline-offset:0!important}
+.mobile-ui [data-auth-mode] :is(div,span):has(>input):focus-within{outline:none!important;border-color:var(--ui-brand);box-shadow:0 0 0 1px var(--ui-brand)}
+.mobile-ui [data-auth-mode] :is(div,span)>input:is(:focus,:focus-visible){border:0!important;box-shadow:none!important;outline:0!important}
+.mobile-ui [data-name^="Select · "]:focus-visible{outline:none!important}
+
+/* A single quiet focus border, without a second outline or layout shift. */
+.mobile-ui div:has(>[data-flow-input]):focus-within,
+.mobile-ui [data-auth-mode] :is(div,span):has(>input):focus-within{border-color:#9A9FBC!important;box-shadow:none!important;outline:none!important}
+.mobile-ui :is(input:not([type=checkbox]):not([type=radio]),select,textarea):focus{border-color:#9A9FBC;box-shadow:none!important;outline:none!important}
+.mobile-ui div:has(>[data-flow-input]){border-width:1px!important}
+
+/* Campaign sharing: full backdrop and readable campaign context. */
+.mobile-ui [data-flow-screen=ShareSheet] [data-name=Dim]{border-radius:0!important;inset:0;width:100%;height:100%}
+.mobile-ui [data-flow-screen=ShareSheet] [data-node-id="179:779"]{inset:0;width:100%;height:100%}
+.mobile-ui .share-details-background{padding-top:0}
+.mobile-ui .share-details-background .opportunity-cta{display:none}
+.mobile-ui [data-flow-screen=ShareSheet] [data-name=Sheet]{top:auto;bottom:0;width:100%;max-height:calc(100% - 70px);overflow-y:auto;overscroll-behavior:contain;padding-bottom:44px}
+.mobile-ui [data-flow-screen=ShareSheet] [data-node-id="179:802"]{align-items:flex-start;gap:12px;overflow:visible}
+.mobile-ui [data-flow-screen=ShareSheet] [data-node-id="179:803"]{min-width:0;white-space:normal;overflow:visible}
+.mobile-ui [data-flow-screen=ShareSheet] [data-node-id="179:805"]{width:100%;white-space:normal;overflow-wrap:anywhere;flex-shrink:1}
+.mobile-ui [data-flow-screen=ShareSheet] [data-name=Close]{flex-shrink:0}
+
+/* Editable share message with a visible character budget. */
+.mobile-ui [data-flow-screen=ShareSheet] [data-name=Message]{padding:0;overflow:visible;border:0;background:transparent}
+.mobile-ui .campaign-message-editor{width:100%;padding:16px;border:1px solid var(--ui-brand,#283270);border-radius:16px;background:var(--ui-surface,#fff);box-sizing:border-box}
+.mobile-ui .campaign-message-editor:focus-within{outline:2px solid #c9cde6;outline-offset:2px}
+.mobile-ui .campaign-message-editor textarea{display:block;box-sizing:border-box;width:100%;min-height:144px;padding:0;border:0;outline:0;resize:none;background:transparent;color:var(--ui-text,#1a1832);font:inherit;font-size:14px;line-height:22px}
+.mobile-ui .campaign-message-footer{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:12px;color:var(--color-text-tertiary,#9895aa);font-size:12px;line-height:18px}
+.mobile-ui .campaign-message-footer label{display:flex;align-items:center;cursor:text;color:var(--color-text-secondary,#6b6882)}
+
+.mobile-ui [data-flow-screen=ShareSheet] [data-name=Language]{display:none}
+
+/* News, events and private ambassador incentives. */
+.mobile-ui .opportunity-detail{background:var(--ui-page,#faf8f6);min-height:100%;width:100%;padding-bottom:110px;color:var(--ui-text,#1a1832)}
+.mobile-ui .opportunity-hero{height:290px;position:relative;flex-shrink:0}
+.mobile-ui .opportunity-hero>img{height:100%;width:100%;object-fit:cover}
+.mobile-ui .opportunity-nav{position:absolute;inset:66px 20px auto;display:flex;justify-content:space-between}
+.mobile-ui .opportunity-nav button{width:44px;height:44px;background:white;border:1px solid #e5e2eb;color:#283270;font-size:22px}
+.mobile-ui .opportunity-badge{position:absolute;left:20px;bottom:20px;border-radius:999px;background:white;color:#283270;padding:7px 12px;font-size:12px}
+.mobile-ui .opportunity-body{padding:24px 20px;display:flex;flex-direction:column;gap:24px}
+.mobile-ui .opportunity-tabs{display:flex;background:#e8e5e2;border-radius:999px;padding:4px;gap:4px}
+.mobile-ui .opportunity-tabs button{flex:1;min-height:40px;font-size:13px;font-weight:600;color:#6b6882;background:transparent;border:0}
+.mobile-ui .opportunity-tabs button[aria-pressed=true]{background:#283270;color:white}
+.mobile-ui .opportunity-eyebrow{font-size:11px;line-height:16px;letter-spacing:.6px;font-weight:600;color:#6b6882}
+.mobile-ui .opportunity-body h1{font-size:26px;line-height:32px;letter-spacing:-.65px;font-weight:800;margin:8px 0 12px}
+.mobile-ui .opportunity-body h2{font-size:18px;line-height:26px;font-weight:700;margin:8px 0 12px}
+.mobile-ui .opportunity-body p,.mobile-ui .opportunity-body li,.mobile-ui .opportunity-body blockquote{font-size:14px;line-height:22px}
+.mobile-ui .opportunity-body header>p:last-child{color:#6b6882}
+.mobile-ui .opportunity-facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;padding-bottom:24px;border-bottom:1px solid #e5e2eb}
+.mobile-ui .opportunity-facts dt{font-size:12px;color:#9895aa;margin-bottom:4px}
+.mobile-ui .opportunity-facts dd{font-size:13px;line-height:20px;font-weight:600;overflow-wrap:anywhere}
+.mobile-ui .opportunity-section ul{list-style:none;padding:0;display:flex;flex-direction:column;gap:12px}
+.mobile-ui .opportunity-section li{display:flex;gap:10px}
+.mobile-ui .opportunity-section li>span{color:#283270}
+.mobile-ui .ambassador-reward{padding:20px;border:1px solid #d9dcec;border-radius:20px;background:#f0f1f8}
+.mobile-ui .ambassador-reward .opportunity-eyebrow{display:flex;justify-content:space-between;align-items:center;color:#283270}
+.mobile-ui .ambassador-reward .opportunity-eyebrow>span{background:white;padding:4px 8px;border-radius:999px;font-size:10px}
+.mobile-ui .reward-total{margin:20px 0;display:flex;flex-direction:column;gap:4px}
+.mobile-ui .reward-total strong{font-size:30px;font-weight:800;color:#283270}
+.mobile-ui .reward-total span,.mobile-ui .reward-progress-label,.mobile-ui .reward-milestones{font-size:12px;line-height:20px}
+.mobile-ui .reward-progress-label,.mobile-ui .reward-milestones{display:flex;justify-content:space-between;gap:12px}
+.mobile-ui .reward-progress-label{flex-wrap:wrap}
+.mobile-ui .ambassador-reward progress{display:block;width:100%;height:8px;margin:10px 0;accent-color:#283270;border:0;border-radius:999px;overflow:hidden}
+.mobile-ui .reward-milestones{margin-top:16px}
+.mobile-ui .reward-milestones b{font-size:17px;color:#283270}
+.mobile-ui .reward-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:20px 0;padding:16px 0;border-block:1px solid #d9dcec}
+.mobile-ui .reward-stats span{font-size:11px;line-height:17px;display:flex;flex-direction:column;gap:4px}
+.mobile-ui .reward-stats b{font-size:20px}
+.mobile-ui .ambassador-reward .reward-note{font-size:12px;line-height:19px;color:#6b6882;margin-top:12px}
+.mobile-ui .opportunity-section blockquote{border-left:3px solid #f46b22;padding-left:14px;margin:12px 0}
+.mobile-ui .opportunity-copy{background:transparent;color:#283270;border:0;padding:8px 0;font-size:13px;font-weight:600}
+.mobile-ui .opportunity-cta{position:sticky;bottom:0;display:flex;flex-direction:column;gap:10px;padding:16px 20px 32px;background:#faf8f6;border-top:1px solid #e5e2eb;margin-bottom:-110px}
+.mobile-ui .opportunity-cta>span{font-size:12px;color:#6b6882;text-align:center}
+
+.mobile-ui .opportunity-list-tabs{width:100%;padding:16px 20px 24px}
+.mobile-ui [data-content-kind]:not([data-content-kind=campaign])>[data-name=Sub],.mobile-ui [data-content-kind]:not([data-content-kind=campaign])>[data-name=Filters],.mobile-ui [data-content-kind]:not([data-content-kind=campaign])>[data-name="Closing soon"],.mobile-ui [data-content-kind]:not([data-content-kind=campaign])>[data-name="More"]{display:none}
+.mobile-ui .opportunity-list{width:100%;padding:0 20px 24px}
+.mobile-ui .opportunity-list>p{font-size:14px;line-height:22px;color:#6b6882;margin-bottom:20px}
+.mobile-ui button.opportunity-list-card{width:100%;text-align:left;background:white;border:1px solid #e5e2eb;border-radius:20px!important;padding:20px;color:#1a1832}
+.mobile-ui .opportunity-list-card h2{font-size:20px;line-height:28px;font-weight:700;margin:8px 0}
+.mobile-ui .opportunity-list-card p{font-size:13px;line-height:21px;color:#6b6882}
+.mobile-ui .opportunity-list-reward{display:flex;flex-direction:column;gap:6px;background:#f0f1f8;border-radius:12px;padding:14px;margin-top:16px;font-size:12px;line-height:19px;color:#283270}
+.mobile-ui .opportunity-list-link{display:block;margin-top:20px;font-size:13px;font-weight:600;color:#283270}
+
+.mobile-ui article.opportunity-list-card{padding:20px;margin-bottom:20px;border:1px solid #e5e2eb;border-radius:20px;background:#fff}
+.mobile-ui .event-list-image{width:100%;height:auto;max-height:200px;object-fit:contain;margin-bottom:16px;border-radius:12px;background:#f0f1f8}
+.mobile-ui .opportunity-detail:has(.event-sessions) .opportunity-hero>img{object-fit:contain;background:#e8e5e2}
+.mobile-ui .event-sessions>div:not(.event-destinations){padding:16px;margin-bottom:12px;border:1px solid #e5e2eb;border-radius:16px;background:white}
+.mobile-ui .event-sessions h3{font-size:14px;font-weight:700;margin-bottom:8px}
+.mobile-ui .event-sessions p{margin:6px 0;color:#6b6882}
+.mobile-ui .event-destinations{display:flex;flex-wrap:wrap;gap:8px}
+.mobile-ui .event-destinations span{padding:6px 10px;border-radius:999px;background:#e6e8f4;color:#283270;font-size:12px}
+.mobile-ui .event-sessions a{font-size:13px;color:#283270;text-decoration:underline}
+.mobile-ui .opportunity-detail:has(.event-sessions) .opportunity-facts{grid-template-columns:1fr}
+
+.mobile-ui .event-details-button{height:48px!important;min-height:48px!important;width:100%;max-width:100%;margin:20px 0 0;gap:8px;border:1px solid var(--ui-accent,#f46b22);text-align:center}
+
+.mobile-ui .events-news-page{padding-top:70px;background:var(--ui-page);min-height:100%;width:100%}
+.mobile-ui .events-news-header{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:0 20px 24px}
+.mobile-ui .events-news-header h1{font-size:28px;line-height:36px;font-weight:800;letter-spacing:-.7px}
+.mobile-ui .events-news-header button{display:grid;place-items:center;width:44px;height:44px;flex-shrink:0;background:transparent;border:1px solid #e5e2eb;color:#283270}
+
+.mobile-ui .events-news-filters{display:flex;gap:8px;width:100%;padding:0 20px 20px;overflow-x:auto;scrollbar-width:none}
+.mobile-ui .events-news-filters button{border-radius:999px;flex:1;flex-shrink:0;min-height:40px;min-width:fit-content;padding:8px 14px;border:1px solid #e5e2eb;background:transparent;color:#6b6882;font-size:13px;line-height:20px;font-weight:600;white-space:nowrap}
+.mobile-ui .events-news-filters button[aria-pressed=true]{background:#283270;border-color:#283270;color:white}
+.mobile-ui .events-news-empty{padding:28px 20px;text-align:center;border:1px solid #e5e2eb;border-radius:20px;background:white}
+.mobile-ui .events-news-empty>.app-icon{font-size:28px;color:#283270;margin-bottom:12px}
+.mobile-ui .events-news-empty h2{font-size:18px;line-height:26px;font-weight:700;margin-bottom:8px}
+.mobile-ui .events-news-empty p{font-size:14px;line-height:22px;color:#6b6882;margin-bottom:20px}
+.mobile-ui .events-news-empty button{margin-inline:auto}
+
+/* Share destinations: equal columns and legible Hugeicons on brand circles. */
+.mobile-ui [data-flow-screen=ShareSheet] [data-name=Channels]{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;overflow:visible}
+.mobile-ui [data-flow-screen=ShareSheet] [data-name^="Channel · "]{width:100%;min-width:0;overflow:visible;align-items:center}
+.mobile-ui [data-flow-screen=ShareSheet] [data-name=Channels] [data-name^="Icon/"]{width:24px;height:24px;color:var(--ui-text,#1a1832)}
+.mobile-ui [data-flow-screen=ShareSheet] [data-name=Channels] .app-icon{font-size:24px;line-height:1;vertical-align:0}
+.mobile-ui [data-flow-screen=ShareSheet] [data-name=Channels] .app-icon svg{display:block;width:24px;height:24px}
+.mobile-ui [data-flow-screen=ShareSheet] [data-name="Channel · WhatsApp"] [data-name^="Icon/"],.mobile-ui [data-flow-screen=ShareSheet] [data-name="Channel · Messenger"] [data-name^="Icon/"]{color:#fff}
+
+.mobile-ui .opportunity-cta [data-ui-button="primary"]{width:100%;height:48px!important;min-height:48px!important;display:flex;align-items:center;justify-content:center;gap:8px;padding:0 20px}
+.mobile-ui .opportunity-cta [data-ui-button="primary"] .app-icon{font-size:20px;line-height:1;vertical-align:0}
+.mobile-ui .opportunity-cta [data-ui-button="primary"] .app-icon svg{display:block;width:20px;height:20px}
+
+/* One copy control treatment, with transient success feedback. */
+.mobile-ui .copy-feedback{display:inline-flex;align-items:center;justify-content:center;gap:8px;white-space:nowrap;color:inherit;line-height:20px}
+.mobile-ui .copy-feedback .app-icon{width:20px;height:20px;font-size:20px;line-height:1;vertical-align:0;flex-shrink:0}
+.mobile-ui .copy-feedback .app-icon svg{display:block;width:20px;height:20px}
+.mobile-ui :is(.copy-action,[data-copy-action=true]){display:flex;align-items:center;justify-content:center;gap:8px;height:48px!important;min-height:48px!important;padding:0 16px!important;flex-shrink:0}
+.mobile-ui .opportunity-copy.copy-action{margin-top:16px;border:1px solid #c9cde6}
+
+/* New referrals: readable card content without the global pill-button radius. */
+.mobile-ui .flow-new-referrals{padding:24px 20px 0}
+.mobile-ui .flow-new-referrals h2{margin-bottom:12px}
+.mobile-ui .flow-referral-row{display:grid;grid-template-columns:40px minmax(0,1fr) 20px;align-items:start;gap:12px;width:100%;padding:16px;margin:0 0 12px;background:#fff;border:1px solid var(--ui-border,#e5e2eb);border-radius:16px!important;text-align:left}
+.mobile-ui .flow-referral-avatar{width:40px;height:40px;margin-top:2px}
+.mobile-ui .flow-referral-content{min-width:0}
+.mobile-ui .flow-referral-row strong{font-size:14px;line-height:20px;font-weight:600;overflow-wrap:anywhere}
+.mobile-ui .flow-referral-row small{font-size:12px;line-height:18px;white-space:normal;overflow:visible;text-overflow:clip;overflow-wrap:anywhere;color:var(--ui-secondary,#6b6882)}
+.mobile-ui .flow-referral-course{margin-top:3px}
+.mobile-ui .flow-referral-meta{display:flex;align-items:center;flex-wrap:wrap;gap:6px 8px;margin-top:10px}
+.mobile-ui .flow-referral-status{padding:3px 8px;border-radius:999px;background:#e6e8f4;color:#283270;font-size:11px;line-height:16px;font-weight:600}
+.mobile-ui .flow-mini-progress{width:100%;max-width:160px;margin-top:12px;gap:4px}
+.mobile-ui .flow-mini-progress i{height:4px}
+.mobile-ui .flow-referral-arrow{font-size:20px;color:#283270;margin-top:10px}
+
+/* Single-step introduction form, adapted to the mobile canvas. */
+.mobile-ui .refer-form-screen{padding-top:54px;padding-bottom:36px;background:#fff;min-height:100%;width:100%}
+.mobile-ui .refer-form-header{position:relative;display:flex;align-items:flex-start;gap:14px;padding:24px 44px 24px 20px;background:linear-gradient(115deg,#f7f5fb,#fffaf5);border-bottom:1px solid #e5e2eb}
+.mobile-ui .refer-form-symbol{display:grid;place-items:center;flex-shrink:0;width:44px;height:44px;border:1px solid #ded9ef;border-radius:10px;background:#fff;color:#747ab6;font-size:23px}
+.mobile-ui .refer-form-header h1{font-size:24px;line-height:30px;font-weight:800;letter-spacing:-.7px;color:#2b2b43}
+.mobile-ui .refer-form-header p{margin-top:6px;font-size:13px;line-height:20px;color:#93899f}
+.mobile-ui .refer-form-close{position:absolute;right:10px;top:18px;display:grid;place-items:center;width:32px;height:32px;border:0;background:transparent;color:#a499b0;font-size:18px}
+.mobile-ui .refer-form{display:grid;grid-template-columns:minmax(0,1fr);gap:20px;padding:24px 20px 32px}
+.mobile-ui .refer-form-field{display:block;min-width:0;color:#777087;font-size:13px;line-height:20px;font-weight:600}
+.mobile-ui .refer-required{color:#f46b22}
+.mobile-ui .refer-form-field input,.mobile-ui .refer-form-field select{display:block;width:100%;height:48px;box-sizing:border-box;margin-top:8px;padding:0 14px;border:1px solid #ded9ed;border-radius:10px;background:white;color:#2b2b43;font-family:inherit;font-size:14px;font-weight:400;outline:none}
+.mobile-ui .refer-form-field input::placeholder{color:#a69bb5;opacity:1}
+.mobile-ui .refer-form-field input:focus,.mobile-ui .refer-form-field select:focus{border-color:#747ab6;box-shadow:0 0 0 3px #747ab61a}
+.mobile-ui .refer-counsellor-select{display:block;position:relative}
+.mobile-ui .refer-counsellor-select select{appearance:none;padding-right:40px}
+.mobile-ui .refer-counsellor-select>.app-icon{position:absolute;right:14px;top:16px;color:#93899f;pointer-events:none}
+.mobile-ui .refer-form-consent{display:flex;align-items:flex-start;gap:12px;padding:16px;border:1px solid #eeebf4;border-radius:12px;background:#faf9fc;font-size:12px;line-height:21px;color:#93899f}
+.mobile-ui .refer-form-consent input{appearance:auto;width:18px;height:18px;flex-shrink:0;margin-top:2px;accent-color:#283270;cursor:pointer}
+.mobile-ui .refer-form-consent a{color:#5964a6;font-weight:600;text-decoration:none}
+.mobile-ui .refer-form-consent a:hover{text-decoration:underline}
+.mobile-ui .refer-form-footer{border-top:1px solid #eeebf4;padding-top:20px}
+.mobile-ui .refer-form-footer>p{display:flex;align-items:center;gap:8px;margin-bottom:16px;color:#a398b0;font-size:11px;line-height:18px}
+.mobile-ui .refer-form-footer>div{display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px}
+.mobile-ui .refer-form-footer [data-ui-button]{height:48px!important;min-height:48px!important;display:flex;align-items:center;justify-content:center;gap:10px;padding-inline:16px}
+.mobile-ui .refer-form-footer [data-ui-button] .app-icon{font-size:18px}
+
+.mobile-ui .referral-documents-action{width:100%;padding:20px}.mobile-ui .referral-documents-action button{width:100%;display:flex;align-items:center;justify-content:center;gap:8px;height:48px!important;min-height:48px!important}
+
+.mobile-ui .refer-form-footer [data-ui-button="secondary"]{background:#fff;border:1px solid #ded9ed;color:#93899f}
+
+.mobile-ui .refer-counsellor-select{margin-top:8px}
+.mobile-ui .refer-counsellor-select select{margin-top:0;background-image:none!important}
+.mobile-ui .refer-counsellor-select>.app-icon{top:50%;right:16px;transform:translateY(-50%);width:18px;height:18px;font-size:18px;line-height:1}
+.mobile-ui .refer-counsellor-select>.app-icon svg{display:block;width:18px;height:18px}
+
+.mobile-ui .refer-phone-control{display:flex;align-items:center;gap:12px;height:48px;margin-top:8px;padding:0 14px;border:1px solid #ded9ed;border-radius:12px;background:#fff}
+.mobile-ui .refer-phone-prefix{flex-shrink:0;padding-right:12px;border-right:1px solid #e5e2eb;color:#2b2b43;font-size:14px;line-height:22px;font-weight:500}
+.mobile-ui .refer-phone-control input{flex:1;min-width:0;width:100%;height:100%;margin:0;padding:0;border:0;border-radius:0;background:transparent;box-shadow:none!important}
+.mobile-ui .refer-phone-control:focus-within{border-color:#747ab6;box-shadow:0 0 0 3px #747ab61a}
+
+/* Referral details use a single responsive column with independent identity and actions. */
+.mobile-ui .referral-detail-page{width:100%;min-height:100%;padding:54px 0 40px;background:var(--ui-page)}
+.mobile-ui .referral-detail-header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 20px;background:var(--ui-page);z-index:20}
+.mobile-ui .referral-detail-header h1{font-size:16px;line-height:24px;font-weight:700;text-align:center}
+.mobile-ui .referral-detail-header button{display:grid;place-items:center;width:44px;height:44px;flex-shrink:0;border:1px solid var(--ui-border);background:transparent;color:var(--ui-brand);font-size:20px}
+.mobile-ui .referral-detail-body{display:flex;flex-direction:column;gap:24px;padding:20px 20px 24px}
+.mobile-ui .referral-identity{padding:20px;border:1px solid var(--ui-border);border-radius:20px;background:white}
+.mobile-ui .referral-identity-main{display:flex;align-items:center;gap:14px}
+.mobile-ui .referral-detail-avatar{display:grid;place-items:center;width:52px;height:52px;flex-shrink:0;border-radius:50%;background:#fff0e5;color:#f46b22;font-size:18px;font-weight:700}
+.mobile-ui .referral-identity-main>div{min-width:0}
+.mobile-ui .referral-identity h2{font-size:22px;line-height:29px;letter-spacing:-.5px;font-weight:800;overflow-wrap:anywhere}
+.mobile-ui .referral-identity p{font-size:13px;line-height:20px;color:var(--ui-secondary);margin-top:4px;overflow-wrap:anywhere}
+.mobile-ui .referral-identity-meta{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:18px}
+.mobile-ui .referral-detail-status{padding:4px 10px;border-radius:999px;background:#e6e8f4;color:#283270;font-size:12px;line-height:18px;font-weight:600}
+.mobile-ui .referral-identity-meta>span:last-child{display:flex;align-items:center;gap:6px;color:var(--ui-secondary);font-size:11px;line-height:18px}
+.mobile-ui .referral-detail-section>h2,.mobile-ui .referral-rewards-heading h2{font-size:16px;line-height:24px;font-weight:700;margin:0 0 16px}
+.mobile-ui .referral-stage-tracker{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0;list-style:none;padding:0;margin:0}
+.mobile-ui .referral-stage-tracker li{position:relative;display:flex;flex-direction:column;align-items:center;gap:10px;font-size:11px;line-height:16px;color:#9895aa;text-align:center;min-width:0}
+.mobile-ui .referral-stage-tracker li:not(:last-child)::after{content:"";position:absolute;top:10px;left:calc(50% + 10px);width:calc(100% - 20px);height:2px;background:#e5e2eb}
+.mobile-ui .referral-stage-tracker li.complete::after{background:#283270}
+.mobile-ui .referral-stage-dot{position:relative;z-index:1;display:grid;place-items:center;width:22px;height:22px;border:1.5px solid #d5d1df;border-radius:50%;background:var(--ui-page)}
+.mobile-ui .referral-stage-dot .app-icon{font-size:12px;line-height:1}
+.mobile-ui .referral-stage-tracker li.complete{color:#283270}
+.mobile-ui .referral-stage-tracker li.complete .referral-stage-dot{background:#283270;border-color:#283270;color:#fff}
+.mobile-ui .referral-stage-tracker li.current{color:#d95715;font-weight:700}
+.mobile-ui .referral-stage-tracker li.current .referral-stage-dot{background:#f46b22;border-color:#f46b22;box-shadow:0 0 0 4px #f46b2220}
+.mobile-ui .referral-stage-dot>span{width:6px;height:6px;border-radius:50%;background:#fff}
+.mobile-ui .referral-next-step{padding:20px;border-radius:20px;border:1px solid #e5e2eb;background:#fff}
+.mobile-ui .referral-next-step.needs-action{background:#fff6ef;border-color:#f6ddcc}
+.mobile-ui .referral-next-step-heading{display:flex;align-items:center;gap:8px;font-size:11px;line-height:18px;letter-spacing:.6px;font-weight:600;color:#d95715}
+.mobile-ui .referral-next-step-heading .app-icon{font-size:18px}
+.mobile-ui .referral-next-step h2{font-size:20px;line-height:28px;font-weight:700;letter-spacing:-.3px;margin:10px 0;overflow-wrap:anywhere}
+.mobile-ui .referral-next-step p{font-size:13px;line-height:21px;color:var(--ui-secondary)}
+.mobile-ui .referral-detail-actions{display:flex;flex-direction:column;gap:12px;margin-top:20px}
+.mobile-ui .referral-detail-actions [data-ui-button]{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;height:auto!important;min-height:48px!important;padding:12px 16px!important;font-size:13px;line-height:20px}
+.mobile-ui .referral-detail-actions .app-icon{font-size:20px}
+.mobile-ui .referral-activity{list-style:none;margin:0;padding:0}
+.mobile-ui .referral-activity li{display:flex;gap:14px;position:relative;padding-bottom:22px}
+.mobile-ui .referral-activity li:last-child{padding-bottom:0}
+.mobile-ui .referral-activity li:not(:last-child)::before{content:"";position:absolute;left:4px;top:14px;bottom:0;width:1px;background:#ded9e8}
+.mobile-ui .referral-activity li>span{position:relative;z-index:1;flex-shrink:0;width:9px;height:9px;border-radius:50%;background:#283270;margin-top:6px}
+.mobile-ui .referral-activity h3,.mobile-ui .referral-reward-line h3{font-size:14px;line-height:21px;font-weight:600}
+.mobile-ui .referral-activity p,.mobile-ui .referral-reward-line p{font-size:12px;line-height:19px;color:var(--ui-secondary);margin-top:3px}
+.mobile-ui .referral-activity small{font-size:11px;color:var(--ui-muted)}
+.mobile-ui .referral-reward-card{padding:20px;border:1px solid var(--ui-border);border-radius:20px;background:#fff}
+.mobile-ui .referral-rewards-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:4px}
+.mobile-ui .referral-rewards-heading h2{margin:0}
+.mobile-ui .referral-rewards-heading>span{font-size:10px;color:#6b6882;line-height:16px;background:#f0f1f8;padding:4px 8px;border-radius:999px}
+.mobile-ui .referral-reward-line{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 0;border-bottom:1px solid #eeebf4}
+.mobile-ui .referral-reward-line>div{min-width:0}
+.mobile-ui .referral-reward-line>strong{font-size:16px;line-height:24px;white-space:nowrap}
+.mobile-ui .referral-reward-earned{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-top:16px}
+.mobile-ui .referral-reward-earned>span{font-size:12px;line-height:19px;color:var(--ui-secondary)}
+.mobile-ui .referral-reward-earned>strong{font-size:22px;line-height:30px;font-weight:800;color:#f46b22;white-space:nowrap}
+.mobile-ui .referral-detail-privacy{display:flex;align-items:flex-start;gap:8px;font-size:11px;line-height:18px;color:var(--ui-muted)}
+.mobile-ui .referral-detail-privacy .app-icon{font-size:15px;margin-top:2px}
+
+/* Every mobile header back action uses the Referral details reference. */
+.mobile-ui button.mobile-back-button{display:inline-flex!important;align-items:center;justify-content:center;width:44px!important;height:44px!important;min-width:44px!important;min-height:44px!important;flex:0 0 44px;padding:0!important;margin:0;border:1px solid #e5e2eb!important;border-radius:50%!important;background:#faf8f6!important;background-image:none!important;color:#283270!important;box-shadow:none!important;overflow:visible;cursor:pointer}
+.mobile-ui button.mobile-back-button .app-icon{display:inline-flex;width:20px;height:20px;font-size:20px;line-height:1;vertical-align:0;margin:0}
+.mobile-ui button.mobile-back-button svg{display:block;width:20px!important;height:20px!important;flex-shrink:0}
+.mobile-ui button.mobile-back-button:focus-visible{outline:2px solid #ea6d28;outline-offset:3px}
+
+/* Controls remain readable and operable with a keyboard and enlarged text. */
+.mobile-ui [data-ui-button]:is([data-ui-button="primary"],[data-ui-button="secondary"]){height:auto!important;min-height:48px!important;padding-block:12px!important}
+.mobile-ui [data-ui-button="primary"]:is([class~="w-full"],[data-auth-submit]),
+.mobile-ui :is([data-name="CTA"],[data-name="Sticky CTA"],[data-name="Bottom"],[data-name="Footer"]) [data-ui-button]:not([data-ui-button="text"]){height:auto!important;min-height:56px!important}
+.mobile-ui :is(input,select,textarea):focus-visible{outline:2px solid var(--ui-brand)!important;outline-offset:3px!important}
+.mobile-ui div>[data-flow-input]:focus-visible,
+.mobile-ui [data-auth-mode] :is(div,span)>input:focus-visible{outline:2px solid var(--ui-brand)!important;outline-offset:3px!important}
+.mobile-ui [data-auth-mode] ol li{min-width:0;gap:6px}
+.mobile-ui [data-auth-mode] ol li b{flex-shrink:0}
+.mobile-ui [data-auth-mode] ol li i{margin-right:6px}
+.mobile-ui [data-auth-mode] input::placeholder{color:#77718a}
+.mobile-ui [data-auth-mode] form>label{color:var(--ui-secondary)}
+.mobile-ui [data-auth-mode] form>label>input,
+.mobile-ui [data-auth-mode] form>label>select,
+.mobile-ui [data-auth-mode] form>label>span>input{font-size:16px!important}
+.mobile-ui [data-auth-mode] form>label>span:has(>input)>button{min-width:44px;min-height:44px;flex-shrink:0}
+@media(prefers-reduced-motion:reduce){.mobile-ui *,.mobile-ui *::before,.mobile-ui *::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+/* System-wide mobile button shape: pills for actions, circles for square icon controls. */
+.mobile-ui :is(button,[role="button"],[data-ui-button],[data-name^="Button · "]){border-radius:999px!important}
+.mobile-ui input:is([type="button"],[type="submit"],[type="reset"]){border-radius:999px!important}
+
+/* Content containers keep 16px corners even when the whole row is clickable. */
+.mobile-ui [data-mobile-canvas] :is(.flow-referral-row,[data-referral-row],.opportunity-list-card,.events-news-empty,[data-ui-surface="card"],[data-name^="File · "],[data-name^="Method · "],[data-name^="Notif · "],[data-name^="Campaign /"],[data-name="Receipt"],[data-name="Statement"],[data-name="Next unlock"],.ambassador-reward,.referral-identity,.referral-next-step,.referral-reward-card){border-radius:16px!important}
+
+/* Filter chips stay on one swipeable row without shrinking or clipping options. */
+.mobile-ui :is([data-name="Filters"],.events-news-filters,.opportunity-tabs){display:flex;flex-wrap:nowrap;max-width:100%;min-width:0;overflow-x:auto!important;overflow-y:hidden!important;overscroll-behavior-x:contain;scrollbar-width:none;scroll-padding-inline:20px;-webkit-overflow-scrolling:touch}
+.mobile-ui :is([data-name="Filters"],.events-news-filters,.opportunity-tabs)::-webkit-scrollbar{display:none}
+.mobile-ui :is([data-name="Filters"],.events-news-filters,.opportunity-tabs)>*{flex:0 0 auto!important;white-space:nowrap}
+
+/* Reminder sharing uses a short label and a stable trailing arrow. */
+.mobile-ui [role="dialog"] button[data-whatsapp-action]{display:flex;align-items:center;justify-content:center;gap:12px;min-height:56px!important;padding:12px 20px!important;text-align:center}
+.mobile-ui [data-whatsapp-action]>span{white-space:nowrap}
+.mobile-ui [data-whatsapp-action]>svg{flex-shrink:0}
+
+/* Reminder actions use the requested 48px control height. */
+.mobile-ui [role="dialog"] button:is([data-button-size="48"],[data-whatsapp-action]){height:48px!important;min-height:48px!important;padding-block:0!important;--button-arrow-size:16px}
+
+/* Compact list content wraps naturally instead of clipping beside trailing actions. */
+.mobile-ui :is([data-name^="Row /"],[data-name^="Notif · "]){min-width:0;overflow:visible;align-items:flex-start;gap:12px}
+.mobile-ui :is([data-name^="Row /"],[data-name^="Notif · "])>div:nth-child(2){min-width:0;flex:1 1 0%;overflow:visible}
+.mobile-ui :is([data-name^="Row /"],[data-name^="Notif · "])>div:nth-child(2)>p{width:100%;min-width:0;max-width:100%;white-space:normal;overflow:visible;text-overflow:clip;overflow-wrap:anywhere;height:auto}
+/* Progress and its status have separate lines so long requirements remain readable. */
+.mobile-ui [data-name^="Row /"]>div:nth-child(2)>div:has(>[data-name="Stage"]){display:flex;flex-direction:column;align-items:flex-start;gap:8px;width:100%;min-width:0;overflow:visible;padding-top:8px;flex-shrink:1}
+.mobile-ui [data-name^="Row /"] [data-name="Stage"]{flex-shrink:0;max-width:100%;overflow:visible}
+.mobile-ui [data-name^="Row /"] [data-name="Stage"]+p{width:100%;min-width:0;white-space:normal;overflow-wrap:anywhere;line-height:18px;flex-shrink:1}
+.mobile-ui [data-name^="Row /"]>[data-ui-button]{align-self:flex-start;gap:6px;padding:8px 10px;min-height:40px;white-space:nowrap}
+.mobile-ui [data-name^="Row /"]>div:last-child:not(:nth-child(2)){flex-shrink:0;max-width:90px}
+.mobile-ui [data-name^="Row /"]>div:last-child:not(:nth-child(2))>p{white-space:normal;text-align:right;overflow-wrap:anywhere}
+
+/* Constrain strips to the canvas; retain native horizontal touch gestures. */
+.mobile-ui [data-mobile-canvas] :is([data-name="Filters"],.events-news-filters,.opportunity-tabs){width:100%;box-sizing:border-box;flex-shrink:0;touch-action:pan-x pan-y;scroll-padding-inline:20px}
+.mobile-ui [data-mobile-canvas] :is([data-name="Filters"],.events-news-filters,.opportunity-tabs)>*{max-width:none;scroll-margin-inline:4px}
+
+/* Payment method selection indicator. */
+.mobile-ui .payout-method-radio{display:block;box-sizing:border-box;width:20px;height:20px;flex:0 0 20px;border:1px solid #c9c6d4;border-radius:50%;background:#fff}
+.mobile-ui [data-selected="true"]>.payout-method-radio{border:6px solid #283270}
+
+.mobile-ui [data-name="Request payout"] [data-ui-type="amount"]{font-size:32px}
+
+/* Keep phone icons legible on every bKash badge. */
+.mobile-ui [class*="--color-bg-bkash"] [data-name="Icon/phone"]{color:#fff}
+.mobile-ui [class*="--color-bg-bkash"] [data-name="Icon/phone"] .app-icon,.mobile-ui [class*="--color-bg-bkash"] [data-name="Icon/phone"] svg{color:#fff!important}
+.mobile-ui [class*="--color-bg-bkash"] [data-name="Icon/phone"] img{filter:brightness(0) invert(1)}
+
+/* Payout confirmation: readable status and an aligned, unclipped timeline. */
+.mobile-ui .payout-review-page{gap:0}
+.mobile-ui .payout-review-page [data-name="Header"]{flex-shrink:0}
+.mobile-ui .payout-review-page [data-name="Status"]{padding:28px 20px 24px;gap:12px;overflow:visible;cursor:default}
+.mobile-ui .payout-review-page [data-node-id="210:1293"]{width:72px;height:72px;border-radius:50%;background:#fff0e5;box-shadow:0 0 0 10px #ea6d2812;margin:10px 0 12px;color:#ea6d28}
+.mobile-ui .payout-review-page [data-name="Icon/clock"]{width:30px;height:30px}
+.mobile-ui .payout-review-page .app-icon svg{display:block;width:100%;height:100%}
+.mobile-ui .payout-review-page [data-node-id="210:1297"]{display:none}
+.mobile-ui .payout-review-page [data-node-id="210:1298"]{font-size:24px;line-height:30px;letter-spacing:-.6px;min-width:0;width:100%;margin:0}
+.mobile-ui .payout-review-page [data-node-id="210:1299"]{margin:0;line-height:22px}
+.mobile-ui .payout-review-page [data-name="Tracker"]{padding:0 20px;overflow:visible;cursor:default}
+.mobile-ui .payout-review-page [data-node-id="210:1301"]{width:100%}
+.mobile-ui .payout-review-page :is([data-node-id="210:1303"],[data-node-id="210:1313"],[data-node-id="210:1322"],[data-node-id="210:1330"]){gap:12px;overflow:visible}
+.mobile-ui .payout-review-page :is([data-node-id="210:1304"],[data-node-id="210:1314"],[data-node-id="210:1323"],[data-node-id="210:1331"]){width:24px;flex:0 0 24px;overflow:visible}
+.mobile-ui .payout-review-page :is([data-node-id="210:1305"],[data-node-id="215:8941"],[data-node-id="210:1324"],[data-node-id="210:1332"]){width:22px;height:22px;min-height:22px;border-radius:50%;flex-shrink:0}
+.mobile-ui .payout-review-page [data-node-id="210:1305"]{color:white;background:#15803d}
+.mobile-ui .payout-review-page [data-node-id="215:8941"]{background:#ea6d28;border:5px solid #ffdac2;box-sizing:border-box}
+.mobile-ui .payout-review-page [data-node-id="215:8941"] img{display:none}
+.mobile-ui .payout-review-page :is([data-node-id="210:1309"],[data-node-id="210:1317"],[data-node-id="210:1326"],[data-node-id="210:1333"]){overflow:visible;padding-bottom:24px;gap:5px;min-width:0}
+.mobile-ui .payout-review-page :is([data-node-id="210:1310"],[data-node-id="210:1318"],[data-node-id="210:1327"],[data-node-id="210:1334"]){display:flex;flex-wrap:wrap;gap:4px 12px;align-items:center;overflow:visible}
+.mobile-ui .payout-review-page [data-name="Tracker"] p{margin:0;white-space:normal;overflow-wrap:normal}
+.mobile-ui .payout-review-page :is([data-node-id="210:1311"],[data-node-id="210:1319"],[data-node-id="210:1328"],[data-node-id="210:1335"]){flex:1 0 auto;line-height:22px}
+.mobile-ui .payout-review-page [data-node-id="210:1334"]{flex-direction:column;align-items:flex-start}
+.mobile-ui .payout-review-page :is([data-node-id="210:1312"],[data-node-id="210:1320"],[data-node-id="210:1336"]){font-size:11px;line-height:18px;max-width:100%}
+.mobile-ui .payout-review-page [data-name="CTA"]{padding:24px 20px 32px;gap:8px;overflow:visible}
+.mobile-ui .payout-review-page [data-node-id="210:1341"]{background:#283270;color:white;border-color:#283270}
+.mobile-ui .payout-review-page [data-node-id="210:1341"] p{color:inherit}
+.mobile-ui .payout-review-page [data-node-id="210:1343"]{background:transparent;color:#b42318}
+.mobile-ui .payout-review-page [data-node-id="210:1343"] p{color:inherit}
+
+/* Completed payout: clear confirmation, timeline, and receipt actions. */
+.mobile-ui .payout-paid-page{gap:0}
+.mobile-ui .payout-paid-page .app-icon svg{display:block;width:100%;height:100%}
+.mobile-ui .payout-paid-page [data-name="Status"]{padding:24px 20px;gap:12px;overflow:visible}
+.mobile-ui .payout-paid-page [data-node-id="210:1373"]{width:72px;height:72px;flex:0 0 72px;border-radius:50%;background:#e8f6ee;color:#15803d;margin:4px 0 8px}
+.mobile-ui .payout-paid-page [data-node-id="210:1374"]{width:32px;height:32px}
+.mobile-ui .payout-paid-page [data-node-id="210:1376"]{display:none}
+.mobile-ui .payout-paid-page :is([data-node-id="210:1377"],[data-node-id="210:1378"]){width:100%;min-width:0;margin:0;white-space:normal;overflow-wrap:normal}
+.mobile-ui .payout-paid-page [data-node-id="210:1377"]{font-size:24px;line-height:32px;letter-spacing:-.6px}
+.mobile-ui .payout-paid-page [data-node-id="210:1377"] span{line-height:inherit!important}
+.mobile-ui .payout-paid-page [data-node-id="210:1378"]{font-size:14px;line-height:22px;text-wrap:pretty}
+.mobile-ui .payout-paid-page [data-name="Tracker"]{padding:0 20px;overflow:visible}
+.mobile-ui .payout-paid-page [data-name="Tracker"] p{margin:0;white-space:normal;overflow-wrap:anywhere}
+.mobile-ui .payout-paid-page :is([data-node-id="210:1382"],[data-node-id="210:1392"],[data-node-id="210:1403"]){gap:12px;overflow:visible}
+.mobile-ui .payout-paid-page :is([data-node-id="210:1383"],[data-node-id="210:1393"],[data-node-id="210:1404"]){width:24px;flex:0 0 24px;overflow:visible}
+.mobile-ui .payout-paid-page :is([data-node-id="210:1384"],[data-node-id="210:1394"],[data-node-id="210:1405"]){width:22px;height:22px;flex:0 0 22px;border-radius:50%;color:#fff;background:#15803d}
+.mobile-ui .payout-paid-page :is([data-node-id="210:1388"],[data-node-id="210:1398"],[data-node-id="210:1408"]){min-width:0;gap:4px;overflow:visible;padding-bottom:24px}
+.mobile-ui .payout-paid-page :is([data-node-id="210:1389"],[data-node-id="210:1399"],[data-node-id="210:1409"]){display:flex;align-items:center;flex-wrap:wrap;gap:4px 12px;overflow:visible}
+.mobile-ui .payout-paid-page :is([data-node-id="210:1390"],[data-node-id="210:1400"],[data-node-id="210:1410"]){line-height:22px;flex:1 0 auto}
+.mobile-ui .payout-paid-page :is([data-node-id="210:1391"],[data-node-id="210:1401"],[data-node-id="210:1411"]){font-size:11px;line-height:18px}
+.mobile-ui .payout-paid-page [data-node-id="210:1413"]{display:none}
+.mobile-ui .payout-paid-page [data-node-id="210:1415"]{display:grid;grid-template-columns:1fr auto;gap:8px 12px;overflow:visible;padding:16px 0}
+.mobile-ui .payout-paid-page [data-node-id="210:1416"]{font-size:12px;line-height:18px}
+.mobile-ui .payout-paid-page [data-node-id="210:1417"]{grid-column:1;grid-row:2;letter-spacing:.4px;font-size:14px;line-height:22px;min-width:0}
+.mobile-ui .payout-paid-page [data-node-id="210:1418"]{grid-column:2;grid-row:1 / 3;align-self:center;min-height:44px;padding:10px 14px}
+.mobile-ui .payout-paid-page .copy-feedback{display:inline-flex;align-items:center;gap:8px}
+.mobile-ui .payout-paid-page .copy-feedback .app-icon{width:18px;height:18px}
+.mobile-ui .payout-paid-page [data-name="Receipt"]{margin-top:16px;padding:14px;gap:12px;border-radius:16px;min-height:76px;overflow:visible}
+.mobile-ui .payout-paid-page [data-node-id="210:1423"]{width:40px;height:40px;border-radius:12px;color:#283270}
+.mobile-ui .payout-paid-page [data-node-id="210:1424"]{width:20px;height:20px}
+.mobile-ui .payout-paid-page [data-node-id="210:1427"]{gap:4px;white-space:normal;overflow:visible}
+.mobile-ui .payout-paid-page [data-name="Icon/eye"]{width:20px;height:20px;color:#283270}
+.mobile-ui .payout-paid-page [data-name="CTA"]{padding:24px 20px 32px;gap:8px;overflow:visible}
+.mobile-ui .payout-paid-page [data-node-id="210:1435"]{background:#283270;color:#fff;border-color:#283270}
+.mobile-ui .payout-paid-page [data-node-id="210:1435"] p{color:inherit}
+.mobile-ui .payout-paid-page [data-node-id="210:1437"]{background:transparent;color:#283270;gap:8px}
+.mobile-ui .payout-paid-page [data-node-id="210:1438"]{width:20px;height:20px}
+
+/* Compact paid confirmation header. */
+.mobile-ui .payout-paid-page [data-name="Status"]{padding:12px 20px 16px;gap:8px}
+.mobile-ui .payout-paid-page [data-node-id="210:1373"]{width:64px;height:64px;flex-basis:64px;margin:0 0 4px}
+
+/* Declined payout: compact alert, readable reason, and one primary action. */
+.mobile-ui .payout-declined-page{gap:0}
+.mobile-ui .payout-declined-page .app-icon svg{display:block;width:100%;height:100%}
+.mobile-ui .payout-declined-page [data-name="Status"]{padding:12px 20px 20px;gap:8px;overflow:visible}
+.mobile-ui .payout-declined-page [data-node-id="210:1470"]{width:64px;height:64px;flex:0 0 64px;border-radius:50%;background:#fdecec;color:#b42318;margin:0 0 8px}
+.mobile-ui .payout-declined-page [data-node-id="210:1471"]{width:30px;height:30px}
+.mobile-ui .payout-declined-page [data-node-id="210:1474"]{display:none}
+.mobile-ui .payout-declined-page [data-node-id="210:1475"]{width:100%;min-width:0;font-size:24px;line-height:30px;letter-spacing:-.6px;margin:0;text-wrap:balance}
+.mobile-ui .payout-declined-page [data-node-id="210:1476"]{margin:0;line-height:22px}
+.mobile-ui .payout-declined-page [data-name="Tracker"]{padding:0 20px;overflow:visible}
+.mobile-ui .payout-declined-page [data-name="Tracker"] p{margin:0;white-space:normal;overflow-wrap:normal}
+.mobile-ui .payout-declined-page :is([data-node-id="210:1480"],[data-node-id="210:1490"]){gap:12px;overflow:visible}
+.mobile-ui .payout-declined-page :is([data-node-id="210:1481"],[data-node-id="210:1491"]){width:24px;flex:0 0 24px;overflow:visible}
+.mobile-ui .payout-declined-page :is([data-node-id="210:1482"],[data-node-id="210:1492"]){width:22px;height:22px;flex:0 0 22px;border-radius:50%;color:white}
+.mobile-ui .payout-declined-page [data-node-id="210:1482"]{background:#15803d}
+.mobile-ui .payout-declined-page [data-node-id="210:1492"]{background:#b42318}
+.mobile-ui .payout-declined-page [data-node-id="210:1485"]{background:#ded9e8}
+.mobile-ui .payout-declined-page [data-node-id="210:1486"]{padding-bottom:24px;overflow:visible}
+.mobile-ui .payout-declined-page [data-node-id="210:1495"]{gap:10px;overflow:visible}
+.mobile-ui .payout-declined-page :is([data-node-id="210:1487"],[data-node-id="210:1496"]){display:flex;align-items:center;flex-wrap:wrap;gap:4px 12px;overflow:visible}
+.mobile-ui .payout-declined-page :is([data-node-id="210:1488"],[data-node-id="210:1497"]){flex:1 0 auto;line-height:22px}
+.mobile-ui .payout-declined-page :is([data-node-id="210:1489"],[data-node-id="210:1498"]){font-size:11px;line-height:18px}
+.mobile-ui .payout-declined-page [data-node-id="210:1499"]{padding:12px 14px;border:1px solid #f5d8d5;border-radius:12px;background:#fff3f1;font-size:13px;line-height:20px;color:#7a332b}
+.mobile-ui .payout-declined-page [data-node-id="210:1501"]{align-items:center;gap:8px;padding:4px 0 0 36px;overflow:visible}
+.mobile-ui .payout-declined-page [data-node-id="210:1501"]>[data-name="Icon/user"]{width:16px;height:16px;color:#6b6882}
+.mobile-ui .payout-declined-page [data-node-id="210:1505"]{flex:1;min-width:0;font-size:12px;line-height:18px}
+.mobile-ui .payout-declined-page [data-name="CTA"]{padding:24px 20px 32px;gap:12px;overflow:visible}
+.mobile-ui .payout-declined-page [data-node-id="210:1508"]{color:white}
+.mobile-ui .payout-declined-page [data-node-id="210:1513"]{background:#e7e9f5;color:#283270;border:1px solid #cbd0eb}
+.mobile-ui .payout-declined-page [data-node-id="210:1513"] p{color:inherit}
+.mobile-ui .payout-declined-page [data-name="CTA"] [data-name^="Icon/"]{width:20px;height:20px;color:inherit}
+
+/* Notifications: readable rows, visible categories, and safe scroll ending. */
+.mobile-ui .notifications-page{height:auto;min-height:100%;padding-bottom:64px}
+.mobile-ui .notifications-page p{margin:0}
+.mobile-ui .notifications-page [data-name="Title"]{padding:8px 20px 16px}
+.mobile-ui .notifications-page [data-node-id="185:884"]{font-size:26px;line-height:34px;letter-spacing:-.6px}
+.mobile-ui .notifications-page [data-node-id="185:882"]{display:flex;align-items:center;min-height:44px;padding:0 2px;color:#283270;font-size:13px}
+.mobile-ui [data-mobile-canvas] .notifications-page [data-name="Filters"]{display:flex;flex-wrap:nowrap;gap:8px;padding:0 20px 4px;overflow-x:auto!important;overflow-y:hidden!important;white-space:nowrap;scrollbar-width:none;overscroll-behavior-x:contain;scroll-padding-inline:20px;-webkit-overflow-scrolling:touch}
+.mobile-ui .notifications-page [data-name="Filters"]>div{display:flex;flex:0 0 auto;align-items:center;justify-content:center;min-height:40px;padding:8px 12px;border:1px solid #ded9e8;border-radius:999px;gap:6px}
+.mobile-ui .notifications-page [data-name="Filters"]>div p{font-size:12px;line-height:18px;white-space:nowrap}
+.mobile-ui .notifications-page [data-name="Filters"]>[data-selected="true"]{background:#283270!important;border-color:#283270;color:white}
+.mobile-ui .notifications-page :is([data-name="Today"],[data-name="Yesterday"],[data-name="Earlier"]){padding:20px 20px 0;overflow:visible}
+.mobile-ui .notifications-page [data-name^="Notif · "]{display:grid;grid-template-columns:40px minmax(0,1fr) 56px;column-gap:12px;align-items:start;padding:16px 0;overflow:visible}
+.mobile-ui .notifications-page [data-name^="Notif · "]>div:first-child{width:40px;height:40px;border-radius:12px;display:flex;align-items:center;justify-content:center;color:#283270}
+.mobile-ui .notifications-page [data-name^="Notif · "]>div:first-child>[data-name^="Icon/"]{width:20px;height:20px}
+.mobile-ui .notifications-page .app-icon svg{display:block;width:100%;height:100%}
+.mobile-ui .notifications-page [data-name^="Notif · "]>div:nth-child(2){min-width:0;width:100%;gap:5px;overflow:visible;white-space:normal}
+.mobile-ui .notifications-page [data-name^="Notif · "]>div:nth-child(2)>p{width:100%;min-width:0;white-space:normal;overflow-wrap:anywhere}
+.mobile-ui .notifications-page [data-name^="Notif · "]>div:nth-child(2)>p:first-child{font-size:14px;line-height:22px}
+.mobile-ui .notifications-page [data-name^="Notif · "]>div:nth-child(2)>p:first-child span{line-height:22px}
+.mobile-ui .notifications-page [data-name^="Notif · "] [data-ui-type="caption"]{font-size:12px;line-height:18px}
+.mobile-ui .notifications-page [data-name^="Notif · "]>div:last-child{width:56px;gap:10px;align-items:flex-end;overflow:visible}
+.mobile-ui .notifications-page [data-name^="Notif · "]>div:last-child p{font-size:11px;line-height:18px;white-space:nowrap}
+.mobile-ui .notifications-page [data-name="Ellipse"]{width:7px;height:7px;border-radius:50%;background:#ea6d28}
+.mobile-ui .notifications-page [data-name="Ellipse"] img{display:none}
+.mobile-ui .notifications-page [data-name^="Notif · "][data-read="yes"] [data-name="Ellipse"]{visibility:hidden}
+.mobile-ui .notifications-page [data-node-id="185:924"]{min-height:36px;padding:6px 10px;border:1px solid #cbd0eb;border-radius:999px;color:#283270;gap:6px;max-width:100%;white-space:normal}
+.mobile-ui .notifications-page [data-node-id="185:924"] .app-icon{width:16px;height:16px}
+
+/* Profile: readable identity, consistent settings, and room above navigation. */
+.mobile-ui .profile-page{height:auto;min-height:100%;padding-bottom:144px}
+.mobile-ui .profile-page p{margin:0}
+.mobile-ui .profile-page [data-name="Header"]{padding:8px 20px 12px}
+.mobile-ui .profile-page [data-name="Header"]>[data-ui-type="display"]{font-size:28px;line-height:36px;letter-spacing:-.6px}
+.mobile-ui .profile-page [data-name="Edit profile"]{width:40px;height:40px;flex:0 0 40px;color:#283270}
+.mobile-ui .profile-page .app-icon svg{display:block;width:100%;height:100%}
+.mobile-ui .profile-page [data-name="Identity"]{padding:12px 20px 20px;gap:20px;overflow:visible}
+.mobile-ui .profile-page [data-node-id="185:1028"]{gap:14px;overflow:visible}
+.mobile-ui .profile-page [data-node-id="185:1029"]{width:64px;height:64px;flex:0 0 64px;border-radius:50%;overflow:hidden}
+.mobile-ui .profile-page [data-node-id="185:1029"] img{display:block;width:100%;height:100%;object-fit:cover;object-position:center 35%}
+.mobile-ui .profile-page [data-node-id="185:1031"]{gap:4px;overflow:visible;min-width:0}
+.mobile-ui .profile-page [data-node-id="185:1032"]{font-size:20px;line-height:26px;white-space:normal;overflow-wrap:anywhere}
+.mobile-ui .profile-page [data-node-id="185:1033"]{width:100%;min-width:0;font-size:13px;line-height:20px;white-space:normal}
+.mobile-ui .profile-page [data-node-id="185:1034"]{font-size:11px;line-height:17px;white-space:normal}
+.mobile-ui .profile-page [data-name="Stats"]{background:#fff;border:1px solid var(--color-border-default,#e5e2eb);border-radius:12px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));padding:16px;overflow:visible}
+.mobile-ui .profile-page [data-name="Stats"]>[data-name="Rectangle"]{display:none}
+.mobile-ui .profile-page [data-name="Stats"]>div:not([data-name="Rectangle"]){gap:4px;min-width:0;overflow:visible;white-space:normal;padding:0 12px;border-left:1px solid #e5e2eb}
+.mobile-ui .profile-page [data-name="Stats"]>div:first-child{padding-left:0;border:0}
+.mobile-ui .profile-page [data-name="Stats"] [data-ui-type="h3"]{font-size:17px;line-height:24px;white-space:normal}
+.mobile-ui .profile-page [data-name="Stats"] [data-ui-type="caption"]{font-size:11px;line-height:17px}
+.mobile-ui .profile-page :is([data-name="Account"],[data-name="Security"],[data-name="Support"]){padding:8px 20px 16px;overflow:visible}
+.mobile-ui .profile-page [data-ui-type="overline"]{font-size:11px;line-height:16px;letter-spacing:.7px;color:#77748e;margin-bottom:6px}
+.mobile-ui .profile-page [data-name^="Row /"]{min-height:56px;padding:12px 0;gap:12px;overflow:visible;align-items:center}
+.mobile-ui .profile-page [data-name^="Row /"]>[data-name^="Icon/"]{width:20px;height:20px;flex:0 0 20px;color:#283270}
+.mobile-ui .profile-page [data-name^="Row /"]>[data-name="Icon/chevron-right"]{width:16px;height:16px;flex-basis:16px;color:#79758e}
+.mobile-ui .profile-page [data-name^="Row /"]>[data-ui-type="body-strong"]{font-size:14px;line-height:21px;font-weight:600;white-space:normal;overflow-wrap:normal;min-width:0}
+.mobile-ui .profile-page [data-name^="Row /"]>[data-ui-type="body"]{font-size:13px;line-height:20px}
+.mobile-ui .profile-page [data-name="Toggle"]{width:46px;height:28px;flex:0 0 46px;margin-left:4px}
+.mobile-ui .profile-page [data-node-id="185:1126"]{padding:0 20px;overflow:visible}
+.mobile-ui .profile-page [data-node-id="185:1128"]{min-height:56px;gap:12px;color:#b42318}
+.mobile-ui .profile-page [data-node-id="185:1129"]{width:20px;height:20px}
+.mobile-ui .profile-page [data-node-id="185:1133"]{width:100%;white-space:normal;font-size:11px;line-height:18px;padding-top:4px}
+
+/* White wallet glyph on the onboarding bKash badge. */
+.mobile-ui [data-node-id="177:170"]{color:#fff}
+.mobile-ui [data-node-id="177:171"] .app-icon,.mobile-ui [data-node-id="177:171"] svg{color:#fff!important}
+.mobile-ui [data-node-id="177:171"] svg{display:block;width:18px;height:18px;stroke:#fff!important}
+.mobile-ui [data-node-id="177:171"] svg [stroke]{stroke:#fff!important}
+
+/* Shared mobile polish: glyphs fill their intended icon frames. */
+.mobile-ui [data-name^="Icon/"]>.app-icon svg{display:block;width:100%;height:100%}
+.mobile-ui [class*="--color-bg-bkash"] [data-name^="Icon/"] .app-icon,.mobile-ui [class*="--color-bg-bkash"] [data-name^="Icon/"] svg{color:#fff!important}
+.mobile-ui [class*="--color-bg-bkash"] [data-name^="Icon/"] img{filter:brightness(0) invert(1)}
+.mobile-ui [data-flow-screen="ReviewPayout"][data-method="Bank"] [data-node-id="210:1216"]{background:#283270}
+.mobile-ui :is(.profile-page,.notifications-page){padding-bottom:144px}
+.mobile-ui [data-flow-action]:focus-visible{outline:2px solid #ea6d28;outline-offset:3px}
+.mobile-ui [data-flow-screen="RequestPayout"] [data-name="Ellipse"]{box-sizing:border-box}
+.mobile-ui [data-flow-screen="RequestPayout"] [data-ui-type="amount"]{max-width:100%;min-width:0}
+.mobile-ui [data-flow-screen="RequestPayout"] [data-ui-type="amount"] input{min-width:0;padding:0;border-radius:0}
+
+.mobile-ui [data-mobile-canvas][data-has-tabs=true]>.profile-page{padding-bottom:144px}
+.mobile-ui .notifications-page{padding-bottom:64px}
+.mobile-ui [data-flow-screen="Referrals"] [data-name^="Row /"][data-needs=""] [data-name="Button · Remind"]{display:none}
+.mobile-ui [data-flow-screen="Referrals"] [data-name^="Row /"] [data-name="Stage"]>div{background:#e8e5e2}
+.mobile-ui [data-flow-screen="Referrals"] [data-stage="Enquired"] [data-name="Stage"]>div:first-child,
+.mobile-ui [data-flow-screen="Referrals"] [data-stage="Potential"] [data-name="Stage"]>div:nth-child(-n+2),
+.mobile-ui [data-flow-screen="Referrals"] [data-stage="Applied"] [data-name="Stage"]>div:nth-child(-n+3),
+.mobile-ui [data-flow-screen="Referrals"] [data-stage="Offer"] [data-name="Stage"]>div:nth-child(-n+4),
+.mobile-ui [data-flow-screen="Referrals"] [data-stage="Enrolled"] [data-name="Stage"]>div{background:#283270}
+
+/* Phone fields use a fixed country prefix and the same 4–3–3 grouping. */
+.mobile-ui .mobile-phone-control{display:flex;align-items:center;gap:12px;width:100%;min-width:0;height:100%;font-size:14px;line-height:22px}
+.mobile-ui .mobile-phone-prefix{flex:0 0 auto;padding-right:12px;border-right:1px solid #e5e2eb;color:#283270;font-weight:500}
+.mobile-ui .mobile-phone-control input{flex:1;min-width:0;width:100%;padding:0;border:0!important;border-radius:0;background:transparent;box-shadow:none!important}
+
+/* Longer international numbers can wrap instead of being clipped. */
+.mobile-ui :is([data-node-id="183:723"],[data-node-id="183:724"],[data-node-id="210:1083"],[data-node-id="210:1084"]){max-width:100%;white-space:normal;overflow:visible;overflow-wrap:normal}
+
+/* Separate referral cards, matching the profile stats surface. */
+.mobile-ui [data-mobile-canvas][data-flow-screen=Referrals] :is([data-name^="Row /"],.flow-referral-row){background:#fff;border:1px solid var(--color-border-default,#e5e2eb);border-radius:12px!important;padding:16px;margin-bottom:12px;box-sizing:border-box}
+.mobile-ui [data-flow-screen=Referrals] [data-name="Referrals"] [data-name="Hairline"]{display:none}
+
+/* The rewards photo panel begins flush with the card top. */
+.mobile-ui [data-mobile-canvas]>[data-name="Home"]>[data-name="Balance"]{padding-top:0}
+
+/* Keep the payout destination badge and glyph centered without clipping. */
+.mobile-ui [data-flow-screen="ReviewPayout"] [data-node-id="210:1215"]{padding:6px 12px 6px 6px;gap:8px;min-height:40px;max-width:100%;overflow:visible}
+.mobile-ui [data-flow-screen="ReviewPayout"] [data-node-id="210:1216"]{display:flex;align-items:center;justify-content:center;width:26px;height:26px;flex:0 0 26px;border-radius:50%}
+.mobile-ui [data-flow-screen="ReviewPayout"] [data-node-id="210:1217"]{display:flex;align-items:center;justify-content:center;width:14px;height:14px;flex:0 0 14px;line-height:1}
+.mobile-ui [data-flow-screen="ReviewPayout"] [data-node-id="210:1217"] .app-icon{font-size:14px;vertical-align:0}
+.mobile-ui [data-flow-screen="ReviewPayout"] [data-node-id="210:1217"] svg{display:block;width:14px;height:14px}
+.mobile-ui [data-flow-screen="ReviewPayout"] [data-node-id="210:1220"]{font-size:13px;line-height:20px;white-space:normal;min-width:0;flex-shrink:1}
+
+/* Review values wrap within a stable label column, including long manual details. */
+.mobile-ui [data-flow-screen="ReviewPayout"]>[data-name="Review request"]{height:auto;min-height:100%;padding-bottom:24px}
+.mobile-ui [data-flow-screen="ReviewPayout"] [data-name="Summary"]{overflow:visible;flex-shrink:0;padding-top:24px;padding-bottom:24px}
+.mobile-ui [data-flow-screen="ReviewPayout"] [data-node-id="210:1214"]{display:flex;align-items:baseline;justify-content:center;line-height:64px;min-height:64px;margin:0}
+.mobile-ui [data-flow-screen="ReviewPayout"] [data-name="Details"]>[data-name="Frame"]{display:grid;grid-template-columns:88px minmax(0,1fr);gap:12px;align-items:start;overflow:visible}
+.mobile-ui [data-flow-screen="ReviewPayout"] [data-name="Details"]>[data-name="Frame"]>p:first-child{min-width:0;white-space:nowrap}
+.mobile-ui [data-flow-screen="ReviewPayout"] [data-name="Details"]>[data-name="Frame"]>p:last-child{min-width:0;max-width:100%;white-space:normal;overflow-wrap:anywhere;text-align:right;line-height:21px}
+.mobile-ui [data-flow-screen="ReviewPayout"][data-method="Manual"] [data-node-id="210:1216"]{background:#283270}
+.mobile-ui [data-flow-screen="ReviewPayout"] [data-name="CTA"]{padding-top:16px;overflow:visible;flex-shrink:0}
+
+/* Center action content consistently across screens and dialogs. */
+.mobile-ui :is([data-ui-button],[data-name^="Button · "]){display:flex!important;align-items:center!important;justify-content:center!important;text-align:center!important;gap:8px}
+.mobile-ui :is([data-ui-button],[data-name^="Button · "])>p{flex:0 1 auto!important;min-width:0;text-align:center!important}
+.mobile-ui [data-terms-link]>[data-brand-arrow-svg]{margin-inline-start:0}
+
+/* Referral actions share one centered label and icon alignment. */
+.mobile-ui .refer-form-footer>div{align-items:center}
+.mobile-ui .refer-form-footer [data-ui-button]{display:flex!important;align-items:center!important;justify-content:center!important;gap:10px;box-sizing:border-box;height:48px!important;min-height:48px!important;padding:0 16px!important;line-height:20px}
+.mobile-ui .refer-form-footer [data-ui-button]>span{display:block;flex:0 0 auto;margin:0;padding:0;line-height:20px;transform:none}
+.mobile-ui .refer-form-footer [data-ui-button]>.app-icon{position:static;display:flex;align-items:center;justify-content:center;flex:0 0 18px;width:18px;height:18px;inset:auto;margin:0;line-height:1;vertical-align:0;transform:none}
+.mobile-ui .refer-form-footer [data-ui-button]>.app-icon svg{display:block;width:18px;height:18px;vertical-align:0}
+
+/* Lead review: readable status, unclipped timeline and consistent spacing. */
+.mobile-ui [data-flow-screen=VerificationReview] [data-name=Status]{padding:28px 20px 24px;gap:12px;overflow:visible;cursor:default}
+.mobile-ui [data-flow-screen=VerificationReview] [data-node-id="207:1126"]{width:64px;height:64px;margin:8px 0 12px;border-radius:50%;color:#283270;box-shadow:0 0 0 10px #f8e6dc}
+.mobile-ui [data-flow-screen=VerificationReview] [data-node-id="207:1130"]{display:none}
+.mobile-ui [data-flow-screen=VerificationReview] [data-node-id="207:1131"]{width:100%;min-width:0;font-size:24px!important;line-height:30px!important;white-space:normal}
+.mobile-ui [data-flow-screen=VerificationReview] [data-node-id="207:1132"]{width:100%;min-width:0;white-space:normal;line-height:22px!important}
+.mobile-ui [data-flow-screen=VerificationReview] [data-name=Tracker]{margin:0 20px;width:calc(100% - 40px);padding:20px;background:#fff;border:1px solid #e5e2eb;border-radius:20px;box-sizing:border-box;overflow:visible;cursor:default}
+.mobile-ui [data-flow-screen=VerificationReview] :is([data-node-id="207:1134"],[data-node-id="207:1135"]){display:none}
+.mobile-ui [data-flow-screen=VerificationReview] :is([data-node-id="207:1136"],[data-node-id="207:1147"],[data-node-id="207:1156"]){gap:12px;overflow:visible}
+.mobile-ui [data-flow-screen=VerificationReview] :is([data-node-id="207:1137"],[data-node-id="207:1148"],[data-node-id="207:1157"]){width:24px;flex:0 0 24px;overflow:visible}
+.mobile-ui [data-flow-screen=VerificationReview] :is([data-node-id="207:1138"],[data-node-id="207:1149"],[data-node-id="207:1158"]){width:24px;height:24px;flex:0 0 24px;border-radius:50%;box-sizing:border-box;overflow:visible}
+.mobile-ui [data-flow-screen=VerificationReview] [data-node-id="207:1138"] .app-icon{color:#fff!important}
+.mobile-ui [data-flow-screen=VerificationReview] [data-node-id="207:1149"]{box-shadow:0 0 0 4px #fdf0e7;display:grid;place-items:center}
+.mobile-ui [data-flow-screen=VerificationReview] [data-node-id="207:1149"]::after{content:"";width:8px;height:8px;background:#fff;border-radius:50%}
+.mobile-ui [data-flow-screen=VerificationReview] :is([data-node-id="207:1142"],[data-node-id="207:1151"],[data-node-id="207:1159"]){overflow:visible;gap:6px;min-width:0}
+.mobile-ui [data-flow-screen=VerificationReview] :is([data-node-id="207:1142"],[data-node-id="207:1151"]){padding-bottom:24px}
+.mobile-ui [data-flow-screen=VerificationReview] :is([data-node-id="207:1143"],[data-node-id="207:1152"],[data-node-id="207:1160"]){flex-direction:column;gap:4px;overflow:visible}
+.mobile-ui [data-flow-screen=VerificationReview] [data-name=Tracker] p{white-space:normal;overflow-wrap:anywhere;max-width:100%}
+.mobile-ui [data-flow-screen=VerificationReview] [data-node-id="207:1154"]{background:#fef2ea;color:#a94714!important;padding:3px 8px;border-radius:6px;font-weight:600!important}
+.mobile-ui [data-flow-screen=VerificationReview] [data-node-id="207:1161"]{color:#6b6882}
+.mobile-ui [data-flow-screen=VerificationReview] [data-name=CTA]{padding-top:24px}

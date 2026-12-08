@@ -60,6 +60,14 @@ export function FlowText({text,amount=false}:{text:string;amount?:boolean}){cons
  if(amount){const value=payout.amount.toLocaleString("en-US");result=result.replaceAll("2,000",value);if(payout.method==="Bank")result=result.replaceAll("bKash","bank");}
  if(data.activeScreen==="PayoutAccount"&&data.accountType==="bKash"&&result.trim()==="Account number")result="bKash mobile number";
  if(data.activeScreen==="RequestPayout")result=result.replace("2,100 available",`${Number(data.available||2100).toLocaleString("en-US")} available`);
+ if(payout.method==="Manual"&&data.receiptMode!=="historical"&&/^(ReviewPayout|PayoutReview|PayoutPaid|PayoutDeclined|AdminPayment)$/.test(data.activeScreen||"")){
+  result=result.replaceAll("bKash","manual payout").replaceAll("bank account","payment details");
+  if(text.includes("bKash · Nusrat Jahan"))result=`Manual payout · ${data.manualRecipient||data.profileName}`;
+  if(data.activeScreen==="AdminPayment"){
+   if(text.trim()==="01712-345678")result=data.requestManualDetails||"—";
+   if(text.trim()==="bKash · personal")result=data.requestManualProvider||"Manual payout";
+  }
+ }
  if(result.includes("Resend code in"))return <FlowResend/>;
  return <>{translate(formatPhoneText(result),data.language)}</>;}
 export const shareMessages={bn:"নর্থব্রিজ ইউনিভার্সিটি সেপ্টেম্বর ২০২৭ মাস্টার্সে ৫০% টিউশন স্কলারশিপ দিচ্ছে। আগ্রহী হলে এই লিংকে ফ্রি পরামর্শ নাও।",en:"Northbridge is halving tuition for September Masters. Want me to connect you with an advisor? It’s free."};
@@ -85,5 +93,5 @@ export function defaultShareMessage(data:Record<string,string>,language:"en"|"bn
 export function FlowProfileCount(){const {data}=useContext(Context);return <>{allReferrals(data).length}</>;}
 export function FlowProfileEarnings(){const {data}=useContext(Context);return <>{Number(data.earnings||3600).toLocaleString("en-US")}</>;}
 
-export function FlowPayoutAccount(){const {data}=useContext(Context);const bank=data.method==="Bank";const number=bank?(data.bankAccountNumber||"1071510004821"):(data.bkashNumber||"01712345678");return <>{bank?`••••${number.replace(/\D/g,"").slice(-4)}`:formatPhone(number)}</>;}
-export function FlowPayoutMethodIcon(){const {data}=useContext(Context);return <AppIcon name={data.method==="Bank"?"building-columns":"phone"} style={{width:"100%",height:"100%",color:"white"}}/>;}
+export function FlowPayoutAccount(){const {data}=useContext(Context);if(data.method==="Manual")return <>Manual payout</>;const bank=data.method==="Bank";const number=bank?(data.bankAccountNumber||"1071510004821"):(data.bkashNumber||"01712345678");return <>{bank?`••••${number.replace(/\D/g,"").slice(-4)}`:formatPhone(number)}</>;}
+export function FlowPayoutMethodIcon(){const {data}=useContext(Context);return <AppIcon name={data.method==="Manual"?"money-bill-transfer":data.method==="Bank"?"building-columns":"phone"} style={{width:"100%",height:"100%",color:"white"}}/>;}

@@ -77,7 +77,7 @@ export default function AppV3Workspace(){
  const back=()=>{if(history.current.length){window.history.back();return;}go(defaultBack[active]??"Home");};
  const setValue=useCallback((key:string,value:string)=>{commit(current=>({...current,[key]:value}));setError("");if(key==="search")setSearch(value);if(key==="english"&&currentScreen.current.startsWith("Referral"))go(value==="No"?"ReferralNoTest":"ReferralDocuments");},[commit,go]);
  useEffect(()=>{
-  const name=new URLSearchParams(window.location.search).get("screen");const next=name&&Object.hasOwn(screenComponents,name)?name:"Splash";
+  const next="Splash";
   let stored:DemoData={};try{stored=safeStoredData(localStorage.getItem(storageKey));}catch{}
   commit({...freshData(),...stored,activeScreen:next});currentScreen.current=next;setActive(next);window.history.replaceState({appV3:true,screen:next},"",next==="Splash"?"/app-v3":`/app-v3?screen=${next}`);setStorageReady(true);
   const pop=(event:PopStateEvent)=>{const next=event.state?.screen??new URLSearchParams(window.location.search).get("screen");if(next&&Object.hasOwn(screenComponents,next)){history.current.pop();currentScreen.current=next;commit(current=>({...current,activeScreen:next}));setActive(next);setError("");setDialog(null);setFilter("All");setSearch("");setNoResults(false);setNotice("");viewport.current?.scrollTo({top:0});}};
@@ -188,14 +188,15 @@ export default function AppV3Workspace(){
   const current=dataRef.current;
   if(button==="Get started — it’s free"){
    challenge.current=null;authProof.current=null;
-   commit(value=>({...value,authIntent:"register",signupMethod:"email",profileEditing:"no",email:"",mobile:"",profileName:"",password:"",terms:"no",counsellor:"",counsellorId:""}));
+   commit(value=>({...value,authIntent:"register",signupMethod:"email",profileEditing:"no",email:"",mobile:"",profileName:"",password:"",otp:"",terms:"no",counsellor:"",counsellorId:"",authBusy:"no"}));
+   go("JoinMobile");return;
   }
   if(button==="I already have an account"||button==="Use password instead"){challenge.current=null;authProof.current=null;commit(value=>({...value,authIntent:"signin",profileEditing:"no"}));}
   if(button==="Use a one-time code instead"){setError("Sign in with your email or mobile number and password. Use Forgot password for email recovery.");return;}
   if(active==="JoinMobile"){
    if(!validEmail(current.email||"")){setError("Enter a valid email address.");return;}
    if(current.authIntent!=="reset"&&!validContactPhone(current.mobile||"")){setError("Enter a valid Bangladeshi contact number. No SMS verification is required.");return;}
-   if(current.authIntent!=="reset"&&(emailKey(current.email)===emailKey(current.credentialsEmail||initialData.email)||phoneKey(current.mobile)===phoneKey(current.credentialsMobile||""))){setError("This email or mobile number already has a local account. Sign in instead.");return;}
+   if(current.authIntent!=="reset"&&(emailKey(current.email)===emailKey(current.credentialsEmail||initialData.email)||phoneKey(current.mobile)===phoneKey(current.credentialsMobile||""))){openDialog({kind:"existing-account",title:"You already have an account",body:"This email or mobile number belongs to the account saved on this device. Sign in to continue, or reset your password if you’ve forgotten it."});return;}
    const purpose=current.authIntent==="reset"?"reset":"register";
    if(challenge.current?.email===emailKey(current.email)&&challenge.current.purpose===purpose&&currentTime()<challenge.current.resendAt){setError(`Please wait ${Math.ceil((challenge.current.resendAt-currentTime())/1000)} seconds before requesting another email code.`);return;}
    challenge.current=emailChallenge(current.email,purpose,currentTime());authProof.current=null;
@@ -256,7 +257,7 @@ export default function AppV3Workspace(){
   }
   if(active==="ReviewPayout"){
    if(!applyLedger("request"))return;
-   if(current.payoutFaceId!=="no"){commit(value=>({...value,unlockDestination:"PayoutReview"}));go("FaceUnlock");return;}
+   if(current.method!=="Manual"&&current.payoutFaceId!=="no"){commit(value=>({...value,unlockDestination:"PayoutReview"}));go("FaceUnlock");return;}
   }
   if(button==="Cancel request"){openDialog({kind:"confirm-cancel",title:"Cancel this request?",body:"The held amount will return to your available local demo balance."});return;}
   if(button==="Update bank account"){commit(value=>({...value,accountType:"Bank account",account_number:value.bankAccountNumber||"107 151 0004821"}));go("PayoutAccount");return;}
@@ -281,6 +282,8 @@ export default function AppV3Workspace(){
  const execute=(action:string,node?:HTMLElement)=>{
   const [kind,...rest]=action.split(":");const value=rest.join(":");const current=dataRef.current;
   if(kind==="auth"){
+   if(value==="existing-signin"){challenge.current=null;authProof.current=null;commit(data=>({...data,authIntent:"signin",loginIdentifier:data.credentialsEmail||data.email,password:"",profileEditing:"no"}));go("SignIn");return;}
+   if(value==="existing-reset"){challenge.current=null;authProof.current=null;commit(data=>({...data,authIntent:"reset",email:data.credentialsEmail||data.email,otp:"",password:""}));go("JoinMobile");return;}
    if(value==="register"){void submit("Get started — it’s free","JoinMobile");return;}
    if(value==="signin"){challenge.current=null;authProof.current=null;commit(data=>({...data,authIntent:"signin",password:"",profileEditing:"no"}));go("SignIn");return;}
    if(value==="google"){
