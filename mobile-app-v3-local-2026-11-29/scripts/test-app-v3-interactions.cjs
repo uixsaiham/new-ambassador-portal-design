@@ -394,3 +394,12 @@ test('Google sign-in and signup finish on mobile Home with verified profile',asy
   assert.equal(saved().available,'450');
  }
 });
+
+ test('manual payout account saves from the third method and appears in account choices',async()=>{
+ await mount('Splash');await go('PayoutAccount');
+ assert.equal(host.querySelectorAll('[aria-label="Payout account method"] button').length,3);
+ await click('account-type:Manual');await click('button:Save account');await expectScreen('PayoutAccount');
+ await textInput('Manual account holder name','Sadia Jahan');await textInput('Manual payment method','Rocket');await textInput('Manual payment details','01812345678');
+ await click('button:Save account');await expectScreen('RequestPayout');assert.equal(saved().method,'Manual');assert.equal(saved().manualAccountSaved,'yes');assert.equal(saved().manualProvider,'Rocket');
+ await go('Profile');await click('account-list');const manual=[...host.querySelectorAll('[role=dialog] button')].find(button=>button.textContent.includes('Rocket'));assert.ok(manual);await React.act(async()=>manual.click());await expectScreen('PayoutAccount');assert.equal(host.querySelector('[aria-label="Manual payment method"]').value,'Rocket');
+ });

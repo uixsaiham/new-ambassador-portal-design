@@ -148,7 +148,7 @@ test('tier stack preserves all four headers when the final card reaches the bott
 test('profile photo rejects unsupported and oversized files and survives local profile storage',async()=>{
  const {prepareProfilePhoto,ProfileAvatar}=require('../src/app/app-v3/ProfilePhoto.tsx');
  await assert.rejects(prepareProfilePhoto({type:'application/pdf',size:10}),/JPG, PNG or WebP/);
- await assert.rejects(prepareProfilePhoto({type:'image/jpeg',size:6*1024*1024}),/smaller than 5 MB/);
+ await assert.rejects(prepareProfilePhoto({type:'image/jpeg',size:6*1024*1024}),/up to 2 MB/);
  const {snapshot,safeStoredData}=require('../src/app/app-v3/demo-model.ts');
  const photo='data:image/jpeg;base64,TEST';const data={...initialData,profilePhoto:photo,profileName:'Saiham Hossain'};
  assert.equal(safeStoredData(snapshot(data)).profilePhoto,photo);

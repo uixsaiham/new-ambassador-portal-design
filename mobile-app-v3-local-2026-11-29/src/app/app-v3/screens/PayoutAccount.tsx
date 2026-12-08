@@ -1,3 +1,4 @@
+import { AccountMethods, ManualAccountFields } from "../AccountMethods";
 import BackButton from "../BackButton";
 import AppIcon from "../../../components/AppIcon";
 import { FlowText } from "../flow-runtime";
@@ -63,16 +64,8 @@ export default function AddPayoutAccount() {
         <p className="font-extrabold leading-[34px] relative shrink-0 text-[28px] text-[color:var(--color-text-primary,#1a1832)] tracking-[-0.7px] w-full" data-node-id="210:1137" data-ui-type="h1"><FlowText text="&#xA;          Where should we send it?&#xA;        "/></p>
         <p className="font-normal leading-[21px] relative shrink-0 text-[14px] text-[color:var(--color-text-secondary,#6b6882)] w-full" data-node-id="210:1138" data-ui-type="body"><FlowText text="&#xA;          Use an account in your own name — it must match your NID.&#xA;        "/></p>
       </div>
-      <div className="content-stretch flex flex-col items-start overflow-clip pt-[20px] px-[20px] relative shrink-0 w-full" data-node-id="210:1140" data-name="Switch">
-        <div className="bg-[var(--color-bg-muted,#e8e5e2)] content-stretch flex gap-[4px] items-start overflow-clip p-[4px] relative rounded-[999px] shrink-0 w-full" data-node-id="210:1139" data-name="Type">
-          <div className="content-stretch flex flex-[1_0_0] items-start justify-center min-w-px overflow-clip py-[10px] relative rounded-[999px]" data-node-id="210:1141" data-name="Frame">
-            <p className="[word-break:break-word] font-semibold leading-[18px] relative shrink-0 text-[13px] text-[color:var(--color-text-secondary,#6b6882)] whitespace-nowrap" data-node-id="210:1142" data-ui-type="label"><FlowText text="&#xA;              bKash&#xA;            "/></p>
-          </div>
-          <div className="bg-[var(--color-bg-surface,white)] content-stretch flex flex-[1_0_0] items-start justify-center min-w-px overflow-clip py-[10px] relative rounded-[999px] shadow-[0px_1px_3px_0px_rgba(0,0,0,0.08)]" data-node-id="210:1143" data-name="Frame">
-            <p className="[word-break:break-word] font-semibold leading-[18px] relative shrink-0 text-[13px] text-[color:var(--color-text-primary,#1a1832)] whitespace-nowrap" data-node-id="210:1144" data-ui-type="label"><FlowText text="&#xA;              Bank account&#xA;            "/></p>
-          </div>
-        </div>
-      </div>
+      <AccountMethods/>
+      <ManualAccountFields/>
       <div className="content-stretch flex flex-col gap-[14px] items-start overflow-clip pt-[20px] px-[20px] relative shrink-0 w-full" data-node-id="210:1145" data-name="Form">
         <div className="content-stretch flex flex-col gap-[6px] items-start overflow-clip relative shrink-0 w-full" data-node-id="210:1146" data-name="Field · Account holder name">
           <p className="[word-break:break-word] font-medium leading-[18px] relative shrink-0 text-[13px] text-[color:var(--color-text-secondary,#6b6882)] whitespace-nowrap" data-node-id="210:1147" data-ui-type="label"><FlowText text="&#xA;            Account holder name&#xA;          "/></p>

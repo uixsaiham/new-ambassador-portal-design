@@ -6,7 +6,7 @@ import s from "./profile-photo.module.css";
 
 export async function prepareProfilePhoto(file:File):Promise<string>{
  if(!["image/jpeg","image/png","image/webp"].includes(file.type))throw new Error("Choose a JPG, PNG or WebP image.");
- if(file.size>5*1024*1024)throw new Error("Choose a photo smaller than 5 MB.");
+ if(file.size>2*1024*1024)throw new Error("Choose a photo up to 2 MB.");
  const url=URL.createObjectURL(file);
  try{
   const image=new Image();image.src=url;
@@ -35,7 +35,7 @@ export default function ProfilePhoto(){
  };
  return <section className={s.editor} aria-label="Profile photo settings">
   <div className={s.preview}><ProfileAvatar/></div>
-  <div className={s.controls}><strong>Profile photo</strong><p>JPG, PNG or WebP · up to 5 MB</p><div className={s.actions}><button type="button" disabled={busy} onClick={()=>input.current?.click()}><AppIcon name="pen"/>{busy?"Preparing…":data.profilePhoto?"Change photo":"Add photo"}</button>{data.profilePhoto&&<button type="button" disabled={busy} onClick={()=>{setValue("profilePhoto","");setError("");}}>Remove</button>}</div></div>
+  <div className={s.controls}><strong>Profile photo</strong><p>JPG, PNG or WebP · up to 2 MB</p><div className={s.actions}><button type="button" disabled={busy} onClick={()=>input.current?.click()}><AppIcon name="pen"/>{busy?"Preparing…":data.profilePhoto?"Change photo":"Add photo"}</button>{data.profilePhoto&&<button type="button" disabled={busy} onClick={()=>{setValue("profilePhoto","");setError("");}}>Remove</button>}</div></div>
   <input ref={input} type="file" accept="image/jpeg,image/png,image/webp" aria-label="Choose profile photo" className={s.file} onChange={choose}/>
   {error&&<p className={s.error} role="alert">{error}</p>}
  </section>;

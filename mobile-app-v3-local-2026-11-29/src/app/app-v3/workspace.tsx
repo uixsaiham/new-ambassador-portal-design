@@ -143,7 +143,7 @@ export default function AppV3Workspace(){
      const selected=kind==="filter"||kind==="admin-filter"?filter===value:kind==="method"?data.method===value:kind==="amount"?(value==="all"?data.amountPreset==="all":data.amount===value):kind==="account-type"?data.accountType===value:kind==="message-language"?(data.messageLanguage||"bn")===value:data.language===value;
      node.dataset.selected=String(selected);node.setAttribute("aria-pressed",String(selected));
      if(kind==="filter"||kind==="amount"){node.style.background=selected?(kind==="amount"?"var(--ui-brand, #283270)":"#1a1832"):"transparent";node.querySelectorAll<HTMLElement>('p').forEach(text=>text.style.color=selected?"white":"#6b6882");}
-     if(["account-type","message-language","language"].includes(kind)){node.style.background=selected?"#283270":"transparent";node.querySelectorAll<HTMLElement>("p").forEach(text=>text.style.color=selected?"white":"#6b6882");}
+     if(["message-language","language"].includes(kind)){node.style.background=selected?"#283270":"transparent";node.querySelectorAll<HTMLElement>("p").forEach(text=>text.style.color=selected?"white":"#6b6882");}
      if(kind==="method"){node.style.borderColor=selected?"#283270":"#e5e2eb";const radio=node.lastElementChild as HTMLElement|null;if(radio){radio.style.borderColor=selected?"#283270":"#c9c6d4";radio.style.borderWidth=selected?"6px":"1px";}}
     }
     if(kind==="preview-file"){node.dataset.flowFile=value;node.dataset.fileAvailable=String(Boolean(data[value]));}
@@ -253,6 +253,7 @@ export default function AppV3Workspace(){
   if(active==="RequestPayout"){const issue=validateAmount(current);if(issue){setError(issue);return;}}
   if(active==="PayoutAccount"){
    const issue=validateAccount(current);if(issue){setError(issue);return;}
+   if(current.accountType==="Manual"){commit(value=>({...value,method:"Manual",manualAccountSaved:"yes",accountSaved:"yes"}));go("RequestPayout");setNotice("Payout account saved");return;}
    commit(value=>{const next={...value,method:value.accountType==="bKash"?"bKash":"Bank",[value.accountType==="bKash"?"bkashNumber":"bankAccountNumber"]:value.account_number,accountSaved:"yes"};delete next.bkashDraft;delete next.bankDraft;return next;});go("RequestPayout");setNotice("Payout account saved");return;
   }
   if(active==="ReviewPayout"){
@@ -341,6 +342,7 @@ export default function AppV3Workspace(){
   if(kind==="read-notifications"){setValue("notificationsRead","yes");setNotice("All notifications marked as read");return;}
   if(kind==="amount"){setValue("amount",value==="all"?String(balances(current).available):value);setValue("amountPreset",value);return;}
   if(kind==="method"){setValue("method",value);return;}
+  if(kind==="account-type"&&value==="Manual"){commit(data=>({...data,accountType:"Manual",manualRecipient:data.manualRecipient||data.account_holder_name||data.profileName}));return;}
   if(kind==="account-type"){commit(data=>({...data,[data.accountType==="bKash"?"bkashDraft":"bankDraft"]:data.account_number,accountType:value,account_number:value==="bKash"?(data.bkashDraft??data.bkashNumber??(phoneKey(data.mobile)?`0${phoneKey(data.mobile)}`:"")):(data.bankDraft??data.bankAccountNumber??"107 151 0004821")}));return;}
   if(kind==="account-list"){openDialog({kind:"accounts",title:"Payout methods"});return;}
   if(kind==="edit-account"){commit(data=>({...data,bkashDraft:data.bkashNumber||"01712345678",bankDraft:data.bankAccountNumber||"107 151 0004821",accountType:value,account_number:value==="bKash"?(data.bkashNumber||"01712345678"):(data.bankAccountNumber||"107 151 0004821")}));go("PayoutAccount");return;}
